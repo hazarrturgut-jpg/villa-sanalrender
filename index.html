@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Villa · Made by SanalRender</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;800;900&family=Cormorant+Garamond:ital@1&display=swap" rel="stylesheet">
+<style>
+/* VOICE: yaz, hız, Akdeniz ışığı
+   IDEA: kaydırma = drone'un gazı
+   PICTURE: tam ekran FPV villa uçuşu, kare kare kaydırmaya bağlı
+   COLOUR and TYPE: beyaz dev harfler, turkuaz havuz vurgusu; Archivo 900 + Cormorant italik
+   LAYOUT: yapışkan sahne, üstünde açılış yazısı, yol boyunca kısa başlıklar */
+:root{--ink:#fff;--aqua:#2ad4d9}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{background:#05080b;color:var(--ink);font-family:Archivo,system-ui,sans-serif;overflow-x:clip}
+#track{height:900vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#bg{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);filter:blur(34px) brightness(.55) saturate(1.2)}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+#intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;perspective:900px;z-index:3}
+#made{font:300 clamp(13px,1.6vw,18px)/1 Archivo;letter-spacing:.6em;margin-bottom:2vh;padding-left:.6em}
+#by{display:flex;font:900 clamp(38px,12vw,190px)/.85 Archivo;letter-spacing:-.02em;transform-style:preserve-3d}
+#by span{display:inline-block;will-change:transform,opacity,filter;text-shadow:0 10px 60px rgba(0,0,0,.35)}
+#sub{margin-top:3vh;font:italic clamp(18px,2.2vw,26px) "Cormorant Garamond",serif;opacity:.9}
+#hint{position:absolute;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));text-align:center;font-size:11px;letter-spacing:.4em;z-index:3;transition:opacity .4s}
+#hint i{display:block;width:1px;height:40px;margin:12px auto 0;background:linear-gradient(transparent,#fff);animation:d 2s infinite}
+@keyframes d{0%{transform:scaleY(0);transform-origin:top}60%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(1);opacity:0}}
+.cap{position:absolute;left:max(5vw,20px);bottom:14vh;z-index:3;opacity:0;transform:translateY(30px);pointer-events:none;max-width:min(440px,80vw)}
+.cap b{display:block;font:900 clamp(40px,7vw,96px)/.9 Archivo;letter-spacing:-.02em;text-shadow:0 6px 40px rgba(0,0,0,.4)}
+.cap small{display:block;margin-top:10px;font:italic 20px "Cormorant Garamond",serif;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.cap b em{font-style:normal;color:var(--aqua)}
+#end{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 50%,rgba(5,8,11,.35),rgba(5,8,11,.8));opacity:0;pointer-events:none;padding:24px}
+#end b{font:900 clamp(40px,9vw,130px)/.9 Archivo;letter-spacing:-.02em}
+#end p{margin-top:16px;font:italic 22px "Cormorant Garamond",serif;opacity:.9}
+#end a{margin-top:26px;display:inline-flex;align-items:center;height:50px;padding:0 26px;border-radius:25px;background:#fff;color:#05080b;text-decoration:none;font:800 13px Archivo;letter-spacing:.14em;pointer-events:auto}
+#load{position:fixed;inset:0;z-index:9;background:#05080b;display:grid;place-items:center;transition:opacity .8s}
+#load.done{opacity:0;pointer-events:none}#load div{width:180px;height:1px;background:rgba(255,255,255,.2)}#load i{display:block;height:100%;width:0;background:#fff}
+#load p{font-size:11px;letter-spacing:.4em;margin-top:14px;text-align:center}
+#bar{position:fixed;left:0;top:0;height:2px;background:var(--aqua);z-index:5;width:0}
+@media (prefers-reduced-motion:reduce){#hint i{animation:none}}
+</style>
+</head>
+<body>
+<div id="load"><section><div><i id="li"></i></div><p>SANALRENDER</p></section></div>
+<div id="bar"></div>
+<div id="track"><div id="stage">
+ <canvas id="bg"></canvas><canvas id="cv"></canvas>
+ <div id="intro"><div id="made">MADE BY</div><div id="by"></div><div id="sub">Kaydırın, villaya uçun.</div></div>
+ <div class="cap" data-a=".16" data-b=".3"><b>Teras</b><small>Havuz kenarında gün batımı</small></div>
+ <div class="cap" data-a=".32" data-b=".48"><b><em>Sonsuzluk</em><br>havuzu</b><small>Suyun üstünden süzülerek</small></div>
+ <div class="cap" data-a=".5" data-b=".64"><b>Açık<br>mutfak</b><small>Gölgelikli yemek alanı</small></div>
+ <div class="cap" data-a=".66" data-b=".8"><b>Manzara</b><small>Koya bakan seyir terası</small></div>
+ <div id="end"><b>SANALRENDER</b><p>Projenize özel, kaydırmalı sanal satış sitesi.</p><a href="https://www.instagram.com/sanalrender" target="_blank" rel="noopener">DM: OFİS</a></div>
+ <div id="hint">KAYDIRIN<i></i></div>
+</div></div>
+<script>
+{
+const N=235,fr=[],cv=document.getElementById('cv'),x=cv.getContext('2d'),bg=document.getElementById('bg'),bx=bg.getContext('2d');
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),eio=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const by=document.getElementById('by');by.innerHTML=[...'SANALRENDER'].map(c=>`<span>${c}</span>`).join('');const L=[...by.children];
+const seeds=L.map((_,i)=>({x:(i-5)*(.6+Math.random()*.6),y:(Math.random()-.5)*2,r:(Math.random()-.5)*60}));
+let done=0,cur=-1,W=0,H=0;
+function size(){const d=Math.min(devicePixelRatio||1,2);H=innerHeight;W=innerWidth;
+cv.width=W*d;cv.height=H*d;bg.width=160;bg.height=160*innerHeight/innerWidth|0;cur=-1;draw()}
+function draw(){const st=document.getElementById('track'),span=st.offsetHeight-innerHeight,p=cl(scrollY/span);
+ document.getElementById('bar').style.width=p*100+'%';
+ // kare
+ let i=Math.round(eio(seg(p,.06,.94))*(N-1));while(i>0&&!fr[i]?.complete)i--;
+ if(i!==cur&&fr[i]?.complete){cur=i;const im=fr[i],s=Math.max(cv.width/im.width,cv.height/im.height),w=im.width*s,h=im.height*s;
+  x.drawImage(im,(cv.width-w)/2,(cv.height-h)/2,w,h);bx.drawImage(im,0,0,bg.width,bg.height)}
+ // açılış: harfler kameraya doğru uçup dağılır
+ const t=seg(p,0,.13),te=t*t;
+ L.forEach((e,k)=>{const s=seeds[k];e.style.transform=`translate3d(${s.x*te*120}vw,${s.y*te*40}vh,${te*700}px) rotate(${s.r*te}deg)`;e.style.opacity=1-seg(t,.35+k*.03,1);e.style.filter=`blur(${te*14}px)`});
+ const m=document.getElementById('made'),sb=document.getElementById('sub');m.style.opacity=sb.style.opacity=1-seg(t,0,.4);m.style.letterSpacing=(.6+t*1.4)+'em';
+ document.getElementById('hint').style.opacity=1-seg(p,0,.03);
+ document.querySelectorAll('.cap').forEach(c=>{const a=+c.dataset.a,b=+c.dataset.b,k=Math.min(seg(p,a,a+.04),1-seg(p,b-.04,b));c.style.opacity=k;c.style.transform=`translateY(${(1-k)*30}px)`});
+ const e=seg(p,.9,.98);const end=document.getElementById('end');end.style.opacity=e;end.style.pointerEvents=e>.6?'auto':'none'}
+let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{draw();tk=false})}},{passive:true});
+addEventListener('resize',size);
+for(let i=0;i<N;i++){const im=new Image();im.decoding='async';im.onload=()=>{done++;document.getElementById('li').style.width=done/N*100+'%';if(i==0||done>N*.35)document.getElementById('load').classList.add('done');draw()};
+ im.src=`f/${String(i+1).padStart(3,'0')}.webp`;fr[i]=im}
+size();
+}
+</script>
+</body>
+</html>

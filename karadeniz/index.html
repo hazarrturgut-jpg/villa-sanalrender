@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<base href="/karadeniz/">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Karadeniz'in Bir Numarası · SanalRender</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sessiz lüks, Karadeniz yeşili ve sisi
+   IDEA: kaydırma = drone'la villanın içinden geçen tek bir uçuş
+   PICTURE: tam ekran FPV uçuş, kare kare kaydırmaya bağlı
+   COLOUR and TYPE: krem/altın büyük serif başlıklar, ince geniş aralıklı sans; Cormorant + Montserrat
+   LAYOUT: yapışkan sahne, açılışta dev slogan, her bölümde ortalanmış kısa slogan */
+:root{--gold:#d9c39a;--ink:#f6f1e7}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{background:#06100d;color:var(--ink);font-family:Montserrat,system-ui,sans-serif;overflow-x:clip}
+#track{height:2200vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%}
+#shade{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 50%,transparent 45%,rgba(3,10,8,.55)),linear-gradient(transparent 55%,rgba(3,10,8,.55));pointer-events:none}
+#veil{position:absolute;inset:0;background:rgba(3,10,8,.5);pointer-events:none}
+#intro{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none;z-index:3;padding:0 4vw}
+.k{font:400 clamp(10px,1.1vw,13px)/1 Montserrat;letter-spacing:.7em;padding-left:.7em;color:var(--gold);text-transform:uppercase}
+#h{margin:3.5vh 0 3vh;font:600 clamp(42px,9.5vw,150px)/.92 "Cormorant Garamond",serif;letter-spacing:.06em;text-transform:uppercase}
+#h .ln{display:block;overflow:hidden;padding:0 .05em}
+#h .ln span{display:inline-block;will-change:transform,opacity}
+#h .gd{background:linear-gradient(100deg,#b8955b 0%,#f3e2bb 45%,#c9a66b 70%,#f0dcb0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+#rule{width:min(260px,40vw);height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:0 auto}
+#sub{margin-top:2.6vh;font:italic clamp(18px,2vw,26px) "Cormorant Garamond",serif;opacity:.92}
+#hint{position:absolute;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom));text-align:center;font-size:10px;letter-spacing:.5em;padding-left:.5em;z-index:3;color:var(--gold)}
+#hint i{display:block;width:1px;height:44px;margin:12px auto 0;background:linear-gradient(transparent,var(--gold));animation:d 2.2s infinite}
+@keyframes d{0%{transform:scaleY(0);transform-origin:top}60%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(1);opacity:0}}
+.cap{position:absolute;left:0;right:0;bottom:13vh;z-index:3;text-align:center;opacity:0;pointer-events:none;padding:0 6vw}
+.cap .k{display:block;margin-bottom:14px}
+.cap b{display:block;font:600 clamp(34px,6.4vw,96px)/.95 "Cormorant Garamond",serif;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 6px 40px rgba(0,0,0,.45)}
+.cap small{display:block;margin-top:14px;font:italic clamp(17px,1.8vw,23px) "Cormorant Garamond",serif;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+#end{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(circle at 50% 50%,rgba(3,10,8,.45),rgba(3,10,8,.88));opacity:0;pointer-events:none;padding:24px}
+#end b{font:600 clamp(36px,7.6vw,118px)/.95 "Cormorant Garamond",serif;letter-spacing:.06em;text-transform:uppercase;margin:3vh 0 2.6vh}
+#end p{margin-top:2.4vh;font:italic 21px "Cormorant Garamond",serif;opacity:.9}
+#end a{margin-top:30px;display:inline-flex;align-items:center;height:50px;padding:0 30px;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font:500 11px Montserrat;letter-spacing:.35em;pointer-events:auto;transition:background .3s,color .3s}
+#end a:hover{background:var(--gold);color:#06100d}
+#load{position:fixed;inset:0;z-index:9;background:#06100d;display:grid;place-items:center;transition:opacity .9s}
+#load.done{opacity:0;pointer-events:none}#load div{width:180px;height:1px;background:rgba(217,195,154,.25)}#load i{display:block;height:100%;width:0;background:var(--gold)}
+#load p{font-size:10px;letter-spacing:.5em;margin-top:16px;text-align:center;color:var(--gold)}
+#bar{position:fixed;left:0;top:0;height:2px;background:var(--gold);z-index:5;width:0}
+#dots{position:fixed;right:max(18px,2vw);top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;gap:12px}
+#dots i{width:5px;height:5px;border-radius:50%;background:rgba(246,241,231,.35);transition:background .3s,transform .3s}
+#dots i.on{background:var(--gold);transform:scale(1.6)}
+@media (max-width:600px){#dots{display:none}.cap{bottom:16vh}}
+@media (prefers-reduced-motion:reduce){#hint i{animation:none}}
+</style>
+</head>
+<body>
+<div id="load"><section><div><i id="li"></i></div><p>KARADENİZ</p></section></div>
+<div id="bar"></div><div id="dots"></div>
+<div id="track"><div id="stage">
+ <canvas id="cv"></canvas><div id="shade"></div><div id="veil"></div>
+ <div id="intro">
+  <div class="k" id="k1">Doğa · Deniz · Mimari</div>
+  <div id="h"><span class="ln"><span>KARADENİZ'İN</span></span><span class="ln"><span class="gd">BİR NUMARASI</span></span></div>
+  <div id="rule"></div>
+  <div id="sub">Yeşilin denizle buluştuğu tepede, eşi olmayan bir yaşam.</div>
+ </div>
+ <div class="cap" data-t="1.5,7.5"><span class="k">01 — Havuz</span><b>Ufka Akan Mavi</b><small>Denize karışan sonsuzluk havuzu</small></div>
+ <div class="cap" data-t="9,16.5"><span class="k">02 — Yaşam</span><b>Işıkla Dolu</b><small>Her köşesinden Karadeniz görünen salonlar</small></div>
+ <div class="cap" data-t="17.5,23"><span class="k">03 — Spa</span><b>Kendinize Ait</b><small>Otel konforunda banyolar</small></div>
+ <div class="cap" data-t="24,29"><span class="k">04 — Manzara</span><b>Her Pencerede Deniz</b><small>Bulutların altında, dalgaların üstünde</small></div>
+ <div class="cap" data-t="30,35.5"><span class="k">05 — Sofra</span><b>Uzun Akşamlar</b><small>Sevdiklerinizle aynı masada</small></div>
+ <div class="cap" data-t="36.5,41"><span class="k">06 — Huzur</span><b>Dalga Sesiyle Uyanın</b><small>Denize açılan yatak odaları</small></div>
+ <div class="cap" data-t="42.5,57"><span class="k">07 — Doğa</span><b>Yemyeşil Bir Tepe</b><small>Şehirden uzak, doğanın tam ortasında</small></div>
+ <div class="cap" data-t="59,65"><span class="k">08 — Teras</span><b>Güneşe Açık</b><small>Havuz başında ayrıcalıklı teraslar</small></div>
+ <div class="cap" data-t="76,88"><span class="k">09 — Balkon</span><b>Sabah Çayı Manzarayla</b><small>Karadeniz'e karşı geniş balkonlar</small></div>
+ <div class="cap" data-t="99,110"><span class="k">10 — Mimari</span><b>Cam, Taş ve Yeşil</b><small>Yamaca oturan modern çizgiler</small></div>
+ <div id="end"><span class="k">Made by SanalRender</span><b>Karadeniz'in<br>Bir Numarası</b><div id="rule2" style="width:min(260px,40vw);height:1px;background:linear-gradient(90deg,transparent,#d9c39a,transparent)"></div><p>Projenize özel, kaydırmalı sanal satış sitesi.</p><a href="https://www.instagram.com/sanalrender" target="_blank" rel="noopener">BİLGİ ALIN</a></div>
+ <div id="hint">KAYDIRIN<i></i></div>
+</div></div>
+<script>
+{
+const N=611,DUR=122.2,fr=[],cv=document.getElementById('cv'),x=cv.getContext('2d');
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),eo=t=>1-Math.pow(1-t,3);
+const P0=.05,P1=.95,tp=t=>P0+(P1-P0)*t/DUR;   // video saniyesi -> kaydırma oranı
+const caps=[...document.querySelectorAll('.cap')].map(c=>{const [a,b]=c.dataset.t.split(',').map(Number);return {c,a:tp(a),b:tp(b)}});
+const dots=document.getElementById('dots');caps.forEach(()=>dots.appendChild(document.createElement('i')));const D=[...dots.children];
+const H=document.querySelectorAll('#h .ln>span');
+let done=0,cur=-1;
+function size(){const d=Math.min(devicePixelRatio||1,2);cv.width=innerWidth*d;cv.height=innerHeight*d;cur=-1;draw()}
+function draw(){const st=document.getElementById('track'),span=st.offsetHeight-innerHeight,p=cl(scrollY/span);
+ document.getElementById('bar').style.width=p*100+'%';
+ let i=Math.round(seg(p,P0,P1)*(N-1));let j=i;while(j>0&&!fr[j]?.complete)j--;i=j;
+ if(i!==cur&&fr[i]?.complete){cur=i;const im=fr[i],s=Math.max(cv.width/960,cv.height/648),w=960*s,h=648*s;
+  x.drawImage(im.img,(i%16%4)*960,((i%16)>>2)*648,960,648,(cv.width-w)/2,(cv.height-h)/2,w,h)}
+ // açılış: başlık yukarı süzülerek kaybolur, perde açılır
+ const t=seg(p,0,P0+.01);
+ H.forEach((e,k)=>{const q=seg(t,.15+k*.12,.85);e.style.transform=`translateY(${-eo(q)*110}%)`;e.style.opacity=1-q});
+ ['k1','rule','sub'].forEach((id,k)=>{document.getElementById(id).style.opacity=1-seg(t,0,.5+k*.1)});
+ document.getElementById('veil').style.opacity=.5*(1-seg(t,.2,1))+.0;
+ document.getElementById('hint').style.opacity=1-seg(p,0,.008);
+ caps.forEach(({c,a,b},n)=>{const k=Math.min(seg(p,a,a+.006),1-seg(p,b-.006,b));c.style.opacity=k;c.style.transform=`translateY(${(1-k)*24}px)`;
+  c.querySelector('b').style.letterSpacing=(.08+(1-k)*.12)+'em';D[n].classList.toggle('on',p>=a&&p<b)});
+ const e=seg(p,P1-.01,.99);const end=document.getElementById('end');end.style.opacity=e;end.style.pointerEvents=e>.6?'auto':'none'}
+let tk=false;addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(()=>{draw();tk=false})}},{passive:true});
+addEventListener('resize',size);
+// kareler 16'lık paftalarda (s/00.webp ...): önce aralıklı paftalar, sonra kalanlar
+const NS=Math.ceil(N/16),sh=[];const order=[];for(let st=8;st>=1;st=st>>1)for(let k=0;k<NS;k+=st)if(!order.includes(k))order.push(k);
+let q=0;function next(){if(q>=order.length)return;const k=order[q++];const img=new Image();img.decoding='async';
+ img.onload=img.onerror=()=>{const ok=img.naturalWidth>0;for(let j=0;j<16&&k*16+j<N;j++)fr[k*16+j]={img,complete:ok};done++;
+  document.getElementById('li').style.width=Math.min(1,done/6)*100+'%';if(done>=6)document.getElementById('load').classList.add('done');cur=-1;draw();next()};
+ img.src=`s/${String(k).padStart(2,'0')}.webp`}
+for(let k=0;k<3;k++)next();
+size();
+}
+</script>
+</body>
+</html>

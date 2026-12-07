@@ -561,7 +561,7 @@ function layout() {
   } else {
     boxB = cover();
     // proje: yedi bloğun hepsi görünsün (yanlardan kırpma yok); boşluğu bulanık arka plan doldurur
-    const w = cw, h = w * IH / IW; boxP = h >= ch ? cover() : { x: 0, y: (ch - h) * 0.35, w, h };
+    boxP = cover();
   }
   fit($('pimg'), boxP); fit($('bov'), boxP); fit($('bimg'), boxB); fit(ov, boxB);
 }

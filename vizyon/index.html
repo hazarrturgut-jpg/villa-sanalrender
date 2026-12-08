@@ -441,7 +441,7 @@ const IW = 1600, IH = 893;                 // cephe görseli koordinatları
 const PW = 1600, PH = 900;                 // proje (drone) kareleri koordinatları
 const NF = 302;                            // drone kareleri (f/d/0..301)
 const GAPS = [154, 301];                   // bu kareden sonra yumuşak geçiş (301 → 0: turun kapanışı)
-const GL = 10;                             // geçiş adımı
+const GL = 8;                              // geçiş adımı (hızlı kamera savurması)
 // sanal tur dizisi: [kareA, kareB, oran]
 const SEQ = [];
 for (let i = 0; i < NF; i++) { SEQ.push([i, i, 0]); if (GAPS.includes(i)) { const j = (i + 1) % NF; for (let k = 1; k < GL; k++) SEQ.push([i, j, k / GL]); } }
@@ -647,8 +647,22 @@ function render() {
   if (key === lastKey) return; lastKey = key;
   const A = ok(frames[fa]) ? frames[fa] : nearestLoaded(fa), B = t ? (ok(frames[fb]) ? frames[fb] : nearestLoaded(fb)) : null;
   const r = frameRect(), X = (r.x - strip.x) * cvScale, Y = (r.y - strip.y) * cvScale, W = r.w * cvScale, H = r.h * cvScale;
-  if (A) { pctx.globalAlpha = 1; pctx.drawImage(A, X, Y, W, H); }
-  if (B) { pctx.globalAlpha = t; pctx.drawImage(B, X, Y, W, H); pctx.globalAlpha = 1; }
+  if (!B) { pctx.globalAlpha = 1; pctx.filter = 'none'; if (A) pctx.drawImage(A, X, Y, W, H); }
+  else {
+    // klip birleşimi: drone hızla sağa savrulur (yatay hareket bulanıklığı), hayalet görüntü oluşmaz
+    const cw = pcv.width, e = t * t * (3 - 2 * t), sh = cw * 0.5, m = Math.sin(Math.PI * t);
+    const N = 10, step = (cw * 0.012 + cw * 0.03 * m) / N;      // yatay hareket bulanıklığı
+    pctx.fillStyle = '#121414'; pctx.fillRect(0, 0, cw, pcv.height);
+    if ('filter' in pctx) pctx.filter = `blur(${(m * 6 * cvScale).toFixed(1)}px)`;
+    const smear = (im, dx, a) => { if (!im) return; for (let k = 0; k < N; k++) { pctx.globalAlpha = a / (k + 1); pctx.drawImage(im, X + dx + (k - N / 2) * step, Y, W, H); } };
+    smear(A, -sh * e, 1);
+    // B: önce bulanık tek kopya, sonra karışım
+    pctx.globalAlpha = 1;
+    const tmpA = pctx.globalCompositeOperation;
+    if (B) { for (let k = 0; k < N; k++) { pctx.globalAlpha = e / (1 + k * 0.6) ; pctx.drawImage(B, X + sh * (1 - e) + (k - N / 2) * step, Y, W, H); } }
+    pctx.globalCompositeOperation = tmpA; pctx.filter = 'none';
+    pctx.globalAlpha = 1;
+  }
   const pins = (t > 0.15 && t < 0.85) ? null : PINS[t >= 0.85 ? fb : fa], btns = bov.children, ir = S.view === 'proje' ? $('introP').getBoundingClientRect() : null;
   for (let i = 0; i < btns.length; i++) {
     if (!pins) { btns[i].classList.add('out'); continue; }
@@ -671,6 +685,14 @@ function camTo(z, fx, fy, ms) {
 // sürekli döngü: hedef kareye yumuşak yaklaşma + savurma
 function loop() {
   if (!dragging && Math.abs(vel) > 0.01) { tgt += vel; vel *= 0.93; }
+  if (!dragging && Math.abs(vel) < 0.08) {
+    const v = mod(Math.round(tgt), L), e = SEQ[v];
+    if (e[2] > 0) {                       // geçişin ortasında durmasın: en yakın uca kay
+      let back = 0; while (SEQ[mod(v - back, L)][2] > 0) back++;
+      let fwd = 0; while (SEQ[mod(v + fwd, L)][2] > 0) fwd++;
+      tgt = Math.round(tgt) + (fwd <= back ? fwd : -back); vel = 0;
+    }
+  }
   cur += (tgt - cur) * 0.25; if (Math.abs(tgt - cur) < 0.03) cur = tgt;
   render(); requestAnimationFrame(loop);
 }

@@ -441,7 +441,7 @@ const IW = 1600, IH = 893;                 // cephe görseli koordinatları
 const PW = 1600, PH = 900;                 // proje (drone) kareleri koordinatları
 const NF = 302;                            // drone kareleri (f/d/0..301)
 const GAPS = [154, 301];                   // bu kareden sonra yumuşak geçiş (301 → 0: turun kapanışı)
-const GL = 8;                              // geçiş adımı (hızlı kamera savurması)
+const GL = 9;                              // birleşim adımı (hizalı yumuşak geçiş)
 // sanal tur dizisi: [kareA, kareB, oran]
 const SEQ = [];
 for (let i = 0; i < NF; i++) { SEQ.push([i, i, 0]); if (GAPS.includes(i)) { const j = (i + 1) % NF; for (let k = 1; k < GL; k++) SEQ.push([i, j, k / GL]); } }
@@ -647,23 +647,25 @@ function render() {
   if (key === lastKey) return; lastKey = key;
   const A = ok(frames[fa]) ? frames[fa] : nearestLoaded(fa), B = t ? (ok(frames[fb]) ? frames[fb] : nearestLoaded(fb)) : null;
   const r = frameRect(), X = (r.x - strip.x) * cvScale, Y = (r.y - strip.y) * cvScale, W = r.w * cvScale, H = r.h * cvScale;
-  if (!B) { pctx.globalAlpha = 1; pctx.filter = 'none'; if (A) pctx.drawImage(A, X, Y, W, H); }
+  const sc = W / PW;
+  let pins = PINS[fa];
+  if (!B) { pctx.setTransform(1, 0, 0, 1, 0, 0); pctx.globalAlpha = 1; if (A) pctx.drawImage(A, X, Y, W, H); }
   else {
-    // klip birleşimi: drone hızla sağa savrulur (yatay hareket bulanıklığı), hayalet görüntü oluşmaz
-    const cw = pcv.width, e = t * t * (3 - 2 * t), sh = cw * 0.5, m = Math.sin(Math.PI * t);
-    const N = 10, step = (cw * 0.012 + cw * 0.03 * m) / N;      // yatay hareket bulanıklığı
-    pctx.fillStyle = '#121414'; pctx.fillRect(0, 0, cw, pcv.height);
-    if ('filter' in pctx) pctx.filter = `blur(${(m * 6 * cvScale).toFixed(1)}px)`;
-    const smear = (im, dx, a) => { if (!im) return; for (let k = 0; k < N; k++) { pctx.globalAlpha = a / (k + 1); pctx.drawImage(im, X + dx + (k - N / 2) * step, Y, W, H); } };
-    smear(A, -sh * e, 1);
-    // B: önce bulanık tek kopya, sonra karışım
-    pctx.globalAlpha = 1;
-    const tmpA = pctx.globalCompositeOperation;
-    if (B) { for (let k = 0; k < N; k++) { pctx.globalAlpha = e / (1 + k * 0.6) ; pctx.drawImage(B, X + sh * (1 - e) + (k - N / 2) * step, Y, W, H); } }
-    pctx.globalCompositeOperation = tmpA; pctx.filter = 'none';
-    pctx.globalAlpha = 1;
+    // klip birleşimi: iki görüntü blokların konumuna göre birbirine hizalanıp yumuşakça erir (morph)
+    const e = t * t * (3 - 2 * t), J = joinM(fa, fb);
+    const MA = lerpM(ID, J.ab, e), MB = lerpM(J.ba, ID, e);
+    const blur = Math.sin(Math.PI * t) * 1.6 * cvScale;
+    if ('filter' in pctx) pctx.filter = blur > 0.3 ? `blur(${blur.toFixed(2)}px)` : 'none';
+    const put = (im, M, al) => { if (!im) return; pctx.globalAlpha = al; pctx.setTransform(sc * M[0], sc * M[3], sc * M[1], sc * M[4], X + sc * M[2], Y + sc * M[5]); pctx.drawImage(im, 0, 0, PW, PH); };
+    pctx.setTransform(1, 0, 0, 1, 0, 0); pctx.fillStyle = '#121414'; pctx.globalAlpha = 1; pctx.fillRect(0, 0, pcv.width, pcv.height);
+    // zemin: hedef görüntü düz (kenarlar asla boş kalmaz), üstüne hizalı iki görüntü
+    put(e < 0.5 ? A : B, ID, 1);
+    put(A, MA, 1 - e * 0.0); put(B, MB, e);
+    pctx.setTransform(1, 0, 0, 1, 0, 0); pctx.globalAlpha = 1; pctx.filter = 'none';
+    const PA = PINS[fa], PB = PINS[fb];
+    pins = (PA && PB) ? PA.map((p, i) => { const q = apM(MA, p), w = apM(MB, PB[i]); return [q[0] + (w[0] - q[0]) * e, q[1] + (w[1] - q[1]) * e]; }) : null;
   }
-  const pins = (t > 0.15 && t < 0.85) ? null : PINS[t >= 0.85 ? fb : fa], btns = bov.children, ir = S.view === 'proje' ? $('introP').getBoundingClientRect() : null;
+  const btns = bov.children, ir = S.view === 'proje' ? $('introP').getBoundingClientRect() : null;
   for (let i = 0; i < btns.length; i++) {
     if (!pins) { btns[i].classList.add('out'); continue; }
     const x = r.x + pins[i][0] / PW * r.w, y = r.y + pins[i][1] / PH * r.h;
@@ -672,7 +674,25 @@ function render() {
     btns[i].classList.toggle('out', !vis);
   }
 }
-function curPins() { const [fa, fb, t] = SEQ[mod(Math.round(cur), L)]; return (t > 0.15 && t < 0.85) ? null : PINS[t >= 0.85 ? fb : fa]; }
+function curPins() { const [fa, fb, t] = SEQ[mod(Math.round(cur), L)]; return t ? null : PINS[fa]; }
+// afin dönüşüm yardımcıları (blok noktalarından en küçük kareler)
+const ID = [1, 0, 0, 0, 1, 0];
+const lerpM = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
+const apM = (M, p) => [M[0] * p[0] + M[1] * p[1] + M[2], M[3] * p[0] + M[4] * p[1] + M[5]];
+function fitAffine(P, Q) {
+  // benzerlik dönüşümü (öteleme + ölçek + hafif dönüş, kayma yok) P -> Q
+  const n = P.length; let mx = 0, my = 0, nx = 0, ny = 0;
+  P.forEach((p, i) => { mx += p[0]; my += p[1]; nx += Q[i][0]; ny += Q[i][1]; }); mx /= n; my /= n; nx /= n; ny /= n;
+  let a = 0, b = 0, d = 0;
+  P.forEach((p, i) => { const x = p[0] - mx, y = p[1] - my, u = Q[i][0] - nx, v = Q[i][1] - ny; a += x * u + y * v; b += x * v - y * u; d += x * x + y * y; });
+  let c = a / d, s = b / d;
+  // dönüşü sınırla: aşırı eğme yerine yumuşak hizalama
+  const ang = Math.max(-0.25, Math.min(0.25, Math.atan2(s, c))), sc = Math.max(0.6, Math.min(1.6, Math.hypot(c, s)));
+  c = sc * Math.cos(ang); s = sc * Math.sin(ang);
+  return [c, -s, nx - (c * mx - s * my), s, c, ny - (s * mx + c * my)];
+}
+const JM = {};
+function joinM(a, b) { const k = a + '-' + b; if (!JM[k]) { const PA = PINS[a], PB = PINS[b]; JM[k] = (PA && PB) ? { ab: fitAffine(PA, PB), ba: fitAffine(PB, PA) } : { ab: ID, ba: ID }; } return JM[k]; }
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 let camAnim = null;
 function camTo(z, fx, fy, ms) {
@@ -1032,13 +1052,11 @@ addEventListener('resize', () => {
 
 /* ================= START ================= */
 function ready() {
-  cur = tgt = 0; buildBlocks(); layout(); crumb(); setTimeout(loadRest, 200); setTimeout(loadLater, 2500);
+  cur = tgt = FRONT; buildBlocks(); layout(); crumb(); setTimeout(loadRest, 200); setTimeout(loadLater, 2500);
   document.body.classList.add('ready');
   const ld = $('loader'); ld.style.opacity = 0; setTimeout(() => ld.remove(), 900);
   lastKey = ''; render(); requestAnimationFrame(loop);
-  const t0 = performance.now(), D = 4200;
-  const intro = now => { if (dragging || S.view !== 'proje') return; const k = Math.min(1, (now - t0) / D); tgt = FRONT * ease(k); cur = tgt; if (k < 1) requestAnimationFrame(intro); else if (!hinted) { $('hint').style.opacity = 1; setTimeout(hideHint, 3500); } };
-  requestAnimationFrame(intro);
+  setTimeout(() => { if (!hinted) { $('hint').style.opacity = 1; setTimeout(hideHint, 3500); } }, 900);
 }
 layout();
 })();

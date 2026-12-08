@@ -439,7 +439,14 @@ header{z-index:20}.intro,#blocks,#floors,#hint{z-index:12}
 /* ================= DATA ================= */
 const IW = 1600, IH = 893;                 // cephe görseli koordinatları
 const PW = 1600, PH = 900;                 // proje (drone) kareleri koordinatları
-const NF = 205, FRONT = 159;               // drone dönüş kareleri; FRONT = yedi blok karşıdan
+const NF = 302;                            // drone kareleri (f/d/0..301)
+const GAPS = [154, 301];                   // bu kareden sonra yumuşak geçiş (301 → 0: turun kapanışı)
+const GL = 10;                             // geçiş adımı
+// sanal tur dizisi: [kareA, kareB, oran]
+const SEQ = [];
+for (let i = 0; i < NF; i++) { SEQ.push([i, i, 0]); if (GAPS.includes(i)) { const j = (i + 1) % NF; for (let k = 1; k < GL; k++) SEQ.push([i, j, k / GL]); } }
+const L = SEQ.length;
+const FRONT = SEQ.findIndex(e => e[0] === 119);
 const FLOORS = 4;
 // Cephe (p/cephe.webp) kat çizgileri, üstten alta: çatı saçağı, 4|3, 3|2, 2|1, 1|zemin, zemin altı
 const LINES = [175, 270, 367, 460, 557, 660], LX0 = 230, LX1 = 1380;
@@ -523,7 +530,7 @@ const S = { view: 'proje', block: 'A', floor: null, apt: null, room: null, busy:
 const FDIR = (Math.min(innerWidth, innerHeight) <= 600) ? 'f/m' : 'f/d';
 const frames = new Array(NF);
 let loaded = 0;
-const FIRST = []; for (let i = 0; i < NF; i += 4) FIRST.push(i); if (!FIRST.includes(NF - 1)) FIRST.push(NF - 1); if (!FIRST.includes(FRONT)) FIRST.push(FRONT);
+const FIRST = []; for (let i = 0; i < NF; i += 6) FIRST.push(i); [119, 154, 155, 301].forEach(i => { if (!FIRST.includes(i)) FIRST.push(i); });
 const TOTAL = FIRST.length + 6;
 function img(src, wait) { const im = new Image(); im.decoding = 'async'; const p = new Promise(r => { im.onload = im.onerror = () => { if (wait) { loaded++; $('lb').style.width = (loaded / TOTAL * 100) + '%'; } r(); }; }); im.src = src; return [im, p]; }
 const preload = [];
@@ -586,17 +593,17 @@ function blockHover(k) {
 function ui(ids, on) { ids.forEach(id => { const el = $(id); el.style.transition = 'opacity .45s'; el.style.opacity = on ? 1 : 0; el.style.pointerEvents = on ? '' : 'none'; }); }
 function openBlock(k) {
   if (S.busy || S.view !== 'proje' || !PINS) return;
-  const i = BLOCKS.indexOf(k), r0 = frameRect(), [qx, qy] = PINS[Math.round(cur)][i];
-  const sx = r0.x + qx / PW * r0.w, sy = r0.y + qy / PH * r0.h;
-  if (sx < 20 || sx > innerWidth - 20 || sy < strip.y || sy > strip.y + strip.h) {
+  const i = BLOCKS.indexOf(k), r0 = frameRect(), cp = curPins();
+  const sx = cp ? r0.x + cp[i][0] / PW * r0.w : -1, sy = cp ? r0.y + cp[i][1] / PH * r0.h : -1;
+  if (!cp || sx < 20 || sx > innerWidth - 20 || sy < strip.y || sy > strip.y + strip.h) {
     // blok bu açıdan görünmüyor: önce yedi bloğun karşısına dön, sonra gir
-    S.busy = true; vel = 0; tgt = FRONT; blockHover(k);
-    const wait = () => { if (Math.abs(cur - FRONT) < 0.05) { S.busy = false; openBlock(k); } else requestAnimationFrame(wait); };
+    S.busy = true; vel = 0; const fr = cur + mod(FRONT - cur + L / 2, L) - L / 2; tgt = fr; blockHover(k);
+    const wait = () => { if (Math.abs(cur - fr) < 0.05) { S.busy = false; openBlock(k); } else requestAnimationFrame(wait); };
     return requestAnimationFrame(wait);
   }
   S.busy = true; S.block = k; blockHover(k); hideHint();
   vel = 0; tgt = cur;
-  const [px, py] = PINS[Math.round(cur)][i];
+  const [px, py] = curPins()[i];
   ui(['introP', 'blocks'], false); $('proje').classList.add('nopins');
   $('facadeName').textContent = `${k} Blok · Ön Cephe`;
   camTo(2.4, px, py, 1100);                 // kamera binaya yaklaşır; görüntü ekranı her an tam doldurur
@@ -632,22 +639,26 @@ function frameRect() {
   y = Math.min(strip.y, Math.max(strip.y + strip.h - h, y));
   return { x, y, w, h };
 }
+const mod = (a, n) => ((a % n) + n) % n;
 function render() {
   if (!PINS || !boxP.w) return;
-  const f = Math.max(0, Math.min(NF - 1, Math.round(cur)));
-  const key = f + '|' + cam.z.toFixed(4);
+  const v = mod(Math.round(cur), L), [fa, fb, t] = SEQ[v];
+  const key = v + '|' + cam.z.toFixed(4);
   if (key === lastKey) return; lastKey = key;
-  const im = ok(frames[f]) ? frames[f] : nearestLoaded(f);
-  const r = frameRect();
-  if (im) pctx.drawImage(im, (r.x - strip.x) * cvScale, (r.y - strip.y) * cvScale, r.w * cvScale, r.h * cvScale);
-  const pins = PINS[f], btns = bov.children, ir = S.view === 'proje' ? $('introP').getBoundingClientRect() : null;
+  const A = ok(frames[fa]) ? frames[fa] : nearestLoaded(fa), B = t ? (ok(frames[fb]) ? frames[fb] : nearestLoaded(fb)) : null;
+  const r = frameRect(), X = (r.x - strip.x) * cvScale, Y = (r.y - strip.y) * cvScale, W = r.w * cvScale, H = r.h * cvScale;
+  if (A) { pctx.globalAlpha = 1; pctx.drawImage(A, X, Y, W, H); }
+  if (B) { pctx.globalAlpha = t; pctx.drawImage(B, X, Y, W, H); pctx.globalAlpha = 1; }
+  const pins = (t > 0.15 && t < 0.85) ? null : PINS[t >= 0.85 ? fb : fa], btns = bov.children, ir = S.view === 'proje' ? $('introP').getBoundingClientRect() : null;
   for (let i = 0; i < btns.length; i++) {
+    if (!pins) { btns[i].classList.add('out'); continue; }
     const x = r.x + pins[i][0] / PW * r.w, y = r.y + pins[i][1] / PH * r.h;
     const vis = x > 8 && x < innerWidth - 8 && y > 90 && y < innerHeight - 40 && !(ir && x < ir.right + 40 && y - 40 < ir.bottom && y > ir.top);
     btns[i].style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
     btns[i].classList.toggle('out', !vis);
   }
 }
+function curPins() { const [fa, fb, t] = SEQ[mod(Math.round(cur), L)]; return (t > 0.15 && t < 0.85) ? null : PINS[t >= 0.85 ? fb : fa]; }
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 let camAnim = null;
 function camTo(z, fx, fy, ms) {
@@ -660,11 +671,10 @@ function camTo(z, fx, fy, ms) {
 // sürekli döngü: hedef kareye yumuşak yaklaşma + savurma
 function loop() {
   if (!dragging && Math.abs(vel) > 0.01) { tgt += vel; vel *= 0.93; }
-  if (tgt < 0 || tgt > NF - 1) { tgt = Math.max(0, Math.min(NF - 1, tgt)); vel = 0; }
   cur += (tgt - cur) * 0.25; if (Math.abs(tgt - cur) < 0.03) cur = tgt;
   render(); requestAnimationFrame(loop);
 }
-const PER = () => Math.max(innerWidth, 420) * 1.4 / NF;   // ekran genişliği kadar sürükleme ≈ dönüşün %70'i
+const PER = () => Math.max(innerWidth, 420) * 1.6 / L;    // ekran genişliği kadar sürükleme ≈ turun %60'ı
 let dx0 = null, t0f = 0, lx = 0, lt = 0;
 $('proje').addEventListener('pointerdown', e => {
   if (S.view !== 'proje' || S.busy || e.button > 0) return;
@@ -675,7 +685,7 @@ addEventListener('pointermove', e => {
   const dx = e.clientX - dx0;
   if (!wasDrag && Math.abs(dx) > 6) { wasDrag = true; dragging = true; $('proje').classList.add('drag'); hideHint(); blockHover(null); }
   if (wasDrag) {
-    tgt = Math.max(0, Math.min(NF - 1, t0f - dx / PER()));
+    tgt = t0f - dx / PER();
     const now = performance.now(), dt = Math.max(8, now - lt);
     vel = vel * 0.5 + (-(e.clientX - lx) / PER() / dt * 16) * 0.5; lx = e.clientX; lt = now;
   }
@@ -683,8 +693,8 @@ addEventListener('pointermove', e => {
 addEventListener('pointerup', () => { if (dx0 === null) return; dx0 = null; dragging = false; $('proje').classList.remove('drag'); if (performance.now() - lt > 80) vel = 0; setTimeout(() => wasDrag = false, 0); });
 addEventListener('pointercancel', () => { dx0 = null; dragging = false; });
 function blockAt(cx, cy) {
-  if (!PINS) return null;
-  const f = Math.round(cur), r = frameRect(), P = PINS[f];
+  const P = PINS && curPins(); if (!P) return null;
+  const r = frameRect();
   let best = null, bd = 1e9;
   P.forEach(([x, y], i) => { const d = Math.hypot(cx - (r.x + x / PW * r.w), (cy - (r.y + y / PH * r.h)) * 1.3); if (d < bd) { bd = d; best = i; } });
   let sp = 1e9; for (let i = 1; i < 7; i++) sp = Math.min(sp, Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]) / PW * r.w);

@@ -349,6 +349,17 @@ body.ready #bov{opacity:1}
 
 header{z-index:20}.intro,#blocks,#floors,#hint{z-index:12}
 
+#b360{position:fixed;z-index:12;left:50%;bottom:104px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:13px 22px;border-radius:99px;
+ background:rgba(15,18,19,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(210,176,122,.7);color:var(--ink);
+ font:600 12px/1 Manrope,sans-serif;letter-spacing:.22em;text-transform:uppercase;transition:opacity .5s,transform .3s,background .3s;opacity:0;pointer-events:none}
+body.ready #b360{opacity:1;pointer-events:auto}
+#b360:hover{background:var(--gold);color:#121414}
+#b360 svg{animation:spin360 3.2s ease-in-out infinite}
+@keyframes spin360{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg) scaleX(.9)}}
+body.ready #b360.gone,#b360.gone{opacity:0;pointer-events:none}
+body:not(.atproje) #b360{opacity:0!important;pointer-events:none!important}
+@media (max-width:900px){#b360{bottom:auto;top:calc(52% + 34vw);padding:11px 18px;font-size:10.5px}}
+
 @media (max-width:900px){#floors{bottom:0}}
 
 </style>
@@ -387,7 +398,8 @@ header{z-index:20}.intro,#blocks,#floors,#hint{z-index:12}
   <button class="back" data-go="proje">← Tüm bloklar</button>
 </div>
 <aside id="floors" style="opacity:0;pointer-events:none"><div class="h">Kat seçimi</div></aside>
-<div id="hint">Sürükleyerek döndürün · Bir bloğa dokunun</div>
+<div id="hint">Bir bloğa dokunun</div>
+<button id="b360" aria-label="360 derece döndür"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2S21.8 6.6 21.8 12 17.4 21.8 12 21.8zM12 0C5.4 0 0 5.4 0 12c0 2.1.6 4.2 1.6 6L0 24l6.2-1.6c1.8 1 3.8 1.5 5.8 1.5 6.6 0 12-5.4 12-12S18.6 0 12 0z"/></svg><span>360° Döndür</span></button>
 
 <section class="screen" id="kat">
   <div class="wrap">
@@ -531,12 +543,15 @@ const FDIR = (Math.min(innerWidth, innerHeight) <= 600) ? 'f/m' : 'f/d';
 const frames = new Array(NF);
 let loaded = 0;
 const FIRST = []; for (let i = 0; i < NF; i += 6) FIRST.push(i); [119, 154, 155, 301].forEach(i => { if (!FIRST.includes(i)) FIRST.push(i); });
-const TOTAL = FIRST.length + 6;
+const TOTAL = FIRST.length + 7;
 function img(src, wait) { const im = new Image(); im.decoding = 'async'; const p = new Promise(r => { im.onload = im.onerror = () => { if (wait) { loaded++; $('lb').style.width = (loaded / TOTAL * 100) + '%'; } r(); }; }); im.src = src; return [im, p]; }
 const preload = [];
 FIRST.forEach(i => { const [im, p] = img(`${FDIR}/${i}.webp`, true); frames[i] = im; preload.push(p); });
-['p/cephe.webp', 'kat.webp', 'plan/a.webp', 'plan/b.webp', 'plan/c.webp', 'logo.png'].forEach(u => preload.push(img(u, true)[1]));
+['p/proje.webp', 'p/cephe.webp', 'kat.webp', 'plan/a.webp', 'plan/b.webp', 'plan/c.webp', 'logo.png'].forEach(u => preload.push(img(u, true)[1]));
 let PINS = null;
+const STILL = new Image(); STILL.src = 'p/proje.webp';
+const STILL_PINS = [[146, 432], [368, 432], [588, 432], [807, 432], [1027, 432], [1244, 432], [1464, 432]];
+let mode = 'still', fadeK = 0;   // still: karşılama görseli, orbit: elle döndürme
 preload.push(fetch('pins.json').then(r => r.json()).then(j => { PINS = j; }));
 Promise.all(preload).then(ready);
 function loadRest() { for (let i = 0; i < NF; i++) if (!frames[i]) { const [im] = img(`${FDIR}/${i}.webp`, false); frames[i] = im; } }
@@ -621,6 +636,17 @@ function backToProje() {
   setTimeout(() => { $('proje').classList.remove('nopins'); S.busy = false; }, 1100);
 }
 
+/* ================= 360° DÖNDÜR ================= */
+function go360() {
+  if (mode !== 'still' || S.busy) return;
+  loadRest(); mode = 'orbit'; cur = tgt = FRONT; fadeK = 1;
+  $('b360').classList.add('gone'); $('hint').textContent = 'Sürükleyerek döndürün · Bir bloğa dokunun';
+  const t0 = performance.now();
+  const step = now => { const k = Math.min(1, (now - t0) / 700); fadeK = 1 - k * k * (3 - 2 * k); lastKey = ''; render(); if (k < 1) requestAnimationFrame(step); else { fadeK = 0; hinted = false; $('hint').style.opacity = 1; setTimeout(() => { hinted = false; hideHint(); }, 2800); } };
+  requestAnimationFrame(step);
+}
+$('b360').addEventListener('click', e => { e.stopPropagation(); go360(); });
+
 /* ================= PROJE: DRONE DÖNÜŞÜ (elle döndürme) ================= */
 let cur = FRONT, tgt = FRONT, lastKey = '', cvScale = 1, wasDrag = false, vel = 0, dragging = false;
 const cam = { z: 1, fx: PW / 2, fy: PH / 2 };
@@ -643,13 +669,18 @@ const mod = (a, n) => ((a % n) + n) % n;
 function render() {
   if (!PINS || !boxP.w) return;
   const v = mod(Math.round(cur), L), [fa, fb, t] = SEQ[v];
-  const key = v + '|' + cam.z.toFixed(4);
+  const key = mode + v + '|' + cam.z.toFixed(4) + '|' + fadeK.toFixed(3);
   if (key === lastKey) return; lastKey = key;
   const A = ok(frames[fa]) ? frames[fa] : nearestLoaded(fa), B = t ? (ok(frames[fb]) ? frames[fb] : nearestLoaded(fb)) : null;
   const r = frameRect(), X = (r.x - strip.x) * cvScale, Y = (r.y - strip.y) * cvScale, W = r.w * cvScale, H = r.h * cvScale;
   const sc = W / PW;
   let pins = PINS[fa];
-  if (!B) { pctx.setTransform(1, 0, 0, 1, 0, 0); pctx.globalAlpha = 1; if (A) pctx.drawImage(A, X, Y, W, H); }
+  if (mode === 'still' || fadeK > 0) {
+    pctx.setTransform(1, 0, 0, 1, 0, 0);
+    if (mode === 'still') { pctx.globalAlpha = 1; if (ok(STILL)) pctx.drawImage(STILL, X, Y, W, H); pins = STILL_PINS; }
+    else { pctx.globalAlpha = 1; if (A) pctx.drawImage(A, X, Y, W, H); pctx.globalAlpha = fadeK; if (ok(STILL)) pctx.drawImage(STILL, X, Y, W, H); pctx.globalAlpha = 1;
+      pins = PINS[fa].map((p, i) => [p[0] + (STILL_PINS[i][0] - p[0]) * fadeK, p[1] + (STILL_PINS[i][1] - p[1]) * fadeK]); }
+  } else if (!B) { pctx.setTransform(1, 0, 0, 1, 0, 0); pctx.globalAlpha = 1; if (A) pctx.drawImage(A, X, Y, W, H); }
   else {
     // klip birleşimi: iki görüntü blokların konumuna göre birbirine hizalanıp yumuşakça erir (morph)
     const e = t * t * (3 - 2 * t), J = joinM(fa, fb);
@@ -674,7 +705,7 @@ function render() {
     btns[i].classList.toggle('out', !vis);
   }
 }
-function curPins() { const [fa, fb, t] = SEQ[mod(Math.round(cur), L)]; return t ? null : PINS[fa]; }
+function curPins() { if (mode === 'still') return STILL_PINS; const [fa, fb, t] = SEQ[mod(Math.round(cur), L)]; return t ? null : PINS[fa]; }
 // afin dönüşüm yardımcıları (blok noktalarından en küçük kareler)
 const ID = [1, 0, 0, 0, 1, 0];
 const lerpM = (a, b, k) => a.map((v, i) => v + (b[i] - v) * k);
@@ -719,7 +750,7 @@ function loop() {
 const PER = () => Math.max(innerWidth, 420) * 1.6 / L;    // ekran genişliği kadar sürükleme ≈ turun %60'ı
 let dx0 = null, t0f = 0, lx = 0, lt = 0;
 $('proje').addEventListener('pointerdown', e => {
-  if (S.view !== 'proje' || S.busy || e.button > 0) return;
+  if (S.view !== 'proje' || S.busy || e.button > 0 || mode !== 'orbit') return;
   dx0 = e.clientX; t0f = tgt; wasDrag = false; vel = 0; lx = e.clientX; lt = performance.now();
 });
 addEventListener('pointermove', e => {
@@ -795,6 +826,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') { if ($('gal').classL
 
 /* ================= NAV ================= */
 function crumb() {
+  document.body.classList.toggle('atproje', S.view === 'proje');
   const parts = [['proje', 'Proje']];
   if (S.view !== 'proje') parts.push(['bina', `${S.block} Blok`]);
   if (['kat', 'daire', 'oda'].includes(S.view)) parts.push(['kat', FL(S.floor)]);
@@ -1052,7 +1084,7 @@ addEventListener('resize', () => {
 
 /* ================= START ================= */
 function ready() {
-  cur = tgt = FRONT; buildBlocks(); layout(); crumb(); setTimeout(loadRest, 200); setTimeout(loadLater, 2500);
+  cur = tgt = FRONT; buildBlocks(); layout(); crumb(); setTimeout(loadRest, 1500); setTimeout(loadLater, 2500);
   document.body.classList.add('ready');
   const ld = $('loader'); ld.style.opacity = 0; setTimeout(() => ld.remove(), 900);
   lastKey = ''; render(); requestAnimationFrame(loop);

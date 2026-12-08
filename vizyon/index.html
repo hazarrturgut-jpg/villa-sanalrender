@@ -264,7 +264,6 @@ header>*{pointer-events:auto}
 .stage svg{position:absolute;overflow:visible}
 #proje{z-index:1;background:#121414;cursor:grab;touch-action:pan-y}
 #proje.drag{cursor:grabbing}
-#proje.hide{opacity:1;visibility:hidden;transition:none}
 #pcv{position:absolute;display:block}
 body.lb #pcv{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%)}
 #bina{z-index:2;opacity:0;visibility:hidden;transition:opacity .75s ease,visibility 0s .75s}
@@ -273,23 +272,19 @@ body.lb #pcv{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,
 #bina.in #scene{transform:none}
 #scene.zoom,#bina.zoom #scene{filter:none}
 #bov{transition:opacity .5s}
-#proje:not(.front) #bov{opacity:0!important;pointer-events:none}
 
-#bov .blk{cursor:pointer}
-#bov .blk polygon.hit{fill:rgba(210,176,122,0);transition:fill .3s}
-#bov .blk polygon.edge{fill:none;stroke:rgba(255,255,255,.0);stroke-width:2;vector-effect:non-scaling-stroke;transition:stroke .3s}
-#bov .blk.on polygon.hit{fill:rgba(210,176,122,.22)}
-#bov .blk.on polygon.edge{stroke:var(--gold)}
-#bov .pin{transition:transform .35s;transform-box:fill-box;transform-origin:50% 100%}
-#bov .blk.on .pin{transform:translateY(-6px) scale(1.12)}
-#bov .pin rect{fill:rgba(15,18,19,.86);stroke:rgba(210,176,122,.8);stroke-width:1.2;vector-effect:non-scaling-stroke;transition:fill .3s}
-#bov .blk.on .pin rect{fill:var(--gold)}
-#bov .pin text{fill:var(--ink);font-family:Manrope,sans-serif;font-weight:700;letter-spacing:.12em}
-#bov .blk.on .pin text{fill:#121414}
-#bov .pin line{stroke:rgba(210,176,122,.8);stroke-width:1;vector-effect:non-scaling-stroke}
-#bov{opacity:0}
+
+#bov{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .5s}
 body.ready #bov{opacity:1}
-
+#proje.nopins #bov{opacity:0}
+.bp{position:absolute;left:0;top:0;pointer-events:auto;will-change:transform;transition:opacity .3s}
+.bp span{position:absolute;left:0;bottom:22px;transform:translateX(-50%);white-space:nowrap;font:700 12px/1 Manrope,sans-serif;letter-spacing:.14em;color:var(--ink);background:rgba(15,18,19,.82);border:1px solid rgba(210,176,122,.75);padding:9px 14px;border-radius:99px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);transition:background .25s,color .25s,transform .25s}
+.bp i{position:absolute;left:-1px;bottom:4px;width:2px;height:18px;background:rgba(210,176,122,.8)}
+.bp:after{content:"";position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(210,176,122,.25)}
+.bp.on span{background:var(--gold);color:#121414;transform:translateX(-50%) translateY(-3px)}
+.bp.out{opacity:0;pointer-events:none}
+#proje.drag .bp{pointer-events:none}
+@media (max-width:900px){.bp span{font-size:9px;padding:6px 8px;bottom:16px;letter-spacing:.08em}.bp i{height:12px}}
 .panel{position:fixed;right:34px;top:50%;transform:translateY(-50%);z-index:10;width:220px;background:var(--panel);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);padding:18px 0 10px;transition:opacity .45s}
 .panel .h{padding:0 20px 12px;font-size:10px;letter-spacing:.3em;color:var(--mute);text-transform:uppercase;border-bottom:1px solid var(--line)}
 .panel button{display:flex;align-items:baseline;gap:14px;width:100%;padding:9px 20px;text-align:left;position:relative;transition:background .25s}
@@ -360,11 +355,12 @@ header{z-index:20}.intro,#blocks,#floors,#hint{z-index:12}
 </head>
 <body>
 <div class="layer" id="proje">
-  <div class="stage" id="pscene"><canvas id="pcv" aria-label="Vizyon Eskipazar genel görünüm"></canvas><svg id="bov" viewBox="0 0 1600 900" preserveAspectRatio="none"></svg></div>
+  <div class="stage" id="pscene"><canvas id="pcv" aria-label="Vizyon Eskipazar genel görünüm"></canvas></div>
   <div class="shade"></div>
+  <div id="bov"></div>
 </div>
 
-<div class="layer hide" id="bina">
+<div class="layer" id="bina">
   <div id="scene" class="stage"><img class="ph" id="bimg" src="p/cephe.webp" alt="Blok ön cephe"><svg id="ov" class="off" viewBox="0 0 1600 893" preserveAspectRatio="none"></svg></div>
   <div class="shade"></div>
 </div>
@@ -443,13 +439,11 @@ header{z-index:20}.intro,#blocks,#floors,#hint{z-index:12}
 /* ================= DATA ================= */
 const IW = 1600, IH = 893;                 // cephe görseli koordinatları
 const PW = 1600, PH = 900;                 // proje (drone) kareleri koordinatları
-const NF = 81;                             // drone dönüş karesi sayısı; son kare = tüm bloklar karşıdan
+const NF = 205, FRONT = 159;               // drone dönüş kareleri; FRONT = yedi blok karşıdan
 const FLOORS = 4;
 // Cephe (p/cephe.webp) kat çizgileri, üstten alta: çatı saçağı, 4|3, 3|2, 2|1, 1|zemin, zemin altı
 const LINES = [175, 270, 367, 460, 557, 660], LX0 = 230, LX1 = 1380;
 const BLOCKS = 'ABCDEFG'.split('');
-const BX = [[38, 246], [265, 462], [492, 682], [713, 898], [935, 1123], [1150, 1346], [1365, 1569]];
-const BY0 = 404, BY1 = 520;
 const FL = f => `${f}. Kat`;
 const TAGS = ['', '01 · KAT', '02 · KAT', '03 · KAT', '04 · KAT'];
 
@@ -526,58 +520,55 @@ const $ = id => document.getElementById(id);
 const S = { view: 'proje', block: 'A', floor: null, apt: null, room: null, busy: false };
 
 /* ================= LOADING ================= */
-const FDIR = (innerWidth <= 900 || innerHeight <= 560) ? 'f/m' : 'f/d';
-const frames = [];
+const FDIR = (Math.min(innerWidth, innerHeight) <= 600) ? 'f/m' : 'f/d';
+const frames = new Array(NF);
 let loaded = 0;
-const TOTAL = NF + 6;
-function img(src) { const im = new Image(); im.decoding = 'async'; const p = new Promise(r => { im.onload = im.onerror = () => { loaded++; $('lb').style.width = (loaded / TOTAL * 100) + '%'; r(); }; }); im.src = src; return [im, p]; }
+const FIRST = []; for (let i = 0; i < NF; i += 4) FIRST.push(i); if (!FIRST.includes(NF - 1)) FIRST.push(NF - 1); if (!FIRST.includes(FRONT)) FIRST.push(FRONT);
+const TOTAL = FIRST.length + 6;
+function img(src, wait) { const im = new Image(); im.decoding = 'async'; const p = new Promise(r => { im.onload = im.onerror = () => { if (wait) { loaded++; $('lb').style.width = (loaded / TOTAL * 100) + '%'; } r(); }; }); im.src = src; return [im, p]; }
 const preload = [];
-for (let i = 0; i < NF; i++) { const [im, p] = img(`${FDIR}/${i}.webp`); frames[i] = im; preload.push(p); }
-['p/cephe.webp', 'kat.webp', 'plan/a.webp', 'plan/b.webp', 'plan/c.webp', 'logo.png'].forEach(u => preload.push(img(u)[1]));
-Promise.all(preload).then(() => Promise.all(frames.map(f => f.decode ? f.decode().catch(() => {}) : 0))).then(ready);
+FIRST.forEach(i => { const [im, p] = img(`${FDIR}/${i}.webp`, true); frames[i] = im; preload.push(p); });
+['p/cephe.webp', 'kat.webp', 'plan/a.webp', 'plan/b.webp', 'plan/c.webp', 'logo.png'].forEach(u => preload.push(img(u, true)[1]));
+let PINS = null;
+preload.push(fetch('pins.json').then(r => r.json()).then(j => { PINS = j; }));
+Promise.all(preload).then(ready);
+function loadRest() { for (let i = 0; i < NF; i++) if (!frames[i]) { const [im] = img(`${FDIR}/${i}.webp`, false); frames[i] = im; } }
 function loadLater() { Object.values(PHOTOS).flat().forEach(k => { const im = new Image(); im.src = `ic/${k}.webp`; }); GAL.forEach(g => { const im = new Image(); im.src = g[0]; }); }
 
 /* ================= LAYOUT ================= */
-let boxP = {}, boxB = {};
+let boxP = {}, boxB = {}, strip = {};
 function fit(el, b) { Object.assign(el.style, { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px' }); }
 function layout() {
   const cw = innerWidth, ch = innerHeight, port = cw < ch * 0.95;
   document.body.classList.toggle('port', port);
   const cover = () => { const s = Math.max(cw / IW, ch / IH), w = IW * s, h = IH * s; return { x: (cw - w) / 2, y: h > ch ? -(h - ch) * 0.42 : (ch - h) / 2, w, h }; };
-  // proje: yedi bloğun tamamı her ekranda görünsün
-  let sp = Math.max(cw / PW, ch / PH);
-  sp = Math.min(sp, cw / 1540);                       // A ve G bloğu kırpılmasın
-  let pw = PW * sp, ph = PH * sp;
-  boxP = { x: (cw - pw) / 2, y: ph >= ch ? (ch - ph) / 2 : (port ? ch * 0.5 - ph / 2 : (ch - ph) / 2), w: pw, h: ph };
-  document.body.classList.toggle('lb', ph < ch - 2);
   if (port) {
-    let w, h;
+    const pw = cw * PW / 1500, ph = pw * PH / PW;
+    boxP = { x: (cw - pw) / 2, y: ch * 0.52 - ph / 2, w: pw, h: ph };
+    strip = { x: 0, y: boxP.y, w: cw, h: ph };
     const t = $('intro').getBoundingClientRect().bottom + 4, fb = innerHeight - 74;
-    w = cw / 0.76; h = w * IH / IW; let y = t + Math.max(0, (fb - t - h) * 0.45);
-    boxB = { x: (cw - w) / 2, y, w, h };
+    const w = cw / 0.76, h = w * IH / IW; boxB = { x: (cw - w) / 2, y: t + Math.max(0, (fb - t - h) * 0.45), w, h };
   } else {
+    const sp = Math.max(cw / PW, ch / PH), pw = PW * sp, ph = PH * sp;
+    boxP = { x: (cw - pw) / 2, y: (ch - ph) / 2, w: pw, h: ph };
+    strip = { x: 0, y: 0, w: cw, h: ch };
     boxB = cover();
   }
+  document.body.classList.toggle('lb', port);
   const cv = $('pcv'), dpr = Math.min(devicePixelRatio || 1, 2);
-  cv.width = Math.round(boxP.w * dpr); cv.height = Math.round(boxP.h * dpr);
-  fit(cv, boxP); draw(cur); fit($('bov'), boxP); fit($('bimg'), boxB); fit(ov, boxB);
+  cv.width = Math.round(strip.w * dpr); cv.height = Math.round(strip.h * dpr); fit(cv, strip); cvScale = dpr;
+  fit($('bimg'), boxB); fit(ov, boxB);
+  lastKey = ''; render();
 }
 
 /* ================= PROJE: BLOK SEÇİMİ ================= */
 const bov = $('bov');
 function buildBlocks() {
-  let h = '';
-  BLOCKS.forEach((k, i) => {
-    const [x0, x1] = BX[i], pts = R(x0, BY0, x1, BY1).map(q => q.join(',')).join(' '), cx = (x0 + x1) / 2;
-    h += `<g class="blk" data-b="${k}"><polygon class="hit" points="${pts}"/><polygon class="edge" points="${pts}"/>` +
-      `<g class="pin"><line x1="${cx}" y1="${BY0 - 6}" x2="${cx}" y2="${BY0 - 24}"/><rect x="${cx - 46}" y="${BY0 - 62}" width="92" height="38" rx="19"/>` +
-      `<text x="${cx}" y="${BY0 - 37}" text-anchor="middle" font-size="17">${k} BLOK</text></g></g>`;
-  });
-  bov.innerHTML = h;
-  bov.querySelectorAll('.blk').forEach(g => {
+  bov.innerHTML = BLOCKS.map(k => `<button class="bp" data-b="${k}"><span>${k} BLOK</span><i></i></button>`).join('');
+  bov.querySelectorAll('.bp').forEach(g => {
     const k = g.dataset.b;
     g.addEventListener('pointerenter', () => blockHover(k)); g.addEventListener('pointerleave', () => blockHover(null));
-    g.addEventListener('click', () => openBlock(k));
+    g.addEventListener('click', e => { e.stopPropagation(); if (!wasDrag) openBlock(k); });
   });
 }
 const blockBtns = [];
@@ -589,85 +580,121 @@ BLOCKS.forEach(k => {
   $('blocks').appendChild(b); blockBtns.push(b);
 });
 function blockHover(k) {
-  bov.querySelectorAll('.blk').forEach(g => g.classList.toggle('on', g.dataset.b === k));
+  bov.querySelectorAll('.bp').forEach(g => g.classList.toggle('on', g.dataset.b === k));
   blockBtns.forEach(b => b.classList.toggle('on', b.dataset.b === k));
 }
 function ui(ids, on) { ids.forEach(id => { const el = $(id); el.style.transition = 'opacity .45s'; el.style.opacity = on ? 1 : 0; el.style.pointerEvents = on ? '' : 'none'; }); }
 function openBlock(k) {
-  if (S.busy || S.view !== 'proje') return;
-  if (cur < NF - 1.01) { blockHover(k); return toFront(() => openBlock(k), 700); }
-  S.busy = true; S.block = k; blockHover(k); hideHint(); clearTimeout(idleT);
-  const i = BLOCKS.indexOf(k), cx = boxP.x + (BX[i][0] + BX[i][1]) / 2 / PW * boxP.w, cy = boxP.y + (BY0 + BY1) / 2 / PH * boxP.h;
-  const st = $('pscene'); st.style.animation = 'none'; st.style.transformOrigin = `${cx}px ${cy}px`;
-  ui(['introP', 'blocks'], false);
-  $('proje').classList.remove('front');
-  requestAnimationFrame(() => { st.style.transform = `translate(${innerWidth / 2 - cx}px,${innerHeight / 2 - cy}px) scale(2.6)`; });
+  if (S.busy || S.view !== 'proje' || !PINS) return;
+  const i = BLOCKS.indexOf(k), r0 = frameRect(), [qx, qy] = PINS[Math.round(cur)][i];
+  const sx = r0.x + qx / PW * r0.w, sy = r0.y + qy / PH * r0.h;
+  if (sx < 20 || sx > innerWidth - 20 || sy < strip.y || sy > strip.y + strip.h) {
+    // blok bu açıdan görünmüyor: önce yedi bloğun karşısına dön, sonra gir
+    S.busy = true; vel = 0; tgt = FRONT; blockHover(k);
+    const wait = () => { if (Math.abs(cur - FRONT) < 0.05) { S.busy = false; openBlock(k); } else requestAnimationFrame(wait); };
+    return requestAnimationFrame(wait);
+  }
+  S.busy = true; S.block = k; blockHover(k); hideHint();
+  vel = 0; tgt = cur;
+  const [px, py] = PINS[Math.round(cur)][i];
+  ui(['introP', 'blocks'], false); $('proje').classList.add('nopins');
   $('facadeName').textContent = `${k} Blok · Ön Cephe`;
-  setTimeout(() => { $('bina').classList.add('in'); ui(['intro', 'floors'], true); S.view = 'bina'; crumb(); }, 520);
-  setTimeout(() => $('proje').classList.add('hide'), 1350);
-  setTimeout(() => { buildOverlay(); ov.classList.remove('off'); overlayOn = true; S.busy = false; }, 1500);
+  camTo(2.4, px, py, 1100);                 // kamera binaya yaklaşır; görüntü ekranı her an tam doldurur
+  setTimeout(() => { $('bina').classList.add('in'); ui(['intro', 'floors'], true); S.view = 'bina'; crumb(); }, 450);
+  setTimeout(() => { buildOverlay(); ov.classList.remove('off'); overlayOn = true; S.busy = false; }, 1250);
 }
 function backToProje() {
   if (S.busy) return; S.busy = true;
   ov.classList.add('off'); overlayOn = false; setHover(null);
   ui(['intro', 'floors'], false);
-  const p = $('proje'); p.classList.remove('hide');
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    $('bina').classList.remove('in');
-    $('pscene').style.transform = '';
-    ui(['introP', 'blocks'], true); blockHover(null);
-    S.view = 'proje'; crumb();
-  }));
-  setTimeout(() => { p.classList.add('front'); S.busy = false; }, 1150);
+  $('bina').classList.remove('in');
+  camTo(1, cam.fx, cam.fy, 1100);
+  ui(['introP', 'blocks'], true); blockHover(null);
+  S.view = 'proje'; crumb();
+  setTimeout(() => { $('proje').classList.remove('nopins'); S.busy = false; }, 1100);
 }
 
-/* ================= PROJE: DRONE DÖNÜŞÜ (elle sürükleme) ================= */
-let cur = NF - 1, anim = null, idleT = null;
+/* ================= PROJE: DRONE DÖNÜŞÜ (elle döndürme) ================= */
+let cur = FRONT, tgt = FRONT, lastKey = '', cvScale = 1, wasDrag = false, vel = 0, dragging = false;
+const cam = { z: 1, fx: PW / 2, fy: PH / 2 };
 const pcv = $('pcv'), pctx = pcv.getContext('2d');
-function draw(f) {
-  if (!frames.length) return;
-  const a = Math.max(0, Math.min(NF - 1, f)), i0 = Math.floor(a), i1 = Math.min(NF - 1, i0 + 1), t = a - i0;
-  const A = frames[i0], B = frames[i1];
-  if (!A || !A.naturalWidth) return;
-  pctx.globalAlpha = 1; pctx.drawImage(A, 0, 0, pcv.width, pcv.height);
-  if (t > 0.02 && B && B.naturalWidth) { pctx.globalAlpha = t; pctx.drawImage(B, 0, 0, pcv.width, pcv.height); pctx.globalAlpha = 1; }
-  $('proje').classList.toggle('front', a >= NF - 1.01 && S.view === 'proje' && !S.busy);
+const ok = im => im && im.complete && im.naturalWidth;
+function nearestLoaded(f) { for (let d = 1; d < NF; d++) for (const j of [f - d, f + d]) if (j >= 0 && j < NF && ok(frames[j])) return frames[j]; return null; }
+// karenin ekrandaki yeri: zoom odağa doğru, kenarlar asla boş kalmaz
+function frameRect() {
+  const z = cam.z, w = boxP.w * z, h = boxP.h * z;
+  const sx = boxP.x + cam.fx / PW * boxP.w, sy = boxP.y + cam.fy / PH * boxP.h;
+  const tx = strip.x + strip.w / 2, ty = strip.y + strip.h / 2;
+  const k = Math.min(1, (z - 1) / 1.4);
+  const cx = sx + (tx - sx) * k, cy = sy + (ty - sy) * k;
+  let x = cx - cam.fx / PW * w, y = cy - cam.fy / PH * h;
+  x = Math.min(strip.x, Math.max(strip.x + strip.w - w, x));
+  y = Math.min(strip.y, Math.max(strip.y + strip.h - h, y));
+  return { x, y, w, h };
 }
-function setFrame(f) { cur = Math.max(0, Math.min(NF - 1, f)); draw(cur); }
+function render() {
+  if (!PINS || !boxP.w) return;
+  const f = Math.max(0, Math.min(NF - 1, Math.round(cur)));
+  const key = f + '|' + cam.z.toFixed(4);
+  if (key === lastKey) return; lastKey = key;
+  const im = ok(frames[f]) ? frames[f] : nearestLoaded(f);
+  const r = frameRect();
+  if (im) pctx.drawImage(im, (r.x - strip.x) * cvScale, (r.y - strip.y) * cvScale, r.w * cvScale, r.h * cvScale);
+  const pins = PINS[f], btns = bov.children, ir = S.view === 'proje' ? $('introP').getBoundingClientRect() : null;
+  for (let i = 0; i < btns.length; i++) {
+    const x = r.x + pins[i][0] / PW * r.w, y = r.y + pins[i][1] / PH * r.h;
+    const vis = x > 8 && x < innerWidth - 8 && y > 90 && y < innerHeight - 40 && !(ir && x < ir.right + 40 && y - 40 < ir.bottom && y > ir.top);
+    btns[i].style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+    btns[i].classList.toggle('out', !vis);
+  }
+}
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-function animateTo(target, ms, done) {
-  if (anim) cancelAnimationFrame(anim);
-  const from = cur, t0 = performance.now(), d = ms || Math.max(500, Math.abs(target - from) * 38);
-  const step = now => { const k = Math.min(1, (now - t0) / d); setFrame(from + (target - from) * ease(k)); if (k < 1) anim = requestAnimationFrame(step); else { anim = null; done && done(); } };
-  anim = requestAnimationFrame(step);
+let camAnim = null;
+function camTo(z, fx, fy, ms) {
+  const z0 = cam.z, t0 = performance.now();
+  cam.fx = fx; cam.fy = fy;
+  cancelAnimationFrame(camAnim);
+  const step = now => { const k = Math.min(1, (now - t0) / ms); cam.z = z0 + (z - z0) * ease(k); lastKey = ''; render(); if (k < 1) camAnim = requestAnimationFrame(step); };
+  camAnim = requestAnimationFrame(step);
 }
-function toFront(done, ms) { clearTimeout(idleT); animateTo(NF - 1, ms, done); }
-let dx0 = null, f0 = 0, moved = false, vel = 0, lastX = 0, lastT = 0;
+// sürekli döngü: hedef kareye yumuşak yaklaşma + savurma
+function loop() {
+  if (!dragging && Math.abs(vel) > 0.01) { tgt += vel; vel *= 0.93; }
+  if (tgt < 0 || tgt > NF - 1) { tgt = Math.max(0, Math.min(NF - 1, tgt)); vel = 0; }
+  cur += (tgt - cur) * 0.25; if (Math.abs(tgt - cur) < 0.03) cur = tgt;
+  render(); requestAnimationFrame(loop);
+}
+const PER = () => Math.max(innerWidth, 420) * 1.4 / NF;   // ekran genişliği kadar sürükleme ≈ dönüşün %70'i
+let dx0 = null, t0f = 0, lx = 0, lt = 0;
 $('proje').addEventListener('pointerdown', e => {
   if (S.view !== 'proje' || S.busy || e.button > 0) return;
-  dx0 = e.clientX; f0 = cur; moved = false; vel = 0; lastX = e.clientX; lastT = performance.now();
-  if (anim) { cancelAnimationFrame(anim); anim = null; }
-  clearTimeout(idleT);
+  dx0 = e.clientX; t0f = tgt; wasDrag = false; vel = 0; lx = e.clientX; lt = performance.now();
 });
 addEventListener('pointermove', e => {
   if (dx0 === null) return;
   const dx = e.clientX - dx0;
-  if (!moved && Math.abs(dx) > 6) { moved = true; $('proje').classList.add('drag'); hideHint(); }
-  if (moved) {
-    const per = Math.max(innerWidth, 600) / (NF * 0.85);
-    setFrame(f0 + dx / per);
-    const now = performance.now(); vel = (e.clientX - lastX) / Math.max(1, now - lastT) / per * 16; lastX = e.clientX; lastT = now;
+  if (!wasDrag && Math.abs(dx) > 6) { wasDrag = true; dragging = true; $('proje').classList.add('drag'); hideHint(); blockHover(null); }
+  if (wasDrag) {
+    tgt = Math.max(0, Math.min(NF - 1, t0f - dx / PER()));
+    const now = performance.now(), dt = Math.max(8, now - lt);
+    vel = vel * 0.5 + (-(e.clientX - lx) / PER() / dt * 16) * 0.5; lx = e.clientX; lt = now;
   }
+}, { passive: true });
+addEventListener('pointerup', () => { if (dx0 === null) return; dx0 = null; dragging = false; $('proje').classList.remove('drag'); if (performance.now() - lt > 80) vel = 0; setTimeout(() => wasDrag = false, 0); });
+addEventListener('pointercancel', () => { dx0 = null; dragging = false; });
+function blockAt(cx, cy) {
+  if (!PINS) return null;
+  const f = Math.round(cur), r = frameRect(), P = PINS[f];
+  let best = null, bd = 1e9;
+  P.forEach(([x, y], i) => { const d = Math.hypot(cx - (r.x + x / PW * r.w), (cy - (r.y + y / PH * r.h)) * 1.3); if (d < bd) { bd = d; best = i; } });
+  let sp = 1e9; for (let i = 1; i < 7; i++) sp = Math.min(sp, Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]) / PW * r.w);
+  return bd < Math.max(34, Math.min(sp * 0.55, 160)) ? BLOCKS[best] : null;
+}
+$('proje').addEventListener('click', e => { if (wasDrag || S.view !== 'proje' || S.busy) return; const b = blockAt(e.clientX, e.clientY); if (b) openBlock(b); });
+$('proje').addEventListener('pointermove', e => {
+  if (S.view !== 'proje' || dragging || e.target.closest('.bp')) return;
+  const b = blockAt(e.clientX, e.clientY); blockHover(b); $('proje').style.cursor = b ? 'pointer' : '';
 });
-addEventListener('pointerup', () => {
-  if (dx0 === null) return; dx0 = null; $('proje').classList.remove('drag');
-  if (!moved) return;
-  // savurma: hızla bırakınca biraz devam etsin
-  const target = Math.max(0, Math.min(NF - 1, cur + vel * 10));
-  animateTo(target, 600, () => { clearTimeout(idleT); idleT = setTimeout(() => { if (S.view === 'proje' && dx0 === null) toFront(null, 1600); }, 3500); });
-});
-// tıklama sürüklemeden sonra blok açmasın
-$('proje').addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
 
 /* ================= BİNA: KAT SEÇİMİ ================= */
 const ov = $('ov');
@@ -973,11 +1000,13 @@ addEventListener('resize', () => {
 
 /* ================= START ================= */
 function ready() {
-  cur = 0; layout(); buildBlocks(); crumb(); setTimeout(loadLater, 400);
+  cur = tgt = 0; buildBlocks(); layout(); crumb(); setTimeout(loadRest, 200); setTimeout(loadLater, 2500);
   document.body.classList.add('ready');
   const ld = $('loader'); ld.style.opacity = 0; setTimeout(() => ld.remove(), 900);
-  ui(['blocks'], false);
-  setTimeout(() => animateTo(NF - 1, 3600, () => { ui(['blocks'], true); if (!hinted) { $('hint').style.opacity = 1; setTimeout(hideHint, 3200); } }), 500);
+  lastKey = ''; render(); requestAnimationFrame(loop);
+  const t0 = performance.now(), D = 4200;
+  const intro = now => { if (dragging || S.view !== 'proje') return; const k = Math.min(1, (now - t0) / D); tgt = FRONT * ease(k); cur = tgt; if (k < 1) requestAnimationFrame(intro); else if (!hinted) { $('hint').style.opacity = 1; setTimeout(hideHint, 3500); } };
+  requestAnimationFrame(intro);
 }
 layout();
 })();

@@ -358,13 +358,20 @@ body.ready #b360{opacity:1;pointer-events:auto}
 @keyframes spin360{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg) scaleX(.9)}}
 body.ready #b360.gone,#b360.gone{opacity:0;pointer-events:none}
 body:not(.atproje) #b360{opacity:0!important;pointer-events:none!important}
-@media (max-width:900px){#b360{bottom:auto;top:calc(52% + 34vw);padding:11px 18px;font-size:10.5px}}
+@media (max-width:900px){#b360{bottom:auto;top:calc(52% + 34vw + 40px);padding:11px 18px;font-size:10.5px}}
 
 #b360 svg{animation:none}
 #bFront{opacity:0;pointer-events:none}
 body.orbit.atproje #bFront{opacity:1;pointer-events:auto}
 body.orbit #b360{opacity:0!important;pointer-events:none!important}
-@media (max-width:900px){#bFront{bottom:auto;top:calc(52% + 34vw);padding:11px 18px;font-size:10.5px}}
+@media (max-width:900px){#bFront{bottom:auto;top:calc(52% + 34vw + 40px);padding:11px 18px;font-size:10.5px}}
+
+#dn{position:fixed;z-index:12;top:96px;right:34px;display:flex;padding:4px;border-radius:99px;background:rgba(15,18,19,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--line);opacity:0;pointer-events:none;transition:opacity .5s}
+body.ready.atproje #dn{opacity:1;pointer-events:auto}
+#dn button{display:flex;align-items:center;gap:7px;padding:9px 15px;border-radius:99px;font:600 11px/1 Manrope,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--mute);transition:background .35s,color .35s}
+#dn button.on{background:var(--gold);color:#121414}
+body.night #b360,body.night #bFront{opacity:0!important;pointer-events:none!important}
+@media (max-width:900px){#dn{top:auto;bottom:calc(48% - 34vw - 10px);right:50%;transform:translateX(50%)}#dn button{padding:8px 12px;font-size:9.5px}}
 
 @media (max-width:900px){#floors{bottom:0}}
 
@@ -405,6 +412,7 @@ body.orbit #b360{opacity:0!important;pointer-events:none!important}
 </div>
 <aside id="floors" style="opacity:0;pointer-events:none"><div class="h">Kat seçimi</div></aside>
 <div id="hint">Bir bloğa dokunun</div>
+<div id="dn" role="group" aria-label="Gündüz / Gece"><button data-m="gunduz" class="on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>Gündüz</button><button data-m="gece"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Gece</button></div>
 <button id="b360" aria-label="360 derece döndür"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14.6-4.5"/><path d="M5 3v3.8h3.8"/><path d="M4 13a8 8 0 0 0 14.6 4.5"/><path d="M19 21v-3.8h-3.8"/></svg><span>360° Döndür</span></button>
 <button id="bFront" aria-label="Ön cepheye dön"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="6" width="16" height="13" rx="1"/><path d="M4 10h16M9 6v13M15 6v13"/></svg><span>Ön Cepheye Dön</span></button>
 
@@ -557,6 +565,8 @@ FIRST.forEach(i => { const [im, p] = img(`${FDIR}/${i}.webp`, true); frames[i] =
 ['p/proje.webp', 'p/cephe.webp', 'kat.webp', 'plan/a.webp', 'plan/b.webp', 'plan/c.webp', 'logo.png'].forEach(u => preload.push(img(u, true)[1]));
 let PINS = null;
 const STILL = new Image(); STILL.src = 'p/proje.webp';
+const NIGHT = new Image(); NIGHT.src = 'p/gece.webp';
+let nightK = 0, nightT = 0;
 const STILL_PINS = [[146, 432], [368, 432], [588, 432], [807, 432], [1027, 432], [1244, 432], [1464, 432]];
 let mode = 'still', fadeK = 0;   // still: karşılama görseli, orbit: elle döndürme
 preload.push(fetch('pins.json').then(r => r.json()).then(j => { PINS = j; }));
@@ -665,6 +675,16 @@ function goFront() {
   requestAnimationFrame(wait);
 }
 $('bFront').addEventListener('click', e => { e.stopPropagation(); goFront(); });
+function setNight(on) {
+  document.querySelectorAll('#dn button').forEach(b => b.classList.toggle('on', (b.dataset.m === 'gece') === on));
+  document.body.classList.toggle('night', on);
+  const go = () => { const from = nightK, to = on ? 1 : 0, t0 = performance.now();
+    const step = now => { const k = Math.min(1, (now - t0) / 900); nightK = from + (to - from) * (k * k * (3 - 2 * k)); lastKey = ''; render(); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step); };
+  if (on && mode === 'orbit') { goFront(); const w = () => mode === 'still' && !S.busy ? go() : requestAnimationFrame(w); requestAnimationFrame(w); }
+  else go();
+}
+document.querySelectorAll('#dn button').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); setNight(b.dataset.m === 'gece'); }));
 
 /* ================= PROJE: DRONE DÖNÜŞÜ (elle döndürme) ================= */
 let cur = FRONT, tgt = FRONT, lastKey = '', cvScale = 1, wasDrag = false, vel = 0, dragging = false;
@@ -688,7 +708,7 @@ const mod = (a, n) => ((a % n) + n) % n;
 function render() {
   if (!PINS || !boxP.w) return;
   const v = mod(Math.round(cur), L), [fa, fb, t] = SEQ[v];
-  const key = mode + v + '|' + cam.z.toFixed(4) + '|' + fadeK.toFixed(3);
+  const key = mode + v + '|' + cam.z.toFixed(4) + '|' + fadeK.toFixed(3) + '|' + nightK.toFixed(3);
   if (key === lastKey) return; lastKey = key;
   const A = ok(frames[fa]) ? frames[fa] : nearestLoaded(fa), B = t ? (ok(frames[fb]) ? frames[fb] : nearestLoaded(fb)) : null;
   const r = frameRect(), X = (r.x - strip.x) * cvScale, Y = (r.y - strip.y) * cvScale, W = r.w * cvScale, H = r.h * cvScale;
@@ -696,7 +716,7 @@ function render() {
   let pins = PINS[fa];
   if (mode === 'still' || fadeK > 0) {
     pctx.setTransform(1, 0, 0, 1, 0, 0);
-    if (mode === 'still') { pctx.globalAlpha = 1; if (ok(STILL)) pctx.drawImage(STILL, X, Y, W, H); pins = STILL_PINS; }
+    if (mode === 'still') { pctx.globalAlpha = 1; if (ok(STILL)) pctx.drawImage(STILL, X, Y, W, H); if (nightK > 0 && ok(NIGHT)) { pctx.globalAlpha = nightK; pctx.drawImage(NIGHT, X, Y, W, H); pctx.globalAlpha = 1; } pins = STILL_PINS; }
     else { pctx.globalAlpha = 1; if (A) pctx.drawImage(A, X, Y, W, H); pctx.globalAlpha = fadeK; if (ok(STILL)) pctx.drawImage(STILL, X, Y, W, H); pctx.globalAlpha = 1;
       pins = PINS[fa].map((p, i) => [p[0] + (STILL_PINS[i][0] - p[0]) * fadeK, p[1] + (STILL_PINS[i][1] - p[1]) * fadeK]); }
   } else if (!B) { pctx.setTransform(1, 0, 0, 1, 0, 0); pctx.globalAlpha = 1; if (A) pctx.drawImage(A, X, Y, W, H); }

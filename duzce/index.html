@@ -126,11 +126,12 @@ body.t2 .hero p{opacity:1}
 .zg.act .hit{fill-opacity:.07}
 .zg .l1,.zg .l2,.zg .l3{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.5s cubic-bezier(.65,0,.35,1),stroke-width .4s,opacity .4s}
 .zg.drawn .l1,.zg.drawn .l2,.zg.drawn .l3{stroke-dashoffset:0}
-.zg .l1{stroke:var(--zc);stroke-width:16;opacity:.13}
-.zg .l2{stroke:var(--zc);stroke-width:6.5;opacity:.38}
-.zg .l3{stroke:var(--zw);stroke-width:2;opacity:.98}
-.zg.hov .l1,.zg.act .l1{stroke-width:22;opacity:.2}
-.zg .sp{stroke:#fff;stroke-width:3.2;stroke-dasharray:.035 .965;opacity:0;transition:opacity .8s}
+.zg .l1{stroke:var(--zc);stroke-width:30;opacity:.16}
+.zg .l2{stroke:var(--zc);stroke-width:12;opacity:.55}
+.zg .l3{stroke:var(--zw);stroke-width:4;opacity:1}
+.zg.hov .l1,.zg.act .l1{stroke-width:40;opacity:.24}
+.zg.hov .l2,.zg.act .l2{stroke-width:15;opacity:.7}
+.zg .sp{stroke:#fff;stroke-width:5;stroke-dasharray:.035 .965;opacity:0;transition:opacity .8s}
 .zg.live .sp{opacity:.95;animation:zsp 5.5s linear infinite}
 @keyframes zsp{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 body.zoned .zg:not(.act) .l1,body.zoned .zg:not(.act) .l2,body.zoned .zg:not(.act) .sp{opacity:0}
@@ -139,19 +140,26 @@ body.zoned .zg:not(.act) .l3{opacity:.28}
 body.zoned #spot{opacity:1}
 
 #zlabs{position:absolute;inset:0;pointer-events:none;z-index:2}
-.zl{position:absolute;left:0;top:0;will-change:transform}
-.zl button{position:absolute;left:0;top:0;transform:translate(-50%,-50%);pointer-events:auto;white-space:nowrap;padding:8px 14px;
- font:700 clamp(11px,1.05vw,15px)/1 Manrope,sans-serif;letter-spacing:.34em;text-indent:.34em;color:#fffaf0;opacity:0;
- text-shadow:0 0 2px #fff,0 0 7px var(--zc),0 0 16px var(--zc),0 0 34px var(--zc),0 0 60px var(--zc)}
-.zl button:after{content:"";position:absolute;left:18%;right:18%;bottom:-2px;height:1px;background:linear-gradient(90deg,transparent,var(--zc),transparent);box-shadow:0 0 10px var(--zc);transform:scaleX(0);transition:transform .8s .25s cubic-bezier(.2,.8,.2,1)}
-.zl.on button{animation:ignite 1.1s steps(1,end) forwards}
-.zl.on button:after{transform:none}
-.zl.on.hov button{animation:none;opacity:1;text-shadow:0 0 2px #fff,0 0 8px var(--zc),0 0 20px var(--zc),0 0 44px var(--zc),0 0 80px var(--zc)}
-@keyframes ignite{0%{opacity:0}8%{opacity:.85}14%{opacity:.15}22%{opacity:.9}28%{opacity:.35}40%,100%{opacity:1}}
-.zl.on button{opacity:1}
+.zl{position:absolute;left:0;top:0;will-change:transform;transition:opacity .5s}
+.zl button{position:absolute;left:0;top:0;transform:translate(-50%,-100%);pointer-events:auto;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;padding:0}
+.zl.on button{animation:pinIn .9s cubic-bezier(.2,1.4,.4,1) forwards}
+@keyframes pinIn{0%{opacity:0;transform:translate(-50%,-100%) translateY(-26px)}60%{opacity:1}100%{opacity:1;transform:translate(-50%,-100%)}}
+.zl .tg{font:800 clamp(10px,.9vw,13px)/1.25 Manrope,sans-serif;letter-spacing:.24em;text-indent:.24em;color:#fff;text-align:center;white-space:nowrap;
+ padding:6px 11px;border-radius:7px;background:rgba(10,10,10,.72);border:1.5px solid var(--zc);
+ box-shadow:0 0 10px var(--zc),0 0 22px color-mix(in srgb,var(--zc) 55%,transparent),inset 0 0 10px color-mix(in srgb,var(--zc) 35%,transparent);
+ text-shadow:0 0 6px var(--zc),0 0 14px var(--zc)}
+.zl .pn{width:30px;height:39px;display:block;filter:drop-shadow(0 0 6px var(--zc)) drop-shadow(0 0 16px var(--zc)) drop-shadow(0 7px 6px rgba(0,0,0,.55));animation:bob 2.6s ease-in-out infinite;transform-origin:50% 100%}
+.zl .pn svg{width:100%;height:100%;display:block}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.zl .gr{position:relative;width:30px;height:10px;margin-top:-9px}
+.zl .gr i{position:absolute;left:50%;top:50%;width:26px;height:9px;border-radius:50%;transform:translate(-50%,-50%);border:2px solid var(--zc);box-shadow:0 0 10px var(--zc);opacity:0;animation:ring 2.4s ease-out infinite}
+.zl .gr i+i{animation-delay:1.2s}
+.zl .gr:before{content:"";position:absolute;left:50%;top:50%;width:16px;height:6px;border-radius:50%;transform:translate(-50%,-50%);background:var(--zc);box-shadow:0 0 12px var(--zc),0 0 24px var(--zc)}
+@keyframes ring{0%{opacity:.9;transform:translate(-50%,-50%) scale(.5)}100%{opacity:0;transform:translate(-50%,-50%) scale(2.6)}}
+.zl.hov .tg{background:color-mix(in srgb,var(--zc) 30%,rgba(10,10,10,.8))}
+.zl.hov .pn{animation-duration:1s}
 body.zoned .zl:not(.act){opacity:0;pointer-events:none}
-.zl{transition:opacity .5s}
-body.zoned .zl.act button{font-size:clamp(14px,1.5vw,22px)}
+body.zoned .zl.act .tg{font-size:clamp(12px,1.15vw,16px)}
 
 #dock{position:absolute;left:50%;bottom:clamp(18px,3.6vh,34px);transform:translateX(-50%) translateY(10px);display:flex;gap:4px;padding:5px;border-radius:99px;z-index:3;
  background:rgba(12,12,12,.62);border:1px solid rgba(217,180,106,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
@@ -171,16 +179,17 @@ body.zoned #zcard{opacity:1;transform:none;pointer-events:auto;transition-delay:
 #zcard .nv button:hover{border-color:var(--gold2)}
 body.zoned .cap{opacity:0!important}
 @media (max-width:760px){
+ .zg .l1{stroke-width:14}.zg .l2{stroke-width:6}.zg .l3{stroke-width:2.2}.zg.hov .l1,.zg.act .l1{stroke-width:20}.zg.hov .l2,.zg.act .l2{stroke-width:8}.zg .sp{stroke-width:3}
  #pphoto{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%)}
- .zl button{font-size:9.5px}
- .zl[data-z="S"] button .lg{display:none}
+ .zl .tg{font-size:8.5px;letter-spacing:.16em;text-indent:.16em;padding:4px 7px}
+ .zl .pn{width:22px;height:29px}
+ .zl button{gap:4px}
  #dock{left:10px;right:10px;transform:translateY(10px);overflow-x:auto;scrollbar-width:none;justify-content:flex-start}
  #proje.zready #dock{transform:none}
  #dock::-webkit-scrollbar{display:none}
  #dock button{padding:9px 12px;font-size:9.5px;letter-spacing:.14em}
  .cap{display:none}
  #zcard{bottom:84px;left:18px}
- .zl button{letter-spacing:.24em;text-indent:.24em;padding:6px 8px}
 }
 #proje .shade2{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity 1s;
  background:linear-gradient(to top,rgba(8,9,10,.7),rgba(8,9,10,0) 34%),linear-gradient(to bottom,rgba(8,9,10,.45),rgba(8,9,10,0) 22%)}
@@ -445,14 +454,14 @@ addEventListener('resize', () => { layout(); if (proje.classList.contains('on'))
 /* --- KUŞBAKIŞI: bölgeler ve drone inişleri --- */
 const ZW = 2576, ZH = 1438;
 const ZONES = [
-  { id: 'S', name: 'Basketbol Sahası', label: 'BASKETBOL SAHASI', eyebrow: 'SPOR ALANI', c: '#ffb15c', w: '#fff1dc', lab: [1276, 300], labM: [1276, 150],
-    p: [[1128, 208], [1424, 208], [1424, 392], [1128, 392]] },
-  { id: 'A', name: 'A Blok', label: 'A BLOK', eyebrow: 'KONUT BLOĞU', c: '#f2cf86', w: '#fff7e2', lab: [612, 352],
-    p: [[248, 188], [978, 188], [978, 320], [1062, 320], [1110, 346], [1110, 524], [505, 548], [505, 760], [940, 762], [1110, 792], [1110, 1038], [1032, 1040], [972, 1074], [254, 1074], [254, 1002], [152, 1002], [152, 292], [248, 292]] },
-  { id: 'B', name: 'B Blok', label: 'B BLOK', eyebrow: 'KONUT BLOĞU', c: '#f2cf86', w: '#fff7e2', lab: [1930, 352],
-    p: [[1610, 182], [2352, 182], [2352, 278], [2488, 278], [2488, 890], [2350, 892], [2347, 968], [1613, 968], [1613, 832], [1508, 826], [1508, 656], [2122, 652], [2122, 548], [1508, 524], [1503, 332], [1610, 330]] },
-  { id: 'P', name: 'Peyzaj', label: 'PEYZAJ', eyebrow: 'YAŞAM ALANI', c: '#79ecbd', w: '#ecfff6', lab: [1320, 712],
-    p: [[1128, 396], [1492, 396], [1500, 546], [2116, 552], [2116, 646], [1504, 658], [1502, 1012], [1140, 1014], [1118, 796], [507, 758], [507, 552], [1114, 546]] }
+  { id: 'S', name: 'Basketbol Sahası', label: 'BASKETBOL SAHASI', eyebrow: 'SPOR ALANI', c: '#ffb15c', w: '#fff1dc', lab: [1277, 382],
+    p: [[1139, 222], [1416, 222], [1416, 381], [1139, 381]] },
+  { id: 'A', name: 'A Blok', label: 'A BLOK', eyebrow: 'KONUT BLOĞU', c: '#f2cf86', w: '#fff7e2', lab: [610, 425],
+    p: [[254, 199], [969, 199], [969, 331], [1056, 331], [1093, 350], [1093, 511], [991, 513], [991, 539], [493, 539], [493, 771], [929, 771], [1058, 801], [1093, 807], [1093, 1003], [993, 1005], [978, 1061], [264, 1061], [264, 991], [169, 991], [169, 311], [254, 311]] },
+  { id: 'B', name: 'B Blok', label: 'B BLOK', eyebrow: 'KONUT BLOĞU', c: '#f2cf86', w: '#fff7e2', lab: [1900, 400],
+    p: [[1619, 194], [2343, 194], [2343, 284], [2463, 287], [2463, 873], [2343, 876], [2343, 959], [1624, 959], [1624, 816], [1517, 813], [1517, 693], [1563, 659], [2214, 659], [2214, 539], [1539, 539], [1539, 339], [1619, 339]] },
+  { id: 'P', name: 'Peyzaj', label: 'PEYZAJ', eyebrow: 'YAŞAM ALANI', c: '#79ecbd', w: '#ecfff6', lab: [1300, 890],
+    p: [[1121, 409], [1486, 409], [1491, 561], [2111, 564], [2111, 636], [1491, 641], [1491, 1001], [1121, 1001], [1115, 761], [514, 757], [514, 561], [1115, 559]] }
 ];
 const ORDER = ['A', 'B', 'P', 'S'];
 const zById = id => ZONES.find(z => z.id === id);
@@ -461,7 +470,10 @@ const zd = z => 'M' + z.p.map(q => q.join(',')).join(' L') + ' Z';
 // bölgeleri çiz
 $('zg').innerHTML = ZONES.map(z => `<g class="zg" data-z="${z.id}" style="--zc:${z.c};--zw:${z.w}"><path class="hit" d="${zd(z)}"/>` +
   `<path class="l1" pathLength="1" d="${zd(z)}"/><path class="l2" pathLength="1" d="${zd(z)}"/><path class="l3" pathLength="1" d="${zd(z)}"/><path class="sp" pathLength="1" d="${zd(z)}"/></g>`).join('');
-$('zlabs').innerHTML = ZONES.map(z => `<div class="zl" data-z="${z.id}" style="--zc:${z.c}"><button>${z.id === 'S' ? 'BASKETBOL<span class="lg"> SAHASI</span>' : z.label}</button></div>`).join('');
+$('zlabs').innerHTML = ZONES.map(z => `<div class="zl" data-z="${z.id}" style="--zc:${z.c};--zw:${z.w}"><button><span class="tg">${z.id === 'S' ? 'BASKETBOL<br>SAHASI' : z.label}</span>` +
+  `<span class="pn"><svg viewBox="0 0 40 52"><defs><radialGradient id="pg${z.id}" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="${z.w}"/><stop offset="1" stop-color="${z.c}"/></radialGradient></defs>` +
+  `<path d="M20 51C20 51 4 31 4 19a16 16 0 0 1 32 0c0 12-16 32-16 32z" fill="url(#pg${z.id})"/><path d="M20 51C20 51 4 31 4 19a16 16 0 0 1 16-16" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="2"/><circle cx="20" cy="19" r="6.2" fill="#14110c"/><circle cx="20" cy="19" r="2.6" fill="${z.w}"/></svg></span>` +
+  `<span class="gr"><i></i><i></i></span></button></div>`).join('');
 $('dock').innerHTML = ORDER.map(id => { const z = zById(id); return `<button data-z="${id}" style="--zc:${z.c}"><i></i>${z.name}</button>`; }).join('');
 const zEls = sel => [...document.querySelectorAll(sel)];
 function zHover(id) { zEls('.zg,.zl').forEach(el => el.classList.toggle('hov', el.dataset.z === id && !zAct)); }
@@ -493,7 +505,7 @@ function zApply() {
   if (ZH * s >= H) ty = Math.min(0, Math.max(H - ZH * s, ty));
   $('pcam').style.transform = `translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${s.toFixed(5)})`;
   ZONES.forEach(z => { const el = document.querySelector(`.zl[data-z="${z.id}"]`);
-    const L = (W < 760 && !zAct && z.labM) ? z.labM : z.lab; el.style.transform = `translate3d(${(tx + L[0] * s).toFixed(1)}px,${(ty + L[1] * s).toFixed(1)}px,0)`; });
+    const L = z.lab; el.style.transform = `translate3d(${(tx + L[0] * s).toFixed(1)}px,${(ty + L[1] * s).toFixed(1)}px,0)`; });
 }
 function zSet(v, k = 1) { zCam = { s: v.s * k, fx: v.fx, fy: v.fy }; zApply(); }
 const easeIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;

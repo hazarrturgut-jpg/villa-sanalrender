@@ -485,7 +485,7 @@ const FRONT = SEQ.findIndex(e => e[0] === 119);
 const FLOORS = 4;
 // Cephe (p/cephe.webp) kat çizgileri, üstten alta: çatı saçağı, 4|3, 3|2, 2|1, 1|zemin, zemin altı
 const LINES = [175, 270, 367, 460, 557, 660], LX0 = 230, LX1 = 1380;
-const BLOCKS = 'ABCDEFG'.split('');
+const BLOCKS = 'GFEDCBA'.split(''); // soldan sağa: G…A (A en sağda)
 const FL = f => `${f}. Kat`;
 const TAGS = ['', '01 · KAT', '02 · KAT', '03 · KAT', '04 · KAT'];
 
@@ -619,7 +619,7 @@ function buildBlocks() {
   });
 }
 const blockBtns = [];
-BLOCKS.forEach(k => {
+[...BLOCKS].sort().forEach(k => {
   const b = document.createElement('button'); b.dataset.b = k;
   b.innerHTML = `<span class="n">${k}</span><span class="t">Blok · 20 daire</span>`;
   b.addEventListener('pointerenter', () => blockHover(k)); b.addEventListener('pointerleave', () => blockHover(null));

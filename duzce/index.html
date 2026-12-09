@@ -164,9 +164,12 @@ body.zoned .zl.act .tg{font-size:clamp(12px,1.15vw,16px)}
 
 
 #zvid{position:absolute;left:9px;top:0;width:2557px;height:1438px;pointer-events:none}
-#zvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .28s ease;display:block}
+#zvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .28s ease;display:none}
+#zvid video.vis{display:block}
 #zvid video.on{opacity:1}
-#ksvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:2}
+#ksvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:2;display:none}
+body.kon #ksvg{display:block}
+#kpills{display:none}body.kon #kpills{display:block}
 #ksvg path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
 #zcard h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",Manrope,sans-serif!important;font-weight:600!important;letter-spacing:-.035em}
 #zcard small{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",Manrope,sans-serif;letter-spacing:.18em!important;color:rgba(255,255,255,.66)!important;font-weight:600}
@@ -180,12 +183,12 @@ body.vplay .zg,body.vplay .zl,body.vplay #spot{opacity:0!important;pointer-event
 .kf{pointer-events:none}
 #ksvg.on .kf{pointer-events:auto}
 .kf .kh{fill:url(#kGrad);opacity:0;stroke:none;cursor:pointer;transition:opacity .55s cubic-bezier(.16,1,.3,1)}
-.kf .kg{fill:none;stroke:#fff;stroke-width:7;opacity:0;filter:blur(3px);transition:opacity .55s}
+.kf .kg{fill:none;stroke:#fff;stroke-width:6;opacity:0;transition:opacity .55s}
 .kf .kl{fill:none;stroke:rgba(255,255,255,.96);stroke-width:1.6;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.15s cubic-bezier(.65,0,.35,1),stroke-width .4s,stroke .4s}
 #ksvg.on .kf .kl{stroke-dashoffset:0}
-#ksvg.on .kf .kg{opacity:.12}
-.kf.hov .kh{opacity:.55}.kf.hov .kg{opacity:.35!important}.kf.hov .kl{stroke-width:1.8}
-.kf.sel .kh{opacity:1}.kf.sel .kg{opacity:.6!important}.kf.sel .kl{stroke-width:2.2;stroke:#fff}
+#ksvg.on .kf .kg{opacity:.08}
+.kf.hov .kh{opacity:.55}.kf.hov .kg{opacity:.22!important}.kf.hov .kl{stroke-width:1.8}
+.kf.sel .kh{opacity:1}.kf.sel .kg{opacity:.32!important}.kf.sel .kl{stroke-width:2.2;stroke:#fff}
 #ksvg.pick .kf:not(.sel):not(.hov) .kl{stroke:rgba(255,255,255,.38)}
 #kpills{position:absolute;inset:0;pointer-events:none;z-index:3}
 .kp{position:absolute;left:0;top:0;pointer-events:none}
@@ -591,7 +594,7 @@ function zStart() {
 function zReset() {
   zTimers.splice(0).forEach(clearTimeout); zAct = null; document.body.classList.remove('zoned');
   zEls('.zg').forEach(el => el.classList.remove('drawn', 'live', 'act', 'hov')); zEls('.zl').forEach(el => el.classList.remove('on', 'act', 'hov'));
-  proje.classList.remove('zready'); Object.values(VID).forEach(v => { v.classList.remove('on'); v.pause(); }); kHide(); document.body.classList.remove('vplay'); zEls('#dock button').forEach(b => b.classList.remove('on'));
+  proje.classList.remove('zready'); Object.values(VID).forEach(v => { v.classList.remove('on', 'vis'); v.pause(); }); kHide(); document.body.classList.remove('vplay'); zEls('#dock button').forEach(b => b.classList.remove('on'));
 }
 function zMark(id) {
   zEls('.zg,.zl').forEach(el => el.classList.toggle('act', el.dataset.z === id));
@@ -636,7 +639,7 @@ function kHov(w, i) { zEls('.kf,.kp').forEach(el => el.classList.toggle('hov', w
 function kShow(id) {
   const ks = $('ksvg'), kg = $('kg'), kp = $('kpills'); kHide();
   if (!FLOORS[id]) { kg.innerHTML = ''; kp.innerHTML = ''; return; }
-  kCur = id; kPills = [];
+  kCur = id; kPills = []; document.body.classList.add('kon');
   kg.innerHTML = FLOORS[id].map((bld, w) => bld.map((p, i) => `<g class="kf" data-w="${w}" data-k="${i}"><path class="kh" d="${kfx(p)}"/><path class="kg" d="${kfx(p)}"/>` +
     `<path class="kd" pathLength="1" d="${kfx(p)}" style="transition-delay:${(w * 5 + i) * 70}ms"/><path class="kl" pathLength="1" d="${kfx(p)}" style="transition-delay:${(w * 5 + i) * 70}ms,0s,0s"/></g>`).join('')).join('');
   kp.innerHTML = FLOORS[id].map((bld, w) => bld.map((p, i) => `<div class="kp" data-w="${w}" data-k="${i}"><button style="transition-delay:${300 + (w * 5 + i) * 55}ms"><b>${FB[i][0]}</b><i>${FB[i][1]}</i></button></div>`).join('')).join('');
@@ -648,15 +651,15 @@ function kShow(id) {
   requestAnimationFrame(() => requestAnimationFrame(() => { ks.classList.add('on'); kp.classList.add('on'); }));
   setTimeout(() => { if (kCur === id && !$('kcard').classList.contains('on')) $('khint').classList.add('on'); }, 1000);
 }
-function kHide() { kCur = null; kSelP = null; $('ksvg').classList.remove('dimh'); document.body.classList.remove('kpick'); $('ksvg').classList.remove('on', 'pick'); $('kpills').classList.remove('on'); $('kcard').classList.remove('on'); $('khint').classList.remove('on'); zEls('.kf,.kp').forEach(el => el.classList.remove('sel', 'hov')); }
-function vOut(id, ms = 300) { const v = VID[id]; if (!v) return; v.classList.remove('on'); setTimeout(() => { if (zAct !== id) v.pause(); }, ms); }
+function kHide() { kCur = null; kSelP = null; setTimeout(() => { if (!kCur) document.body.classList.remove('kon'); }, 350); $('ksvg').classList.remove('dimh'); document.body.classList.remove('kpick'); $('ksvg').classList.remove('on', 'pick'); $('kpills').classList.remove('on'); $('kcard').classList.remove('on'); $('khint').classList.remove('on'); zEls('.kf,.kp').forEach(el => el.classList.remove('sel', 'hov')); }
+function vOut(id, ms = 300) { const v = VID[id]; if (!v) return; v.classList.remove('on'); setTimeout(() => { if (zAct !== id) { v.pause(); v.classList.remove('vis'); } }, ms + 40); }
 function zGo(id) {
   if (zBusy || busy || !proje.classList.contains('zready') || id === zAct) return;
   zBusy = true; zHover(null); kHide();
   const from = zAct; zAct = id; document.body.classList.remove('zoned'); document.body.classList.add('vplay');
   zEls('#dock button').forEach(b => b.classList.toggle('on', b.dataset.z === id));
   zFly(zOver(), from ? 10 : 380, 0);
-  const v = zVid(id); if (from) vOut(from);
+  const v = zVid(id); if (from) vOut(from); v.classList.add('vis');
   const go = () => {
     v.pause(); v.currentTime = 0; let shown = false;
     const show = () => { if (!shown) { shown = true; v.classList.add('on'); } };

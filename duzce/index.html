@@ -281,6 +281,99 @@ body.zoned .cap{opacity:0!important}
  #badge .bx{padding:6px 12px 7px;gap:7px}#badge b{font-size:22px}#badge small{font-size:8px;letter-spacing:.18em}
  .hero p{letter-spacing:.2em}
 }
+
+/* ===== A Blok kat planı · daireler · iç mekân ===== */
+#fp,#ig{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",Manrope,"Helvetica Neue",sans-serif;--e:cubic-bezier(.16,1,.3,1);font-family:var(--sf);color:#fff}
+#fp{position:fixed;inset:0;z-index:60;background:#0b0c0e;opacity:0;visibility:hidden;transition:opacity .6s var(--e),visibility 0s .6s}
+#fp.on{opacity:1;visibility:visible;transition:opacity .6s var(--e)}
+.fp-h{position:absolute;left:0;right:0;top:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:calc(env(safe-area-inset-top) + 22px) clamp(18px,3vw,40px) 0;z-index:4}
+.fp-x,.ig-x{justify-self:start;display:inline-flex;align-items:center;gap:9px;height:42px;padding:0 18px 0 14px;border-radius:999px;font:500 13.5px/1 var(--sf);color:#fff;
+ background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);transition:background .3s}
+.fp-x:hover,.ig-x:hover{background:rgba(255,255,255,.16)}
+.fp-x svg,.ig-x svg{width:15px;height:15px}
+.fp-t{text-align:center}
+.fp-t small{display:block;font:600 10.5px/1 var(--sf);letter-spacing:.24em;color:rgba(255,255,255,.55)}
+.fp-t b{display:block;font:600 clamp(26px,2.6vw,38px)/1.05 var(--sf);letter-spacing:-.035em;margin-top:7px}
+.fp-t span{display:block;font:400 13px/1 var(--sf);color:rgba(255,255,255,.55);margin-top:8px;letter-spacing:-.005em}
+.seg{justify-self:end;position:relative;display:flex;padding:3px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.seg button{position:relative;z-index:1;min-width:46px;height:34px;padding:0 12px;border-radius:999px;font:500 13px/1 var(--sf);color:rgba(255,255,255,.75);transition:color .35s}
+.seg button.on{color:#111}
+.seg i{position:absolute;top:3px;left:0;height:34px;border-radius:999px;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.35);transition:transform .55s var(--e),width .55s var(--e)}
+.fp-st{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 110px);bottom:clamp(26px,5vh,56px);overflow:hidden;touch-action:pan-y}
+.fp-pl{position:absolute;left:0;top:0;will-change:transform,opacity;transition:opacity .45s var(--e)}
+.fp-pl img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none;pointer-events:none;border-radius:6px}
+#fp.sw .fp-pl{opacity:0}
+.ap{position:absolute;transform:translate(-50%,-50%) scale(.6);opacity:0;min-width:34px;height:26px;padding:0 9px;border-radius:999px;
+ font:600 12.5px/26px var(--sf);letter-spacing:-.01em;font-variant-numeric:tabular-nums;color:#fff;text-align:center;
+ background:rgba(28,28,30,.82);border:1px solid rgba(255,255,255,.34);box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.18);
+ transition:transform .7s var(--e),opacity .5s var(--e),background .3s,color .3s,border-color .3s,box-shadow .3s}
+#fp.ready .ap{transform:translate(-50%,-50%);opacity:1;transition-delay:var(--d),var(--d),0s,0s,0s,0s}
+#fp.ready .ap:hover,.ap.hov{transform:translate(-50%,-50%) scale(1.16)!important;background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.75);transition-delay:0s!important}
+.ap.sel{background:#fff!important;color:#111!important;border-color:#fff!important;transform:translate(-50%,-50%) scale(1.2)!important;box-shadow:0 0 0 6px rgba(255,255,255,.16),0 10px 30px rgba(0,0,0,.5)!important;transition-delay:0s!important}
+.ap.sel:after{content:"";position:absolute;inset:-7px;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);animation:apr 1.8s var(--e) infinite}
+@keyframes apr{0%{opacity:.9;transform:scale(.9)}100%{opacity:0;transform:scale(1.7)}}
+#fp.pick .ap:not(.sel):not(.hov):not(:hover){opacity:.55}
+.fp-empty{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.fp-empty b{font:600 30px/1 var(--sf);letter-spacing:-.03em}.fp-empty span{font:400 14px/1.4 var(--sf);color:rgba(255,255,255,.55)}
+#fp.none .fp-empty{display:flex}#fp.none .fp-pl{display:none}
+.fp-hint{position:absolute;left:50%;bottom:clamp(30px,6vh,60px);transform:translate(-50%,8px);z-index:3;opacity:0;pointer-events:none;padding:10px 16px;border-radius:999px;
+ font:500 13px/1 var(--sf);background:rgba(28,28,30,.86);border:1px solid rgba(255,255,255,.16);transition:opacity .6s var(--e),transform .8s var(--e);white-space:nowrap}
+#fp.ready:not(.pick):not(.none) .fp-hint{opacity:1;transform:translate(-50%,0)}
+.fp-card{position:absolute;right:clamp(18px,3vw,40px);top:50%;z-index:4;width:270px;padding:22px 22px 20px;border-radius:26px;
+ background:rgba(30,30,33,.94);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.1);
+ opacity:0;transform:translate(16px,-50%) scale(.97);pointer-events:none;transition:opacity .55s var(--e),transform .8s var(--e)}
+#fp.pick .fp-card{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+.fp-card small{display:block;font:600 10.5px/1 var(--sf);letter-spacing:.2em;color:rgba(255,255,255,.55)}
+.fp-card b{display:block;font:600 44px/1 var(--sf);letter-spacing:-.04em;margin-top:10px}
+.fp-card b em{font-style:normal;font-weight:300;color:rgba(255,255,255,.6);margin-right:6px;font-size:.62em;letter-spacing:-.02em}
+.fp-card ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 18px}
+.fp-card li{font:500 12px/1 var(--sf);padding:7px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:rgba(255,255,255,.82)}
+.fp-card button{width:100%;height:46px;border-radius:999px;background:#fff;color:#111;font:600 14px/1 var(--sf);letter-spacing:-.01em;display:flex;align-items:center;justify-content:center;gap:8px;transition:transform .4s var(--e)}
+.fp-card button:hover{transform:scale(1.02)}
+.fp-card button svg{width:15px;height:15px}
+/* iç mekân */
+#ig{position:fixed;inset:0;z-index:70;background:#000;opacity:0;visibility:hidden;transition:opacity .6s var(--e),visibility 0s .6s}
+#ig.on{opacity:1;visibility:visible;transition:opacity .6s var(--e)}
+.ig-st{position:absolute;inset:0;overflow:hidden;touch-action:pan-y;cursor:grab}
+.ig-st img{position:absolute;left:0;top:0;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none;opacity:0;transition:opacity .7s var(--e),transform 1.4s var(--e)}
+.ig-st img.on{opacity:1}
+.ig-h{position:absolute;left:0;right:0;top:0;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:calc(env(safe-area-inset-top) + 20px) clamp(16px,3vw,36px) 40px;z-index:3;
+ background:linear-gradient(rgba(0,0,0,.5),transparent)}
+.ig-x{background:rgba(20,20,22,.55)}
+.ig-t{text-align:center;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.ig-t small{display:block;font:600 10.5px/1 var(--sf);letter-spacing:.22em;opacity:.75}
+.ig-t b{display:block;font:600 22px/1.1 var(--sf);letter-spacing:-.03em;margin-top:6px}
+.ig-n{justify-self:end;font:500 13px/1 var(--sf);font-variant-numeric:tabular-nums;padding:9px 13px;border-radius:999px;background:rgba(20,20,22,.55);border:1px solid rgba(255,255,255,.16)}
+.ig-ar{position:absolute;top:50%;z-index:3;width:50px;height:50px;margin-top:-25px;border-radius:50%;display:grid;place-items:center;color:#fff;
+ background:rgba(20,20,22,.5);border:1px solid rgba(255,255,255,.2);transition:background .3s,transform .4s var(--e)}
+.ig-ar:hover{background:rgba(255,255,255,.2);transform:scale(1.06)}
+.ig-ar svg{width:20px;height:20px}.ig-ar.l{left:clamp(14px,2.4vw,32px)}.ig-ar.r{right:clamp(14px,2.4vw,32px)}
+.ig-tabs{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 26px);transform:translateX(-50%);z-index:3;display:flex;padding:4px;border-radius:999px;
+ background:rgba(20,20,22,.62);border:1px solid rgba(255,255,255,.16)}
+.ig-tabs button{position:relative;z-index:1;height:36px;padding:0 16px;border-radius:999px;font:500 13.5px/1 var(--sf);color:rgba(255,255,255,.8);white-space:nowrap;transition:color .35s}
+.ig-tabs button.on{color:#111}
+.ig-tabs i{position:absolute;top:4px;left:0;height:36px;border-radius:999px;background:#fff;transition:transform .55s var(--e),width .55s var(--e)}
+@media (min-width:1100px){.fp-st{right:330px;left:clamp(18px,3vw,40px)}.fp-card{right:clamp(24px,3vw,44px)}}
+.ig-hint{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);transform:translateX(-50%);z-index:3;padding:9px 14px;border-radius:999px;font:500 12.5px/1 var(--sf);background:rgba(20,20,22,.6);border:1px solid rgba(255,255,255,.16);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .6s}
+#ig.hint .ig-hint{opacity:1}
+@media (max-width:760px){
+ .fp-h{grid-template-columns:auto 1fr;row-gap:14px}
+ .fp-t{grid-column:2;text-align:right}
+ .fp-t b{font-size:24px}.fp-t span{font-size:12px}
+ .fp-x span{display:none}.fp-x{padding:0 13px}
+ .seg{grid-column:1/3;justify-self:stretch;justify-content:space-between}.seg button{flex:1;min-width:0}
+ .fp-st{top:calc(env(safe-area-inset-top) + 150px);bottom:0}
+ .ap{min-width:28px;height:22px;padding:0 6px;font-size:10.5px;line-height:22px}
+ .fp-card{left:12px;right:12px;top:auto;bottom:calc(env(safe-area-inset-bottom) + 12px);width:auto;padding:16px 18px;border-radius:22px;transform:translateY(20px);display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:12px}
+ #fp.pick .fp-card{transform:none}
+ .fp-card small{grid-column:1/3}.fp-card b{font-size:34px;margin-top:6px}
+ .fp-card ul{grid-column:1/3;order:4;margin:10px 0 0}
+ .fp-card button{width:auto;padding:0 18px;height:44px;margin-top:4px}
+ .fp-hint{bottom:calc(env(safe-area-inset-bottom) + 20px)}
+ .ig-t b{font-size:18px}.ig-x span{display:none}.ig-x{padding:0 13px}
+ .ig-ar{display:none}
+ .ig-tabs button{padding:0 12px;font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -611,6 +704,7 @@ function zMark(id) {
 let zBusy = false;
 const FLOORS = {"A": [[[[222, 142], [415, 142], [415, 60], [705, 60], [760, 165], [820, 170], [880, 320], [918, 385], [918, 438], [705, 225], [222, 225]], [[222, 225], [705, 225], [918, 438], [918, 488], [705, 350], [222, 350]], [[222, 350], [705, 350], [918, 488], [918, 538], [705, 480], [222, 480]], [[222, 480], [705, 480], [918, 538], [918, 588], [705, 605], [222, 605]], [[222, 605], [705, 605], [918, 588], [918, 640], [705, 700], [222, 700]]], [[[1075, 160], [1150, 160], [1150, 45], [1452, 45], [1452, 122], [1686, 122], [1686, 205], [1150, 205], [1075, 211]], [[1075, 211], [1150, 205], [1686, 205], [1686, 340], [1150, 340], [1075, 346]], [[1075, 346], [1150, 340], [1686, 340], [1686, 470], [1150, 470], [1075, 476]], [[1075, 476], [1150, 470], [1686, 470], [1686, 600], [1150, 600], [1075, 606]], [[1075, 606], [1150, 600], [1686, 600], [1686, 700], [1150, 700], [1075, 706]]]], "B": [[[[108, 152], [285, 152], [285, 95], [600, 95], [660, 178], [780, 265], [850, 345], [850, 410], [600, 265], [108, 265]], [[108, 265], [600, 265], [850, 410], [850, 465], [600, 400], [108, 400]], [[108, 400], [600, 400], [850, 465], [850, 520], [600, 540], [108, 540]], [[108, 540], [600, 540], [850, 520], [850, 575], [600, 678], [108, 678]], [[108, 678], [600, 678], [850, 575], [850, 640], [600, 740], [108, 740]]], [[[1075, 290], [1100, 280], [1130, 240], [1185, 178], [1250, 175], [1300, 95], [1645, 95], [1645, 152], [1840, 152], [1840, 265], [1300, 265], [1075, 365]], [[1075, 365], [1300, 265], [1840, 265], [1840, 405], [1300, 405], [1075, 440]], [[1075, 440], [1300, 405], [1840, 405], [1840, 545], [1300, 545], [1075, 515]], [[1075, 515], [1300, 545], [1840, 545], [1840, 690], [1300, 690], [1075, 585]], [[1075, 585], [1300, 690], [1840, 690], [1840, 760], [1300, 760], [1075, 650]]]]}, FN = ['4. Kat', '3. Kat', '2. Kat', '1. Kat', 'Zemin Kat'], FB = [['4', 'KAT'], ['3', 'KAT'], ['2', 'KAT'], ['1', 'KAT'], ['Z', 'ZEMİN']];
 const PILLX = { A: [318, 1569], B: [196, 1742] };
+const FNB = { A: ['3. Kat', '2. Kat', '1. Kat', 'Zemin Kat', '1. Bodrum Kat'], B: FN }, FBB = { A: [['3', 'KAT'], ['2', 'KAT'], ['1', 'KAT'], ['Z', 'ZEMİN'], ['B1', 'BODRUM']], B: FB };
 const VSRC = { A: 'a_blok', B: 'b_blok', P: 'peyzaj', S: 'basket' }, VID = {};
 function zVid(id) {
   if (VID[id]) return VID[id];
@@ -629,7 +723,8 @@ function kPlace() {
 function kSel(id, w, i) {
   zEls('.kf,.kp').forEach(el => el.classList.toggle('sel', +el.dataset.w === w && +el.dataset.k === i));
   kSelP = FLOORS[id][w][i]; kHole(kSelP); $('ksvg').classList.add('pick'); $('kcB').textContent = zById(id).name.toUpperCase();
-  $('kcK').textContent = FN[i]; $('kcS').textContent = i === 4 ? 'Giriş seviyesi' : 'Zemin + 4 kat';
+  if (id === 'A') { document.body.classList.add('kpick'); $('khint').classList.remove('on'); clearTimeout(kSel.t); kSel.t = setTimeout(() => fpOpen(AFL[i]), 420); return; }
+  $('kcK').textContent = FNB[id][i]; $('kcS').textContent = i === 4 ? 'Giriş seviyesi' : 'Zemin + 4 kat';
   $('kcard').classList.add('on'); document.body.classList.add('kpick'); $('khint').classList.remove('on');
 }
 var kSelP = null;
@@ -642,14 +737,14 @@ function kShow(id) {
   kCur = id; kPills = []; document.body.classList.add('kon');
   kg.innerHTML = FLOORS[id].map((bld, w) => bld.map((p, i) => `<g class="kf" data-w="${w}" data-k="${i}"><path class="kh" d="${kfx(p)}"/><path class="kg" d="${kfx(p)}"/>` +
     `<path class="kd" pathLength="1" d="${kfx(p)}" style="transition-delay:${(w * 5 + i) * 70}ms"/><path class="kl" pathLength="1" d="${kfx(p)}" style="transition-delay:${(w * 5 + i) * 70}ms,0s,0s"/></g>`).join('')).join('');
-  kp.innerHTML = FLOORS[id].map((bld, w) => bld.map((p, i) => `<div class="kp" data-w="${w}" data-k="${i}"><button style="transition-delay:${300 + (w * 5 + i) * 55}ms"><b>${FB[i][0]}</b><i>${FB[i][1]}</i></button></div>`).join('')).join('');
+  kp.innerHTML = FLOORS[id].map((bld, w) => bld.map((p, i) => `<div class="kp" data-w="${w}" data-k="${i}"><button style="transition-delay:${300 + (w * 5 + i) * 55}ms"><b>${FBB[id][i][0]}</b><i>${FBB[id][i][1]}</i></button></div>`).join('')).join('');
   FLOORS[id].forEach((bld, w) => bld.forEach((p, i) => kPills.push({ el: kp.querySelector(`.kp[data-w="${w}"][data-k="${i}"]`), u: PILLX[id][w], v: yAt(p, PILLX[id][w]) })));
   kPlace();
   zEls('.kf,.kp').forEach(el => { const w = +el.dataset.w, i = +el.dataset.k, t = el.classList.contains('kp') ? el.querySelector('button') : el.querySelector('.kh');
     t.addEventListener('pointerenter', () => kHov(w, i)); t.addEventListener('pointerleave', () => kHov(null));
     t.addEventListener('click', e => { e.stopPropagation(); kSel(id, w, i); }); });
   requestAnimationFrame(() => requestAnimationFrame(() => { ks.classList.add('on'); kp.classList.add('on'); }));
-  setTimeout(() => { if (kCur === id && !$('kcard').classList.contains('on')) $('khint').classList.add('on'); }, 1000);
+  setTimeout(() => { if (kCur === id && !$('kcard').classList.contains('on') && !document.body.classList.contains('kpick')) $('khint').classList.add('on'); }, 1000);
 }
 function kHide() { kCur = null; kSelP = null; setTimeout(() => { if (!kCur) document.body.classList.remove('kon'); }, 350); $('ksvg').classList.remove('dimh'); document.body.classList.remove('kpick'); $('ksvg').classList.remove('on', 'pick'); $('kpills').classList.remove('on'); $('kcard').classList.remove('on'); $('khint').classList.remove('on'); zEls('.kf,.kp').forEach(el => el.classList.remove('sel', 'hov')); }
 function vOut(id, ms = 300) { const v = VID[id]; if (!v) return; v.classList.remove('on'); setTimeout(() => { if (zAct !== id) { v.pause(); v.classList.remove('vis'); } }, ms + 40); }
@@ -675,6 +770,103 @@ function zBack() {
 }
 $('zPrev').addEventListener('click', () => zGo(ORDER[(ORDER.indexOf(zAct) + 3) % 4]));
 $('zNext').addEventListener('click', () => zGo(ORDER[(ORDER.indexOf(zAct) + 1) % 4]));
+
+
+/* --- A Blok: kat planı · daireler · iç mekân --- */
+const APL = {"Z":{"img":"a/plan_Z.webp","w":1536,"h":1024,"u":[[16,27.02,69.43],[17,36.39,69.43],[18,49.35,69.34],[19,64.84,69.43],[20,73.89,69.43],[21,79.95,81.25],[22,65.95,81.05],[23,57.03,81.05],[25,44.27,81.15],[26,35.61,80.96],[27,21.74,81.45],[28,14.58,69.63],[30,14.52,52.34],[31,14.78,31.35],[32,14.45,23.54],[33,21.74,17.38],[34,34.96,17.38],[35,44.27,17.38],[36,56.58,17.38],[37,65.43,17.38],[38,77.73,17.38],[39,84.31,29.39],[40,73.37,28.52],[41,64.39,28.42],[42,48.89,28.32],[43,35.68,28.52],[44,27.02,28.52]]},"1":{"img":"a/plan_1.webp","w":1109,"h":998,"u":[[45,25.7,68.54],[46,34.81,68.54],[47,49.23,68.34],[48,66.46,68.44],[49,74.84,68.34],[50,85.84,72.44],[51,82.15,78.06],[52,67.36,78.46],[53,58.34,78.46],[54,43.55,78.76],[55,34.72,79.06],[56,19.48,79.36],[57,11.18,71.44],[58,11.27,57.92],[59,11.18,51.8],[60,11.36,30.96],[61,11.36,25.15],[62,19.03,19.84],[63,34.72,20.04],[64,43.64,20.04],[65,58.16,19.84],[66,67.27,19.64],[67,82.15,19.64],[68,85.57,25.95],[69,75.29,28.36],[70,66.28,28.66],[71,49.23,28.36],[72,34.27,28.36],[73,25.34,29.06]]},"2":{"img":"a/plan_2.webp","w":1109,"h":989,"u":[[74,26.96,68.45],[75,36.16,68.55],[76,50.5,68.45],[77,67.36,68.55],[78,75.74,68.25],[79,86.74,72.5],[80,82.96,78.16],[81,68.44,78.46],[82,59.42,78.46],[83,44.82,78.56],[84,35.98,79.17],[85,20.74,79.47],[86,12.62,71.49],[87,12.71,57.94],[88,12.71,51.87],[89,12.98,31.24],[90,12.89,25.38],[91,20.29,19.92],[92,35.89,20.02],[93,44.82,20.02],[94,59.15,20.02],[95,68.35,19.92],[96,82.96,19.72],[97,86.2,25.99],[98,75.92,28.41],[99,67.27,28.82],[100,50.5,28.51],[101,35.44,28.51],[102,26.78,28.82]]},"3":{"img":"a/plan_3.webp","w":1109,"h":968,"u":[[103,28.94,68.8],[104,38.05,68.8],[105,52.12,68.7],[106,68.71,68.8],[107,77.01,68.7],[108,87.29,72.83],[109,83.77,78.31],[110,69.43,78.62],[111,60.78,78.72],[112,46.53,79.24],[113,37.33,79.34],[114,23.53,79.65],[115,15.15,73.76],[116,13.26,56.71],[117,13.26,49.79],[118,13.26,34.3],[119,15.15,26.03],[120,22.63,19.83],[121,37.6,19.52],[122,46.71,19.42],[123,60.5,19.21],[124,69.43,19.83],[125,83.59,19.52],[126,86.74,26.34],[127,77.01,29.03],[128,68.35,29.44],[129,51.85,30.27],[130,37.51,29.34],[131,28.85,29.44]]}};
+const AFL = ['3', '2', '1', 'Z', 'B1'], SEGK = ['B1', 'Z', '1', '2', '3'];
+const AFN = { B1: '1. Bodrum Kat', Z: 'Zemin Kat', '1': '1. Kat', '2': '2. Kat', '3': '3. Kat' };
+const ROOMS_IC = [['Salon', [1, 2]], ['Mutfak', [3, 4]], ['Banyo', [5]], ['Yatak Odası', [6]]];
+const fpEl = document.createElement('div'); fpEl.id = 'fp';
+fpEl.innerHTML = `<header class="fp-h"><button class="fp-x" id="fpX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>A Blok</span></button>
+ <div class="fp-t"><small>A BLOK</small><b id="fpT"></b><span id="fpC"></span></div>
+ <div class="seg" id="fpSeg">${SEGK.map(k => `<button data-f="${k}">${k}</button>`).join('')}<i></i></div></header>
+ <div class="fp-st" id="fpSt"><div class="fp-pl" id="fpPl"><img id="fpImg" alt="Kat planı"><div id="fpU"></div></div>
+ <div class="fp-empty"><b>1. Bodrum Kat</b><span>Bu katın planı yakında eklenecek</span></div></div>
+ <div class="fp-hint">${innerWidth <= 760 ? 'Sağa sola kaydırın · bir daire seçin' : 'Bir daire seçin'}</div>
+ <div class="fp-card"><small id="fcF"></small><b id="fcN"></b><ul><li>Salon</li><li>Mutfak</li><li>Yatak Odası</li><li>Banyo</li></ul><button id="fcGo">İç mekânı keşfet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>`;
+document.body.appendChild(fpEl);
+const igEl = document.createElement('div'); igEl.id = 'ig';
+igEl.innerHTML = `<div class="ig-st" id="igSt"><img alt=""><img alt=""></div>
+ <header class="ig-h"><button class="ig-x" id="igX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Kat planı</span></button><div class="ig-t"><small id="igS"></small><b id="igT"></b></div><span class="ig-n" id="igN"></span></header>
+ <button class="ig-ar l" id="igP"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+ <button class="ig-ar r" id="igR"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+ <div class="ig-hint">⟷ Kaydırarak etrafa bakın</div><nav class="ig-tabs" id="igTabs">${ROOMS_IC.map((r, i) => `<button data-r="${i}">${r[0]}</button>`).join('')}<i></i></nav>`;
+document.body.appendChild(igEl);
+const segMove = (wrap, btn) => { const i = wrap.querySelector('i'); if (!btn) return; i.style.width = btn.offsetWidth + 'px'; i.style.transform = `translateX(${btn.offsetLeft}px)`; };
+let fpK = null, fpPan = 0, fpS = 1, fpSel = null, fpBusy = false;
+function fpLay(keep) {
+  const P = APL[fpK]; if (!P) return; const st = $('fpSt').getBoundingClientRect(), mob = innerWidth <= 760;
+  const s = mob ? Math.min(st.height / P.h, st.width * 2.1 / P.w) : Math.min(st.width * .94 / P.w, st.height / P.h);
+  fpS = s; const w = P.w * s, h = P.h * s, pl = $('fpPl'); pl.style.width = w + 'px'; pl.style.height = h + 'px';
+  const minx = Math.min(0, st.width - w), cx = (st.width - w) / 2;
+  if (!keep) fpPan = w > st.width ? Math.max(minx, Math.min(0, cx)) : cx;
+  fpPan = w > st.width ? Math.max(minx, Math.min(0, fpPan)) : cx;
+  pl.style.transform = `translate3d(${fpPan}px,${Math.max(0, (st.height - h) / 2)}px,0)`;
+  fpEl.dataset.minx = minx; fpEl.dataset.pan = w > st.width ? 1 : 0;
+}
+function fpFloor(k, first) {
+  if (fpBusy && !first) return; const P = APL[k]; fpUnsel();
+  const seg = $('fpSeg'); seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.f === k)); segMove(seg, seg.querySelector(`[data-f="${k}"]`));
+  $('fpT').textContent = AFN[k]; $('fpC').textContent = P ? `${P.u.length} daire · No. ${P.u[0][0]}–${P.u[P.u.length - 1][0]}` : 'Plan yakında';
+  const swap = () => {
+    fpK = k; fpEl.classList.toggle('none', !P); fpEl.classList.remove('ready');
+    if (!P) { fpEl.classList.remove('sw'); fpBusy = false; return; }
+    $('fpU').innerHTML = P.u.map((u, i) => `<button class="ap" data-n="${u[0]}" style="left:${u[1]}%;top:${u[2]}%;--d:${(i * 22)}ms">${u[0]}</button>`).join('');
+    const img = $('fpImg'); img.src = P.img; fpLay();
+    const go = () => { fpEl.classList.remove('sw'); requestAnimationFrame(() => requestAnimationFrame(() => fpEl.classList.add('ready'))); fpBusy = false; };
+    (img.decode ? img.decode() : Promise.resolve()).then(go, go);
+  };
+  if (first) swap(); else { fpBusy = true; fpEl.classList.add('sw'); fpEl.classList.remove('ready'); setTimeout(swap, 320); }
+}
+function fpUnsel() { fpSel = null; fpEl.classList.remove('pick'); fpEl.querySelectorAll('.ap.sel').forEach(b => b.classList.remove('sel')); }
+function fpPick(n) {
+  fpSel = n; fpEl.querySelectorAll('.ap').forEach(b => b.classList.toggle('sel', +b.dataset.n === n));
+  $('fcF').textContent = `A BLOK · ${AFN[fpK].toLocaleUpperCase('tr')}`; $('fcN').innerHTML = `<em>Daire</em>${n}`; fpEl.classList.add('pick');
+}
+function fpOpen(k) { fpEl.classList.add('on'); fpEl.setAttribute('aria-hidden', 'false'); fpFloor(k, true); requestAnimationFrame(() => segMove($('fpSeg'), $('fpSeg').querySelector('.on'))); }
+function fpClose() { fpEl.classList.remove('on', 'ready', 'pick'); fpEl.setAttribute('aria-hidden', 'true'); }
+$('fpX').onclick = fpClose;
+$('fpSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.f !== fpK) fpFloor(b.dataset.f); });
+let fpDrag = null, fpMoved = false;
+$('fpSt').addEventListener('pointerdown', e => { if (fpEl.dataset.pan !== '1') return; fpDrag = { x: e.clientX, p: fpPan }; fpMoved = false; });
+addEventListener('pointermove', e => { if (!fpDrag) return; const dx = e.clientX - fpDrag.x; if (Math.abs(dx) > 6) fpMoved = true; fpPan = fpDrag.p + dx; fpLay(true); });
+addEventListener('pointerup', () => { fpDrag = null; });
+$('fpSt').addEventListener('click', e => { if (fpMoved) { fpMoved = false; return; } const b = e.target.closest('.ap'); if (b) fpPick(+b.dataset.n); else fpUnsel(); });
+/* galeri */
+let igI = 0, igPan = 0, igLayer = 0;
+const IGN = ROOMS_IC.flatMap(([r, a]) => a.map(n => [r, n]));
+function igLay(img, keep) {
+  const W = innerWidth, H = innerHeight, iw = 2200, ih = 1228, s = Math.max(W / iw, H / ih), w = iw * s, h = ih * s;
+  img.style.width = w + 'px'; img.style.height = h + 'px';
+  const minx = W - w; if (!keep) igPan = minx / 2; igPan = Math.max(minx, Math.min(0, igPan));
+  img.style.left = igPan + 'px'; img.style.top = (H - h) / 2 + 'px';
+}
+function igShow(i) {
+  igI = (i + IGN.length) % IGN.length; const [room, n] = IGN[igI], imgs = $('igSt').querySelectorAll('img');
+  const nx = imgs[igLayer ^ 1], cur = imgs[igLayer]; nx.src = `ic/${n}.webp`; igLay(nx); nx.style.transform = 'scale(1.06)';
+  const go = () => { nx.classList.add('on'); nx.style.transform = 'scale(1)'; cur.classList.remove('on'); igLayer ^= 1; };
+  (nx.decode ? nx.decode() : Promise.resolve()).then(go, go);
+  $('igT').textContent = room; $('igN').textContent = `${igI + 1} / ${IGN.length}`;
+  const ri = ROOMS_IC.findIndex(r => r[0] === room), tabs = $('igTabs');
+  tabs.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === ri)); segMove(tabs, tabs.querySelectorAll('button')[ri]);
+}
+function igOpen() { igEl.classList.toggle('hint', innerWidth <= 760); $('igS').textContent = `A BLOK · ${AFN[fpK].toLocaleUpperCase('tr')} · DAİRE ${fpSel}`; igEl.classList.add('on'); igShow(0); }
+$('fcGo').onclick = igOpen; $('igX').onclick = () => igEl.classList.remove('on');
+$('igP').onclick = () => igShow(igI - 1); $('igR').onclick = () => igShow(igI + 1);
+$('igTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) igShow(IGN.findIndex(x => x[0] === ROOMS_IC[+b.dataset.r][0])); });
+let igDrag = null;
+$('igSt').addEventListener('pointerdown', e => { igEl.classList.remove('hint'); igDrag = { x: e.clientX, p: igPan, t: performance.now() }; });
+addEventListener('pointermove', e => { if (!igDrag) return; igPan = igDrag.p + (e.clientX - igDrag.x); igLay($('igSt').querySelectorAll('img')[igLayer], true); });
+addEventListener('pointerup', e => { if (!igDrag) return; const dx = e.clientX - igDrag.x, dt = performance.now() - igDrag.t, img = $('igSt').querySelectorAll('img')[igLayer];
+  const minx = innerWidth - parseFloat(img.style.width || 0); igDrag = null;
+  if (dt < 280 && Math.abs(dx) > 40 && (igPan <= minx + 1 || igPan >= -1)) igShow(igI + (dx < 0 ? 1 : -1)); });
+addEventListener('keydown', e => {
+  if (igEl.classList.contains('on')) { if (e.key === 'Escape') igEl.classList.remove('on'); if (e.key === 'ArrowRight') igShow(igI + 1); if (e.key === 'ArrowLeft') igShow(igI - 1); e.stopImmediatePropagation(); return; }
+  if (fpEl.classList.contains('on') && e.key === 'Escape') { fpSel ? fpUnsel() : fpClose(); e.stopImmediatePropagation(); }
+}, true);
+addEventListener('resize', () => { if (fpEl.classList.contains('on')) { fpLay(true); segMove($('fpSeg'), $('fpSeg').querySelector('.on')); }
+  if (igEl.classList.contains('on')) { igLay($('igSt').querySelectorAll('img')[igLayer], true); segMove($('igTabs'), $('igTabs').querySelector('.on')); } });
 
 /* --- yükleme --- */
 const imgs = [$('bg'), $('pphoto')].map(im => im.complete && im.naturalWidth ? Promise.resolve() : new Promise(r => { im.onload = im.onerror = r; }));

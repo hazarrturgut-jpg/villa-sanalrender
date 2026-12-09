@@ -168,30 +168,56 @@ body.zoned .zl.act .tg{font-size:clamp(12px,1.15vw,16px)}
 #zvid video.on{opacity:1}
 #ksvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:2}
 #ksvg path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
-.kf{pointer-events:none;opacity:0;transition:opacity .5s}
-#ksvg.on .kf{pointer-events:auto;opacity:1}
-.kf .kh{fill:#f2cf86;fill-opacity:0;stroke:none;cursor:pointer;transition:fill-opacity .35s}
-.kf .k1{fill:none;stroke:#f2cf86;stroke-width:14;opacity:.16}
-.kf .k2{fill:none;stroke:#f2cf86;stroke-width:5;opacity:.5}
-.kf .k3{fill:none;stroke:#fff7e2;stroke-width:1.8;opacity:.95}
-.kf .k1,.kf .k2,.kf .k3{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.65,0,.35,1),opacity .35s,stroke-width .35s}
-#ksvg.on .kf .k1,#ksvg.on .kf .k2,#ksvg.on .kf .k3{stroke-dashoffset:0}
-.kf:hover .kh{fill-opacity:.2}.kf.sel .kh{fill-opacity:.3}
-.kf:hover .k1,.kf.sel .k1{stroke-width:22;opacity:.3}.kf:hover .k2,.kf.sel .k2{opacity:.85}
-#ksvg.pick .kf:not(.sel) .kh{fill-opacity:0}#ksvg.pick .kf:not(.sel):not(:hover) .k2{opacity:.25}#ksvg.pick .kf:not(.sel):not(:hover) .k1{opacity:.06}
-.kt{font:800 24px Manrope,sans-serif;letter-spacing:.22em;fill:#fff;paint-order:stroke;stroke:rgba(10,10,10,.75);stroke-width:7px;pointer-events:none;opacity:0;transition:opacity .5s .6s}
-#ksvg.on .kt{opacity:1}
-.kf.sel .kt,.kf:hover .kt{fill:#ffe7b3}
+#zcard h3{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",Manrope,sans-serif!important;font-weight:600!important;letter-spacing:-.035em}
+#zcard small{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",Manrope,sans-serif;letter-spacing:.18em!important;color:rgba(255,255,255,.66)!important;font-weight:600}
+#zcard small:before{background:rgba(255,255,255,.5)!important;box-shadow:none!important}
+#zcard small,#zcard h3{text-shadow:0 1px 3px rgba(0,0,0,.35),0 4px 24px rgba(0,0,0,.45)}
+#kDim{opacity:0;transition:opacity .6s cubic-bezier(.16,1,.3,1);pointer-events:none}
+#ksvg.dimh #kDim{opacity:.26}#ksvg.pick #kDim{opacity:.46}
 body.vplay .zg,body.vplay .zl,body.vplay #spot{opacity:0!important;pointer-events:none!important;transition:opacity .25s}
-#kcard{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(92px,13vh,124px);z-index:3;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1);
- padding:18px 22px;border-radius:16px;background:rgba(12,12,12,.66);border:1px solid rgba(217,180,106,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);min-width:220px}
-#kcard.on{opacity:1;transform:none;pointer-events:auto}
-#kcard small{font-size:10.5px;letter-spacing:.3em;color:var(--gold);font-weight:700}
-#kcard b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:40px;line-height:1.05;margin-top:6px}
-#kcard span{display:block;font-size:12.5px;color:var(--mute);margin-top:8px;letter-spacing:.04em}
-#khint{position:absolute;left:50%;top:clamp(22px,4vh,40px);transform:translateX(-50%);z-index:3;font:600 11px/1 Manrope,sans-serif;letter-spacing:.28em;color:#fff;padding:11px 18px;border-radius:99px;background:rgba(12,12,12,.6);border:1px solid rgba(217,180,106,.4);opacity:0;transition:opacity .6s;pointer-events:none;white-space:nowrap}
-#khint.on{opacity:1}
-@media (max-width:760px){body.kpick #zcard{opacity:0!important;pointer-events:none!important}#kcard{right:auto;left:18px;bottom:150px;padding:12px 16px;min-width:0}#kcard b{font-size:28px}#khint{font-size:9px;letter-spacing:.18em}.kt{font-size:30px}}
+.kf .kd{fill:none;stroke:rgba(0,0,0,.28);stroke-width:3.6;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.15s cubic-bezier(.65,0,.35,1)}
+#ksvg.on .kf .kd{stroke-dashoffset:0}
+.kf{pointer-events:none}
+#ksvg.on .kf{pointer-events:auto}
+.kf .kh{fill:url(#kGrad);opacity:0;stroke:none;cursor:pointer;transition:opacity .55s cubic-bezier(.16,1,.3,1)}
+.kf .kg{fill:none;stroke:#fff;stroke-width:7;opacity:0;filter:blur(3px);transition:opacity .55s}
+.kf .kl{fill:none;stroke:rgba(255,255,255,.96);stroke-width:1.6;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.15s cubic-bezier(.65,0,.35,1),stroke-width .4s,stroke .4s}
+#ksvg.on .kf .kl{stroke-dashoffset:0}
+#ksvg.on .kf .kg{opacity:.12}
+.kf.hov .kh{opacity:.55}.kf.hov .kg{opacity:.35!important}.kf.hov .kl{stroke-width:1.8}
+.kf.sel .kh{opacity:1}.kf.sel .kg{opacity:.6!important}.kf.sel .kl{stroke-width:2.2;stroke:#fff}
+#ksvg.pick .kf:not(.sel):not(.hov) .kl{stroke:rgba(255,255,255,.38)}
+#kpills{position:absolute;inset:0;pointer-events:none;z-index:3}
+.kp{position:absolute;left:0;top:0;pointer-events:none}
+.kp button{position:absolute;left:0;top:0;transform:translate(-50%,-50%) translateY(10px) scale(.94);filter:blur(8px);opacity:0;pointer-events:none;
+ display:flex;align-items:baseline;gap:6px;padding:7px 14px 7px 13px;border-radius:999px;white-space:nowrap;
+ font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",Manrope,"Helvetica Neue",sans-serif;color:#fff;
+ background:rgba(30,30,32,.42);border:1px solid rgba(255,255,255,.22);box-shadow:0 8px 28px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.18);
+ backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);
+ transition:transform .8s cubic-bezier(.16,1,.3,1),opacity .6s cubic-bezier(.16,1,.3,1),filter .7s cubic-bezier(.16,1,.3,1),background .35s,border-color .35s,color .35s}
+.kp button b{font-size:17px;font-weight:300;letter-spacing:-.01em;line-height:1;font-variant-numeric:tabular-nums}
+.kp button i{font-style:normal;font-size:9.5px;font-weight:600;letter-spacing:.2em;opacity:.78;line-height:1}
+#kpills.on .kp button{transform:translate(-50%,-50%);filter:none;opacity:1;pointer-events:auto}
+#kpills.on .kp.hov button{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.55);transform:translate(-50%,-50%) scale(1.06);transition-delay:0s!important}
+#kpills.on .kp.sel button{background:#fff;color:#111;border-color:#fff;box-shadow:0 10px 34px rgba(0,0,0,.35),0 0 0 6px rgba(255,255,255,.12);transition-delay:0s!important}
+.kp.sel button i{opacity:.6}
+#kcard{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(92px,13vh,124px);z-index:4;opacity:0;transform:translateY(18px) scale(.97);filter:blur(6px);pointer-events:none;
+ transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1),filter .7s;
+ padding:20px 24px 22px;border-radius:24px;min-width:240px;color:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",Manrope,sans-serif;
+ background:rgba(28,28,30,.5);border:1px solid rgba(255,255,255,.16);box-shadow:0 24px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.14);
+ backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%)}
+#kcard.on{opacity:1;transform:none;filter:none;pointer-events:auto}
+#kcard small{display:block;font-size:11px;font-weight:600;letter-spacing:.16em;color:rgba(255,255,255,.6)}
+#kcard b{display:block;font-size:40px;font-weight:600;letter-spacing:-.025em;line-height:1.05;margin-top:6px}
+#kcard span{display:block;font-size:13px;color:rgba(255,255,255,.62);margin-top:8px;letter-spacing:-.005em}
+#khint{position:absolute;left:50%;top:clamp(22px,4vh,40px);transform:translate(-50%,-8px);z-index:3;font:500 13px/1 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",Manrope,sans-serif;letter-spacing:-.005em;color:#fff;
+ padding:11px 18px;border-radius:999px;background:rgba(30,30,32,.42);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);
+ opacity:0;transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1);pointer-events:none;white-space:nowrap}
+#khint.on{opacity:1;transform:translate(-50%,0)}
+#brand{position:fixed;top:clamp(18px,3.2vh,32px);right:clamp(20px,3.4vw,48px);z-index:30;height:clamp(30px,3.2vw,44px);pointer-events:none}
+#brand img{height:100%;width:auto;display:block;filter:drop-shadow(0 2px 14px rgba(0,0,0,.45))}
+@media (max-width:760px){body.kpick #zcard{opacity:0!important;pointer-events:none!important}#kcard{right:auto;left:16px;bottom:150px;padding:14px 18px;min-width:0;border-radius:18px}#kcard b{font-size:28px}
+ #khint{font-size:11px;padding:8px 13px;top:auto;bottom:96px}.kp button{padding:4px 8px;gap:3px}.kp button b{font-size:11px}.kp button i{font-size:6.5px;letter-spacing:.12em}#brand{height:24px;top:22px;right:16px}}
 #dock{position:absolute;left:50%;bottom:clamp(18px,3.6vh,34px);transform:translateX(-50%) translateY(10px);display:flex;gap:4px;padding:5px;border-radius:99px;z-index:3;
  background:rgba(12,12,12,.62);border:1px solid rgba(217,180,106,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
 #proje.zready #dock{opacity:1;pointer-events:auto;transform:translateX(-50%)}
@@ -255,6 +281,7 @@ body.zoned .cap{opacity:0!important}
 </style>
 </head>
 <body>
+<div id="brand"><img src="a/arz.png" alt="ARZ GYD Gayrimenkul Yatırım Danışmanlığı"></div>
 <div id="konum">
   <div id="amb"></div>
   <div id="stage">
@@ -303,12 +330,12 @@ body.zoned .cap{opacity:0!important}
 
 <div id="haze"></div>
 <section id="proje">
-  <div id="pimg"><div id="pamb"></div><div id="pcam"><img id="pphoto" src="a/proje.webp" alt="Proje kuşbakışı"><svg id="zsvg" viewBox="0 0 2576 1438"><defs><mask id="spm"><rect width="2576" height="1438" fill="#fff"/><path id="spHole" fill="#000"/></mask></defs><rect id="spot" width="2576" height="1438" fill="rgba(6,7,8,.58)" mask="url(#spm)"/><g id="zg"></g></svg><div id="zvid"><svg id="ksvg" viewBox="0 0 1920 1080" preserveAspectRatio="none"></svg></div></div></div>
+  <div id="pimg"><div id="pamb"></div><div id="pcam"><img id="pphoto" src="a/proje.webp" alt="Proje kuşbakışı"><svg id="zsvg" viewBox="0 0 2576 1438"><defs><mask id="spm"><rect width="2576" height="1438" fill="#fff"/><path id="spHole" fill="#000"/></mask></defs><rect id="spot" width="2576" height="1438" fill="rgba(6,7,8,.58)" mask="url(#spm)"/><g id="zg"></g></svg><div id="zvid"><svg id="ksvg" viewBox="0 0 1920 1080" preserveAspectRatio="none"><defs><linearGradient id="kGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient><mask id="kMask"><rect x="-200" y="-200" width="2320" height="1480" fill="#fff"/><path id="kHole" fill="#000"/></mask></defs><rect id="kDim" x="-200" y="-200" width="2320" height="1480" fill="#07080a" mask="url(#kMask)"/><g id="kg"></g></svg></div></div></div>
   <div id="zlabs"></div>
   <div class="shade2"></div>
   <button class="back" id="back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Konuma Dön</button>
   <div id="zcard"><small id="zcE"></small><h3 id="zcT"></h3><div class="nv"><button id="zPrev" aria-label="Önceki">←</button><button id="zNext" aria-label="Sonraki">→</button></div></div>
-  <div id="kcard"><small id="kcB"></small><b id="kcK"></b><span>Kat planı ve daireler bir sonraki adımda</span></div><div id="khint">KAT SEÇİN</div>
+  <div id="kpills"></div><div id="kcard"><small id="kcB"></small><b id="kcK"></b><span id="kcS"></span></div><div id="khint">Bir kat seçin</div>
   <nav id="dock"></nav>
 </section>
 
@@ -530,12 +557,13 @@ function zView(id) {
   const s = Math.min(W * (mob ? .94 : .62) / (x1 - x0), H * (mob ? .5 : .6) / (y1 - y0), zBase.s * 4.2);
   return { s, fx: (x0 + x1) / 2 + (mob ? 0 : -(W * .08) / s), fy: (y0 + y1) / 2 };
 }
+let zT = { tx: 0, ty: 0, s: 1 };
 function zApply() {
   const W = innerWidth, H = innerHeight, s = zCam.s;
   let tx = W / 2 - zCam.fx * s, ty = zFocusY() - zCam.fy * s;
   if (ZW * s >= W) tx = Math.min(0, Math.max(W - ZW * s, tx));
   if (ZH * s >= H) ty = Math.min(0, Math.max(H - ZH * s, ty));
-  $('pcam').style.transform = `translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${s.toFixed(5)})`;
+  $('pcam').style.transform = `translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${s.toFixed(5)})`; zT = { tx, ty, s }; kPlace();
   ZONES.forEach(z => { const el = document.querySelector(`.zl[data-z="${z.id}"]`);
     const L = z.lab; el.style.transform = `translate3d(${(tx + L[0] * s).toFixed(1)}px,${(ty + L[1] * s).toFixed(1)}px,0)`; });
 }
@@ -578,27 +606,49 @@ function zMark(id) {
   $('back').lastChild.textContent = id ? 'Kuşbakışı' : 'Konuma Dön';
 }
 let zBusy = false;
-const FLOORS = {"A": [[[1075, 160], [1150, 160], [1150, 45], [1452, 45], [1452, 122], [1686, 122], [1686, 205], [1150, 205], [1075, 211]], [[1075, 211], [1150, 205], [1686, 205], [1686, 340], [1150, 340], [1075, 346]], [[1075, 346], [1150, 340], [1686, 340], [1686, 470], [1150, 470], [1075, 476]], [[1075, 476], [1150, 470], [1686, 470], [1686, 600], [1150, 600], [1075, 606]], [[1075, 606], [1150, 600], [1686, 600], [1686, 700], [1150, 700], [1075, 706]]], "B": [[[108, 152], [285, 152], [285, 95], [600, 95], [660, 178], [780, 265], [850, 345], [850, 410], [600, 265], [108, 265]], [[108, 265], [600, 265], [850, 410], [850, 465], [600, 400], [108, 400]], [[108, 400], [600, 400], [850, 465], [850, 520], [600, 540], [108, 540]], [[108, 540], [600, 540], [850, 520], [850, 575], [600, 678], [108, 678]], [[108, 678], [600, 678], [850, 575], [850, 640], [600, 740], [108, 740]]]}, FN = ['4. Kat', '3. Kat', '2. Kat', '1. Kat', 'Zemin Kat'];
+const FLOORS = {"A": [[[[222, 142], [415, 142], [415, 60], [705, 60], [760, 165], [820, 170], [880, 320], [918, 385], [918, 438], [705, 225], [222, 225]], [[222, 225], [705, 225], [918, 438], [918, 488], [705, 350], [222, 350]], [[222, 350], [705, 350], [918, 488], [918, 538], [705, 480], [222, 480]], [[222, 480], [705, 480], [918, 538], [918, 588], [705, 605], [222, 605]], [[222, 605], [705, 605], [918, 588], [918, 640], [705, 700], [222, 700]]], [[[1075, 160], [1150, 160], [1150, 45], [1452, 45], [1452, 122], [1686, 122], [1686, 205], [1150, 205], [1075, 211]], [[1075, 211], [1150, 205], [1686, 205], [1686, 340], [1150, 340], [1075, 346]], [[1075, 346], [1150, 340], [1686, 340], [1686, 470], [1150, 470], [1075, 476]], [[1075, 476], [1150, 470], [1686, 470], [1686, 600], [1150, 600], [1075, 606]], [[1075, 606], [1150, 600], [1686, 600], [1686, 700], [1150, 700], [1075, 706]]]], "B": [[[[108, 152], [285, 152], [285, 95], [600, 95], [660, 178], [780, 265], [850, 345], [850, 410], [600, 265], [108, 265]], [[108, 265], [600, 265], [850, 410], [850, 465], [600, 400], [108, 400]], [[108, 400], [600, 400], [850, 465], [850, 520], [600, 540], [108, 540]], [[108, 540], [600, 540], [850, 520], [850, 575], [600, 678], [108, 678]], [[108, 678], [600, 678], [850, 575], [850, 640], [600, 740], [108, 740]]], [[[1075, 290], [1100, 280], [1130, 240], [1185, 178], [1250, 175], [1300, 95], [1645, 95], [1645, 152], [1840, 152], [1840, 265], [1300, 265], [1075, 365]], [[1075, 365], [1300, 265], [1840, 265], [1840, 405], [1300, 405], [1075, 440]], [[1075, 440], [1300, 405], [1840, 405], [1840, 545], [1300, 545], [1075, 515]], [[1075, 515], [1300, 545], [1840, 545], [1840, 690], [1300, 690], [1075, 585]], [[1075, 585], [1300, 690], [1840, 690], [1840, 760], [1300, 760], [1075, 650]]]]}, FN = ['4. Kat', '3. Kat', '2. Kat', '1. Kat', 'Zemin Kat'], FB = [['4', 'KAT'], ['3', 'KAT'], ['2', 'KAT'], ['1', 'KAT'], ['Z', 'ZEMİN']];
+const PILLX = { A: [318, 1569], B: [196, 1742] };
 const VSRC = { A: 'a_blok', B: 'b_blok', P: 'peyzaj', S: 'basket' }, VID = {};
 function zVid(id) {
   if (VID[id]) return VID[id];
   const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
-  v.src = `v/${VSRC[id]}${innerWidth < 760 ? '_m' : ''}.mp4`; $('zvid').insertBefore(v, $('ksvg')); return VID[id] = v;
+  v.src = `v/${VSRC[id]}${innerWidth < 760 ? '_m' : ''}.mp4?v=2`; $('zvid').insertBefore(v, $('ksvg')); return VID[id] = v;
 }
 const kfx = p => 'M' + p.map(q => q.join(',')).join(' L') + ' Z';
-function kShow(id) {
-  const ks = $('ksvg'); ks.classList.remove('on', 'pick'); $('kcard').classList.remove('on');
-  if (!FLOORS[id]) { ks.innerHTML = ''; $('khint').classList.remove('on'); return; }
-  const tagX = id === 'A' ? 1569 : 196, anc = 'middle';
-  ks.innerHTML = FLOORS[id].map((p, i) => { const ex = id === 'A' ? 1686 : 108, ys = p.filter(q => q[0] === ex).map(q => q[1]), y = (Math.min(...ys) + Math.max(...ys)) / 2 + 9;
-    return `<g class="kf" data-k="${i}"><path class="kh" d="${kfx(p)}"/><path class="k1" pathLength="1" d="${kfx(p)}"/><path class="k2" pathLength="1" d="${kfx(p)}"/><path class="k3" pathLength="1" d="${kfx(p)}"/>` +
-      `<text class="kt" x="${tagX}" y="${y}" text-anchor="${anc}">${FN[i].toUpperCase()}</text></g>`; }).join('');
-  ks.querySelectorAll('.kf').forEach(g => g.addEventListener('click', e => { e.stopPropagation();
-    ks.querySelectorAll('.kf').forEach(x => x.classList.toggle('sel', x === g)); ks.classList.add('pick');
-    $('kcB').textContent = zById(id).name.toUpperCase(); $('kcK').textContent = FN[+g.dataset.k]; $('kcard').classList.add('on'); document.body.classList.add('kpick'); $('khint').classList.remove('on'); }));
-  requestAnimationFrame(() => requestAnimationFrame(() => ks.classList.add('on'))); $('khint').classList.add('on');
+function yAt(p, x) { const ys = []; for (let i = 0; i < p.length; i++) { const a = p[i], b = p[(i + 1) % p.length];
+  if ((a[0] - x) * (b[0] - x) <= 0 && a[0] !== b[0]) ys.push(a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0])); }
+  return ys.length ? (Math.min(...ys) + Math.max(...ys)) / 2 : 0; }
+var kCur = null, kPills = [];
+function kPlace() {
+  if (!kCur) return; const { tx, ty, s } = zT, sx = 2557 / 1920, sy = 1438 / 1080;
+  kPills.forEach(o => { o.el.style.transform = `translate3d(${(tx + (9 + o.u * sx) * s).toFixed(1)}px,${(ty + o.v * sy * s).toFixed(1)}px,0)`; });
 }
-function kHide() { document.body.classList.remove('kpick'); $('ksvg').classList.remove('on', 'pick'); $('kcard').classList.remove('on'); $('khint').classList.remove('on'); }
+function kSel(id, w, i) {
+  zEls('.kf,.kp').forEach(el => el.classList.toggle('sel', +el.dataset.w === w && +el.dataset.k === i));
+  kSelP = FLOORS[id][w][i]; kHole(kSelP); $('ksvg').classList.add('pick'); $('kcB').textContent = zById(id).name.toUpperCase();
+  $('kcK').textContent = FN[i]; $('kcS').textContent = i === 4 ? 'Giriş seviyesi' : 'Zemin + 4 kat';
+  $('kcard').classList.add('on'); document.body.classList.add('kpick'); $('khint').classList.remove('on');
+}
+var kSelP = null;
+function kHole(p) { $('kHole').setAttribute('d', p ? kfx(p) : ''); }
+function kHov(w, i) { zEls('.kf,.kp').forEach(el => el.classList.toggle('hov', w !== null && +el.dataset.w === w && +el.dataset.k === i));
+  const ks = $('ksvg'); if (w !== null && kCur) { kHole(FLOORS[kCur][w][i]); ks.classList.add('dimh'); } else { ks.classList.remove('dimh'); kHole(kSelP); } }
+function kShow(id) {
+  const ks = $('ksvg'), kg = $('kg'), kp = $('kpills'); kHide();
+  if (!FLOORS[id]) { kg.innerHTML = ''; kp.innerHTML = ''; return; }
+  kCur = id; kPills = [];
+  kg.innerHTML = FLOORS[id].map((bld, w) => bld.map((p, i) => `<g class="kf" data-w="${w}" data-k="${i}"><path class="kh" d="${kfx(p)}"/><path class="kg" d="${kfx(p)}"/>` +
+    `<path class="kd" pathLength="1" d="${kfx(p)}" style="transition-delay:${(w * 5 + i) * 70}ms"/><path class="kl" pathLength="1" d="${kfx(p)}" style="transition-delay:${(w * 5 + i) * 70}ms,0s,0s"/></g>`).join('')).join('');
+  kp.innerHTML = FLOORS[id].map((bld, w) => bld.map((p, i) => `<div class="kp" data-w="${w}" data-k="${i}"><button style="transition-delay:${300 + (w * 5 + i) * 55}ms"><b>${FB[i][0]}</b><i>${FB[i][1]}</i></button></div>`).join('')).join('');
+  FLOORS[id].forEach((bld, w) => bld.forEach((p, i) => kPills.push({ el: kp.querySelector(`.kp[data-w="${w}"][data-k="${i}"]`), u: PILLX[id][w], v: yAt(p, PILLX[id][w]) })));
+  kPlace();
+  zEls('.kf,.kp').forEach(el => { const w = +el.dataset.w, i = +el.dataset.k, t = el.classList.contains('kp') ? el.querySelector('button') : el.querySelector('.kh');
+    t.addEventListener('pointerenter', () => kHov(w, i)); t.addEventListener('pointerleave', () => kHov(null));
+    t.addEventListener('click', e => { e.stopPropagation(); kSel(id, w, i); }); });
+  requestAnimationFrame(() => requestAnimationFrame(() => { ks.classList.add('on'); kp.classList.add('on'); }));
+  setTimeout(() => { if (kCur === id && !$('kcard').classList.contains('on')) $('khint').classList.add('on'); }, 1000);
+}
+function kHide() { kCur = null; kSelP = null; $('ksvg').classList.remove('dimh'); document.body.classList.remove('kpick'); $('ksvg').classList.remove('on', 'pick'); $('kpills').classList.remove('on'); $('kcard').classList.remove('on'); $('khint').classList.remove('on'); zEls('.kf,.kp').forEach(el => el.classList.remove('sel', 'hov')); }
 function vOut(id, ms = 300) { const v = VID[id]; if (!v) return; v.classList.remove('on'); setTimeout(() => { if (zAct !== id) v.pause(); }, ms); }
 function zGo(id) {
   if (zBusy || busy || !proje.classList.contains('zready') || id === zAct) return;

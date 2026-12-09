@@ -535,6 +535,8 @@ const TYPES = {
     ['balkon', 'Salon Balkonu', '6,55', R(1, 1, 29, 24.8)],
     ['balkon', 'Ebeveyn Balkonu', '5,30', R(75.5, 1, 99, 24.8)]] }
 };
+// toplam m² = odalar + balkonlar (kat planındaki tüm alanların toplamı)
+Object.values(TYPES).forEach(t => { const n = t.rooms.reduce((a, r) => a + parseFloat(r[2].replace(',', '.')), 0); t.total = n.toFixed(2).replace('.', ','); });
 // Kat planındaki 5 daire. Koordinatlar: orijinal kat planı %'si → kat.webp pikseli
 const FP_W = 2600, FP_H = 1512, kx = x => (x - 3) / 94 * FP_W, ky = y => (y - 4) / 91 * FP_H;
 const P = pts => pts.map(([x, y]) => [kx(x), ky(y)]), MX = pts => pts.map(([x, y]) => [100 - x, y]);

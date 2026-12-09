@@ -62,7 +62,8 @@ body.night .ptitle em{color:var(--gold2)}
 #rlist button span{flex:1;font:400 15px/1 var(--sans);letter-spacing:-.005em}
 #rlist button b{font:300 21px/1 var(--serif)}
 #rlist button em{font:600 9px/1 var(--sans);letter-spacing:.18em;font-style:normal;color:#8a6a3a;border:1px solid rgba(154,117,64,.5);border-radius:99px;padding:5px 8px}
-#rlist button:hover,#rlist button.hov{padding-left:12px;background:rgba(201,164,106,.12)}
+#rlist button:disabled{cursor:default;color:inherit;opacity:1}
+#rlist button.int:hover,#rlist button.hov{padding-left:12px;background:rgba(201,164,106,.12)}
 #rlist button.sel{padding-left:12px;background:rgba(201,164,106,.22)}
 .ptotal{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px;font:600 10px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase}
 .ptotal span{opacity:.7}
@@ -98,7 +99,7 @@ body.night #iNight{opacity:1}
 #rooms path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .rm{opacity:0;transition:opacity .4s}
 body.rooms .rm{opacity:1}
-body.rooms .rm .rf{pointer-events:auto;cursor:pointer}
+body.rooms .rm.int .rf{pointer-events:auto;cursor:pointer}
 .rf{fill:#fff;fill-opacity:0;transition:fill-opacity .5s var(--e)}
 .rg{fill:none;stroke:#fff;stroke-width:6;stroke-opacity:.0;transition:stroke-opacity .5s}
 .rl{fill:none;stroke:#fff;stroke-width:1.6;stroke-opacity:.95;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s var(--io),stroke-width .4s,stroke-opacity .4s}
@@ -108,6 +109,7 @@ body.rooms .rg{stroke-opacity:.08}
 .rm.hov .rf{fill-opacity:.16}.rm.hov .rg{stroke-opacity:.3}.rm.hov .rl{stroke-width:2.2}
 .rm.sel .rf{fill-opacity:.1}.rm.sel .rg{stroke-opacity:.45}.rm.sel .rl{stroke-width:2.6}
 #dim{opacity:0;transition:opacity .6s var(--e);pointer-events:none}
+body.rooms.hv #dim{opacity:.28}
 body.rooms.pick #dim{opacity:.5}
 body.rooms.pick .rm:not(.sel):not(.hov) .rl{stroke-opacity:.45}
 #labels{position:absolute;inset:0;pointer-events:none}
@@ -120,7 +122,8 @@ body.rooms.pick .rm:not(.sel):not(.hov) .rl{stroke-opacity:.45}
 .lb button small{font:600 9.5px/1 var(--sans);letter-spacing:.2em;text-transform:uppercase;opacity:.85}
 .lb button b{font:300 20px/1 var(--sans);letter-spacing:-.02em}
 .lb button b sup{font-size:.55em;margin-left:1px}
-body.rooms .lb button{transform:translate(-50%,-50%);opacity:1;filter:none;pointer-events:auto}
+body.rooms .lb button{transform:translate(-50%,-50%);opacity:1;filter:none;pointer-events:none}
+body.rooms .lb.int button{pointer-events:auto;cursor:pointer}
 body:not(.rooms) .lb button{transition-delay:0s!important;transition-duration:.28s}
 body:not(.rooms) .rl,body:not(.rooms) .rs{transition-delay:0s!important;transition-duration:.35s}
 .lb.int button{border-color:rgba(226,196,142,.75)}
@@ -193,7 +196,8 @@ button.pill:hover{background:rgba(255,255,255,.2)}
 @media (max-width:760px){
  #stage{left:0}
  #panel{background:transparent!important;color:#fff!important;pointer-events:none;padding:calc(env(safe-area-inset-top) + 18px) 22px calc(env(safe-area-inset-bottom) + 22px)}
- #panel .brand,#panel .pv.on,#panel .pv.on *{pointer-events:auto}
+ #panel .pv,#panel .pv.on{pointer-events:none}
+ #panel .brand,#panel .pv.on button{pointer-events:auto}
  .brand svg{width:34px;height:34px}.brand b{font-size:12px;letter-spacing:.28em}
  .mk-b,body.night .mk-b{fill:transparent;stroke:#fff}.mk-l,body.night .mk-l{stroke:#fff}
  .pv{justify-content:flex-start;padding-top:22px}
@@ -354,10 +358,10 @@ function tween(a, b, ms, ease, done, tilt) {
 const fx = p => 'M' + p.map(q => q.join(',')).join(' L') + ' Z';
 const order = ['salon', 'mutfak', 'antre', 'y1', 'y2', 'y3', 'y4', 'banyo', 'veranda'];
 $('rg').innerHTML = order.map((k, i) => { const d = fx(ROOMS[k].p), dl = `transition-delay:${i * 70}ms`;
-  return `<g class="rm" data-r="${k}"><path class="rf" d="${d}"/><path class="rg" d="${d}"/><path class="rs" pathLength="1" d="${d}" style="${dl}"/><path class="rl" pathLength="1" d="${d}" style="${dl}"/></g>`; }).join('');
+  return `<g class="rm${INT[k] ? ' int' : ''}" data-r="${k}"><path class="rf" d="${d}"/><path class="rg" d="${d}"/><path class="rs" pathLength="1" d="${d}" style="${dl}"/><path class="rl" pathLength="1" d="${d}" style="${dl}"/></g>`; }).join('');
 $('labels').innerHTML = order.map((k, i) => { const R = ROOMS[k], it = INT[k];
   return `<div class="lb${it ? ' int' : ''}" data-r="${k}"><button style="transition-delay:${380 + i * 60}ms"><small><span class="ln">${R.n}</span><span class="ls">${R.s}</span></small><b>${R.m}<sup> m²</sup></b>${it ? '<em>İÇERİ GİR</em>' : ''}</button></div>`; }).join('');
-$('rlist').innerHTML = order.map(k => `<li><button data-r="${k}"><span>${ROOMS[k].n}</span>${INT[k] ? '<em>İÇ MEKÂN</em>' : ''}<b>${ROOMS[k].m} m²</b></button></li>`).join('');
+$('rlist').innerHTML = order.map(k => `<li><button data-r="${k}"${INT[k] ? ' class="int"' : ' disabled'}><span>${ROOMS[k].n}</span>${INT[k] ? '<em>İÇ MEKÂN</em>' : ''}<b>${ROOMS[k].m} m²</b></button></li>`).join('');
 const narrow = () => innerWidth <= 760;
 function setNames() { document.querySelectorAll('.lb .ln').forEach(e => e.style.display = narrow() ? 'none' : ''); document.querySelectorAll('.lb .ls').forEach(e => e.style.display = narrow() ? '' : 'none'); }
 function place() {
@@ -366,17 +370,17 @@ function place() {
 }
 const all = k => document.querySelectorAll(`[data-r="${k}"]`);
 function hov(k) { document.querySelectorAll('.rm,.lb,#rlist button').forEach(e => e.classList.toggle('hov', e.dataset.r === k));
-  $('dhole').setAttribute('d', k ? fx(ROOMS[k].p) : (cur ? fx(ROOMS[cur].p) : '')); body.classList.toggle('pick', !!(k || cur)); }
+  $('dhole').setAttribute('d', k ? fx(ROOMS[k].p) : (cur ? fx(ROOMS[cur].p) : '')); body.classList.toggle('hv', !!k); }
 function select(k) {
-  if (busy || view !== 'plan') return;
-  if (INT[k]) { dive(k); return; }
+  if (busy || view !== 'plan' || !INT[k]) return;
+  dive(k); return;
   cur = k; document.querySelectorAll('.rm,.lb,#rlist button').forEach(e => e.classList.toggle('sel', e.dataset.r === k));
   $('dhole').setAttribute('d', fx(ROOMS[k].p)); body.classList.add('pick');
   $('rcN').textContent = ROOMS[k].n; $('rcM').textContent = ROOMS[k].m + ' m²'; $('rcard').classList.toggle('int', !!INT[k]); $('rcard').classList.add('on');
 }
-function unselect() { cur = null; document.querySelectorAll('.sel').forEach(e => e.classList.remove('sel')); body.classList.remove('pick'); $('rcard').classList.remove('on'); $('dhole').setAttribute('d', ''); }
+function unselect() { cur = null; body.classList.remove('hv'); document.querySelectorAll('.sel').forEach(e => e.classList.remove('sel')); body.classList.remove('pick'); $('rcard').classList.remove('on'); $('dhole').setAttribute('d', ''); }
 document.querySelectorAll('.rm .rf, .lb button, #rlist button').forEach(el => {
-  const k = (el.closest('[data-r]')).dataset.r;
+  const k = (el.closest('[data-r]')).dataset.r; if (!INT[k]) return;
   el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hov(k); });
   el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hov(null); });
   el.addEventListener('click', e => { e.stopPropagation(); select(k); });
@@ -414,7 +418,6 @@ function goFront() {
   const a = viewCam('plan'), b = viewCam('front'); let started = false;
   const v = playV($('vPlanR'), () => { $('iPlan').classList.remove('on'); $('vPlan').classList.remove('on'); v.classList.remove('on');
     busy = false; body.classList.remove('busy'); setView('front'); apply(viewCam('front')); });
-  v.addEventListener('playing', () => { $('vPlan').classList.remove('on'); $('iPlan').classList.remove('on'); }, { once: true });
   const kick = () => { if (started) return; started = true; tween(a, b, Math.max(2000, (v.duration || 3.9) * 1000 - 150), eio); };
   v.addEventListener('playing', kick, { once: true }); setTimeout(kick, 900);
 }

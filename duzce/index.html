@@ -116,7 +116,7 @@ body.t2 .hero p{opacity:1}
 #proje{position:fixed;inset:0;overflow:hidden;visibility:hidden;z-index:8}
 #proje.on{visibility:visible}
 #pimg{position:absolute;left:50%;top:50%;width:100vw;height:100vh;transform-origin:50% 50%;will-change:transform,opacity;opacity:0;overflow:hidden;background:#0b0c0d}
-#pamb{position:absolute;inset:-12%;background:url(a/proje.webp) center/cover no-repeat;filter:blur(30px) brightness(.38) saturate(1.1)}
+#pamb{position:absolute;inset:0;background:#0b0c0d}
 #pcam{position:absolute;left:0;top:0;width:2576px;height:1438px;transform-origin:0 0;will-change:transform}
 #pphoto{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 #zsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -162,6 +162,36 @@ body.zoned #spot{opacity:1}
 body.zoned .zl:not(.act){opacity:0;pointer-events:none}
 body.zoned .zl.act .tg{font-size:clamp(12px,1.15vw,16px)}
 
+
+#zvid{position:absolute;left:9px;top:0;width:2557px;height:1438px;pointer-events:none}
+#zvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;transition:opacity .28s ease;display:block}
+#zvid video.on{opacity:1}
+#ksvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:2}
+#ksvg path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.kf{pointer-events:none;opacity:0;transition:opacity .5s}
+#ksvg.on .kf{pointer-events:auto;opacity:1}
+.kf .kh{fill:#f2cf86;fill-opacity:0;stroke:none;cursor:pointer;transition:fill-opacity .35s}
+.kf .k1{fill:none;stroke:#f2cf86;stroke-width:14;opacity:.16}
+.kf .k2{fill:none;stroke:#f2cf86;stroke-width:5;opacity:.5}
+.kf .k3{fill:none;stroke:#fff7e2;stroke-width:1.8;opacity:.95}
+.kf .k1,.kf .k2,.kf .k3{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.65,0,.35,1),opacity .35s,stroke-width .35s}
+#ksvg.on .kf .k1,#ksvg.on .kf .k2,#ksvg.on .kf .k3{stroke-dashoffset:0}
+.kf:hover .kh{fill-opacity:.2}.kf.sel .kh{fill-opacity:.3}
+.kf:hover .k1,.kf.sel .k1{stroke-width:22;opacity:.3}.kf:hover .k2,.kf.sel .k2{opacity:.85}
+#ksvg.pick .kf:not(.sel) .kh{fill-opacity:0}#ksvg.pick .kf:not(.sel):not(:hover) .k2{opacity:.25}#ksvg.pick .kf:not(.sel):not(:hover) .k1{opacity:.06}
+.kt{font:800 24px Manrope,sans-serif;letter-spacing:.22em;fill:#fff;paint-order:stroke;stroke:rgba(10,10,10,.75);stroke-width:7px;pointer-events:none;opacity:0;transition:opacity .5s .6s}
+#ksvg.on .kt{opacity:1}
+.kf.sel .kt,.kf:hover .kt{fill:#ffe7b3}
+body.vplay .zg,body.vplay .zl,body.vplay #spot{opacity:0!important;pointer-events:none!important;transition:opacity .25s}
+#kcard{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(92px,13vh,124px);z-index:3;opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .5s,transform .7s cubic-bezier(.2,.8,.2,1);
+ padding:18px 22px;border-radius:16px;background:rgba(12,12,12,.66);border:1px solid rgba(217,180,106,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);min-width:220px}
+#kcard.on{opacity:1;transform:none;pointer-events:auto}
+#kcard small{font-size:10.5px;letter-spacing:.3em;color:var(--gold);font-weight:700}
+#kcard b{display:block;font-family:"Cormorant Garamond",Georgia,serif;font-weight:400;font-size:40px;line-height:1.05;margin-top:6px}
+#kcard span{display:block;font-size:12.5px;color:var(--mute);margin-top:8px;letter-spacing:.04em}
+#khint{position:absolute;left:50%;top:clamp(22px,4vh,40px);transform:translateX(-50%);z-index:3;font:600 11px/1 Manrope,sans-serif;letter-spacing:.28em;color:#fff;padding:11px 18px;border-radius:99px;background:rgba(12,12,12,.6);border:1px solid rgba(217,180,106,.4);opacity:0;transition:opacity .6s;pointer-events:none;white-space:nowrap}
+#khint.on{opacity:1}
+@media (max-width:760px){body.kpick #zcard{opacity:0!important;pointer-events:none!important}#kcard{right:auto;left:18px;bottom:150px;padding:12px 16px;min-width:0}#kcard b{font-size:28px}#khint{font-size:9px;letter-spacing:.18em}.kt{font-size:30px}}
 #dock{position:absolute;left:50%;bottom:clamp(18px,3.6vh,34px);transform:translateX(-50%) translateY(10px);display:flex;gap:4px;padding:5px;border-radius:99px;z-index:3;
  background:rgba(12,12,12,.62);border:1px solid rgba(217,180,106,.35);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;pointer-events:none;transition:opacity .7s,transform .8s cubic-bezier(.2,.8,.2,1)}
 #proje.zready #dock{opacity:1;pointer-events:auto;transform:translateX(-50%)}
@@ -273,11 +303,12 @@ body.zoned .cap{opacity:0!important}
 
 <div id="haze"></div>
 <section id="proje">
-  <div id="pimg"><div id="pamb"></div><div id="pcam"><img id="pphoto" src="a/proje.webp" alt="Proje kuşbakışı"><svg id="zsvg" viewBox="0 0 2576 1438"><defs><mask id="spm"><rect width="2576" height="1438" fill="#fff"/><path id="spHole" fill="#000"/></mask></defs><rect id="spot" width="2576" height="1438" fill="rgba(6,7,8,.58)" mask="url(#spm)"/><g id="zg"></g></svg></div></div>
+  <div id="pimg"><div id="pamb"></div><div id="pcam"><img id="pphoto" src="a/proje.webp" alt="Proje kuşbakışı"><svg id="zsvg" viewBox="0 0 2576 1438"><defs><mask id="spm"><rect width="2576" height="1438" fill="#fff"/><path id="spHole" fill="#000"/></mask></defs><rect id="spot" width="2576" height="1438" fill="rgba(6,7,8,.58)" mask="url(#spm)"/><g id="zg"></g></svg><div id="zvid"><svg id="ksvg" viewBox="0 0 1920 1080" preserveAspectRatio="none"></svg></div></div></div>
   <div id="zlabs"></div>
   <div class="shade2"></div>
   <button class="back" id="back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Konuma Dön</button>
   <div id="zcard"><small id="zcE"></small><h3 id="zcT"></h3><div class="nv"><button id="zPrev" aria-label="Önceki">←</button><button id="zNext" aria-label="Sonraki">→</button></div></div>
+  <div id="kcard"><small id="kcB"></small><b id="kcK"></b><span>Kat planı ve daireler bir sonraki adımda</span></div><div id="khint">KAT SEÇİN</div>
   <nav id="dock"></nav>
 </section>
 
@@ -488,8 +519,8 @@ zEls('#dock button').forEach(el => el.addEventListener('click', () => zGo(el.dat
 const zFocusY = () => innerHeight * (innerWidth < 760 ? .46 : .48);
 function zLayout() {
   const W = innerWidth, H = innerHeight, port = W / H < 1.05;
-  const s = port ? W / 2420 : Math.min(Math.max(W / ZW, H / ZH), W / 2400);
-  zBase = { s, fx: 1320, fy: port ? 640 : 660 };
+  const s = port ? W / 2420 : Math.max(W / ZW, H / ZH);
+  zBase = { s, fx: port ? 1320 : ZW / 2, fy: port ? 640 : ZH / 2 };
 }
 const zOver = () => ({ ...zBase });
 function zView(id) {
@@ -527,12 +558,12 @@ function zStart() {
     zTimers.push(setTimeout(() => document.querySelector(`.zg[data-z="${id}"]`).classList.add('drawn'), i * 320));
     zTimers.push(setTimeout(() => { document.querySelector(`.zl[data-z="${id}"]`).classList.add('on'); document.querySelector(`.zg[data-z="${id}"]`).classList.add('live'); }, i * 320 + 1250));
   });
-  zTimers.push(setTimeout(() => proje.classList.add('zready'), 1500));
+  zTimers.push(setTimeout(() => { proje.classList.add('zready'); ORDER.forEach(zVid); }, 1500));
 }
 function zReset() {
   zTimers.splice(0).forEach(clearTimeout); zAct = null; document.body.classList.remove('zoned');
   zEls('.zg').forEach(el => el.classList.remove('drawn', 'live', 'act', 'hov')); zEls('.zl').forEach(el => el.classList.remove('on', 'act', 'hov'));
-  proje.classList.remove('zready'); zEls('#dock button').forEach(b => b.classList.remove('on'));
+  proje.classList.remove('zready'); Object.values(VID).forEach(v => { v.classList.remove('on'); v.pause(); }); kHide(); document.body.classList.remove('vplay'); zEls('#dock button').forEach(b => b.classList.remove('on'));
 }
 function zMark(id) {
   zEls('.zg,.zl').forEach(el => el.classList.toggle('act', el.dataset.z === id));
@@ -547,18 +578,47 @@ function zMark(id) {
   $('back').lastChild.textContent = id ? 'Kuşbakışı' : 'Konuma Dön';
 }
 let zBusy = false;
+const FLOORS = {"A": [[[1075, 160], [1150, 160], [1150, 45], [1452, 45], [1452, 122], [1686, 122], [1686, 205], [1150, 205], [1075, 211]], [[1075, 211], [1150, 205], [1686, 205], [1686, 340], [1150, 340], [1075, 346]], [[1075, 346], [1150, 340], [1686, 340], [1686, 470], [1150, 470], [1075, 476]], [[1075, 476], [1150, 470], [1686, 470], [1686, 600], [1150, 600], [1075, 606]], [[1075, 606], [1150, 600], [1686, 600], [1686, 700], [1150, 700], [1075, 706]]], "B": [[[108, 152], [285, 152], [285, 95], [600, 95], [660, 178], [780, 265], [850, 345], [850, 410], [600, 265], [108, 265]], [[108, 265], [600, 265], [850, 410], [850, 465], [600, 400], [108, 400]], [[108, 400], [600, 400], [850, 465], [850, 520], [600, 540], [108, 540]], [[108, 540], [600, 540], [850, 520], [850, 575], [600, 678], [108, 678]], [[108, 678], [600, 678], [850, 575], [850, 640], [600, 740], [108, 740]]]}, FN = ['4. Kat', '3. Kat', '2. Kat', '1. Kat', 'Zemin Kat'];
+const VSRC = { A: 'a_blok', B: 'b_blok', P: 'peyzaj', S: 'basket' }, VID = {};
+function zVid(id) {
+  if (VID[id]) return VID[id];
+  const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
+  v.src = `v/${VSRC[id]}${innerWidth < 760 ? '_m' : ''}.mp4`; $('zvid').insertBefore(v, $('ksvg')); return VID[id] = v;
+}
+const kfx = p => 'M' + p.map(q => q.join(',')).join(' L') + ' Z';
+function kShow(id) {
+  const ks = $('ksvg'); ks.classList.remove('on', 'pick'); $('kcard').classList.remove('on');
+  if (!FLOORS[id]) { ks.innerHTML = ''; $('khint').classList.remove('on'); return; }
+  const tagX = id === 'A' ? 1569 : 196, anc = 'middle';
+  ks.innerHTML = FLOORS[id].map((p, i) => { const ex = id === 'A' ? 1686 : 108, ys = p.filter(q => q[0] === ex).map(q => q[1]), y = (Math.min(...ys) + Math.max(...ys)) / 2 + 9;
+    return `<g class="kf" data-k="${i}"><path class="kh" d="${kfx(p)}"/><path class="k1" pathLength="1" d="${kfx(p)}"/><path class="k2" pathLength="1" d="${kfx(p)}"/><path class="k3" pathLength="1" d="${kfx(p)}"/>` +
+      `<text class="kt" x="${tagX}" y="${y}" text-anchor="${anc}">${FN[i].toUpperCase()}</text></g>`; }).join('');
+  ks.querySelectorAll('.kf').forEach(g => g.addEventListener('click', e => { e.stopPropagation();
+    ks.querySelectorAll('.kf').forEach(x => x.classList.toggle('sel', x === g)); ks.classList.add('pick');
+    $('kcB').textContent = zById(id).name.toUpperCase(); $('kcK').textContent = FN[+g.dataset.k]; $('kcard').classList.add('on'); document.body.classList.add('kpick'); $('khint').classList.remove('on'); }));
+  requestAnimationFrame(() => requestAnimationFrame(() => ks.classList.add('on'))); $('khint').classList.add('on');
+}
+function kHide() { document.body.classList.remove('kpick'); $('ksvg').classList.remove('on', 'pick'); $('kcard').classList.remove('on'); $('khint').classList.remove('on'); }
+function vOut(id, ms = 300) { const v = VID[id]; if (!v) return; v.classList.remove('on'); setTimeout(() => { if (zAct !== id) v.pause(); }, ms); }
 function zGo(id) {
   if (zBusy || busy || !proje.classList.contains('zready') || id === zAct) return;
-  zBusy = true; zHover(null);
-  const from = zAct; zAct = id;
-  if (from) { document.body.classList.remove('zoned'); }
-  const v = zView(id), dip = from ? .55 : .12;
-  setTimeout(() => zMark(id), from ? 650 : 200);
-  zFly(v, from ? 2100 : 1700, dip, () => { zBusy = false; });
+  zBusy = true; zHover(null); kHide();
+  const from = zAct; zAct = id; document.body.classList.remove('zoned'); document.body.classList.add('vplay');
+  zEls('#dock button').forEach(b => b.classList.toggle('on', b.dataset.z === id));
+  zFly(zOver(), from ? 10 : 380, 0);
+  const v = zVid(id); if (from) vOut(from);
+  const go = () => {
+    v.pause(); v.currentTime = 0; let shown = false;
+    const show = () => { if (!shown) { shown = true; v.classList.add('on'); } };
+    v.onplaying = () => v.requestVideoFrameCallback ? v.requestVideoFrameCallback(show) : setTimeout(show, 40);
+    v.onended = () => { zBusy = false; zMark(id); document.body.classList.add('vplay'); kShow(id); };
+    const pr = v.play(); if (pr) pr.catch(() => { show(); v.onended(); });
+  };
+  setTimeout(go, from ? 320 : 400);
 }
 function zBack() {
-  if (zBusy) return; zBusy = true; zAct = null; zMark(null);
-  zFly(zOver(), 1500, .05, () => { zBusy = false; });
+  if (zBusy) return; const id = zAct; zAct = null; kHide(); zMark(null);
+  if (id) vOut(id, 400); document.body.classList.remove('vplay');
 }
 $('zPrev').addEventListener('click', () => zGo(ORDER[(ORDER.indexOf(zAct) + 3) % 4]));
 $('zNext').addEventListener('click', () => zGo(ORDER[(ORDER.indexOf(zAct) + 1) % 4]));

@@ -376,17 +376,23 @@ body.zoned .cap{opacity:0!important}
 }
 
 /* ===== 360° döndürme ===== */
-#b360{position:absolute;right:clamp(20px,3vw,44px);bottom:clamp(18px,3.6vh,34px);z-index:3;display:flex;align-items:center;gap:10px;height:48px;padding:0 20px 0 12px;border-radius:999px;color:#fff;
- font:600 13.5px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",Manrope,sans-serif;letter-spacing:-.005em;white-space:nowrap;
- background:rgba(20,20,22,.55);border:1px solid rgba(255,255,255,.24);box-shadow:0 12px 34px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.16);
- backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);
- opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1),background .3s}
-#b360 i{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center}
-#b360 i svg{width:17px;height:17px;color:#111;animation:spin360 4s cubic-bezier(.65,0,.35,1) infinite}
-@keyframes spin360{0%,20%{transform:rotate(0)}60%,100%{transform:rotate(360deg)}}
-#b360:hover{background:rgba(255,255,255,.2)}
-#proje.zready #b360{opacity:1;transform:none;pointer-events:auto}
-body.zoned #b360,body.vplay #b360,body.orbit #b360{opacity:0!important;transform:translateY(12px)!important;pointer-events:none!important}
+#b360{position:absolute;left:50%;bottom:calc(clamp(18px,3.6vh,34px) + 74px);z-index:3;display:flex;align-items:center;gap:14px;height:70px;padding:0 30px 0 11px;border-radius:999px;
+ color:#111;background:#fff;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",Manrope,sans-serif;text-align:left;white-space:nowrap;
+ box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.6);opacity:0;transform:translate(-50%,16px) scale(.94);pointer-events:none;
+ transition:opacity .8s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1),box-shadow .4s}
+#b360:before,#b360:after{content:"";position:absolute;inset:0;border-radius:inherit;border:2px solid rgba(255,255,255,.75);animation:halo 2.6s cubic-bezier(.16,1,.3,1) infinite;pointer-events:none}
+#b360:after{animation-delay:1.3s}
+@keyframes halo{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.12,1.45)}}
+#b360 i{position:relative;width:50px;height:50px;border-radius:50%;background:#111;display:grid;place-items:center;flex:none}
+#b360 i b{font-size:12.5px;font-weight:700;font-style:normal;line-height:1;color:#fff;letter-spacing:-.02em}
+#b360 i svg{position:absolute;inset:-1px;width:52px;height:52px;animation:orb360 3.2s linear infinite}
+@keyframes orb360{to{transform:rotate(360deg)}}
+#b360 span{display:flex;flex-direction:column;gap:5px}
+#b360 span b{font-size:18px;font-weight:600;line-height:1;letter-spacing:-.025em}
+#b360 span small{font-size:12.5px;font-weight:500;line-height:1;color:rgba(0,0,0,.55);letter-spacing:-.005em}
+#b360:hover{box-shadow:0 22px 60px rgba(0,0,0,.55),0 0 0 1px #fff;transform:translate(-50%,0) scale(1.04)}
+#proje.zready #b360{opacity:1;transform:translate(-50%,0) scale(1);pointer-events:auto}
+body.zoned #b360,body.vplay #b360,body.orbit #b360{opacity:0!important;transform:translate(-50%,16px) scale(.94)!important;pointer-events:none!important}
 #ocv{position:absolute;inset:0;width:100%;height:100%;display:none;z-index:1}
 body.orbit #ocv{display:block}
 body.orbit #proje{cursor:grab}body.orbit.odrag #proje{cursor:grabbing}
@@ -402,9 +408,7 @@ body.orbit #oHint.on{opacity:1;transform:translate(-50%,0)}
 #oLoad{position:absolute;left:50%;top:clamp(22px,4vh,40px);transform:translateX(-50%);z-index:4;width:120px;height:3px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden;opacity:0;transition:opacity .5s}
 #oLoad b{display:block;height:100%;width:0;background:#fff;transition:width .3s}
 body.orbit #oLoad.on{opacity:1}
-@media (max-width:760px){#b360{right:auto;left:50%;transform:translate(-50%,12px);bottom:calc(clamp(18px,3.6vh,34px) + 60px);height:44px;font-size:13px}
- #proje.zready #b360{transform:translateX(-50%)}
- body.zoned #b360,body.vplay #b360,body.orbit #b360{transform:translate(-50%,12px)!important}
+@media (max-width:760px){#b360{bottom:calc(clamp(18px,3.6vh,34px) + 86px);height:64px;padding:0 24px 0 9px;gap:12px}#b360 i{width:46px;height:46px}#b360 i svg{width:48px;height:48px}#b360 span b{font-size:17px}#b360 span small{font-size:12px}
  #oHint{bottom:calc(env(safe-area-inset-bottom) + 34px);font-size:12.5px}}
 </style>
 </head>
@@ -905,7 +909,7 @@ addEventListener('resize', () => { if (fpEl.classList.contains('on')) { fpLay(tr
 const ON = 427, OTR = [[203, 216], [262, 275], [309, 322], [409, 422]], ODIR = innerWidth <= 760 ? 'o/m' : 'o/d';
 const OF = new Array(ON); let oLoaded = 0, oCoarse = false, oAll = false;
 const oOk = im => im && im.complete && im.naturalWidth;
-function oImg(i) { if (OF[i]) return; const im = new Image(); im.decoding = 'async'; im.onload = () => { oLoaded++; const b = $('oLoad'); if (b) { b.firstChild.style.width = (oLoaded / ON * 100) + '%'; if (oLoaded >= ON) b.classList.remove('on'); } oDirty = true; }; im.src = `${ODIR}/${i}.webp`; OF[i] = im; }
+function oImg(i) { if (OF[i]) return; const im = new Image(); im.decoding = 'async'; im.onload = () => { oLoaded++; const b = $('oLoad'); if (b) { b.firstChild.style.width = (oLoaded / ON * 100) + '%'; if (oLoaded >= ON) b.classList.remove('on'); } oDirty = true; }; im.src = `${ODIR}/${i}.webp?v=2`; OF[i] = im; }
 function oLoadCoarse() { if (oCoarse) return; oCoarse = true; oImg(0); for (let i = 6; i < ON; i += 6) oImg(i); OTR.forEach(r => { oImg(r[0] - 1); oImg(r[1] + 1); }); }
 function oLoadAll() { if (oAll) return; oAll = true; oLoadCoarse(); for (let step of [3, 1]) for (let i = 0; i < ON; i += step) oImg(i); }
 const omod = (a, n) => ((a % n) + n) % n;
@@ -947,7 +951,7 @@ const oUp = () => { if (oDx0 === null) return; oDx0 = null; oDragging = false; d
 addEventListener('pointerup', oUp); addEventListener('pointercancel', oUp);
 // arayüz
 const b360 = document.createElement('button'); b360.id = 'b360';
-b360.innerHTML = '<i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></i>360° Döndür';
+b360.innerHTML = '<i><svg viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="23" stroke="rgba(255,255,255,.18)" stroke-width="2"/><path d="M26 3a23 23 0 0 1 21.6 15" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="47.6" cy="18" r="3" fill="#fff"/></svg><b>360°</b></i><span><b>360° Tur</b><small>Sitenin etrafında dönün</small></span>';
 $('dock').insertAdjacentElement('afterend', b360);
 const oBack = $('back').cloneNode(true); oBack.id = 'oBack'; oBack.lastChild.textContent = 'Kuşbakışı'; $('back').insertAdjacentElement('afterend', oBack);
 proje.insertAdjacentHTML('beforeend', '<div id="oHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg>Sürükleyerek binaların etrafında dönün</div><div id="oLoad"><b></b></div>');

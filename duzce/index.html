@@ -740,7 +740,8 @@ function zMark(id) {
 let zBusy = false;
 const FLOORS = {"A": [[[[222, 142], [415, 142], [415, 60], [705, 60], [760, 165], [820, 170], [880, 320], [918, 385], [918, 438], [705, 225], [222, 225]], [[222, 225], [705, 225], [918, 438], [918, 488], [705, 350], [222, 350]], [[222, 350], [705, 350], [918, 488], [918, 538], [705, 480], [222, 480]], [[222, 480], [705, 480], [918, 538], [918, 588], [705, 605], [222, 605]], [[222, 605], [705, 605], [918, 588], [918, 640], [705, 700], [222, 700]]], [[[1075, 160], [1150, 160], [1150, 45], [1452, 45], [1452, 122], [1686, 122], [1686, 205], [1150, 205], [1075, 211]], [[1075, 211], [1150, 205], [1686, 205], [1686, 340], [1150, 340], [1075, 346]], [[1075, 346], [1150, 340], [1686, 340], [1686, 470], [1150, 470], [1075, 476]], [[1075, 476], [1150, 470], [1686, 470], [1686, 600], [1150, 600], [1075, 606]], [[1075, 606], [1150, 600], [1686, 600], [1686, 700], [1150, 700], [1075, 706]]]], "B": [[[[108, 152], [285, 152], [285, 95], [600, 95], [660, 178], [780, 265], [850, 345], [850, 410], [600, 265], [108, 265]], [[108, 265], [600, 265], [850, 410], [850, 465], [600, 400], [108, 400]], [[108, 400], [600, 400], [850, 465], [850, 520], [600, 540], [108, 540]], [[108, 540], [600, 540], [850, 520], [850, 575], [600, 678], [108, 678]], [[108, 678], [600, 678], [850, 575], [850, 640], [600, 740], [108, 740]]], [[[1075, 290], [1100, 280], [1130, 240], [1185, 178], [1250, 175], [1300, 95], [1645, 95], [1645, 152], [1840, 152], [1840, 265], [1300, 265], [1075, 365]], [[1075, 365], [1300, 265], [1840, 265], [1840, 405], [1300, 405], [1075, 440]], [[1075, 440], [1300, 405], [1840, 405], [1840, 545], [1300, 545], [1075, 515]], [[1075, 515], [1300, 545], [1840, 545], [1840, 690], [1300, 690], [1075, 585]], [[1075, 585], [1300, 690], [1840, 690], [1840, 760], [1300, 760], [1075, 650]]]]}, FN = ['4. Kat', '3. Kat', '2. Kat', '1. Kat', 'Zemin Kat'], FB = [['4', 'KAT'], ['3', 'KAT'], ['2', 'KAT'], ['1', 'KAT'], ['Z', 'ZEMİN']];
 const PILLX = { A: [318, 1569], B: [196, 1742] };
-const FNB = { A: ['3. Kat', '2. Kat', '1. Kat', 'Zemin Kat', '1. Bodrum Kat'], B: FN }, FBB = { A: [['3', 'KAT'], ['2', 'KAT'], ['1', 'KAT'], ['Z', 'ZEMİN'], ['B1', 'BODRUM']], B: FB };
+const FNA = ['3. Kat', '2. Kat', '1. Kat', 'Zemin Kat', '1. Bodrum Kat'], FBA = [['3', 'KAT'], ['2', 'KAT'], ['1', 'KAT'], ['Z', 'ZEMİN'], ['B1', 'BODRUM']];
+const FNB = { A: FNA, B: FNA }, FBB = { A: FBA, B: FBA };
 const VSRC = { A: 'a_blok', B: 'b_blok', P: 'peyzaj', S: 'basket', O: 'orb_in', OR: 'orb_out' }, VID = {};
 function zVid(id) {
   if (VID[id]) return VID[id];
@@ -759,7 +760,7 @@ function kPlace() {
 function kSel(id, w, i) {
   zEls('.kf,.kp').forEach(el => el.classList.toggle('sel', +el.dataset.w === w && +el.dataset.k === i));
   kSelP = FLOORS[id][w][i]; kHole(kSelP); $('ksvg').classList.add('pick'); $('kcB').textContent = zById(id).name.toUpperCase();
-  if (id === 'A') { document.body.classList.add('kpick'); $('khint').classList.remove('on'); clearTimeout(kSel.t); kSel.t = setTimeout(() => fpOpen(AFL[i]), 420); return; }
+  if (APLS[id]) { document.body.classList.add('kpick'); $('khint').classList.remove('on'); clearTimeout(kSel.t); kSel.t = setTimeout(() => fpOpen(id, AFL[i]), 420); return; }
   $('kcK').textContent = FNB[id][i]; $('kcS').textContent = i === 4 ? 'Giriş seviyesi' : 'Zemin + 4 kat';
   $('kcard').classList.add('on'); document.body.classList.add('kpick'); $('khint').classList.remove('on');
 }
@@ -810,12 +811,13 @@ $('zNext').addEventListener('click', () => zGo(ORDER[(ORDER.indexOf(zAct) + 1) %
 
 /* --- A Blok: kat planı · daireler · iç mekân --- */
 const APL = {"Z":{"img":"a/plan3d.webp","w":1254,"h":1254,"u":[[16,23.13,62.36],[17,36.28,61.88],[18,49.44,61.88],[19,67.62,61.88],[20,80.7,61.88],[21,93.3,66.99],[22,84.93,79.35],[23,72.17,79.35],[24,59.17,79.35],[25,46.41,79.35],[26,33.33,79.35],[27,20.33,79.35],[28,7.97,75.12],[29,7.97,62.2],[30,7.97,48.25],[31,7.97,36.04],[32,7.97,22.73],[33,20.33,19.3],[34,33.33,19.3],[35,46.41,19.3],[36,59.17,19.3],[37,72.17,19.3],[38,84.93,19.3],[39,93.7,31.26],[40,80.7,37.08],[41,67.62,37.08],[42,49.44,37.08],[43,36.28,37.08],[44,23.13,37.08]]},"1":{"img":"a/plan3d.webp","w":1254,"h":1254,"u":[[45,23.13,62.36],[46,36.28,61.88],[47,49.44,61.88],[48,67.62,61.88],[49,80.7,61.88],[50,93.3,66.99],[51,84.93,79.35],[52,72.17,79.35],[53,59.17,79.35],[54,46.41,79.35],[55,33.33,79.35],[56,20.33,79.35],[57,7.97,75.12],[58,7.97,62.2],[59,7.97,48.25],[60,7.97,36.04],[61,7.97,22.73],[62,20.33,19.3],[63,33.33,19.3],[64,46.41,19.3],[65,59.17,19.3],[66,72.17,19.3],[67,84.93,19.3],[68,93.7,31.26],[69,80.7,37.08],[70,67.62,37.08],[71,49.44,37.08],[72,36.28,37.08],[73,23.13,37.08]]},"2":{"img":"a/plan3d.webp","w":1254,"h":1254,"u":[[74,23.13,62.36],[75,36.28,61.88],[76,49.44,61.88],[77,67.62,61.88],[78,80.7,61.88],[79,93.3,66.99],[80,84.93,79.35],[81,72.17,79.35],[82,59.17,79.35],[83,46.41,79.35],[84,33.33,79.35],[85,20.33,79.35],[86,7.97,75.12],[87,7.97,62.2],[88,7.97,48.25],[89,7.97,36.04],[90,7.97,22.73],[91,20.33,19.3],[92,33.33,19.3],[93,46.41,19.3],[94,59.17,19.3],[95,72.17,19.3],[96,84.93,19.3],[97,93.7,31.26],[98,80.7,37.08],[99,67.62,37.08],[100,49.44,37.08],[101,36.28,37.08],[102,23.13,37.08]]},"3":{"img":"a/plan3d.webp","w":1254,"h":1254,"u":[[103,23.13,62.36],[104,36.28,61.88],[105,49.44,61.88],[106,67.62,61.88],[107,80.7,61.88],[108,93.3,66.99],[109,84.93,79.35],[110,72.17,79.35],[111,59.17,79.35],[112,46.41,79.35],[113,33.33,79.35],[114,20.33,79.35],[115,7.97,75.12],[116,7.97,62.2],[117,7.97,48.25],[118,7.97,36.04],[119,7.97,22.73],[120,20.33,19.3],[121,33.33,19.3],[122,46.41,19.3],[123,59.17,19.3],[124,72.17,19.3],[125,84.93,19.3],[126,93.7,31.26],[127,80.7,37.08],[128,67.62,37.08],[129,49.44,37.08],[130,36.28,37.08],[131,23.13,37.08]]}};
+const APLS = { A: APL, B: {"Z":{"img":"a/planB_Z.webp","w":1659,"h":1530,"u":[[1,87.25,47.84],[2,71.07,24.9],[3,63.11,25.59],[4,47.11,24.8],[6,29.2,25.1],[7,20.8,25.59],[8,7.96,20.1],[9,87.43,20.29],[10,86.35,26.86],[11,86.89,55.88],[12,87.7,74.31],[13,17.81,75.2],[14,31.1,75.2],[15,47.65,75.2],[16,60.76,75.1],[17,74.14,75.2]]},"1":{"img":"a/planB_1.webp","w":1659,"h":1356,"u":[[48,90.05,77.99],[49,89.87,68.14],[50,89.15,60.18],[51,88.79,54.42],[53,88.61,47.35],[54,88.97,37.28],[55,88.61,29.87],[56,88.79,19.14],[58,76.04,26.55],[59,66.09,27.65],[60,54.16,27.65],[61,39.24,27.65],[62,30.38,27.43],[63,19.89,27.65],[64,23.06,14.82],[65,33.0,14.82],[66,44.39,15.6],[67,55.42,14.82],[68,66.0,15.6],[69,76.76,15.6],[70,43.94,86.95],[71,34.45,86.95],[72,23.15,86.95],[73,19.98,75.11],[74,33.82,75.11],[75,54.97,75.11],[76,67.36,75.11],[77,76.49,75.11],[78,53.62,86.95],[79,64.29,86.95],[81,73.33,86.95],[82,79.48,86.95]]},"2":{"img":"a/planB_2.webp","w":1659,"h":1434,"u":[[80,87.34,82.11],[81,87.07,69.77],[82,87.52,57.43],[83,87.25,46.23],[84,87.07,35.04],[85,86.98,22.07],[88,73.69,28.24],[89,62.66,28.24],[90,51.18,28.24],[91,35.08,28.24],[92,25.23,27.72],[93,12.93,27.82],[94,19.89,15.69],[95,32.82,15.38],[96,43.31,15.38],[97,53.8,15.38],[98,65.55,15.69],[99,76.04,15.69],[101,35.26,74.79],[102,23.33,74.79],[103,13.11,75.21],[104,19.62,87.24],[105,30.83,87.87],[106,42.86,87.24],[107,73.96,74.58],[108,62.03,74.58],[109,51.27,74.79],[110,53.53,87.66],[111,65.28,87.24],[112,76.22,87.87]]},"3":{"img":"a/planB_3.webp","w":1659,"h":1395,"u":[[108,72.97,25.91],[109,62.75,25.91],[110,50.81,25.91],[111,35.26,25.91],[112,25.14,25.81],[113,13.83,26.13],[114,20.34,15.38],[115,32.37,15.38],[116,42.31,15.38],[117,54.16,15.38],[118,64.47,15.38],[119,75.77,15.38],[120,77.94,86.02],[121,71.7,86.13],[122,63.11,86.02],[123,51.45,86.02],[124,41.86,86.02],[126,31.74,86.02],[127,20.52,86.02],[128,30.38,75.38],[129,51.72,75.38],[130,61.93,75.38],[131,73.69,75.38]]}} };
 const AFL = ['3', '2', '1', 'Z', 'B1'], SEGK = ['B1', 'Z', '1', '2', '3'];
 const AFN = { B1: '1. Bodrum Kat', Z: 'Zemin Kat', '1': '1. Kat', '2': '2. Kat', '3': '3. Kat' };
 const ROOMS_IC = [['Salon', [1, 2]], ['Mutfak', [3, 4]], ['Banyo', [5]], ['Yatak Odası', [6]]];
 const fpEl = document.createElement('div'); fpEl.id = 'fp';
 fpEl.innerHTML = `<header class="fp-h"><button class="fp-x" id="fpX"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>A Blok</span></button>
- <div class="fp-t"><small>A BLOK</small><b id="fpT"></b><span id="fpC"></span></div>
+ <div class="fp-t"><small id="fpBk">A BLOK</small><b id="fpT"></b><span id="fpC"></span></div>
  <div class="seg" id="fpSeg">${SEGK.map(k => `<button data-f="${k}">${k}</button>`).join('')}<i></i></div></header>
  <div class="fp-st" id="fpSt"><div class="fp-pl" id="fpPl"><img id="fpImg" alt="Kat planı"><div id="fpU"></div></div>
  <div class="fp-empty"><b>1. Bodrum Kat</b><span>Bu katın planı yakında eklenecek</span></div></div>
@@ -830,9 +832,9 @@ igEl.innerHTML = `<div class="ig-st" id="igSt"><img alt=""><img alt=""></div>
  <div class="ig-hint">⟷ Kaydırarak etrafa bakın</div><nav class="ig-tabs" id="igTabs">${ROOMS_IC.map((r, i) => `<button data-r="${i}">${r[0]}</button>`).join('')}<i></i></nav>`;
 document.body.appendChild(igEl);
 const segMove = (wrap, btn) => { const i = wrap.querySelector('i'); if (!btn) return; i.style.width = btn.offsetWidth + 'px'; i.style.transform = `translateX(${btn.offsetLeft}px)`; };
-let fpK = null, fpPan = 0, fpS = 1, fpSel = null, fpBusy = false;
+let fpB = 'A', fpK = null, fpPan = 0, fpS = 1, fpSel = null, fpBusy = false;
 function fpLay(keep) {
-  const P = APL[fpK]; if (!P) return; const st = $('fpSt').getBoundingClientRect(), mob = innerWidth <= 760;
+  const P = APLS[fpB][fpK]; if (!P) return; const st = $('fpSt').getBoundingClientRect(), mob = innerWidth <= 760;
   const s = mob ? Math.min(st.height / P.h, st.width * 2.1 / P.w) : Math.min(st.width * .94 / P.w, st.height / P.h);
   fpS = s; const w = P.w * s, h = P.h * s, pl = $('fpPl'); pl.style.width = w + 'px'; pl.style.height = h + 'px';
   const minx = Math.min(0, st.width - w), cx = (st.width - w) / 2;
@@ -842,7 +844,7 @@ function fpLay(keep) {
   fpEl.dataset.minx = minx; fpEl.dataset.pan = w > st.width ? 1 : 0;
 }
 function fpFloor(k, first) {
-  if (fpBusy && !first) return; const P = APL[k]; fpUnsel();
+  if (fpBusy && !first) return; const P = APLS[fpB][k]; fpUnsel();
   const seg = $('fpSeg'); seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.f === k)); segMove(seg, seg.querySelector(`[data-f="${k}"]`));
   $('fpT').textContent = AFN[k]; $('fpC').textContent = P ? `${P.u.length} daire · No. ${P.u[0][0]}–${P.u[P.u.length - 1][0]}` : 'Plan yakında';
   const swap = () => {
@@ -858,9 +860,9 @@ function fpFloor(k, first) {
 function fpUnsel() { fpSel = null; fpEl.classList.remove('pick'); fpEl.querySelectorAll('.ap.sel').forEach(b => b.classList.remove('sel')); }
 function fpPick(n) {
   fpSel = n; fpEl.querySelectorAll('.ap').forEach(b => b.classList.toggle('sel', +b.dataset.n === n));
-  $('fcF').textContent = `A BLOK · ${AFN[fpK].toLocaleUpperCase('tr')}`; $('fcN').innerHTML = `<em>Daire</em>${n}`; fpEl.classList.add('pick');
+  $('fcF').textContent = `${fpB} BLOK · ${AFN[fpK].toLocaleUpperCase('tr')}`; $('fcN').innerHTML = `<em>Daire</em>${n}`; fpEl.classList.add('pick');
 }
-function fpOpen(k) { fpEl.classList.add('on'); fpEl.setAttribute('aria-hidden', 'false'); fpFloor(k, true); requestAnimationFrame(() => segMove($('fpSeg'), $('fpSeg').querySelector('.on'))); }
+function fpOpen(b, k) { fpB = b; $('fpBk').textContent = `${b} BLOK`; const xs = $('fpX').querySelector('span'); if (xs) xs.textContent = `${b} Blok`; fpEl.classList.add('on'); fpEl.setAttribute('aria-hidden', 'false'); fpFloor(k, true); requestAnimationFrame(() => segMove($('fpSeg'), $('fpSeg').querySelector('.on'))); }
 function fpClose() { fpEl.classList.remove('on', 'ready', 'pick'); fpEl.setAttribute('aria-hidden', 'true'); }
 $('fpX').onclick = fpClose;
 $('fpSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.f !== fpK) fpFloor(b.dataset.f); });
@@ -887,7 +889,7 @@ function igShow(i) {
   const ri = ROOMS_IC.findIndex(r => r[0] === room), tabs = $('igTabs');
   tabs.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === ri)); segMove(tabs, tabs.querySelectorAll('button')[ri]);
 }
-function igOpen() { igEl.classList.toggle('hint', innerWidth <= 760); $('igS').textContent = `A BLOK · ${AFN[fpK].toLocaleUpperCase('tr')} · DAİRE ${fpSel}`; igEl.classList.add('on'); igShow(0); }
+function igOpen() { igEl.classList.toggle('hint', innerWidth <= 760); $('igS').textContent = `${fpB} BLOK · ${AFN[fpK].toLocaleUpperCase('tr')} · DAİRE ${fpSel}`; igEl.classList.add('on'); igShow(0); }
 $('fcGo').onclick = igOpen; $('igX').onclick = () => igEl.classList.remove('on');
 $('igP').onclick = () => igShow(igI - 1); $('igR').onclick = () => igShow(igI + 1);
 $('igTabs').addEventListener('click', e => { const b = e.target.closest('button'); if (b) igShow(IGN.findIndex(x => x[0] === ROOMS_IC[+b.dataset.r][0])); });

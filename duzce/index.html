@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <script>document.write('<base href="'+(location.pathname.indexOf('/duzce')===0?'/duzce/':'/')+'">')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script>(function(){var a=Math.min(screen.width,screen.height),b=Math.max(screen.width,screen.height),p=window.matchMedia?matchMedia('(orientation: portrait)').matches:innerHeight>innerWidth;window.__P9=a<600&&a/b<.62&&p;document.documentElement.classList.toggle('p9',__P9)})()</script>
 <title>Üniversiteye Yakın Konum · Düzce</title>
 <meta name="theme-color" content="#0d0f10">
 <link rel="icon" href="data:,">
@@ -454,6 +455,21 @@ body.port #khint{top:calc(env(safe-area-inset-top) + 80px);bottom:auto}
  #dock button{padding:8px 12px;font-size:9.5px;letter-spacing:.14em}
  #b360{height:54px;bottom:62px}#b360 i{width:40px;height:40px}
 }
+
+/* === 9:16 dikey telefon === */
+html.p9 #pphoto{-webkit-mask-image:none!important;mask-image:none!important}
+html.p9 #stage{-webkit-mask-image:none!important;mask-image:none!important}
+html.p9 #amb{display:none!important}
+#zvid img.p9i{position:absolute;inset:0;width:100%;height:100%;display:none;opacity:0;transition:opacity .38s ease;user-select:none;-webkit-user-drag:none}
+#zvid img.p9i.vis{display:block}#zvid img.p9i.on{opacity:1}
+html.p9 #ocv{opacity:0;transition:opacity .5s ease;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%)}
+html.p9 body.orbit.oin #ocv{opacity:1}
+#rot{position:fixed;inset:0;z-index:2147483001;display:none;place-items:center;background:rgba(8,9,10,.92);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff;text-align:center;font:500 15px/1.4 -apple-system,BlinkMacSystemFont,"Inter",sans-serif}
+#rot div{display:grid;gap:14px;place-items:center}#rot svg{width:46px;height:46px;animation:rotH 2.4s ease-in-out infinite}
+@keyframes rotH{0%,20%{transform:rotate(90deg)}55%,100%{transform:rotate(0)}}
+html.p9.land #rot{display:grid}
+#rot div{max-width:80vw;padding:0 20px}
+html.p9 .hero{top:calc(env(safe-area-inset-top) + 76px)}html.p9 .hero h1{font-size:35px}html.p9 .hero p{font-size:10px;letter-spacing:.16em}
 /* FİLİGRAN (geçici) — kaldırmak için bu bloğu ve #wm div'ini sil */
 #wm{position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22560%22%20height%3D%22340%22%3E%3Cg%20transform%3D%22rotate%28-24%20280%20170%29%22%20font-family%3D%22-apple-system%2CHelvetica%2CArial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2227%22%20letter-spacing%3D%223%22%20text-anchor%3D%22middle%22%3E%3Ctext%20x%3D%22280%22%20y%3D%22180%22%20fill%3D%22rgba%28255%2C255%2C255%2C.34%29%22%20stroke%3D%22rgba%280%2C0%2C0%2C.30%29%22%20stroke-width%3D%221.1%22%20paint-order%3D%22stroke%22%3ESANALRENDER%E2%80%99A%20A%C4%B0TT%C4%B0R%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-size:560px 340px;background-position:center}
 #wm span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-24deg);white-space:nowrap;user-select:none;text-align:center;
@@ -465,12 +481,13 @@ body.port #khint{top:calc(env(safe-area-inset-top) + 80px);bottom:auto}
 </style>
 </head>
 <body>
+<div id="rot"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg>En iyi görünüm için telefonu dik tutun</div></div>
 <!-- FİLİGRAN (geçici) --><div id="wm" aria-hidden="true"><span>SANALRENDER’A<small>AİTTİR</small></span></div>
 <div id="brand"><img src="a/arz.png" alt="ARZ GYD Gayrimenkul Yatırım Danışmanlığı"></div>
 <div id="konum">
   <div id="amb"></div>
   <div id="stage">
-    <img id="bg" src="a/konum.webp" alt="Proje konumu ve Düzce Üniversitesi">
+    <img id="bg" alt="Proje konumu ve Düzce Üniversitesi"><script>document.getElementById('bg').src=__P9?'a/9/konum.webp':'a/konum.webp'</script>
     <svg id="ov" viewBox="0 0 1672 941" preserveAspectRatio="none">
       <defs>
         <linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff4d6"/><stop offset=".5" stop-color="#e2b866"/><stop offset="1" stop-color="#fff0c8"/></linearGradient>
@@ -515,7 +532,7 @@ body.port #khint{top:calc(env(safe-area-inset-top) + 80px);bottom:auto}
 
 <div id="haze"></div>
 <section id="proje">
-  <div id="pimg"><div id="pamb"></div><div id="pcam"><img id="pphoto" src="a/proje.webp" alt="Proje kuşbakışı"><svg id="zsvg" viewBox="0 0 2576 1438"><defs><mask id="spm"><rect width="2576" height="1438" fill="#fff"/><path id="spHole" fill="#000"/></mask></defs><rect id="spot" width="2576" height="1438" fill="rgba(6,7,8,.58)" mask="url(#spm)"/><g id="zg"></g></svg><div id="zvid"><svg id="ksvg" viewBox="0 0 1920 1080" preserveAspectRatio="none"><defs><linearGradient id="kGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient><mask id="kMask"><rect x="-200" y="-200" width="2320" height="1480" fill="#fff"/><path id="kHole" fill="#000"/></mask></defs><rect id="kDim" x="-200" y="-200" width="2320" height="1480" fill="#07080a" mask="url(#kMask)"/><g id="kg"></g></svg></div></div></div>
+  <div id="pimg"><div id="pamb"></div><div id="pcam"><img id="pphoto" alt="Proje kuşbakışı"><script>document.getElementById('pphoto').src=__P9?'a/9/proje.webp':'a/proje.webp'</script><svg id="zsvg" viewBox="0 0 2576 1438"><defs><mask id="spm"><rect width="2576" height="1438" fill="#fff"/><path id="spHole" fill="#000"/></mask></defs><rect id="spot" width="2576" height="1438" fill="rgba(6,7,8,.58)" mask="url(#spm)"/><g id="zg"></g></svg><div id="zvid"><svg id="ksvg" viewBox="0 0 1920 1080" preserveAspectRatio="none"><defs><linearGradient id="kGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".32"/><stop offset="1" stop-color="#fff" stop-opacity=".1"/></linearGradient><mask id="kMask"><rect x="-200" y="-200" width="2320" height="1480" fill="#fff"/><path id="kHole" fill="#000"/></mask></defs><rect id="kDim" x="-200" y="-200" width="2320" height="1480" fill="#07080a" mask="url(#kMask)"/><g id="kg"></g></svg></div></div></div>
   <div id="zlabs"></div>
   <div class="shade2"></div>
   <button class="back" id="back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Konuma Dön</button>
@@ -530,13 +547,16 @@ body.port #khint{top:calc(env(safe-area-inset-top) + 80px);bottom:auto}
 (() => {
 const $ = id => document.getElementById(id);
 const TOUCH = (window.matchMedia && matchMedia('(pointer:coarse)').matches) || 'ontouchstart' in window;
-const PORT = () => innerWidth / innerHeight < .8;
-const IW = 1672, IH = 941;
+const P9 = !!window.__P9, D9 = {"F9":{"A":[[[[52.8,596.8],[163.0,596.7],[162.1,548.5],[328.0,548.4],[360.3,611.9],[394.6,611.9],[426.9,690.3],[429.9,700.8],[451.9,738.7],[452.5,801.1],[395.6,693.5],[361.4,693.5],[329.4,645.3],[53.9,645.4]],[[53.9,645.4],[329.4,645.3],[361.4,693.5],[395.6,693.5],[452.5,801.1],[452.9,836.2],[396.3,754.8],[362.2,754.8],[330.4,718.3],[55.6,718.4]],[[55.6,718.4],[330.4,718.3],[362.2,754.8],[396.3,754.8],[452.9,836.2],[453.3,872.8],[397.1,818.3],[363.0,818.3],[331.5,793.9],[57.3,794.0]],[[57.3,794.0],[331.5,793.9],[363.0,818.3],[397.1,818.3],[453.3,872.8],[453.6,907.8],[397.8,879.1],[363.8,879.1],[332.5,866.3],[58.9,866.3]],[[58.9,866.3],[332.5,866.3],[363.8,879.1],[397.8,879.1],[453.6,907.8],[453.9,934.4],[398.4,925.1],[364.4,925.1],[333.3,921.0],[60.2,921.0]]],[[[540.3,607.1],[583.2,607.1],[582.8,539.4],[755.9,539.3],[756.0,584.7],[890.1,584.6],[889.9,633.4],[583.4,633.5],[540.5,637.0]],[[540.5,637.0],[583.4,633.5],[889.9,633.4],[889.6,712.4],[583.8,712.5],[541.1,716.0]],[[541.1,716.0],[583.8,712.5],[889.6,712.4],[889.4,788.1],[584.3,788.1],[541.7,791.6]],[[541.7,791.6],[584.3,788.1],[889.4,788.1],[889.1,863.5],[584.8,863.4],[542.3,866.9]],[[542.3,866.9],[584.8,863.4],[889.1,863.5],[888.9,921.2],[585.1,921.1],[542.7,924.5]]]],"B":[[[[23.3,592.0],[117.8,592.7],[118.0,559.9],[283.6,561.4],[314.7,608.9],[376.9,658.6],[413.0,704.2],[413.0,741.2],[283.4,658.3],[22.8,657.5]],[[22.8,657.5],[283.4,658.3],[413.0,741.2],[413.0,772.5],[283.2,735.6],[22.1,735.8]],[[22.1,735.8],[283.2,735.6],[413.0,772.5],[413.0,803.9],[283.0,816.0],[21.5,817.4]],[[21.5,817.4],[283.0,816.0],[413.0,803.9],[413.1,835.3],[282.9,895.5],[20.9,898.1]],[[20.9,898.1],[282.9,895.5],[413.1,835.3],[413.1,872.4],[282.8,931.3],[20.6,934.5]]],[[[528.0,673.2],[540.7,667.6],[555.8,645.2],[583.4,610.5],[616.1,609.0],[641.0,564.5],[811.9,566.0],[812.2,597.5],[907.4,598.2],[908.1,660.4],[641.5,659.5],[528.1,715.6]],[[528.1,715.6],[641.5,659.5],[908.1,660.4],[909.0,737.7],[641.9,738.0],[528.3,758.0]],[[528.3,758.0],[641.9,738.0],[909.0,737.7],[909.8,815.3],[642.4,816.8],[528.4,800.5]],[[528.4,800.5],[642.4,816.8],[909.8,815.3],[910.8,895.9],[642.8,898.7],[528.5,840.2]],[[528.5,840.2],[642.8,898.7],[910.8,895.9],[911.2,935.0],[643.1,938.4],[528.6,877.1]]]]},"P9":{"A":[[[108.1,621.1],[109.4,681.9],[111.0,756.2],[112.5,830.1],[113.9,893.7]],[[823.0,609.0],[822.9,672.9],[822.8,750.3],[822.7,825.8],[822.6,892.3]]],"B":[[[70.2,625.0],[69.7,696.7],[69.1,776.4],[68.6,857.4],[68.2,915.8]],[[860.0,629.0],[860.7,699.0],[861.5,776.7],[862.3,856.0],[863.0,916.0]]]},"Z9":{"S":{"lab":[461.9,705.1],"p":[[411.3,646.0],[512.7,646.1],[512.8,704.8],[411.4,704.7]]},"A":{"lab":[217.4,720.8],"p":[[86.7,637.1],[349.0,637.4],[349.1,686.2],[381.0,686.2],[394.5,693.3],[394.6,752.8],[357.2,753.5],[357.2,763.1],[174.5,763.0],[174.5,849.0],[334.6,849.0],[381.9,860.2],[394.8,862.4],[394.9,935.1],[358.2,935.8],[352.7,956.6],[90.2,956.7],[90.2,930.7],[55.2,930.7],[55.4,678.5],[86.7,678.5]]},"B":{"lab":[689.8,712.0],"p":[[586.8,635.9],[851.1,636.2],[851.2,669.3],[895.0,670.5],[896.1,886.8],[852.3,887.9],[852.5,918.6],[589.5,918.7],[589.4,865.7],[550.2,864.6],[550.1,820.2],[566.9,807.6],[804.8,807.7],[804.6,763.4],[558.0,763.2],[557.8,689.3],[587.0,689.4]]},"P":{"lab":[470.7,893.2],"p":[[404.8,715.1],[538.4,715.2],[540.4,771.4],[767.1,772.6],[767.2,799.2],[540.5,801.0],[540.9,934.3],[405.2,934.3],[402.8,845.4],[182.2,843.8],[182.2,771.2],[402.7,770.6]]}},"K":{"AREA":[[170.0,658.9],[205.3,660.7],[176.1,710.8],[146.4,709.0],[147.3,678.8]],"PROJ":[175.0,685.2],"UNI":[814.7,703.2],"ROUTE":[[193.7,685.8],[240.3,701.5],[300.2,714.4],[366.7,723.8],[434.4,728.0],[501.0,721.7],[567.9,724.1],[635.0,728.3],[691.0,721.3],[740.4,713.1],[783.1,707.9]],"ROI":{"x0":133.7,"y0":615.0,"x1":864.5,"y1":849.8}},"OB":{"x":-2.1,"y":549.3,"w":927.3000000000001,"h":536.1000000000001}};
+const PORT = () => !P9 && innerWidth / innerHeight < .8;
+if (P9) { const land = () => document.documentElement.classList.toggle('land', innerWidth > innerHeight); land(); addEventListener('resize', land); }
+const IW = P9 ? 941 : 1672, IH = P9 ? 1672 : 941;
 // görsel koordinatları (konum.webp)
-const AREA = [[314, 375], [378, 378], [323, 464], [269, 461], [272, 409]];
-const PROJ = [322, 420], UNI = [1470, 450];
-const ROUTE = [[356, 421], [440, 448], [548, 470], [668, 486], [790, 493], [910, 482], [1030, 486], [1150, 493], [1250, 481], [1338, 467], [1414, 458]];
-const ROI = { x0: 250, x1: 1560, y0: 300, y1: 700 };
+const AREA = P9 ? D9.K.AREA : [[314, 375], [378, 378], [323, 464], [269, 461], [272, 409]];
+const PROJ = P9 ? D9.K.PROJ : [322, 420], UNI = P9 ? D9.K.UNI : [1470, 450];
+const ROUTE = P9 ? D9.K.ROUTE : [[356, 421], [440, 448], [548, 470], [668, 486], [790, 493], [910, 482], [1030, 486], [1150, 493], [1250, 481], [1338, 467], [1414, 458]];
+const ROI = P9 ? D9.K.ROI : { x0: 250, x1: 1560, y0: 300, y1: 700 };
+if (P9) $('ov').setAttribute('viewBox', `0 0 ${IW} ${IH}`);
 
 const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
 const easeOut = t => 1 - Math.pow(1 - t, 3);
@@ -565,7 +585,7 @@ let box = { x: 0, y: 0, w: 0, h: 0, s: 1 }, band = false;
 const cam = { k: 1, tx: 0, ty: 0 };
 function layout() {
   const W = innerWidth, H = innerHeight;
-  band = W / H < 1.05;
+  band = !P9 && W / H < 1.05;
   document.body.classList.toggle('band', band);
   let s;
   if (band) {
@@ -584,7 +604,7 @@ function layout() {
   }
   Object.assign($('stage').style, { width: box.w + 'px', height: box.h + 'px' });
   document.documentElement.style.setProperty('--mk', W < 760 ? .75 : 1);
-  $('mU').classList.toggle('down', band);
+  $('mU').classList.toggle('down', band || P9);
   apply();
 }
 // kamerayı sınırla: görüntü kenarları ekranın içine girmesin
@@ -698,7 +718,11 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && proje.classList.con
 addEventListener('resize', () => { layout(); if (proje.classList.contains('on')) { zLayout(); zSet(zAct ? zVidView(zAct) : document.body.classList.contains('orbit') ? zVidView('O') : zOver()); } });
 
 /* --- KUŞBAKIŞI: bölgeler ve drone inişleri --- */
-const ZW = 2576, ZH = 1438;
+const ZW = P9 ? 941 : 2576, ZH = P9 ? 1672 : 1438;
+if (P9) { Object.assign($('pcam').style, { width: ZW + 'px', height: ZH + 'px' }); $('zsvg').setAttribute('viewBox', `0 0 ${ZW} ${ZH}`);
+  ['#spm rect', '#spot'].forEach(q => { const r = document.querySelector(q); r.setAttribute('width', ZW); r.setAttribute('height', ZH); });
+  Object.assign($('zvid').style, { left: '0px', top: '0px', width: ZW + 'px', height: ZH + 'px' }); $('ksvg').setAttribute('viewBox', `0 0 ${ZW} ${ZH}`);
+  ['#kMask rect', '#kDim'].forEach(q => { const r = document.querySelector(q); if (r) { r.setAttribute('width', ZW + 400); r.setAttribute('height', ZH + 400); } }); }
 const ZONES = [
   { id: 'S', name: 'Basketbol Sahası', label: 'BASKETBOL SAHASI', eyebrow: 'SPOR ALANI', c: '#ffb15c', w: '#fff1dc', lab: [1277, 382],
     p: [[1139, 222], [1416, 222], [1416, 381], [1139, 381]] },
@@ -710,6 +734,7 @@ const ZONES = [
     p: [[1121, 409], [1486, 409], [1491, 561], [2111, 564], [2111, 636], [1491, 641], [1491, 1001], [1121, 1001], [1115, 761], [514, 757], [514, 561], [1115, 559]] }
 ];
 const ORDER = ['A', 'B', 'P', 'S'];
+if (P9) ZONES.forEach(z => { z.p = D9.Z9[z.id].p; z.lab = D9.Z9[z.id].lab; });
 const zById = id => ZONES.find(z => z.id === id);
 let zAct = null, zBase = { s: 1, fx: 1320, fy: 640 }, zCam = { s: 1, fx: 1320, fy: 640 }, zAnim = 0;
 const zd = z => 'M' + z.p.map(q => q.join(',')).join(' L') + ' Z';
@@ -731,12 +756,12 @@ zEls('.zl button').forEach(el => { const id = el.parentNode.dataset.z;
 zEls('#dock button').forEach(el => el.addEventListener('click', () => zGo(el.dataset.z)));
 
 // kamera: görüntü noktası (fx,fy) ekranın odak noktasına, ölçek s
-const zFocusY = () => innerHeight * (PORT() ? .47 : innerWidth < 760 ? .46 : .48);
+const zFocusY = () => innerHeight * (P9 ? .5 : PORT() ? .47 : innerWidth < 760 ? .46 : .48);
 function zLayout() {
   const W = innerWidth, H = innerHeight, port = W / H < 1.05, P = PORT();
   document.body.classList.toggle('port', P);
-  const s = P ? Math.max(H * .42 / ZH, W / 2420) : port ? W / 2420 : Math.max(W / ZW, H / ZH);
-  zBase = { s, fx: port ? 1320 : ZW / 2, fy: P ? ZH / 2 : port ? 640 : ZH / 2 };
+  const s = P9 ? Math.max(W / ZW, H / ZH) : P ? Math.max(H * .42 / ZH, W / 2420) : port ? W / 2420 : Math.max(W / ZW, H / ZH);
+  zBase = P9 ? { s, fx: ZW / 2, fy: ZH / 2 } : { s, fx: port ? 1320 : ZW / 2, fy: P ? ZH / 2 : port ? 640 : ZH / 2 };
   zAmb(zAct);
 }
 // dikey ekranda inişler: görüntü ekran yüksekliğinin ~%60'ı, ilgili binaya odaklı
@@ -785,12 +810,12 @@ function zStart() {
     zTimers.push(setTimeout(() => document.querySelector(`.zg[data-z="${id}"]`).classList.add('drawn'), i * 320));
     zTimers.push(setTimeout(() => { document.querySelector(`.zl[data-z="${id}"]`).classList.add('on'); document.querySelector(`.zg[data-z="${id}"]`).classList.add('live'); }, i * 320 + 1250));
   });
-  zTimers.push(setTimeout(() => { proje.classList.add('zready'); if (!TOUCH) { ORDER.forEach(zVid); zVid('O'); setTimeout(oStart, 1200); } else { zVid('A'); if (PORT()) zHintOnce(); } }, 1500));
+  zTimers.push(setTimeout(() => { proje.classList.add('zready'); if (P9) { ['A', 'B', 'P', 'S', 'O'].forEach(k => decoded(zVid(k))); } else if (!TOUCH) { ORDER.forEach(zVid); zVid('O'); setTimeout(oStart, 1200); } else { zVid('A'); if (PORT()) zHintOnce(); } }, 1500));
 }
 function zReset() {
   zTimers.splice(0).forEach(clearTimeout); zAct = null; document.body.classList.remove('zoned');
   zEls('.zg').forEach(el => el.classList.remove('drawn', 'live', 'act', 'hov')); zEls('.zl').forEach(el => el.classList.remove('on', 'act', 'hov'));
-  proje.classList.remove('zready'); oRun = false; oTween = false; document.body.classList.remove('orbit'); Object.values(VID).forEach(v => { v.classList.remove('on', 'vis'); v.pause(); }); kHide(); document.body.classList.remove('vplay'); zEls('#dock button').forEach(b => b.classList.remove('on'));
+  proje.classList.remove('zready'); oRun = false; oTween = false; document.body.classList.remove('orbit'); Object.values(VID).forEach(v => { v.classList.remove('on', 'vis'); v.pause && v.pause(); }); document.body.classList.remove('oin'); kHide(); document.body.classList.remove('vplay'); zEls('#dock button').forEach(b => b.classList.remove('on'));
 }
 function zMark(id) {
   zEls('.zg,.zl').forEach(el => el.classList.toggle('act', el.dataset.z === id));
@@ -807,11 +832,14 @@ function zMark(id) {
 let zBusy = false;
 const FLOORS = {"A":[[[[222,142],[415,142],[415,60],[705,60],[760,168],[820,168],[875,302],[880,320],[918,385],[918,492.3],[820,307.4],[760,307.4],[705,225],[222,225]],[[222,225],[705,225],[760,307.4],[820,307.4],[918,492.3],[918,553.0],[820,412.6],[760,412.6],[705,350],[222,350]],[[222,350],[705,350],[760,412.6],[820,412.6],[918,553.0],[918,616.2],[820,522.0],[760,522.0],[705,480],[222,480]],[[222,480],[705,480],[760,522.0],[820,522.0],[918,616.2],[918,677.0],[820,627.2],[760,627.2],[705,605],[222,605]],[[222,605],[705,605],[760,627.2],[820,627.2],[918,677.0],[918,723.1],[820,707.1],[760,707.1],[705,700],[222,700]]],[[[1075,160],[1150,160],[1150,45],[1452,45],[1452,122],[1686,122],[1686,205],[1150,205],[1075,211]],[[1075,211],[1150,205],[1686,205],[1686,340],[1150,340],[1075,346]],[[1075,346],[1150,340],[1686,340],[1686,470],[1150,470],[1075,476]],[[1075,476],[1150,470],[1686,470],[1686,600],[1150,600],[1075,606]],[[1075,606],[1150,600],[1686,600],[1686,700],[1150,700],[1075,706]]]],"B":[[[[108,152],[285,152],[285,95],[600,95],[660,178],[780,265],[850,345],[850,410],[600,265],[108,265]],[[108,265],[600,265],[850,410],[850,465],[600,400],[108,400]],[[108,400],[600,400],[850,465],[850,520],[600,540],[108,540]],[[108,540],[600,540],[850,520],[850,575],[600,678],[108,678]],[[108,678],[600,678],[850,575],[850,640],[600,740],[108,740]]],[[[1075,290],[1100,280],[1130,240],[1185,178],[1250,175],[1300,95],[1645,95],[1645,152],[1840,152],[1840,265],[1300,265],[1075,365]],[[1075,365],[1300,265],[1840,265],[1840,405],[1300,405],[1075,440]],[[1075,440],[1300,405],[1840,405],[1840,545],[1300,545],[1075,515]],[[1075,515],[1300,545],[1840,545],[1840,690],[1300,690],[1075,585]],[[1075,585],[1300,690],[1840,690],[1840,760],[1300,760],[1075,650]]]]};
 const PILLX = { A: [318, 1569], B: [196, 1742] };
+if (P9) { FLOORS.A = D9.F9.A; FLOORS.B = D9.F9.B; }
 const FNA = ['3. Kat', '2. Kat', '1. Kat', 'Zemin Kat', '1. Bodrum Kat'], FBA = [['3', 'KAT'], ['2', 'KAT'], ['1', 'KAT'], ['Z', 'ZEMİN'], ['B1', 'BODRUM']];
 const FNB = { A: FNA, B: FNA }, FBB = { A: FBA, B: FBA };
 const VSRC = { A: 'a_blok', B: 'b_blok', P: 'peyzaj', S: 'basket', O: 'orb_in', OR: 'orb_out' }, VID = {};
 const VLOW = () => innerHeight <= 500;   // yatay telefon: küçük video yeterli
 function zVid(id) {
+  if (P9 && /^[ABPSO]$/.test(id)) { if (VID[id]) return VID[id]; const im = new Image(); im.className = 'p9i'; im.decoding = 'async'; im.alt = ''; im.src = `a/9/${id}.webp`;
+    $('zvid').insertBefore(im, $('ksvg')); return VID[id] = im; }
   const old = VID[id]; if (old) { if (!old.getAttribute('src')) { old.src = old.dataset.src; old.load(); } return old; }
   const v = document.createElement('video'); v.muted = true; v.defaultMuted = true; v.playsInline = true;
   v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.preload = TOUCH ? 'metadata' : 'auto';
@@ -844,8 +872,10 @@ function yAt(p, x) { const ys = []; for (let i = 0; i < p.length; i++) { const a
   return ys.length ? (Math.min(...ys) + Math.max(...ys)) / 2 : 0; }
 var kCur = null, kPills = [];
 function kPlace() {
-  if (!kCur) return; const { tx, ty, s } = zT, sx = 2557 / 1920, sy = 1438 / 1080;
-  kPills.forEach(o => { o.el.style.transform = `translate3d(${(tx + (9 + o.u * sx) * s).toFixed(1)}px,${(ty + o.v * sy * s).toFixed(1)}px,0)`; });
+  if (!kCur) return; const { tx, ty, s } = zT, ox = P9 ? 0 : 9, sx = P9 ? 1 : 2557 / 1920, sy = P9 ? 1 : 1438 / 1080;
+  kPills.forEach(o => { let u = o.u, v = o.v;
+    if (P9 && o.p) { const W = innerWidth, m = 48, x = tx + u * s, c = Math.max(m, Math.min(W - m, x)); if (c !== x) { u = (c - tx) / s; v = yAt(o.p, u) || v; } }   // dikey ekranda düğmeler ekran içinde kalsın
+    o.el.style.transform = `translate3d(${(tx + (ox + u * sx) * s).toFixed(1)}px,${(ty + v * sy * s).toFixed(1)}px,0)`; });
 }
 function kSel(id, w, i) {
   zEls('.kf,.kp').forEach(el => el.classList.toggle('sel', +el.dataset.w === w && +el.dataset.k === i));
@@ -866,7 +896,7 @@ function kShow(id) {
   kg.innerHTML = FLOORS[id].map((bld, w) => bld.map((p, i) => `<g class="kf" data-w="${w}" data-k="${i}"><path class="kh" d="${kfx(p)}"/><path class="kg" d="${kfx(p)}"/>` +
     `<path class="kd" pathLength="1" d="${kfx(p)}" style="transition-delay:${(w * 5 + i) * 70}ms"/><path class="kl" pathLength="1" d="${kfx(p)}" style="transition-delay:${(w * 5 + i) * 70}ms,0s,0s"/></g>`).join('')).join('');
   kp.innerHTML = FLOORS[id].map((bld, w) => bld.map((p, i) => `<div class="kp" data-w="${w}" data-k="${i}"><button style="transition-delay:${300 + (w * 5 + i) * 55}ms"><b>${FBB[id][i][0]}</b><i>${FBB[id][i][1]}</i></button></div>`).join('')).join('');
-  FLOORS[id].forEach((bld, w) => bld.forEach((p, i) => kPills.push({ el: kp.querySelector(`.kp[data-w="${w}"][data-k="${i}"]`), u: PILLX[id][w], v: yAt(p, PILLX[id][w]) })));
+  FLOORS[id].forEach((bld, w) => bld.forEach((p, i) => { const q = P9 ? D9.P9[id][w][i] : [PILLX[id][w], yAt(p, PILLX[id][w])]; kPills.push({ el: kp.querySelector(`.kp[data-w="${w}"][data-k="${i}"]`), u: q[0], v: q[1], p: P9 ? p : null }); }));
   kPlace();
   zEls('.kf,.kp').forEach(el => { const w = +el.dataset.w, i = +el.dataset.k, t = el.classList.contains('kp') ? el.querySelector('button') : el.querySelector('.kh');
     t.addEventListener('pointerenter', e => isMouse(e) && kHov(w, i)); t.addEventListener('pointerleave', e => isMouse(e) && kHov(null));
@@ -876,23 +906,37 @@ function kShow(id) {
   setTimeout(() => { if (kCur === id && !$('kcard').classList.contains('on') && !document.body.classList.contains('kpick')) $('khint').classList.add('on'); }, 1000);
 }
 function kHide() { kCur = null; kSelP = null; setTimeout(() => { if (!kCur) document.body.classList.remove('kon'); }, 350); $('ksvg').classList.remove('dimh'); document.body.classList.remove('kpick'); $('ksvg').classList.remove('on', 'pick'); $('kpills').classList.remove('on'); $('kcard').classList.remove('on'); $('khint').classList.remove('on'); zEls('.kf,.kp').forEach(el => el.classList.remove('sel', 'hov')); }
-function vOut(id, ms = 300) { const v = VID[id]; if (!v) return; v.classList.remove('on'); setTimeout(() => { if (zAct !== id) { v.pause(); v.classList.remove('vis'); } }, ms + 40); }
+function vOut(id, ms = 300) { const v = VID[id]; if (!v) return; v.classList.remove('on'); setTimeout(() => { if (zAct !== id) { v.pause && v.pause(); v.classList.remove('vis'); } }, ms + 40); }
 let zPend = null;
+function zRunPend() { if (!zPend) return; const p = zPend; zPend = null; setTimeout(() => p === '360' ? go360() : zGo(p), 60); }
+const zCtr = id => { const z = zById(id), xs = z.p.map(q => q[0]), ys = z.p.map(q => q[1]); return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2]; };
+const z9Peak = c => ({ s: zBase.s * 2.7, fx: c[0], fy: c[1] });
+const decoded = im => (im.decode ? im.decode() : Promise.resolve()).catch(() => {});
+// kuşbakışından bölgeye dalış → zirvede yer görüntüsüne geçiş → geri çekilerek tam kare
+function z9Dive(id, from) {
+  const im = zVid(id), dive = () => { im.classList.add('vis');
+    decoded(im).then(() => zFly(z9Peak(zCtr(id)), 720, 0, () => { im.classList.add('on');
+      setTimeout(() => zFly(zOver(), 1050, 0, () => { zBusy = false; zMark(id); document.body.classList.add('vplay'); kShow(id);
+        zRunPend(); }), 330); })); };
+  if (from) { vOut(from, 380); setTimeout(dive, 420); } else dive();
+}
 function zGo(id) {
   if (busy || !proje.classList.contains('zready') || id === zAct || document.body.classList.contains('orbit')) return;
   if (zBusy) { zPend = id; return; }
   zBusy = true; zPend = null; zHover(null); kHide(); cancelAnimationFrame(zPanRaf);
   const from = zAct; zAct = id; document.body.classList.remove('zoned'); document.body.classList.add('vplay');
   zEls('#dock button').forEach(b => b.classList.toggle('on', b.dataset.z === id));
+  if (P9) return z9Dive(id, from);
   zAmb(id); zFly(zVidView(id), from ? (PORT() ? 300 : 10) : 380, 0);
   const v = zVid(id); if (from) vOut(from); v.classList.add('vis');
   vRun(v, from ? 320 : 400, null, () => {
     zBusy = false; zMark(id); document.body.classList.add('vplay'); kShow(id); vFree([id]);
-    if (zPend) { const p = zPend; zPend = null; setTimeout(() => zGo(p), 60); }
+    zRunPend();
   });
 }
 function zBack() {
   if (zBusy) return; const id = zAct; zAct = null; zPend = null; kHide(); zMark(null); zAmb(null);
+  if (P9 && id) { zBusy = true; zFly(z9Peak(zCtr(id)), 620, 0, () => { vOut(id, 340); setTimeout(() => zFly(zOver(), 880, 0, () => { zBusy = false; document.body.classList.remove('vplay'); zRunPend(); }), 260); }); return; }
   if (id) vOut(id, 400); document.body.classList.remove('vplay'); if (PORT()) zFly(zOver(), 750);
 }
 const pedge = document.createElement('div'); pedge.id = 'pedge'; $('pcam').insertAdjacentElement('afterend', pedge);
@@ -1069,6 +1113,7 @@ function oEvict() { if (OHI.size <= OCAP) return; const c = omod(oCur, ON);
 function oFreeHi() { if (!TOUCH) return; OHI.forEach(oClose); OHI.clear(); }
 const ocv = document.createElement('canvas'); ocv.id = 'ocv'; ocv.width = OWD; ocv.height = OHT;
 $('zvid').insertBefore(ocv, $('ksvg')); const octx = ocv.getContext('2d');
+if (P9) { const b = D9.OB; Object.assign(ocv.style, { left: b.x + 'px', top: b.y + 'px', width: b.w + 'px', height: b.h + 'px', right: 'auto', bottom: 'auto' }); }
 let oCur = 0, oTgt = 0, oVel = 0, oDragging = false, oDirty = true, oLast = '', oRun = false, oTween = false;
 function oFrame(i) {   // tam kare yoksa en yakın tam kare (±2), o da yoksa küçük önizleme
   let A = OHI.get(i); if (A) return [A, true];
@@ -1116,8 +1161,17 @@ $('dock').insertAdjacentElement('afterend', b360);
 const oBack = $('back').cloneNode(true); oBack.id = 'oBack'; oBack.lastChild.textContent = 'Kuşbakışı'; $('back').insertAdjacentElement('afterend', oBack);
 proje.insertAdjacentHTML('beforeend', '<div id="oHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg>Sürükleyerek binaların etrafında dönün</div><div id="oLoad"><b></b></div>');
 function go360() {
+  if (zBusy && !busy && !zAct && !document.body.classList.contains('orbit')) { zPend = '360'; return; }
   if (zBusy || busy || zAct || !proje.classList.contains('zready') || document.body.classList.contains('orbit')) return;
   zBusy = true; zHover(null); oStart(); document.body.classList.add('vplay'); cancelAnimationFrame(zPanRaf);
+  if (P9) { const im = zVid('O'); im.classList.add('vis');
+    decoded(im).then(() => zFly(z9Peak([ZW / 2, ZH * .5]), 720, 0, () => { im.classList.add('on');
+      setTimeout(() => zFly(zOver(), 1050, 0, () => { oCur = oTgt = 0; oVel = 0; oDirty = true; oLast = ''; oRun = true; let n = 0;
+        const ready = () => { oPumpHi(); if (!OHI.has(0) && n++ < 80) return setTimeout(ready, 70);
+          document.body.classList.add('orbit'); oDraw(); requestAnimationFrame(oLoop); requestAnimationFrame(() => document.body.classList.add('oin'));
+          $('oHint').classList.add('on'); if (oLoaded < ON) $('oLoad').classList.add('on'); zBusy = false; };
+        ready(); }), 330); }));
+    return; }
   zFly(zVidView('O'), 380, 0); vFree(['O', 'OR']);
   const v = zVid('O'); v.classList.add('vis');
   const vo = zVid('OR'), up = vo.play(); if (up && up.then) up.then(() => { if (!vo.classList.contains('vis')) vo.pause(); }, () => {});   // iOS: dönüş videosunun kilidini dokunuşta aç
@@ -1138,6 +1192,11 @@ function goBird() {
   const step = now => { const k = Math.min(1, (now - t0) / ms); oCur = c0 + d * easeIO(k); oTgt = oCur;
     if (k < 1) return requestAnimationFrame(step);
     oCur = oTgt = 0; oDirty = true; oDraw();
+    if (P9) { document.body.classList.remove('oin'); const im = VID.O;
+      setTimeout(() => { oRun = false; document.body.classList.remove('orbit'); oFreeHi();
+        zFly(z9Peak([ZW / 2, ZH * .5]), 700, 0, () => { im.classList.remove('on'); setTimeout(() => im.classList.remove('vis'), 420);
+          setTimeout(() => zFly(zOver(), 950, 0, () => { document.body.classList.remove('vplay'); oTween = false; }), 300); }); }, 450);
+      return; }
     const v = zVid('OR'); v.classList.add('vis');
     vRun(v, 0, () => setTimeout(() => { oRun = false; document.body.classList.remove('orbit'); oFreeHi(); }, 80), () => {
       document.body.classList.remove('vplay'); oTween = false; if (PORT()) zFly(zOver(), 750);

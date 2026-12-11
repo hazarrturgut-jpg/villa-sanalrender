@@ -1,222 +1,937 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b0c0e">
-<title>MSK İnşaat · Proje</title>
-<link rel="preload" as="image" href="a/aerial.webp">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0b0d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>MSK İnşaat · Konut Projesi</title>
+<script>(function(){var m=Math.min(screen.width,screen.height);window.__SM=m<600;document.documentElement.classList.toggle('sm',window.__SM)})()</script>
 <style>
-:root{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;--e:cubic-bezier(.16,1,.3,1);--io:cubic-bezier(.65,0,.35,1)}
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;overflow:hidden;background:#0b0c0e;color:#fff;font-family:var(--sf);-webkit-font-smoothing:antialiased;touch-action:manipulation}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
-svg{display:block}
-#stage{position:fixed;inset:0;overflow:hidden}
-#cam{position:absolute;left:0;top:0;width:2576px;height:1717px;transform-origin:0 0;will-change:transform}
-#cam>img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
-#vbox{position:absolute;left:0;top:133.5px;width:2576px;height:1449px;pointer-events:none}
-#vbox video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;display:none;transition:opacity .3s ease}
-#vbox video.vis{display:block}#vbox video.on{opacity:1}
-#zones{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-#zones path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
-.z .zh{fill:#fff;fill-opacity:0;cursor:pointer;pointer-events:auto;transition:fill-opacity .5s var(--e)}
-.z .zg{fill:none;stroke:#fff;stroke-width:9;stroke-opacity:0;transition:stroke-opacity .5s}
-.z .zs{fill:none;stroke:rgba(0,0,0,.35);stroke-width:4.4;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--io)}
-.z .zl{fill:none;stroke:#fff;stroke-width:2.2;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--io),stroke-width .4s}
-body.live .z .zl,body.live .z .zs{stroke-dashoffset:0}
-body.live .z .zg{stroke-opacity:.12}
-.z.hov .zh{fill-opacity:.14}.z.hov .zg{stroke-opacity:.38}.z.hov .zl{stroke-width:3}
-#dim{opacity:0;transition:opacity .6s var(--e);pointer-events:none}
-body.hv #dim{opacity:.32}
-#labels{position:absolute;inset:0;pointer-events:none}
-.lb{position:absolute;left:0;top:0;will-change:transform}
-.lb button{position:absolute;left:0;top:0;transform:translate(-50%,-50%) translateY(14px) scale(.94);opacity:0;filter:blur(8px);pointer-events:none;
- display:flex;align-items:center;gap:11px;padding:8px 18px 8px 8px;border-radius:999px;white-space:nowrap;color:#fff;
- background:rgba(22,22,24,.46);border:1px solid rgba(255,255,255,.28);box-shadow:0 14px 36px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.18);
- backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);
- transition:transform .9s var(--e),opacity .7s var(--e),filter .8s var(--e),background .35s,border-color .35s,color .35s}
-.lb button i{width:34px;height:34px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;flex:none}
-.lb button i svg{width:18px;height:18px}
-.lb button span{display:flex;flex-direction:column;gap:4px;text-align:left}
-.lb button small{font-size:9.5px;font-weight:600;letter-spacing:.2em;opacity:.75}
-.lb button b{font-size:16px;font-weight:600;letter-spacing:-.02em;line-height:1}
-.lb button:after{content:"";position:absolute;right:-4px;top:-4px;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 0 0 rgba(255,255,255,.7);animation:pulse 2.2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,.6)}80%,100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
-body.live .lb button{transform:translate(-50%,-50%);opacity:1;filter:none;pointer-events:auto}
-body.live .lb.hov button{background:rgba(255,255,255,.92);color:#111;border-color:#fff;transform:translate(-50%,-50%) scale(1.06);transition-delay:0s!important}
-body.live .lb.hov button i{background:#111;color:#fff}
-body.play .lb button,body.play .z{opacity:0!important;pointer-events:none!important;transition:opacity .25s}
-/* üst */
-#brand{position:fixed;top:calc(env(safe-area-inset-top) + 20px);left:clamp(16px,3vw,40px);z-index:10;height:clamp(44px,4.6vw,58px);padding:9px 16px;border-radius:16px;background:#fff;
- box-shadow:0 12px 34px rgba(0,0,0,.3);opacity:0;transform:translateY(-8px);transition:opacity 1s var(--e) .2s,transform 1.2s var(--e) .2s}
-#brand img{height:100%;width:auto;display:block}
-body.ready #brand{opacity:1;transform:none}
-#back{position:fixed;top:calc(env(safe-area-inset-top) + 24px);right:clamp(16px,3vw,40px);z-index:10;display:flex;align-items:center;gap:9px;height:44px;padding:0 18px 0 14px;border-radius:999px;
- font-size:13.5px;font-weight:500;background:rgba(22,22,24,.5);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);
- opacity:0;pointer-events:none;transform:translateY(-8px);transition:opacity .6s var(--e),transform .8s var(--e),background .3s}
-#back svg{width:16px;height:16px}#back:hover{background:rgba(255,255,255,.2)}
-body.zoned #back{opacity:1;pointer-events:auto;transform:none}
-/* başlık */
-#hero{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 28px);transform:translateX(-50%);z-index:5;text-align:center;pointer-events:none;transition:opacity .6s var(--e)}
-#hero small{display:block;font-size:11px;font-weight:600;letter-spacing:.3em;opacity:0;transform:translateY(10px);transition:opacity 1s var(--e) .5s,transform 1.2s var(--e) .5s;text-shadow:0 1px 14px rgba(0,0,0,.5)}
-#hero b{display:block;font-size:clamp(22px,2.3vw,32px);font-weight:600;letter-spacing:-.03em;margin-top:8px;opacity:0;transform:translateY(12px);transition:opacity 1s var(--e) .65s,transform 1.2s var(--e) .65s;text-shadow:0 2px 24px rgba(0,0,0,.55)}
-body.ready #hero small,body.ready #hero b{opacity:1;transform:none}
-body.zoned #hero{opacity:0}
-/* dock */
-#dock{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + clamp(18px,3.6vh,34px));transform:translate(-50%,14px);z-index:6;display:flex;padding:4px;border-radius:999px;
- background:rgba(22,22,24,.55);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);
- opacity:0;pointer-events:none;transition:opacity .8s var(--e),transform 1s var(--e)}
-body.live #dock{opacity:1;transform:translateX(-50%);pointer-events:auto}
-#dock button{position:relative;z-index:1;display:flex;align-items:center;gap:8px;height:42px;padding:0 20px;border-radius:999px;font-size:14px;font-weight:500;color:rgba(255,255,255,.82);white-space:nowrap;transition:color .35s}
-#dock button.on{color:#111}
-#dock i{position:absolute;top:4px;left:0;height:42px;width:0;border-radius:999px;background:#fff;opacity:0;transition:transform .6s var(--e),width .6s var(--e),opacity .4s}
-#dock.has i{opacity:1}
-/* kart */
-#card{position:fixed;left:clamp(16px,3vw,40px);bottom:calc(env(safe-area-inset-bottom) + clamp(90px,13vh,120px));z-index:6;width:min(360px,calc(100vw - 32px));padding:22px 24px 22px;border-radius:26px;
- background:rgba(22,22,24,.56);border:1px solid rgba(255,255,255,.18);box-shadow:0 30px 70px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.14);
- backdrop-filter:blur(26px) saturate(170%);-webkit-backdrop-filter:blur(26px) saturate(170%);
- opacity:0;transform:translateY(18px) scale(.97);pointer-events:none;transition:opacity .7s var(--e),transform 1s var(--e)}
-body.show #card{opacity:1;transform:none;pointer-events:auto}
-#card small{display:block;font-size:11px;font-weight:600;letter-spacing:.22em;opacity:.65}
-#card h2{font-size:clamp(30px,3vw,42px);font-weight:600;letter-spacing:-.035em;line-height:1.02;margin-top:10px}
-#card p{font-size:14.5px;line-height:1.55;color:rgba(255,255,255,.72);margin-top:12px;letter-spacing:-.005em}
-#card nav{display:flex;gap:8px;margin-top:18px}
-#card nav button{height:40px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:500;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);display:flex;align-items:center;gap:7px;transition:background .3s}
-#card nav button:hover{background:rgba(255,255,255,.2)}
-#card nav button svg{width:15px;height:15px}
-#card nav button.pri{background:#fff;color:#111;border-color:#fff}
-/* yükleme */
-#veil{position:fixed;inset:0;z-index:50;background:#0b0c0e;display:grid;place-items:center;transition:opacity 1s ease}
-#veil.off{opacity:0;pointer-events:none}
-#veil div{padding:14px 22px;border-radius:18px;background:#fff;animation:breath 1.8s ease-in-out infinite}
-#veil img{height:46px;display:block}
-@keyframes breath{50%{opacity:.55}}
+:root{--e:cubic-bezier(.22,1,.36,1);--e2:cubic-bezier(.65,0,.35,1);--sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+ --glass:rgba(22,23,26,.52);--glass2:rgba(22,23,26,.72);--hair:rgba(255,255,255,.14);--hair2:rgba(255,255,255,.24);--gold:#e8cf9a;--aqua:#7df3ff;--amber:#ffc979;
+ --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);
+ --u:clamp(1px,.0625vmin + .55px,1.6px)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:#0a0b0d;color:#fff;font-family:var(--sf);-webkit-font-smoothing:antialiased;overscroll-behavior:none;touch-action:none}
+body{position:fixed;inset:0}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus{outline:none}button:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:3px}
+img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
+.stage{position:fixed;inset:0;overflow:hidden;opacity:0;visibility:hidden;contain:strict}
+.stage.on{opacity:1;visibility:visible}
+.gl{background:var(--glass);border:1px solid var(--hair);-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08)}
+
+/* ---------- kuşbakışı ---------- */
+#aer{perspective:1150px;perspective-origin:50% 50%;background:#0a0b0d;touch-action:none;cursor:grab}
+#aer.drag{cursor:grabbing}
+#tilt{position:absolute;inset:0;transform-origin:50% 50%;transform-style:flat;will-change:transform}
+#pcam{position:absolute;left:0;top:0;width:1051px;height:1496px;transform-origin:0 0;will-change:transform}
+#pcam img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.nl{opacity:0;transition:opacity 1s ease}
+body.night #aN{opacity:1}
+#zsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#zsvg .z{pointer-events:visiblePainted;cursor:pointer}
+#zsvg .z .hit{fill:rgba(0,0,0,.001);stroke:none}
+#zsvg path.l{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--e),opacity .5s,stroke-width .4s}
+#aer.ready #zsvg path.l{stroke-dashoffset:0}
+#zsvg .l1{stroke-width:22;opacity:.16;filter:blur(7px)}
+#zsvg .l2{stroke-width:7;opacity:.5;filter:blur(2.2px)}
+#zsvg .l3{stroke-width:2.2;opacity:1}
+#zsvg .z.pool path.l{stroke:var(--aqua)}#zsvg .z.park path.l{stroke:var(--amber)}
+#zsvg .z .fillz{opacity:0;transition:opacity .5s}
+#zsvg .z.pool .fillz{fill:rgba(125,243,255,.10)}#zsvg .z.park .fillz{fill:rgba(255,201,121,.10)}
+#zsvg .z.hov .fillz{opacity:1}#zsvg .z.hov .l1{opacity:.32}#zsvg .z.hov .l3{stroke-width:3}
+#zsvg .bo{fill:rgba(255,255,255,0);stroke:rgba(255,255,255,0);vector-effect:non-scaling-stroke;stroke-width:2;transition:fill .45s,stroke .45s;pointer-events:visiblePainted;cursor:pointer}
+#zsvg .bo.hov{fill:rgba(255,255,255,.07);stroke:rgba(255,255,255,.75)}
+#fog{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(to bottom,#0a0b0d 0,rgba(10,11,13,.92) 18%,rgba(10,11,13,.35) 42%,rgba(10,11,13,0) 62%)}
+#vign{position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 95% at 50% 50%,rgba(0,0,0,0) 55%,rgba(0,0,0,.35) 100%),linear-gradient(to bottom,rgba(0,0,0,.42),rgba(0,0,0,0) 16%,rgba(0,0,0,0) 78%,rgba(0,0,0,.5))}
+#alab{position:absolute;inset:0;pointer-events:none;transition:opacity .45s ease}
+body.diving #alab,body.diving #dock,body.diving #ahint{opacity:0!important;pointer-events:none!important}
+
+/* bölge etiketleri */
+.zl{position:absolute;left:0;top:0;transform-origin:50% 50%;pointer-events:auto;will-change:transform}
+.zl button{display:flex;align-items:center;gap:10px;padding:9px 16px 9px 10px;border-radius:999px;white-space:nowrap;transition:transform .5s var(--e),background .4s}
+.zl i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22)}
+.zl i svg{width:16px;height:16px}
+.zl .t{display:grid;gap:2px;text-align:left}
+.zl b{font-weight:600;font-size:14px;letter-spacing:-.01em}
+.zl small{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;opacity:.72}
+.zl.pool i{color:var(--aqua);box-shadow:0 0 14px rgba(125,243,255,.45)}.zl.park i{color:var(--amber);box-shadow:0 0 14px rgba(255,201,121,.45)}
+.zl.hov button{background:rgba(30,31,34,.78)}
+.zl.v button{flex-direction:column;gap:7px;padding:12px 14px 11px;border-radius:20px}
+.zl.v .t{text-align:center;justify-items:center}
+.zl.v b{white-space:normal;max-width:92px;line-height:1.12}
+/* bina pinleri */
+.bp{position:absolute;left:0;top:0;pointer-events:auto;will-change:transform}
+.bp button{display:flex;flex-direction:column;align-items:center;gap:8px;transition:transform .55s var(--e)}
+.bp .pin{position:relative;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0b0c0e;font:700 17px/1 var(--sf);letter-spacing:-.02em;
+ box-shadow:0 0 0 6px rgba(255,255,255,.18),0 12px 28px rgba(0,0,0,.45)}
+.bp .pin:before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(255,255,255,.75);animation:ring 2.6s var(--e) infinite}
+@keyframes ring{0%{transform:scale(.9);opacity:.9}100%{transform:scale(1.85);opacity:0}}
+.bp .cap{display:flex;align-items:center;gap:8px;padding:8px 14px 8px 14px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+.bp .cap svg{width:13px;height:13px;opacity:.85}
+.bp.hov button{transform:translateY(-5px)}
+.bp.hov .pin{box-shadow:0 0 0 8px rgba(255,255,255,.26),0 16px 34px rgba(0,0,0,.5)}
+
+/* ---------- cephe ---------- */
+#fac{background:#0a0b0d;touch-action:none}
+#famb,#aramb{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(18px) saturate(1.05);transform:scale(1.08);opacity:.95}
+#fcam,#arcam{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#fcam{width:2560px;height:1440px}
+#arcam{width:1920px;height:1080px}
+#fcam>img,#arcam>img,#arcam>video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill}
+body.port #fcam,body.port #arcam{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%)}
+body.lbox #fcam{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 4%,#000 96%,transparent 100%)}
+#fsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#fdim{opacity:0;transition:opacity .7s var(--e)}
+body.fsel #fdim{opacity:.5}
+.fl{pointer-events:visiblePainted;cursor:pointer}
+.fl path{vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.fl .ff{fill:rgba(255,255,255,0);transition:fill .35s}
+.fl .fs{fill:none;stroke:rgba(255,255,255,0);stroke-width:1.4;transition:stroke .35s}
+.fl .fg{fill:none;stroke:rgba(140,240,255,0);stroke-width:9;filter:blur(3px);transition:stroke .35s}
+.fb{opacity:0;pointer-events:none;transition:opacity .5s}
+.fb.on{opacity:1;pointer-events:auto}
+.fb.on .fl .fs{stroke:rgba(255,255,255,.35)}
+.fl.hov .ff{fill:rgba(160,240,255,.16)}
+.fl.hov .fs{stroke:rgba(210,250,255,1)!important;stroke-width:2.2}
+.fl.hov .fg{stroke:rgba(120,235,255,.55)}
+#ocv{position:absolute;left:0;top:0;width:2560px;height:1440px;opacity:0;transition:opacity .45s ease;pointer-events:none}
+body.orbit #ocv{opacity:1}
+body.orbit #fsvg,body.orbit #fpills{opacity:0;pointer-events:none}
+#fsvg,#fpills{transition:opacity .45s ease}
+#fpills{position:absolute;inset:0;pointer-events:none}
+.kp{position:absolute;left:0;top:0;pointer-events:auto;will-change:transform}
+.kp button{display:flex;align-items:center;gap:7px;height:34px;padding:0 13px 0 6px;border-radius:999px;transform:translate(0,-50%) scale(.82);opacity:0;
+ transition:transform .6s var(--e),opacity .45s ease,background .3s,color .3s;transition-delay:calc(var(--i)*55ms)}
+.kp b{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);font:700 11.5px/1 var(--sf);transition:background .3s,color .3s}
+.kp span{font-size:12.5px;font-weight:600;letter-spacing:.005em;white-space:nowrap}
+body.kon .kp button{transform:translate(0,-50%);opacity:1}
+.kp.hov button{background:rgba(255,255,255,.94);color:#0b0c0e;transition-delay:0s}
+.kp.hov b{background:#0b0c0e;color:#fff}
+
+/* ---------- alan videoları ---------- */
+#area{background:#0a0b0d}
+#arV{opacity:0}#area.play #arV{opacity:1}
+#arCard{position:fixed;z-index:30;left:50%;bottom:calc(var(--sb) + 30px);transform:translate(-50%,24px);opacity:0;pointer-events:none;
+ display:flex;align-items:center;gap:18px;padding:12px 12px 12px 22px;border-radius:24px;transition:opacity .6s ease,transform .8s var(--e)}
+#arCard.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#arCard .t{display:grid;gap:3px}
+#arCard small{font-size:10px;letter-spacing:.22em;text-transform:uppercase;opacity:.7}
+#arCard b{font-size:20px;font-weight:600;letter-spacing:-.02em}
+#arCard span{font-size:12.5px;opacity:.78}
+
+/* ---------- üst çubuk ---------- */
+#top{position:fixed;z-index:40;left:0;right:0;top:0;height:calc(var(--st) + 84px);pointer-events:none}
+#brand{position:absolute;right:calc(var(--sr) + clamp(18px,2.6vw,44px));top:calc(var(--st) + clamp(16px,2.4vh,30px));height:clamp(26px,2.6vw,40px);opacity:0;transition:opacity .8s ease}
+#brand img{height:100%;width:auto;display:block;filter:drop-shadow(0 2px 10px rgba(0,0,0,.35))}
+body.live #brand{opacity:1}
+#back{position:absolute;left:calc(var(--sl) + clamp(16px,2.4vw,40px));top:calc(var(--st) + clamp(14px,2.2vh,28px));height:40px;display:flex;align-items:center;gap:9px;padding:0 16px 0 12px;border-radius:999px;
+ font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;pointer-events:auto;opacity:0;transform:translateX(-8px);transition:opacity .5s ease,transform .6s var(--e)}
+#back svg{width:16px;height:16px}
+body.sub #back{opacity:1;transform:none}
+body:not(.sub) #back{pointer-events:none}
+#dn{position:absolute;right:calc(var(--sr) + clamp(18px,2.6vw,44px));top:calc(var(--st) + clamp(16px,2.4vh,30px) + clamp(26px,2.6vw,40px) + 14px);display:flex;padding:3px;gap:2px;border-radius:999px;pointer-events:auto;opacity:0;transition:opacity .6s ease}
+body.live #dn{opacity:1}
+body.dnoff #dn{opacity:.35!important;pointer-events:none}
+#dn button{position:relative;z-index:1;display:flex;align-items:center;gap:7px;height:32px;padding:0 13px;border-radius:999px;color:rgba(255,255,255,.8);font-size:11px;font-weight:600;letter-spacing:.06em;transition:color .45s}
+#dn button svg{width:15px;height:15px;flex:none}
+#dn button.on{color:#111}
+#dn i{position:absolute;z-index:0;top:3px;bottom:3px;left:3px;border-radius:999px;background:#fff;box-shadow:0 2px 10px rgba(0,0,0,.25);transition:transform .55s var(--e),width .55s var(--e),background .5s}
+body.night #dn i{background:linear-gradient(180deg,#fbf0d4,#e2c582)}
+#dn.wait i{animation:dnw 1s ease-in-out infinite}@keyframes dnw{50%{opacity:.55}}
+
+/* ---------- alt dock ---------- */
+#dock{position:fixed;z-index:30;left:50%;bottom:calc(var(--sb) + clamp(18px,3vh,34px));transform:translate(-50%,20px);display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .6s ease,transform .8s var(--e);max-width:calc(100vw - 20px);overflow-x:auto;scrollbar-width:none}
+#dock::-webkit-scrollbar{display:none}
+body.aon #dock{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#dock button{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;font-size:12.5px;font-weight:600;letter-spacing:.01em;white-space:nowrap;color:rgba(255,255,255,.88);transition:background .3s,color .3s}
+#dock button:hover{background:rgba(255,255,255,.1)}
+#dock button i{width:7px;height:7px;border-radius:50%;background:#fff}
+#dock button[data-k=havuz] i{background:var(--aqua);box-shadow:0 0 8px var(--aqua)}#dock button[data-k=park] i{background:var(--amber);box-shadow:0 0 8px var(--amber)}
+#dock .sep{width:1px;height:22px;background:var(--hair);margin:0 4px;flex:none}
+#dock .d360{background:#fff;color:#0b0c0e}#dock .d360:hover{background:#f2f2f2}
+#dock .d360 svg{width:16px;height:16px}
+#dock .sh{display:none}
+#ahint{position:fixed;z-index:29;left:50%;top:calc(var(--st) + clamp(20px,3vh,34px));transform:translateX(-50%);padding:9px 16px;border-radius:999px;font-size:12px;font-weight:500;letter-spacing:.02em;opacity:0;transition:opacity .6s ease;pointer-events:none;white-space:nowrap}
+body.aon #ahint.on{opacity:1}
+
+/* ---------- cephe arayüzü ---------- */
+#fUI{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0;transition:opacity .5s ease}
+body.fon #fUI{opacity:1}
+body.fon:not(.orbit) #fUI .fx{pointer-events:auto}
+#blk{position:absolute;left:50%;top:calc(var(--st) + clamp(14px,2.2vh,28px));transform:translateX(-50%);display:flex;padding:4px;gap:2px;border-radius:999px}
+#blk button{position:relative;z-index:1;height:34px;min-width:76px;padding:0 16px;border-radius:999px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.82);transition:color .4s}
+#blk button.on{color:#0b0c0e}
+#blk i{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;border-radius:999px;background:#fff;transition:transform .55s var(--e),width .55s var(--e)}
+#ftitle{position:absolute;left:calc(var(--sl) + clamp(20px,3vw,52px));bottom:calc(var(--sb) + clamp(26px,4vh,46px));display:grid;gap:6px;pointer-events:none;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+#ftitle small{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;opacity:.82}
+#ftitle b{font-size:clamp(30px,3.4vw,56px);font-weight:600;letter-spacing:-.035em;line-height:1}
+#ftitle span{font-size:12.5px;opacity:.82}
+#b360{position:absolute;left:50%;bottom:calc(var(--sb) + clamp(22px,3.6vh,40px));transform:translateX(-50%);display:flex;align-items:center;gap:12px;height:56px;padding:0 24px 0 8px;border-radius:999px;background:#fff;color:#0b0c0e;
+ box-shadow:0 14px 40px rgba(0,0,0,.35);transition:transform .5s var(--e),box-shadow .4s}
+#b360:hover{transform:translateX(-50%) translateY(-2px);box-shadow:0 18px 46px rgba(0,0,0,.42)}
+#b360 .ic{position:relative;width:42px;height:42px;border-radius:50%;background:#0b0c0e;color:#fff;display:grid;place-items:center}
+#b360 .ic svg{width:22px;height:22px;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+#b360 .t{display:grid;text-align:left;gap:1px}
+#b360 b{font-size:15px;font-weight:700;letter-spacing:-.01em}
+#b360 small{font-size:11px;opacity:.6;font-weight:500}
+#fhint{position:absolute;right:calc(var(--sr) + clamp(20px,3vw,52px));bottom:calc(var(--sb) + clamp(34px,4.6vh,52px));font-size:12px;opacity:.82;letter-spacing:.02em;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+#oUI{position:fixed;inset:0;z-index:31;pointer-events:none;opacity:0;transition:opacity .5s ease}
+body.orbit #oUI{opacity:1}
+body.orbit #oUI .fx{pointer-events:auto}
+body.orbit #fUI #b360,body.orbit #fUI #blk,body.orbit #fUI #fhint,body.orbit #fUI #ftitle,body.orbit #back{opacity:0;pointer-events:none}
+#oHint{position:absolute;left:50%;bottom:calc(var(--sb) + clamp(26px,4vh,44px));transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:11px 18px;border-radius:999px;font-size:12.5px;font-weight:500;white-space:nowrap}
+#oHint svg{width:18px;height:18px}
+#oLoad{position:absolute;left:50%;bottom:calc(var(--sb) + clamp(80px,9vh,100px));transform:translateX(-50%);width:120px;height:2px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden;opacity:0;transition:opacity .5s}
+#oLoad.on{opacity:1}#oLoad i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+#oX{position:absolute;left:50%;top:calc(var(--st) + clamp(14px,2.2vh,28px));transform:translateX(-50%);height:40px;display:flex;align-items:center;gap:9px;padding:0 18px 0 14px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+#oX svg{width:15px;height:15px}
+
+/* ---------- kat planları ---------- */
+#fp{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .55s ease,visibility 0s .55s;background:rgba(8,9,11,.72);-webkit-backdrop-filter:blur(26px) saturate(1.3);backdrop-filter:blur(26px) saturate(1.3)}
+#fp.on{opacity:1;visibility:visible;transition:opacity .55s ease}
+#fp:not(.on),#fp:not(.on) *{pointer-events:none!important}
+#intro.out,#intro.out *{pointer-events:none!important}
+#fpHead{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(var(--st) + 18px) calc(var(--sr) + clamp(18px,3vw,48px)) 14px calc(var(--sl) + clamp(18px,3vw,48px))}
+#fpHead .t{display:grid;gap:5px}
+#fpHead small{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;opacity:.7}
+#fpHead b{font-size:clamp(24px,2.6vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1}
+#fpX{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+#fpX svg{width:18px;height:18px}
+#fpSeg{display:flex;padding:4px;gap:2px;border-radius:999px;position:relative}
+#fpSeg button{position:relative;z-index:1;height:32px;min-width:44px;padding:0 12px;border-radius:999px;font-size:12px;font-weight:600;color:rgba(255,255,255,.8);transition:color .35s}
+#fpSeg button.on{color:#0b0c0e}
+#fpSeg i{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;border-radius:999px;background:#fff;transition:transform .5s var(--e),width .5s var(--e)}
+#fpBody{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,1.6vw,24px);padding:6px calc(var(--sr) + clamp(18px,3vw,48px)) calc(var(--sb) + clamp(18px,3vh,40px)) calc(var(--sl) + clamp(18px,3vw,48px))}
+body.port #fpBody,html.sm #fpBody{grid-template-columns:1fr;grid-template-rows:1fr 1fr}
+.pc{position:relative;min-height:0;display:flex;flex-direction:column;border-radius:26px;overflow:hidden;background:rgba(255,255,255,.035);border:1px solid var(--hair);transform:translateY(16px);opacity:0;transition:transform .8s var(--e),opacity .6s ease,border-color .5s,box-shadow .5s}
+#fp.on .pc{transform:none;opacity:1}#fp.on .pc:nth-child(2){transition-delay:.08s}
+.pc.act{border-color:rgba(232,207,154,.75);box-shadow:0 0 0 1px rgba(232,207,154,.35),0 20px 60px rgba(0,0,0,.35)}
+.pc header{position:absolute;z-index:2;left:0;right:0;top:0;display:flex;align-items:center;justify-content:space-between;padding:16px 18px;pointer-events:none;background:linear-gradient(to bottom,rgba(10,11,13,.7),rgba(10,11,13,0))}
+.pc header .t{display:grid;gap:3px}
+.pc header b{font-size:16px;font-weight:600;letter-spacing:-.01em}
+.pc header span{font-size:11.5px;opacity:.7}
+.pc header em{font-style:normal;font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--gold);color:#1a1408;font-weight:700;opacity:0;transition:opacity .4s}
+.pc.act header em{opacity:1}
+.pv{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:none;cursor:grab}
+.pv.drag{cursor:grabbing}
+.pimg{position:absolute;left:50%;top:50%;transform-origin:0 0;will-change:transform}
+.pimg img{display:block;width:100%;height:100%;object-fit:contain}
+.pempty{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:28px 28px}
+.pempty div{display:grid;gap:10px;justify-items:center;padding:20px}
+.pempty svg{width:46px;height:46px;opacity:.55}
+.pempty b{font-size:14px;font-weight:600}
+.pempty span{font-size:12px;opacity:.6;max-width:240px;line-height:1.45}
+.pc footer{position:absolute;z-index:2;right:12px;bottom:12px;display:flex;gap:4px;padding:4px;border-radius:999px}
+.pc footer button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;transition:background .3s}
+.pc footer button:hover{background:rgba(255,255,255,.12)}
+.pc footer svg{width:17px;height:17px}
+
+/* ---------- açılış ---------- */
+#intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;text-align:center;overflow:hidden;transition:opacity 1s ease,visibility 0s 1s}
+#intro.out{opacity:0;visibility:hidden}
+#iBg{position:absolute;inset:-60px;background-size:cover;background-position:center 58%;filter:blur(7px) saturate(1.05);transform:scale(1.1);opacity:0;transition:opacity 1.2s ease,transform 6s ease-out}
+#intro.vis #iBg{opacity:1;transform:scale(1.04)}
+#intro:after{content:"";position:absolute;inset:0;background:radial-gradient(90% 75% at 50% 46%,rgba(10,11,13,.5),rgba(10,11,13,.9))}
+#iIn{position:relative;z-index:1;display:grid;justify-items:center;gap:clamp(18px,3vh,30px);padding:0 24px}
+#iLogo{height:clamp(54px,8vw,104px);opacity:0;transform:translateY(10px);transition:opacity 1s ease .2s,transform 1.2s var(--e) .2s}
+#iIn h1{font-weight:600;font-size:clamp(30px,5.2vw,72px);letter-spacing:-.04em;line-height:1.02;opacity:0;transform:translateY(12px);transition:opacity 1s ease .45s,transform 1.2s var(--e) .45s}
+#iIn h1 span{color:var(--gold)}
+#iIn p{font-size:clamp(10px,1vw,13px);letter-spacing:.32em;text-transform:uppercase;opacity:0;transition:opacity 1s ease .7s}
+#iGo{position:relative;display:flex;align-items:center;gap:12px;height:54px;padding:0 10px 0 26px;border-radius:999px;background:#fff;color:#0b0c0e;font-size:14px;font-weight:600;letter-spacing:.01em;opacity:0;transform:translateY(10px);transition:opacity 1s ease .9s,transform 1.2s var(--e) .9s,box-shadow .4s;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+#iGo span.ar{width:36px;height:36px;border-radius:50%;background:#0b0c0e;color:#fff;display:grid;place-items:center}
+#iGo span.ar svg{width:16px;height:16px}
+#iGo[disabled]{cursor:default}
+#iGo[disabled] .lbl:after{content:"…"}
+#iBar{width:120px;height:2px;background:rgba(255,255,255,.18);border-radius:2px;overflow:hidden;opacity:0;transition:opacity .6s ease 1s}
+#iBar i{display:block;height:100%;width:0;background:#fff;transition:width .4s ease}
+#intro.vis #iLogo,#intro.vis #iIn h1,#intro.vis #iGo{opacity:1;transform:none}#intro.vis #iIn p{opacity:.75}#intro.vis #iBar{opacity:1}
+#intro.ld #iBar{opacity:0}
+#rot{position:fixed;inset:0;z-index:70;display:none;place-items:center;background:rgba(10,11,13,.94);text-align:center;font-size:15px;font-weight:500}
+
+/* ---------- ekran boyutları ---------- */
 @media (max-width:760px){
- #brand{height:40px;padding:7px 12px;border-radius:12px}
- #hero{top:auto;bottom:calc(env(safe-area-inset-bottom) + 92px)}
- #hero b{font-size:22px}
- .lb button{padding:5px 12px 5px 5px;gap:8px}.lb button i{width:26px;height:26px}.lb button i svg{width:14px;height:14px}
- .lb button small{display:none}.lb button b{font-size:12.5px}
- #dock button{padding:0 14px;font-size:13px;height:40px}#dock i{height:40px}
- #card{left:12px;right:12px;width:auto;bottom:calc(env(safe-area-inset-bottom) + 84px);padding:18px 18px}
- #card h2{font-size:28px}#card p{font-size:13.5px}
- #back span{display:none}#back{padding:0 13px}
+ #dock{gap:2px;padding:4px}
+ #dock button{height:38px;padding:0 11px;font-size:12px;gap:6px}
+ #dock .lg{display:none}#dock .sh{display:inline}
+ #dock .sep{margin:0 2px}
+ #ahint{top:auto;bottom:calc(var(--sb) + 84px)}
+ #back{width:40px;padding:0;justify-content:center}#back span{display:none}
+ #dn button span{display:none}#dn button{padding:0 9px;height:30px}
+ #brand{height:24px}
+ #dn{top:calc(var(--st) + 52px)}
+ .zl button{padding:7px 12px 7px 7px;gap:8px}.zl i{width:24px;height:24px}.zl i svg{width:13px;height:13px}.zl b{font-size:12px}.zl small{font-size:8px;letter-spacing:.14em}
+ .bp .pin{width:36px;height:36px;font-size:14px}.bp .cap{font-size:11px;padding:6px 11px}
+ #blk button{min-width:58px;padding:0 10px;height:32px}
+ #b360{height:50px;padding:0 20px 0 6px}#b360 .ic{width:38px;height:38px}#b360 b{font-size:14px}
+ #ftitle{bottom:calc(var(--sb) + 92px)}#ftitle b{font-size:30px}
+ #fhint{display:none}
+ .kp button{height:30px;padding:0 10px 0 5px}.kp b{width:21px;height:21px;font-size:10.5px}.kp span{font-size:11px}
+ #arCard{width:calc(100vw - 28px);justify-content:space-between;padding:12px 10px 12px 18px}#arCard b{font-size:17px}
+ #fpHead{flex-wrap:wrap}
 }
+@media (max-height:500px) and (orientation:landscape){
+ #dock{bottom:calc(var(--sb) + 8px)}#dock button{height:34px;font-size:11.5px;padding:0 11px}
+ #b360{height:44px;bottom:calc(var(--sb) + 10px)}#b360 .ic{width:34px;height:34px}#b360 small{display:none}
+ #ftitle{display:none}#fhint{display:none}
+ #arCard{left:calc(var(--sl) + 14px);bottom:calc(var(--sb) + 12px);transform:translate(0,16px);padding:10px 14px;border-radius:18px}#arCard.on{transform:none}#arCard b{font-size:15px}#arCard span{font-size:11px}
+ #back{height:36px;top:calc(var(--st) + 10px)}#blk{top:calc(var(--st) + 10px)}#brand{top:calc(var(--st) + 12px);height:22px}#dn{top:calc(var(--st) + 42px)}
+ #fpBody{grid-template-columns:1fr 1fr!important;grid-template-rows:1fr!important}
+}
+@media (min-width:1900px){
+ .zl b{font-size:17px}.zl small{font-size:11px}.zl i{width:36px;height:36px}
+ .bp .pin{width:54px;height:54px;font-size:21px}.bp .cap{font-size:15px;padding:10px 18px}
+ #dock button{height:50px;font-size:15px;padding:0 22px}
+ #b360{height:68px}#b360 .ic{width:52px;height:52px}#b360 b{font-size:18px}#b360 small{font-size:13px}
+ .kp button{height:42px}.kp b{width:30px;height:30px;font-size:14px}.kp span{font-size:15px}
+ #blk button{height:42px;min-width:96px;font-size:15px}#back,#oX{height:48px;font-size:14px}
+ #dn button{height:40px;font-size:13px}
+}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<div id="veil"><div><img src="a/logo.png" alt="MSK İnşaat"></div></div>
-<div id="stage">
- <div id="cam">
-  <img src="a/aerial.webp" alt="Proje kuşbakışı görünümü">
-  <div id="vbox"></div>
-  <svg id="zones" viewBox="0 0 2576 1717" preserveAspectRatio="none">
-   <defs><mask id="dm"><rect width="2576" height="1717" fill="#fff"/><path id="dh" fill="#000"/></mask></defs>
-   <rect id="dim" width="2576" height="1717" fill="#07080a" mask="url(#dm)"/>
-   <g id="zg"></g>
-  </svg>
- </div>
- <div id="labels"></div>
+
+<section id="aer" class="stage" aria-label="Proje kuşbakışı">
+  <div id="tilt"><div id="pcam">
+    <img id="aD" alt="Proje kuşbakışı (gündüz)">
+    <img id="aN" class="nl" alt="">
+    <svg id="zsvg" viewBox="0 0 1051 1496" preserveAspectRatio="none"></svg>
+  </div></div>
+  <div id="fog"></div>
+  <div id="vign"></div>
+  <div id="alab"></div>
+</section>
+
+<section id="fac" class="stage" aria-label="Ön cephe">
+  <div id="famb"></div>
+  <div id="fcam">
+    <img id="fimg" alt="Ön cephe">
+    <svg id="fsvg" viewBox="0 0 2560 1440" preserveAspectRatio="none"></svg>
+    <canvas id="ocv"></canvas>
+  </div>
+  <div id="fpills"></div>
+</section>
+
+<section id="area" class="stage" aria-label="Sosyal alan">
+  <div id="aramb"></div>
+  <div id="arcam"><img id="arA" alt=""><video id="arV" muted playsinline webkit-playsinline preload="auto"></video></div>
+</section>
+
+<div id="top">
+  <button id="back" class="gl" aria-label="Geri"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span id="backT">Kuşbakışı</span></button>
+  <div id="brand"><img src="a/logo_w.png" alt="MSK İnşaat"></div>
+  <div id="dn" class="gl" role="group" aria-label="Gündüz ve gece"><i></i>
+    <button data-v="0" aria-label="Gündüz"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg><span>Gündüz</span></button>
+    <button data-v="1" aria-label="Gece"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg><span>Gece</span></button>
+  </div>
 </div>
-<div id="brand"><img src="a/logo.png" alt="MSK İnşaat"></div>
-<div id="hero"><small>MSK İNŞAAT</small><b>Projeyi keşfedin</b></div>
-<button id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Kuşbakışı</span></button>
-<nav id="dock"><i></i></nav>
-<div id="card"><small id="cE"></small><h2 id="cT"></h2><p id="cP"></p><nav><button id="cNext" class="pri"></button><button id="cBack"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Kuşbakışı</button></nav></div>
+
+<div id="ahint" class="gl">Bir bloğa ya da sosyal alana dokunun</div>
+<nav id="dock" class="gl" aria-label="Proje">
+  <button data-k="A" aria-label="A Blok"><i></i><span class="lg">A Blok</span><span class="sh">A</span></button><button data-k="B" aria-label="B Blok"><i></i><span class="lg">B Blok</span><span class="sh">B</span></button><button data-k="C" aria-label="C Blok"><i></i><span class="lg">C Blok</span><span class="sh">C</span></button>
+  <span class="sep"></span>
+  <button data-k="havuz" aria-label="Havuz"><i></i>Havuz</button><button data-k="park" aria-label="Oyun Parkı"><i></i><span class="lg">Oyun Parkı</span><span class="sh">Park</span></button>
+  <span class="sep"></span>
+  <button data-k="360" class="d360" aria-label="360 derece tur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 4 0 0 0 15.3 2.8"/><path d="M21 12a9 4 0 0 0-15.3-2.8"/><path d="M16 15.5l2.4-.7-.6 2.5"/><path d="M8 8.5l-2.4.7.6-2.5"/></svg><span class="lg">360° Tur</span><span class="sh">360°</span></button>
+</nav>
+
+<div id="fUI">
+  <div id="blk" class="gl fx" role="tablist" aria-label="Bloklar"><i></i><button data-b="A">A Blok</button><button data-b="B">B Blok</button><button data-b="C">C Blok</button></div>
+  <div id="ftitle"><small>Ön Cephe</small><b id="ftB">A Blok</b><span>Zemin + 3 kat + çatı katı</span></div>
+  <div id="fhint">Bir kat seçin</div>
+  <button id="b360" class="fx" aria-label="360 derece tur"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 4 0 0 0 15.3 2.8"/><path d="M21 12a9 4 0 0 0-15.3-2.8"/><path d="M16 15.5l2.4-.7-.6 2.5"/><path d="M8 8.5l-2.4.7.6-2.5"/></svg></span><span class="t"><b>360° Tur</b><small>Projenin etrafında dönün</small></span></button>
+</div>
+<div id="oUI">
+  <button id="oX" class="gl fx"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>Cepheye dön</button>
+  <div id="oLoad"><i></i></div>
+  <div id="oHint" class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M4 12h16"/></svg>Sürükleyerek projenin etrafında dönün</div>
+</div>
+
+<div id="arCard" class="gl"><div class="t"><small id="arS">Sosyal Alan</small><b id="arT">Havuz</b><span id="arD"></span></div></div>
+
+<div id="fp" aria-hidden="true">
+  <div id="fpHead">
+    <div class="t"><small id="fpK">Kat Planı</small><b id="fpT">A Blok · 1. Kat</b></div>
+    <div id="fpSeg" class="gl"><i></i></div>
+    <button id="fpX" class="gl" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <div id="fpBody"></div>
+</div>
+
+<div id="intro">
+  <div id="iBg"></div>
+  <div id="iIn">
+    <img id="iLogo" src="a/logo_w.png" alt="MSK İnşaat">
+    <h1>Üç blok.<br><span>Tek bir yaşam.</span></h1>
+    <p>Konut Projesi</p>
+    <button id="iGo" disabled><span class="lbl">Projeyi Keşfet</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>
+    <div id="iBar"><i></i></div>
+  </div>
+</div>
+
 <script>
-const $ = id => document.getElementById(id), body = document.body;
-const IW = 2576, IH = 1717, VB = { x: 0, y: 133.5, w: 2576, h: 1449 };
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const B = document.body;
+const TOUCH = (window.matchMedia && matchMedia('(pointer:coarse)').matches) || 'ontouchstart' in window;
+const SM = !!window.__SM;
+const W = () => innerWidth, H = () => innerHeight;
+const LAND = () => innerWidth > innerHeight * 1.02;
+const PORT = () => innerWidth / innerHeight < .8;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t, seg = (t, a, b) => clamp((t - a) / (b - a), 0, 1);
+const E = { io: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, o: t => 1 - Math.pow(1 - t, 3), o5: t => 1 - Math.pow(1 - t, 5), i: t => t * t * t, s: t => t * t * (3 - 2 * t) };
+const raf2 = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function tween(ms, fn) { return new Promise(res => { const t0 = performance.now(); const st = now => { const t = Math.min(1, (now - t0) / ms); fn(t); t < 1 ? requestAnimationFrame(st) : res(); }; requestAnimationFrame(st); }); }
+const decoded = im => !im || !im.getAttribute('src') ? Promise.resolve() : (im.decode ? im.decode() : new Promise(r => { if (im.complete) r(); else im.onload = im.onerror = r; })).catch(() => {});
 const ICON = {
-  park: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l4-4 4 4v12M4 13h8M12 21l7-10M15.5 16H21"/></svg>',
-  pool: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0M2 14c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0M8 11V5a2 2 0 0 1 4 0M14 11V5a2 2 0 0 1 4 0M8 8h6"/></svg>'
+  pool: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18c1.7 0 1.7-1.2 3.3-1.2S7 18 8.7 18s1.7-1.2 3.3-1.2S13.7 18 15.3 18s1.7-1.2 3.4-1.2S20.3 18 22 18"/><path d="M8 15V5.5a2 2 0 0 1 4 0M16 15V5.5a2 2 0 0 0-4 0M8 9h8M8 12.5h8"/></svg>',
+  park: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V9l4-5 4 5v12M4 13h8"/><path d="M12 9c3 0 4 2 5 5l3 7"/><circle cx="18" cy="5" r="2"/></svg>',
+  down: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></svg>'
 };
-const Z = [
-  { id: 'park', name: 'Çocuk Parkı', eye: 'SOSYAL ALAN', ic: 'park', v: 'park', lab: [484, 960],
-    txt: 'Renkli kauçuk zemin, kaydıraklar ve oyun grupları ile çocuklar için güvenli, gölgeli bir oyun alanı.',
-    p: [[348, 873], [619, 873], [619, 1098], [528, 1098], [528, 1167], [348, 1167]] },
-  { id: 'pool', name: 'Havuz Alanı', eye: 'SOSYAL ALAN', ic: 'pool', v: 'havuz', lab: [2142, 690],
-    txt: 'Ahşap güverte, çocuk havuzu, güneşlenme terası ve pergolalı dinlenme köşeleriyle site içi özel havuz.',
-    p: [[2029, 530], [2255, 530], [2255, 963], [2029, 963]] }
-];
-const fx = p => 'M' + p.map(q => q.join(',')).join(' L') + ' Z';
-$('zg').innerHTML = Z.map((z, i) => { const d = fx(z.p), dl = `transition-delay:${i * 260}ms`;
-  return `<g class="z" data-z="${z.id}"><path class="zh" d="${d}"/><path class="zg" d="${d}"/><path class="zs" pathLength="1" d="${d}" style="${dl}"/><path class="zl" pathLength="1" d="${d}" style="${dl}"/></g>`; }).join('');
-$('labels').innerHTML = Z.map((z, i) => `<div class="lb" data-z="${z.id}"><button style="transition-delay:${700 + i * 180}ms"><i>${ICON[z.ic]}</i><span><small>${z.eye}</small><b>${z.name}</b></span></button></div>`).join('');
-$('dock').insertAdjacentHTML('beforeend', Z.map(z => `<button data-z="${z.id}">${z.name}</button>`).join(''));
-/* kamera */
-let cam = { s: 1, x: IW / 2, y: IH / 2 }, T = { tx: 0, ty: 0, s: 1 };
-const mob = () => innerWidth / innerHeight < 1.05;
-function view(kind) {
-  const W = innerWidth, H = innerHeight;
-  if (mob()) return kind === 'v' ? { s: W / VB.w * 1.0, x: VB.x + VB.w / 2, y: VB.y + VB.h / 2 } : { s: W / IW, x: IW / 2, y: IH / 2 };
-  return kind === 'v' ? { s: Math.max(W / VB.w, H / VB.h), x: VB.x + VB.w / 2, y: VB.y + VB.h / 2 } : { s: Math.max(W / IW, H / IH), x: IW / 2, y: IH / 2 };
+
+/* ================= veri ================= */
+const AW = 1051, AH = 1496;
+const BLD = {
+  A: { c: [484, 521], roof: [357, 423, 607, 621], out: 'M272 420H696V622H272Z' },
+  B: { c: [484, 789], roof: [357, 690, 607, 888], out: 'M272 688H696V890H272Z' },
+  C: { c: [484, 1051], roof: [357, 952, 607, 1150], out: 'M272 950H696V1152H272Z' }
+};
+const ZON = {
+  park: { cls: 'park', name: 'Oyun Parkı', eye: 'Çocuklar için', p: [[390,262],[580,262],[580,415],[428,415],[428,362],[390,362]], lab: [496, 336], box: [398, 270, 574, 408] },
+  havuz: { cls: 'pool', name: 'Havuz', eye: 'Güneş terası', p: [[502,1213],[790,1213],[790,1350],[502,1350]], lab: [646, 1281], box: [508, 1219, 784, 1344] }
+};
+const AREA = {
+  havuz: { vid: 'havuz', title: 'Havuz', eye: 'Sosyal Alan', desc: 'Güneşlenme terası ve kamelyalar', r: -180, k: 2.98, ac: [646, 1281.5], vc: [1390, 585], tilt: 0, fx: .72 },
+  park: { vid: 'park', title: 'Çocuk Oyun Parkı', eye: 'Sosyal Alan', desc: 'Güvenli ve renkli oyun alanı', r: -90, k: 4.6, ac: [485, 338], vc: [800, 640], tilt: 38, fx: .4 }
+};
+const FW = 2560, FH = 1440;
+const FLOORS = {"A":[[[80,562],[778,562],[910,667.1],[910,729.5],[778,652],[80,652]],[[80,652],[778,652],[910,729.5],[910,822.4],[778,786],[80,786]],[[80,786],[778,786],[910,822.4],[910,916.8],[778,922],[80,922]],[[80,922],[778,922],[910,916.8],[910,1009.7],[778,1056],[80,1056]],[[80,1056],[778,1056],[910,1009.7],[910,1104.1],[778,1192],[80,1192]]],"B":[[[955,562],[1608,562],[1608,652],[955,652]],[[955,652],[1608,652],[1608,786],[955,786]],[[955,786],[1608,786],[1608,922],[955,922]],[[955,922],[1608,922],[1608,1056],[955,1056]],[[955,1056],[1608,1056],[1608,1192],[955,1192]]],"C":[[[1676,648.7],[1785,562],[2480,562],[2480,652],[1785,652],[1676,716.0]],[[1676,716.0],[1785,652],[2480,652],[2480,786],[1785,786],[1676,816.1]],[[1676,816.1],[1785,786],[2480,786],[2480,922],[1785,922],[1676,917.7]],[[1676,917.7],[1785,922],[2480,922],[2480,1056],[1785,1056],[1676,1017.8]],[[1676,1017.8],[1785,1056],[2480,1056],[2480,1192],[1785,1192],[1676,1119.4]]]};
+const FN = ['Çatı Katı', '3. Kat', '2. Kat', '1. Kat', 'Zemin Kat'], FG = ['Ç', '3', '2', '1', 'Z'];
+const FKIND = ['cati', 'normal', 'normal', 'normal', 'zemin'];
+const BFX = { A: 495, B: 1281, C: 2078 };          // cephede blok merkezleri
+const PLANS = { normal: '', cati: '' };             // kat planı görselleri gelince: 'a/plan_normal.webp' gibi
+const ON = 440, OTR = [[360, 379]];
+
+/* ================= yükleme / açılış ================= */
+const intro = $('intro'), iGo = $('iGo');
+const HI = !SM;                                     // tablet ve bilgisayar: yüksek çözünürlük
+const NKEY = 'msk_gece'; let night = false; try { night = localStorage.getItem(NKEY) === '1'; } catch (e) {}
+$('iBg').style.backgroundImage = 'url(a/fac_m.webp)';
+requestAnimationFrame(() => intro.classList.add('vis'));
+const aD = $('aD'), aN = $('aN');
+aD.src = HI ? 'a/day.webp' : 'a/day_m.webp';
+const nSrc = HI ? 'a/night.webp' : 'a/night_m.webp';
+if (night) aN.src = nSrc;
+let loadP = 0; const bar = $('iBar').firstElementChild;
+const crit = [decoded(aD), night ? decoded(aN) : Promise.resolve(), document.fonts ? document.fonts.ready.catch(() => {}) : Promise.resolve()];
+crit.forEach(p => p.then(() => { loadP++; bar.style.width = (loadP / crit.length * 100) + '%'; }));
+Promise.race([Promise.all(crit), wait(7000)]).then(() => { iGo.disabled = false; intro.classList.add('ld'); });
+
+/* ================= kuşbakışı kamera ================= */
+const aer = $('aer'), pcam = $('pcam'), tilt = $('tilt'), fog = $('fog'), alab = $('alab');
+const AC = { s: 1, r: 0, cx: AW / 2, cy: AH / 2, t: 0 };
+function aBase() {
+  const L = LAND(), w = W(), h = H(), cw = L ? AH : AW, ch = L ? AW : AH;
+  const s = Math.max(w / cw, h / ch);
+  return aClamp({ s, r: L ? -90 : 0, cx: L ? 500 : AW / 2, cy: L ? 760 : AH / 2, t: 0 });
 }
-function apply(c) {
-  const W = innerWidth, H = innerHeight, s = c.s; let tx = W / 2 - c.x * s, ty = H / 2 - c.y * s;
-  if (IW * s >= W) tx = Math.min(0, Math.max(W - IW * s, tx)); else tx = (W - IW * s) / 2;
-  if (IH * s >= H) ty = Math.min(0, Math.max(H - IH * s, ty)); else ty = (H - IH * s) / 2;
-  T = { tx, ty, s }; $('cam').style.transform = `translate3d(${tx.toFixed(2)}px,${ty.toFixed(2)}px,0) scale(${s.toFixed(5)})`;
-  document.querySelectorAll('.lb').forEach(el => { const z = Z.find(q => q.id === el.dataset.z);
-    const hw = (el.firstChild.offsetWidth || 0) / 2 + 10; let x = tx + z.lab[0] * s; x = Math.max(hw, Math.min(innerWidth - hw, x));
-    el.style.transform = `translate3d(${x.toFixed(1)}px,${(ty + z.lab[1] * s).toFixed(1)}px,0)`; });
+function aClamp(v) {
+  const L = Math.abs(((v.r % 360) + 360) % 360 - 270) < 1, w = W(), h = H();
+  const hx = (L ? h : w) / (2 * v.s), hy = (L ? w : h) / (2 * v.s);
+  v.cx = AW > 2 * hx ? clamp(v.cx, hx, AW - hx) : AW / 2; v.cy = AH > 2 * hy ? clamp(v.cy, hy, AH - hy) : AH / 2; return v;
 }
-const eio = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-let anim = 0;
-function fly(to, ms, done) {
-  const from = { ...cam }, t0 = performance.now(), id = ++anim;
-  const st = now => { if (id !== anim) return; const k = Math.min(1, (now - t0) / ms), e = eio(k);
-    cam = { s: Math.exp(Math.log(from.s) + (Math.log(to.s) - Math.log(from.s)) * e), x: from.x + (to.x - from.x) * e, y: from.y + (to.y - from.y) * e }; apply(cam);
-    if (k < 1) requestAnimationFrame(st); else done && done(); };
-  requestAnimationFrame(st);
+function aProj(x, y) {
+  const a = AC.r * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), dx = (x - AC.cx) * AC.s, dy = (y - AC.cy) * AC.s;
+  return [W() / 2 + dx * c - dy * s, H() / 2 + dx * s + dy * c];
 }
-/* videolar */
-const VID = {};
-function vid(id) { if (VID[id]) return VID[id]; const z = Z.find(q => q.id === id), v = document.createElement('video');
-  v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto'; v.src = `v/${z.v}${innerWidth < 760 ? '_m' : ''}.mp4`; $('vbox').appendChild(v); return VID[id] = v; }
-/* etkileşim */
-let act = null, busy = false;
-function hov(id) { if (busy || act) id = null;
-  document.querySelectorAll('.z,.lb').forEach(el => el.classList.toggle('hov', el.dataset.z === id));
-  $('dh').setAttribute('d', id ? fx(Z.find(q => q.id === id).p) : ''); body.classList.toggle('hv', !!id); }
-function dockMark(id) { const d = $('dock'), b = d.querySelector(`button[data-z="${id}"]`), i = d.querySelector('i');
-  d.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); d.classList.toggle('has', !!b);
-  if (b) { i.style.width = b.offsetWidth + 'px'; i.style.transform = `translateX(${b.offsetLeft - 4}px)`; } }
-function go(id) {
-  if (busy || id === act) return; busy = true; hov(null);
-  const prev = act, z = Z.find(q => q.id === id); act = id; dockMark(id); body.classList.remove('show'); body.classList.add('play', 'zoned');
-  if (prev) { const pv = VID[prev]; pv.classList.remove('on'); setTimeout(() => { pv.classList.remove('vis'); pv.pause(); }, 340); }
-  const v = vid(id); v.classList.add('vis');
-  fly(view('v'), prev ? 300 : 420, () => {
-    v.pause(); try { v.currentTime = 0; } catch (e) {}
-    let shown = false; const show = () => { if (!shown) { shown = true; v.classList.add('on'); } };
-    v.onplaying = () => v.requestVideoFrameCallback ? v.requestVideoFrameCallback(show) : setTimeout(show, 40);
-    const fin = () => { show(); busy = false; $('cE').textContent = z.eye; $('cT').textContent = z.name; $('cP').textContent = z.txt;
-      const nx = Z[(Z.indexOf(z) + 1) % Z.length]; $('cNext').innerHTML = `${nx.name} <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
-      $('cNext').dataset.z = nx.id; body.classList.add('show'); };
-    v.onended = fin; const p = v.play(); if (p) p.catch(fin);
+function aApply() {
+  pcam.style.transform = `translate3d(${(W() / 2).toFixed(2)}px,${(H() / 2).toFixed(2)}px,0) rotate(${AC.r.toFixed(3)}deg) scale(${AC.s.toFixed(5)}) translate3d(${(-AC.cx).toFixed(2)}px,${(-AC.cy).toFixed(2)}px,0)`;
+  tilt.style.transform = AC.t > .01 ? `rotateX(${AC.t.toFixed(3)}deg)` : 'none';
+  fog.style.opacity = (AC.t / 60).toFixed(3);
+  aPlace();
+}
+function aSet(v) { Object.assign(AC, v); aApply(); }
+function aFly(to, ms, ez = E.io, extra) {
+  const fr = { ...AC }; let dr = to.r - fr.r; if (dr > 180) dr -= 360; if (dr < -180) dr += 360;
+  return tween(ms, t => { const k = ez(t); AC.s = fr.s * Math.pow(to.s / fr.s, k); AC.r = fr.r + dr * k; AC.cx = lerp(fr.cx, to.cx, k); AC.cy = lerp(fr.cy, to.cy, k); AC.t = lerp(fr.t, to.t ?? fr.t, k); extra && extra(t); aApply(); })
+    .then(() => { AC.r = to.r; });
+}
+
+/* --- bölgeler ve binalar (SVG + etiketler) --- */
+const zsvg = $('zsvg');
+(function buildZones() {
+  let h = '';
+  Object.entries(BLD).forEach(([k, b]) => { h += `<path class="bo" data-b="${k}" d="${b.out}" rx="8"/>`; });
+  Object.entries(ZON).forEach(([k, z]) => {
+    const d = 'M' + z.p.map(p => p.join(' ')).join('L') + 'Z';
+    h += `<g class="z ${z.cls}" data-z="${k}"><path class="fillz" d="${d}"/><path class="l l1" pathLength="1" d="${d}"/><path class="l l2" pathLength="1" d="${d}"/><path class="l l3" pathLength="1" d="${d}"/><path class="hit" d="${d}"/></g>`;
+  });
+  zsvg.innerHTML = h;
+  let lh = '';
+  Object.entries(ZON).forEach(([k, z]) => { lh += `<div class="zl ${z.cls}" data-z="${k}"><button class="gl" aria-label="${z.name}"><i>${ICON[z.cls]}</i><span class="t"><b>${z.name}</b><small>${z.eye}</small></span></button></div>`; });
+  Object.keys(BLD).forEach(k => { lh += `<div class="bp" data-b="${k}"><button aria-label="${k} Blok'a in"><span class="pin">${k}</span><span class="cap gl">${k} Blok · Binaya in ${ICON.down}</span></button></div>`; });
+  alab.innerHTML = lh;
+})();
+const ZL = [...alab.querySelectorAll('.zl')], BP = [...alab.querySelectorAll('.bp')];
+function aPlace() {
+  if (AC.t > .5) return;
+  ZL.forEach(el => {
+    const z = ZON[el.dataset.z], [x0, y0, x1, y1] = z.box;
+    const pts = [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map(p => aProj(p[0], p[1]));
+    const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), bw = Math.max(...xs) - Math.min(...xs), bh = Math.max(...ys) - Math.min(...ys);
+    const c = aProj(z.lab[0], z.lab[1]), btn = el.firstElementChild;
+    if (!el._wh) { el.classList.remove('v'); el._wh = [btn.offsetWidth, btn.offsetHeight]; el.classList.add('v'); el._wv = [btn.offsetWidth, btn.offsetHeight]; el.classList.remove('v'); el._lv = false; }
+    const fit = d => Math.min(1.15, (bw * .88) / d[0], (bh * .84) / d[1]), kh = fit(el._wh), kv = fit(el._wv), v = kv > kh * 1.06;
+    if (v !== el._lv) { el.classList.toggle('v', v); el._lv = v; }
+    [el._w, el._h] = v ? el._wv : el._wh; const k = v ? kv : kh;
+    el.style.transform = `translate3d(${(c[0] - el._w / 2).toFixed(1)}px,${(c[1] - el._h / 2).toFixed(1)}px,0) scale(${Math.max(.4, k).toFixed(3)})`;
+    el.style.opacity = k < .42 ? 0 : 1;
+  });
+  BP.forEach(el => {
+    const b = BLD[el.dataset.b], c = aProj(b.c[0], b.c[1]);
+    if (!el._w) { el._w = el.firstElementChild.offsetWidth; el._h = el.firstElementChild.offsetHeight; }
+    const [x0, y0, x1, y1] = b.roof, p = [[x0, y0], [x1, y1]].map(q => aProj(q[0], q[1])), rw = Math.abs(p[1][0] - p[0][0]), rh = Math.abs(p[1][1] - p[0][1]);
+    const k = Math.min(1.1, (rw * .92) / el._w, (rh * .92) / el._h);
+    el.style.transform = `translate3d(${(c[0] - el._w / 2).toFixed(1)}px,${(c[1] - el._h / 2).toFixed(1)}px,0) scale(${Math.max(.45, k).toFixed(3)})`;
   });
 }
-function back() {
-  if (busy || !act) return; busy = true; const v = VID[act]; act = null; dockMark(null); body.classList.remove('show', 'zoned');
-  v.classList.remove('on'); setTimeout(() => { v.classList.remove('vis'); v.pause(); }, 340);
-  fly(view('o'), 700, () => { body.classList.remove('play'); busy = false; });
+
+/* --- etkileşim: üzerine gelme --- */
+const isMouse = e => e.pointerType === 'mouse';
+function hovB(k) { zsvg.querySelectorAll('.bo').forEach(p => p.classList.toggle('hov', p.dataset.b === k)); BP.forEach(p => p.classList.toggle('hov', p.dataset.b === k)); }
+function hovZ(k) { zsvg.querySelectorAll('.z').forEach(p => p.classList.toggle('hov', p.dataset.z === k)); ZL.forEach(p => p.classList.toggle('hov', p.dataset.z === k)); }
+zsvg.querySelectorAll('.bo').forEach(p => { p.addEventListener('pointerenter', e => isMouse(e) && hovB(p.dataset.b)); p.addEventListener('pointerleave', e => isMouse(e) && hovB(null)); p.addEventListener('click', () => !aMoved && goBlock(p.dataset.b)); });
+BP.forEach(p => { const b = p.dataset.b, btn = p.firstElementChild; btn.addEventListener('pointerenter', e => isMouse(e) && hovB(b)); btn.addEventListener('pointerleave', e => isMouse(e) && hovB(null)); btn.addEventListener('click', () => !aMoved && goBlock(b)); });
+zsvg.querySelectorAll('.z').forEach(g => { g.addEventListener('pointerenter', e => isMouse(e) && hovZ(g.dataset.z)); g.addEventListener('pointerleave', e => isMouse(e) && hovZ(null)); g.addEventListener('click', () => !aMoved && goArea(g.dataset.z)); });
+ZL.forEach(l => { const k = l.dataset.z, btn = l.firstElementChild; btn.addEventListener('pointerenter', e => isMouse(e) && hovZ(k)); btn.addEventListener('pointerleave', e => isMouse(e) && hovZ(null)); btn.addEventListener('click', () => !aMoved && goArea(k)); });
+$('dock').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = b.dataset.k; if (k === '360') go360FromAer(); else if (BLD[k]) goBlock(k); else goArea(k); });
+
+/* --- kuşbakışında kaydırma / yakınlaştırma --- */
+let aMoved = false, aPan = null; const ptr = new Map();
+aer.addEventListener('pointerdown', e => {
+  if (busy || mode !== 'aer') return; ptr.set(e.pointerId, [e.clientX, e.clientY]); aMoved = false;
+  if (ptr.size === 1) aPan = { x: e.clientX, y: e.clientY, cx: AC.cx, cy: AC.cy, s: AC.s, d: 0 };
+  else if (ptr.size === 2) { const [p, q] = [...ptr.values()]; aPan = { pinch: Math.hypot(p[0] - q[0], p[1] - q[1]), s: AC.s, cx: AC.cx, cy: AC.cy, mx: (p[0] + q[0]) / 2, my: (p[1] + q[1]) / 2 }; }
+});
+addEventListener('pointermove', e => {
+  if (!aPan || !ptr.has(e.pointerId)) return; ptr.set(e.pointerId, [e.clientX, e.clientY]);
+  const a = -AC.r * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), bs = aBase().s;
+  if (aPan.pinch && ptr.size < 2) return;
+  if (aPan.pinch && ptr.size >= 2) {
+    const [p, q] = [...ptr.values()], d = Math.hypot(p[0] - q[0], p[1] - q[1]); aMoved = true;
+    AC.s = clamp(aPan.s * d / aPan.pinch, bs, bs * 2.6); aClamp(AC); aApply(); return;
+  }
+  const dx = e.clientX - aPan.x, dy = e.clientY - aPan.y;
+  if (!aMoved && Math.hypot(dx, dy) > 8) { aMoved = true; aer.classList.add('drag'); $('ahint').classList.remove('on'); }
+  if (aMoved) { AC.cx = aPan.cx - (dx * c - dy * s) / AC.s; AC.cy = aPan.cy - (dx * s + dy * c) / AC.s; aClamp(AC); aApply(); }
+}, { passive: true });
+const aUp = e => { ptr.delete(e.pointerId); if (ptr.size === 0) { aPan = null; aer.classList.remove('drag'); setTimeout(() => aMoved = false, 0); } };
+addEventListener('pointerup', aUp); addEventListener('pointercancel', aUp);
+aer.addEventListener('click', e => { if (aMoved) { e.stopPropagation(); e.preventDefault(); } }, true);
+aer.addEventListener('wheel', e => {
+  if (busy || mode !== 'aer') return; e.preventDefault(); const bs = aBase().s, ns = clamp(AC.s * Math.exp(-e.deltaY * .0015), bs, bs * 2.6);
+  const a = -AC.r * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), dx = e.clientX - W() / 2, dy = e.clientY - H() / 2;
+  const wx = AC.cx + (dx * c - dy * s) / AC.s, wy = AC.cy + (dx * s + dy * c) / AC.s;
+  AC.s = ns; AC.cx = wx - (dx * c - dy * s) / ns; AC.cy = wy - (dx * s + dy * c) / ns; aClamp(AC); aApply();
+}, { passive: false });
+
+/* ================= gündüz / gece ================= */
+const dnEl = $('dn');
+function dnMove() { const b = dnEl.querySelector(`button[data-v="${night ? 1 : 0}"]`), i = dnEl.querySelector('i'); if (!b) return;
+  dnEl.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); i.style.width = b.offsetWidth + 'px'; i.style.transform = `translateX(${b.offsetLeft - 3}px)`; }
+let dnSeq = 0;
+function setNight(v, quiet) {
+  const want = !!v, seq = ++dnSeq; night = want; try { localStorage.setItem(NKEY, want ? '1' : '0'); } catch (e) {}
+  dnMove(); if (want && !aN.getAttribute('src')) aN.src = nSrc;
+  if (quiet) { B.classList.toggle('night', want); return Promise.resolve(); }
+  dnEl.classList.add('wait');
+  return Promise.race([want ? decoded(aN) : decoded(aD), wait(5000)]).then(raf2).then(() => {
+    if (seq !== dnSeq) return; dnEl.classList.remove('wait'); B.classList.toggle('night', want);
+  }).then(() => wait(want ? 0 : 950));
 }
-document.querySelectorAll('.z .zh, .lb button').forEach(el => { const id = el.closest('[data-z]').dataset.z;
-  el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hov(id); }); el.addEventListener('pointerleave', () => hov(null));
-  el.addEventListener('click', e => { e.stopPropagation(); go(id); }); });
-$('dock').addEventListener('click', e => { const b = e.target.closest('button'); if (b) go(b.dataset.z); });
-$('back').onclick = back; $('cBack').onclick = back; $('cNext').onclick = () => go($('cNext').dataset.z);
-addEventListener('keydown', e => { if (e.key === 'Escape') back(); });
-addEventListener('resize', () => { if (!busy) { cam = view(act ? 'v' : 'o'); apply(cam); } if (act) dockMark(act); });
-/* açılış */
-const img = $('cam').querySelector('img');
-function start() {
-  const o = view('o'); cam = { ...o, s: o.s * 1.12 }; apply(cam);
-  $('veil').classList.add('off'); body.classList.add('ready');
-  fly(o, 2200, () => { body.classList.add('live'); Z.forEach(z => vid(z.id)); });
+dnEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b && (b.dataset.v === '1') !== night && !busy) setNight(b.dataset.v === '1'); });
+setNight(night, true); addEventListener('resize', dnMove);
+const dayFirst = () => night ? setNight(false) : Promise.resolve();
+
+/* ================= durum ================= */
+let mode = 'intro', busy = false;
+function setMode(m) {
+  mode = m;
+  B.classList.toggle('aon', m === 'aer'); B.classList.toggle('fon', m === 'fac' || m === 'orbit'); B.classList.toggle('sub', m !== 'aer' && m !== 'intro');
+  B.classList.toggle('dnoff', m !== 'aer'); $('backT').textContent = 'Kuşbakışı';
 }
-(img.decode ? img.decode() : Promise.resolve()).then(start, start);
+
+/* ================= açılış → kuşbakışı ================= */
+iGo.addEventListener('click', async () => {
+  if (iGo.disabled || mode !== 'intro') return;
+  hArm();
+  B.classList.add('live'); intro.classList.add('out');
+  const b = aBase(); aSet({ ...b, s: b.s * 1.18 }); aer.classList.add('on');
+  setMode('aer'); busy = true;
+  await aFly(b, 1900, E.o5);
+  aer.classList.add('ready'); busy = false; dnMove();
+  setTimeout(() => $('ahint').classList.add('on'), 600); setTimeout(() => $('ahint').classList.remove('on'), 5200);
+  idle(preloadRest);
+});
+function idle(fn) { (window.requestIdleCallback || (f => setTimeout(f, 300)))(fn); }
+
+/* ================= ön yükleme ================= */
+const fimg = $('fimg'), arA = $('arA'), arV = $('arV');
+let facReady = null;
+function loadFac() { if (!facReady) { fimg.src = HI ? 'a/fac.webp' : 'a/fac_m.webp'; $('famb').style.backgroundImage = 'url(a/fac_amb.jpg)'; facReady = decoded(fimg); } return facReady; }
+const stillCache = {};
+function loadStill(k) { if (!stillCache[k]) { const im = new Image(); im.decoding = 'async'; im.src = `a/${AREA[k].vid}_a.webp`; stillCache[k] = decoded(im).then(() => im); } return stillCache[k]; }
+function preloadRest() { loadFac(); loadStill('havuz'); loadStill('park'); setTimeout(() => { if (!aN.getAttribute('src')) aN.src = nSrc; }, 1500); setTimeout(oStart, 2500); }
+const VQ = () => (!TOUCH && Math.max(W(), H()) * Math.min(devicePixelRatio || 1, 2) > 1600) ? '' : '_t';
+
+
+/* ================= cephe ================= */
+const fac = $('fac'), fcam = $('fcam'), fsvg = $('fsvg'), fpills = $('fpills');
+const FC = { s: 1, cx: FW / 2, cy: FH / 2 };
+let curB = 'A';
+function fBase(b) {
+  const w = W(), h = H();
+  if (PORT()) { const s = h * .6 / FH; return { s, cx: fClampX(BFX[b || curB], s), cy: FH / 2 }; }
+  const s = Math.max(w / 2440, h * .86 / FH);
+  return { s, cx: fClampX(FW / 2, s), cy: fClampY(840, s) };
+}
+function fClampX(x, s) { const hw = W() / 2 / s; return FW * s > W() ? clamp(x, hw, FW - hw) : FW / 2; }
+function fClampY(y, s) { const hh = H() / 2 / s; return FH * s > H() ? clamp(y, hh, FH - hh) : FH / 2; }
+function fApply() {
+  fcam.style.transform = `translate3d(${(W() / 2).toFixed(2)}px,${(H() / 2).toFixed(2)}px,0) scale(${FC.s.toFixed(5)}) translate3d(${(-FC.cx).toFixed(2)}px,${(-FC.cy).toFixed(2)}px,0)`;
+  B.classList.toggle('lbox', !PORT() && FC.s * FH < H() - 2); fPlace();
+}
+function fFly(to, ms, ez = E.io) { const fr = { ...FC }; return tween(ms, t => { const k = ez(t); FC.s = fr.s * Math.pow(to.s / fr.s, k); FC.cx = lerp(fr.cx, to.cx, k); FC.cy = lerp(fr.cy, to.cy, k); fApply(); }); }
+const fProj = (x, y) => [W() / 2 + (x - FC.cx) * FC.s, H() / 2 + (y - FC.cy) * FC.s];
+(function buildFloors() {
+  let h = '<defs><mask id="fm" maskUnits="userSpaceOnUse" x="-400" y="-400" width="3360" height="2240"><rect x="-400" y="-400" width="3360" height="2240" fill="#fff"/><path id="fmHole" fill="#000" d=""/></mask></defs>';
+  h += '<linearGradient id="fdg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05070a" stop-opacity="0"/><stop offset=".14" stop-color="#05070a" stop-opacity="1"/><stop offset=".86" stop-color="#05070a" stop-opacity="1"/><stop offset="1" stop-color="#05070a" stop-opacity="0"/></linearGradient>';
+  h += '<rect id="fdim" x="-400" y="470" width="3360" height="830" fill="url(#fdg)" mask="url(#fm)"/>';
+  Object.entries(FLOORS).forEach(([b, fl]) => {
+    h += `<g class="fb" data-b="${b}">`;
+    fl.forEach((p, i) => { const d = 'M' + p.map(q => q.join(' ')).join('L') + 'Z'; h += `<g class="fl" data-b="${b}" data-i="${i}"><path class="fg" d="${d}"/><path class="ff" d="${d}"/><path class="fs" d="${d}"/></g>`; });
+    h += '</g>';
+  });
+  fsvg.innerHTML = h;
+  let ph = '';
+  FN.forEach((n, i) => { ph += `<div class="kp" data-i="${i}"><button class="gl" style="--i:${4 - i}"><b>${FG[i]}</b><span>${n}</span></button></div>`; });
+  fpills.innerHTML = ph;
+})();
+const KP = [...fpills.querySelectorAll('.kp')];
+function blockHole(b) { const fl = FLOORS[b], top = fl[0], bot = fl[4];   // bloğun dış çizgisi: en üst katın üstü + zeminin altı
+  const up = b === 'B' ? [top[0], top[1]] : b === 'A' ? [top[0], top[1], top[2]] : [top[0], top[1], top[2]];
+  const dn = b === 'B' ? [bot[2], bot[3]] : b === 'A' ? [bot[3], bot[4], bot[5]] : [bot[3], bot[4], bot[5]];
+  return 'M' + [...up, ...dn].map(q => q.join(' ')).join('L') + 'Z'; }
+function fPlace() {
+  if (mode !== 'fac' && mode !== 'orbit' && !B.classList.contains('kon')) return;
+  const fl = FLOORS[curB]; if (!fl) return;
+  KP.forEach((el, i) => {
+    const p = fl[i], wdt = (curB === 'C' ? 2480 - 1785 : curB === 'A' ? 778 - 80 : 1608 - 955);
+    const fx = (curB === 'C' ? 1785 : curB === 'A' ? 80 : 955) + wdt * .06;
+    const fyy = curB === 'B' ? (p[0][1] + p[3][1]) / 2 : curB === 'A' ? (p[0][1] + p[5][1]) / 2 : (p[1][1] + p[4][1]) / 2;
+    let [sx, sy] = fProj(fx, fyy);
+    sx = clamp(sx, 14, W() - 150);
+    el.style.transform = `translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0)`;
+  });
+}
+function selBlock(b, fly = true) {
+  curB = b; B.classList.add('fsel');
+  $('fmHole').setAttribute('d', blockHole(b));
+  fsvg.querySelectorAll('.fb').forEach(g => g.classList.toggle('on', g.dataset.b === b));
+  const bk = $('blk'), btn = bk.querySelector(`button[data-b="${b}"]`), i = bk.querySelector('i');
+  bk.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === btn)); i.style.width = btn.offsetWidth + 'px'; i.style.transform = `translateX(${btn.offsetLeft - 4}px)`;
+  $('ftB').textContent = b + ' Blok';
+  B.classList.remove('kon'); void fpills.offsetWidth;
+  if (fly && PORT()) fFly(fBase(b), 750, E.io).then(() => fPlace()); else fPlace();
+  requestAnimationFrame(() => B.classList.add('kon'));
+}
+$('blk').addEventListener('click', e => { const b = e.target.closest('button'); if (b && mode === 'fac') selBlock(b.dataset.b); });
+function hovF(i) { fsvg.querySelectorAll('.fl').forEach(g => g.classList.toggle('hov', g.dataset.b === curB && +g.dataset.i === i)); KP.forEach(k => k.classList.toggle('hov', +k.dataset.i === i)); }
+fsvg.addEventListener('pointerover', e => { if (!isMouse(e)) return; const g = e.target.closest('.fl'); if (g && g.dataset.b !== curB) return; hovF(g ? +g.dataset.i : null); });
+fsvg.addEventListener('pointerleave', () => hovF(null));
+KP.forEach(k => { const btn = k.firstElementChild; btn.addEventListener('pointerenter', e => isMouse(e) && hovF(+k.dataset.i)); btn.addEventListener('pointerleave', e => isMouse(e) && hovF(null)); btn.addEventListener('click', () => !fMoved && openPlan(curB, +k.dataset.i)); });
+fsvg.addEventListener('click', e => { if (fMoved || mode !== 'fac') return; const g = e.target.closest('.fl'); if (!g) return; if (g.dataset.b !== curB) { selBlock(g.dataset.b); return; } hovF(+g.dataset.i); setTimeout(() => openPlan(curB, +g.dataset.i), 160); });
+fsvg.addEventListener('pointerdown', e => { if (TOUCH && mode === 'fac') { const g = e.target.closest('.fl'); if (g && g.dataset.b === curB) hovF(+g.dataset.i); } });
+
+/* cephede yatay kaydırma (dikey ekran) */
+let fMoved = false, fPan = null;
+fac.addEventListener('pointerdown', e => { if (busy || mode !== 'fac' || !PORT()) return; fMoved = false; fPan = { x: e.clientX, cx: FC.cx }; });
+addEventListener('pointermove', e => { if (!fPan) return; const dx = e.clientX - fPan.x; if (!fMoved && Math.abs(dx) > 8) fMoved = true; if (fMoved) { FC.cx = fClampX(fPan.cx - dx / FC.s, FC.s); fApply(); } }, { passive: true });
+addEventListener('pointerup', () => { if (!fPan) return; fPan = null; setTimeout(() => fMoved = false, 0); });
+fac.addEventListener('click', e => { if (fMoved) { e.stopPropagation(); e.preventDefault(); } }, true);
+
+/* ================= geçişler ================= */
+function aTarget(x, y, s, r, t = 0) { return { s, r, cx: x, cy: y, t }; }
+async function goBlock(b, then) {
+  if (busy || mode !== 'aer') return; busy = true; hovB(null); hovZ(null); $('ahint').classList.remove('on');
+  await dayFirst();
+  B.classList.add('diving');
+  const fr = loadFac(); const bs = aBase(), c = BLD[b].c, L = LAND();
+  curB = b; const fb = fBase(b); B.classList.toggle('port', PORT());
+  // 1) bloğa uçuş ve dönüş  2) kamera eğilip yere iner  3) cephe belirir
+  const peak = aTarget(c[0] - 30, c[1], bs.s * (L ? 2.1 : 2.6), -90, 14);
+  const p1 = aFly(peak, 1050, E.io);
+  await wait(650);
+  await fr;
+  fac.style.opacity = 0; fac.classList.add('on'); Object.assign(FC, { s: fb.s * 1.32, cx: fb.cx, cy: fb.cy + 90 }); fApply(); selBlock(b, false); B.classList.remove('kon');
+  await p1;
+  const fs = { ...AC };
+  await tween(1150, t => {
+    const k = E.io(t); AC.t = lerp(fs.t, 62, k); AC.s = fs.s * Math.pow(1.75, k); aApply();
+    const f = seg(t, .38, .86); fac.style.opacity = E.s(f); aer.style.opacity = 1 - E.s(seg(t, .55, 1));
+    const g = E.o(seg(t, .36, 1)); FC.s = fb.s * lerp(1.32, 1.06, g); FC.cy = fb.cy + lerp(90, 14, g); fApply();
+  });
+  setMode('fac'); B.classList.remove('diving');
+  await fFly(fb, 650, E.o);
+  aer.classList.remove('on'); aer.style.opacity = ''; fac.style.opacity = '';
+  B.classList.add('kon'); fPlace(); busy = false; oStart();
+  if (then) then();
+}
+async function backToAer() {
+  if (busy) return;
+  if (mode === 'orbit') return closeOrbit();
+  if (mode === 'area') return backFromArea();
+  if (mode !== 'fac') return;
+  busy = true; B.classList.remove('kon'); hovF(null);
+  const bs = aBase(), c = BLD[curB].c, L = LAND();
+  aSet({ ...aTarget(c[0] - 30, c[1], bs.s * (L ? 2.1 : 2.6) * 1.75, -90, 62) });
+  aer.style.opacity = 0; aer.classList.add('on'); B.classList.add('diving');
+  const f0 = { ...FC }; const a0 = { ...AC };
+  setMode('aer'); B.classList.add('diving');
+  await tween(900, t => {
+    const g = E.i(seg(t, 0, 1)); FC.s = f0.s * lerp(1, 1.3, g); FC.cy = f0.cy + 80 * g; fApply(); fac.style.opacity = 1 - E.s(seg(t, .15, .75));
+    aer.style.opacity = E.s(seg(t, .05, .6)); const k = E.io(t); AC.t = lerp(a0.t, 14, k); AC.s = a0.s * Math.pow(1 / 1.75, k); aApply();
+  });
+  fac.classList.remove('on'); fac.style.opacity = ''; aer.style.opacity = '';
+  await aFly(bs, 1150, E.io);
+  B.classList.remove('diving'); busy = false;
+}
+async function goArea(k) {
+  if (busy || mode !== 'aer') return; busy = true; curArea = k; hovB(null); hovZ(null); $('ahint').classList.remove('on');
+  // iOS: videoyu dokunuşun içinde başlat-durdur (sonra gecikmeli oynatma serbest)
+  arV.src = `v/${AREA[k].vid}${VQ()}.mp4?v=1`; try { const up = arV.play(); if (up && up.then) up.then(() => { if (!$('area').classList.contains('play')) { arV.pause(); try { arV.currentTime = 0; } catch (e) {} } }, () => {}); } catch (e) {}
+  await dayFirst();
+  B.classList.add('diving');
+  const A = AREA[k], Z = ZON[k], stillP = loadStill(k);
+  B.classList.toggle('port', PORT());
+  // alan sahnesinin kamerası
+  const ab = arBase(A); Object.assign(ARC, ab); arApply();
+  const still = await stillP; arA.src = still.src; await decoded(arA);
+  // hedef: kuşbakışı görüntü, videonun ilk karesiyle aynı yere ve ölçeğe otursun (video = k·R·(kuşbakışı − ac) + vc)
+  const a = -A.r * Math.PI / 180, ca = Math.cos(a), sa = Math.sin(a), ux = (ARC.cx - A.vc[0]) / A.k, uy = (ARC.cy - A.vc[1]) / A.k;
+  const tgt = { s: A.k * ARC.s, r: A.r, cx: A.ac[0] + ux * ca - uy * sa, cy: A.ac[1] + ux * sa + uy * ca, t: 0 };
+  const area = $('area'); area.style.opacity = 0; area.classList.add('on'); area.classList.remove('play');
+  if (A.tilt) {
+    const mid = { ...tgt, s: tgt.s * .55, t: 0 };
+    await aFly(mid, 1050, E.io);
+    const f0 = { ...AC };
+    await tween(850, t => { const q = E.io(t); AC.t = lerp(0, A.tilt, q); AC.s = f0.s * Math.pow(tgt.s / f0.s, q); AC.cx = lerp(f0.cx, tgt.cx, q); AC.cy = lerp(f0.cy, tgt.cy, q); aApply();
+      area.style.opacity = E.s(seg(t, .5, 1)); });
+  } else {
+    await aFly(tgt, 1250, E.io, t => { area.style.opacity = E.s(seg(t, .72, 1)); });
+  }
+  area.style.opacity = ''; setMode('area'); aer.classList.remove('on'); B.classList.remove('diving');
+  $('arS').textContent = A.eye; $('arT').textContent = A.title; $('arD').textContent = A.desc;
+  // video: ilk karesi görselle aynı; hazır olunca oynat
+  let done = false;
+  const fin = () => { if (done) return; done = true; $('arCard').classList.add('on'); busy = false; };
+  const cx0 = ARC.cx, cx1 = arBaseEnd(A).cx;
+  const pan = () => { if (Math.abs(cx1 - cx0) < 2) return; const d = (arV.duration || 2.4) * 1000; tween(d, t => { if (mode !== 'area') return; ARC.cx = lerp(cx0, cx1, E.io(t)); arApply(); }); };
+  const play = () => { arV.currentTime = 0; const p = arV.play(); if (p && p.then) p.then(pan, fin); else pan(); };
+  arV.onplaying = () => { const sh = () => area.classList.add('play'); arV.requestVideoFrameCallback ? arV.requestVideoFrameCallback(sh) : setTimeout(sh, 60); };
+  arV.onended = fin; arV.onerror = fin; setTimeout(fin, 9000);
+  if (arV.readyState >= 3) play(); else { arV.oncanplay = () => { arV.oncanplay = null; play(); }; setTimeout(() => { if (!area.classList.contains('play')) play(); }, 1600); }
+}
+const ARC = { s: 1, cx: 960, cy: 540 };
+function arBaseEnd(A) { return arBase({ ...A, fx: .5 }); }
+function arBase(A) { const w = W(), h = H(); if (PORT()) { const s = Math.max(h * .62 / 1080, w / 1920); const hw = w / 2 / s; return { s, cx: clamp(A.fx * 1920, hw, 1920 - hw), cy: 540 }; } const s = Math.max(w / 1920, h / 1080); return { s, cx: 960, cy: 540 }; }
+function arApply() { $('arcam').style.transform = `translate3d(${W() / 2}px,${H() / 2}px,0) scale(${ARC.s}) translate3d(${-ARC.cx}px,${-ARC.cy}px,0)`; $('aramb').style.backgroundImage = `url(a/${(AREA[curArea] || AREA.havuz).vid}_amb.jpg)`; }
+let curArea = 'havuz';
+async function backFromArea() {
+  if (busy) return; busy = true; $('arCard').classList.remove('on');
+  const area = $('area'), bs = aBase();
+  aer.classList.add('on'); aer.style.opacity = 1; B.classList.add('diving'); setMode('aer'); B.classList.add('diving');
+  const a0 = { ...AC };
+  await tween(1300, t => { area.style.opacity = 1 - E.s(seg(t, 0, .35)); const k = E.io(t);
+    AC.s = a0.s * Math.pow(bs.s / a0.s, k); let dr = bs.r - a0.r; if (dr > 180) dr -= 360; if (dr < -180) dr += 360; AC.r = a0.r + dr * k; AC.cx = lerp(a0.cx, bs.cx, k); AC.cy = lerp(a0.cy, bs.cy, k); AC.t = lerp(a0.t, 0, E.o(seg(t, 0, .6))); aApply(); });
+  AC.r = bs.r; area.classList.remove('on', 'play'); area.style.opacity = ''; arV.pause(); arV.removeAttribute('src'); try { arV.load(); } catch (e) {}
+  aer.style.opacity = ''; B.classList.remove('diving'); busy = false;
+}
+function go360FromAer() { goBlock('B', () => setTimeout(openOrbit, 150)); }
+
+/* ================= 360 ================= */
+const ocv = $('ocv'), octx = ocv.getContext('2d');
+const OSM = SM, ODIR = OSM ? 'o/m' : 'o/d', OWD = OSM ? 768 : 1280, OHT = OSM ? 432 : 720, OCAP = TOUCH ? 22 : 150;
+ocv.width = OWD; ocv.height = OHT;
+const OB = new Array(ON), OHI = new Map(), OLO = new Array(ON), oDec = new Set();
+let oLoaded = 0, oStarted = false, oOrder = [], oFi = 0, oCur = 0, oTgt = 0, oVel = 0, oRun = false, oDirty = true, oLast = '', oDrag = null;
+const omod = (a, n) => ((a % n) + n) % n, odist = (a, b) => { const d = Math.abs(a - b) % ON; return Math.min(d, ON - d); };
+const oClose = b => { try { b && b.close && b.close(); } catch (e) {} };
+function oDecode(blob) { if (window.createImageBitmap) return createImageBitmap(blob);
+  return new Promise((res, rej) => { const u = URL.createObjectURL(blob), im = new Image(); im.onload = () => (im.decode ? im.decode() : Promise.resolve()).catch(() => {}).then(() => { URL.revokeObjectURL(u); res(im); }); im.onerror = () => { URL.revokeObjectURL(u); rej(); }; im.src = u; }); }
+function oStart() {
+  if (oStarted) return; oStarted = true; const seen = new Set();
+  const add = i => { i = omod(i, ON); if (!seen.has(i)) { seen.add(i); oOrder.push(i); } };
+  add(0); for (let d = 1; d <= 12; d++) { add(d); add(-d); } for (let i = 0; i < ON; i += 8) add(i);
+  OTR.forEach(r => { add(r[0] - 1); add(r[1] + 1); }); for (let i = 0; i < ON; i += 4) add(i); for (let i = 0; i < ON; i += 2) add(i); for (let i = 0; i < ON; i++) add(i);
+  for (let k = 0; k < (TOUCH ? 4 : 6); k++) oFetch();
+}
+function oFetch() {
+  if (oFi >= oOrder.length) return; const i = oOrder[oFi++];
+  const get = n => fetch(`${ODIR}/${i}.webp?v=1`).then(r => r.ok ? r.blob() : Promise.reject()).catch(e => n > 0 ? wait(700).then(() => get(n - 1)) : Promise.reject(e));
+  get(2).then(b => { OB[i] = b; oLoaded++; oProg(); if (i % 8 === 0) { oLoQ.push(i); oLoPump(); } oDirty = true; }, () => {}).then(oFetch);
+}
+function oProg() { const b = $('oLoad'); b.firstChild.style.width = (oLoaded / ON * 100) + '%'; if (oLoaded >= ON) b.classList.remove('on'); }
+const oLoQ = []; let oLoBusy = false;
+function oLoPump() {
+  if (oLoBusy) return; let i; while (oLoQ.length && (OLO[i = oLoQ.shift()] || !OB[i])) i = undefined; if (i === undefined) return; oLoBusy = true;
+  oDecode(OB[i]).then(bm => { const c = document.createElement('canvas'); c.width = OWD / 4; c.height = OHT / 4; c.getContext('2d').drawImage(bm, 0, 0, c.width, c.height); oClose(bm); OLO[i] = c; oDirty = true; }, () => {}).then(() => { oLoBusy = false; oLoPump(); });
+}
+function oPumpHi() {
+  const c = Math.round(omod(oCur, ON)), dir = oVel > .02 ? 1 : oVel < -.02 ? -1 : (oTgt >= oCur ? 1 : -1), list = [c];
+  for (let d = 1; d <= (TOUCH ? 8 : 16); d++) { list.push(omod(c + dir * d, ON)); if (d <= 4) list.push(omod(c - dir * d, ON)); }
+  for (const i of list) { if (oDec.size >= 3) break; if (OHI.has(i) || oDec.has(i) || !OB[i]) continue; oDec.add(i);
+    oDecode(OB[i]).then(bm => { oDec.delete(i); if (!oRun && TOUCH) return oClose(bm); OHI.set(i, bm); oEvict(); oDirty = true; }, () => oDec.delete(i)); }
+}
+function oEvict() { if (OHI.size <= OCAP) return; const c = omod(oCur, ON); const ks = [...OHI.keys()].sort((a, b) => odist(b, c) - odist(a, c)); while (OHI.size > OCAP) { const k = ks.shift(); oClose(OHI.get(k)); OHI.delete(k); } }
+function oFrame(i) { let A = OHI.get(i); if (A) return [A, true];
+  for (let d = 1; d <= 2; d++) { A = OHI.get(omod(i - d, ON)) || OHI.get(omod(i + d, ON)); if (A) return [A, false]; }
+  for (let d = 0; d <= 8; d++) { A = OLO[omod(i - d, ON)] || OLO[omod(i + d, ON)]; if (A) return [A, false]; } return [null, false]; }
+function oDraw() {
+  const c = omod(oCur, ON), i = Math.floor(c), j = (i + 1) % ON, t = c - i, key = c.toFixed(3);
+  if (key === oLast && !oDirty) return; oDirty = false;
+  const [A, exact] = oFrame(i); if (!A) { oDirty = true; return; } oLast = key;
+  const Bm = exact ? OHI.get(j) : null;
+  octx.globalAlpha = 1; octx.drawImage(A, 0, 0, OWD, OHT);
+  if (Bm && t > .02) { octx.globalAlpha = t; octx.drawImage(Bm, 0, 0, OWD, OHT); octx.globalAlpha = 1; }
+}
+const inTr = v => { const m = omod(v, ON); return OTR.find(r => m >= r[0] && m <= r[1]); };
+let oTween = false;
+function oLoop() {
+  if (!oRun) return;
+  if (!oDrag && !oTween) {
+    if (Math.abs(oVel) > .002) { oTgt += oVel; oVel *= .93; } else oVel = 0;
+    if (Math.abs(oVel) < .08) { const r = inTr(oTgt); if (r) { const m = omod(oTgt, ON), base = oTgt - m, a = base + r[0] - 1, b = base + r[1] + 1; oTgt = (oVel >= 0 ? (m - r[0] > (r[1] - r[0]) * .25 ? b : a) : (r[1] - m > (r[1] - r[0]) * .25 ? a : b)); oVel = 0; } }
+  }
+  oCur += (oTgt - oCur) * (oDrag ? .38 : .16);
+  if (Math.abs(oTgt - oCur) < .002) oCur = oTgt;
+  oPumpHi(); oDraw(); requestAnimationFrame(oLoop);
+}
+const oPER = () => Math.max(W(), 360) * (TOUCH ? 1.7 : 2.1) / ON;
+fac.addEventListener('pointerdown', e => { if (mode !== 'orbit' || oTween) return; oDrag = { x: e.clientX, t: oTgt, lx: e.clientX, lt: performance.now(), v: 0 }; $('oHint').style.opacity = .0; try { fac.setPointerCapture(e.pointerId); } catch (er) {} });
+fac.addEventListener('pointermove', e => { if (!oDrag) return; const now = performance.now(), dt = Math.max(8, now - oDrag.lt), dx = e.clientX - oDrag.lx;
+  oDrag.v = oDrag.v * .5 + (-dx / oPER() / dt * 16) * .5; oDrag.lx = e.clientX; oDrag.lt = now; oTgt = oDrag.t - (e.clientX - oDrag.x) / oPER(); });
+const oUp = () => { if (!oDrag) return; const idleT = performance.now() - oDrag.lt; oVel = idleT < 90 ? clamp(oDrag.v, -9, 9) : 0; oDrag = null; };
+fac.addEventListener('pointerup', oUp); fac.addEventListener('pointercancel', oUp);
+async function openOrbit() {
+  if (busy || mode !== 'fac') return; busy = true; oStart(); B.classList.remove('kon'); hovF(null);
+  oCur = oTgt = 0; oVel = 0; oDirty = true; oLast = ''; oRun = true;
+  const fb = fBase(curB), to = PORT() ? { ...fb, cx: FW / 2 } : fb;
+  const fl = fFly(to, 700, E.io);
+  let n = 0; while (!OHI.has(0) && n++ < 90) { oPumpHi(); await wait(60); }
+  await fl; oDraw(); await raf2();
+  setMode('orbit'); B.classList.add('orbit'); $('oHint').style.opacity = ''; if (oLoaded < ON) $('oLoad').classList.add('on');
+  requestAnimationFrame(oLoop); busy = false;
+}
+async function closeOrbit() {
+  if (busy || mode !== 'orbit') return; busy = true; oVel = 0; oDrag = null; oTween = true;
+  const m = omod(oTgt, ON), to = oTgt - m + (m > ON / 2 ? ON : 0), from = oCur, steps = Math.abs(to - from);
+  await tween(clamp(steps * 7, 350, 1800), t => { oTgt = oCur = lerp(from, to, E.io(t)); });
+  oCur = oTgt = 0; oDirty = true; oDraw(); await raf2();
+  B.classList.remove('orbit'); setMode('fac'); oTween = false;
+  await wait(460); oRun = false; if (TOUCH) { OHI.forEach(oClose); OHI.clear(); }
+  if (PORT()) await fFly(fBase(curB), 650, E.io);
+  B.classList.add('kon'); fPlace(); busy = false;
+}
+$('b360').addEventListener('click', openOrbit); $('oX').addEventListener('click', closeOrbit);
+
+/* ================= kat planları ================= */
+const fpEl = $('fp'), fpBody = $('fpBody');
+const PK = [{ k: 'normal', t: 'Normal Kat', s: '1. · 2. · 3. Kat' }, { k: 'cati', t: 'Çatı Katı', s: 'Teras katı' }];
+const TOOL = { minus: '<path d="M5 12h14"/>', plus: '<path d="M12 5v14M5 12h14"/>', rot: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/>', fit: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>' };
+fpBody.innerHTML = PK.map(p => `<div class="pc" data-k="${p.k}"><header><div class="t"><b>${p.t}</b><span>${p.s}</span></div><em>Seçili</em></header>
+  <div class="pv"><div class="pimg">${PLANS[p.k] ? `<img src="${PLANS[p.k]}" alt="${p.t} planı">` : ''}</div>${PLANS[p.k] ? '' : `<div class="pempty"><div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="6" width="36" height="36" rx="3"/><path d="M6 22h14v20M20 6v10M30 6v16h12M30 30v12M20 30h10"/></svg><b>${p.t} planı</b><span>Plan görseli eklendiğinde burada yakınlaştırılıp döndürülerek incelenebilir.</span></div></div>`}</div>
+  <footer class="gl"${PLANS[p.k] ? '' : ' hidden'}><button data-a="minus" aria-label="Uzaklaştır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${TOOL.minus}</svg></button><button data-a="plus" aria-label="Yakınlaştır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${TOOL.plus}</svg></button><button data-a="rot" aria-label="Döndür"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${TOOL.rot}</svg></button><button data-a="fit" aria-label="Sığdır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${TOOL.fit}</svg></button></footer></div>`).join('');
+const PV = [...fpBody.querySelectorAll('.pc')].map(pc => {
+  const v = pc.querySelector('.pv'), im = pc.querySelector('.pimg'), st = { s: 1, r: 0, x: 0, y: 0, iw: 1200, ih: 900, fit: 1 };
+  const img = im.querySelector('img');
+  const fit = () => { const w = v.clientWidth, h = v.clientHeight, rr = (st.r / 90) % 2 !== 0; st.fit = Math.min(w / (rr ? st.ih : st.iw), h / (rr ? st.iw : st.ih)) * .92; };
+  const ap = (anim) => { im.style.transition = anim ? 'transform .55s cubic-bezier(.22,1,.36,1)' : 'none'; im.style.width = st.iw + 'px'; im.style.height = st.ih + 'px';
+    im.style.transform = `translate(${st.x}px,${st.y}px) rotate(${st.r}deg) scale(${st.fit * st.s}) translate(${-st.iw / 2}px,${-st.ih / 2}px)`; };
+  const reset = a => { st.s = 1; st.x = 0; st.y = 0; fit(); ap(a); };
+  if (img) img.onload = () => { st.iw = img.naturalWidth; st.ih = img.naturalHeight; reset(false); };
+  const P = new Map(); let g = null;
+  v.addEventListener('pointerdown', e => { if (!img) return; P.set(e.pointerId, [e.clientX, e.clientY]); try { v.setPointerCapture(e.pointerId); } catch (er) {} v.classList.add('drag');
+    const ps = [...P.values()]; g = ps.length === 1 ? { x: e.clientX, y: e.clientY, ox: st.x, oy: st.y } : { d: Math.hypot(ps[0][0] - ps[1][0], ps[0][1] - ps[1][1]), s: st.s, ox: st.x, oy: st.y }; });
+  v.addEventListener('pointermove', e => { if (!g || !P.has(e.pointerId)) return; P.set(e.pointerId, [e.clientX, e.clientY]); const ps = [...P.values()];
+    if (g.d && ps.length > 1) { st.s = clamp(g.s * Math.hypot(ps[0][0] - ps[1][0], ps[0][1] - ps[1][1]) / g.d, 1, 6); } else if (!g.d) { st.x = g.ox + e.clientX - g.x; st.y = g.oy + e.clientY - g.y; } ap(false); });
+  const up = e => { P.delete(e.pointerId); if (!P.size) { g = null; v.classList.remove('drag'); } };
+  v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up);
+  v.addEventListener('wheel', e => { if (!img) return; e.preventDefault(); st.s = clamp(st.s * Math.exp(-e.deltaY * .0016), 1, 6); ap(false); }, { passive: false });
+  v.addEventListener('dblclick', () => { if (!img) return; st.s = st.s > 1.5 ? 1 : 2.4; if (st.s === 1) { st.x = st.y = 0; } ap(true); });
+  pc.querySelector('footer').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
+    if (a === 'plus') st.s = clamp(st.s * 1.4, 1, 6); else if (a === 'minus') { st.s = clamp(st.s / 1.4, 1, 6); if (st.s === 1) st.x = st.y = 0; } else if (a === 'rot') { st.r += 90; fit(); } else { st.r = 0; reset(true); return; } ap(true); });
+  return { pc, reset, k: pc.dataset.k };
+});
+let fpB = 'A', fpI = 1;
+function fpRender() {
+  $('fpT').textContent = `${fpB} Blok · ${FN[fpI]}`; $('fpK').textContent = 'Kat Planı';
+  const kind = FKIND[fpI]; PV.forEach(p => p.pc.classList.toggle('act', p.k === kind));
+  const sg = $('fpSeg'); sg.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.i === fpI));
+  const on = sg.querySelector('button.on'), i = sg.querySelector('i'); if (on) { i.style.width = on.offsetWidth + 'px'; i.style.transform = `translateX(${on.offsetLeft - 4}px)`; }
+}
+$('fpSeg').insertAdjacentHTML('beforeend', [4, 3, 2, 1, 0].map(i => `<button data-i="${i}">${FG[i] === 'Ç' ? 'Çatı' : FG[i] === 'Z' ? 'Zemin' : FG[i]}</button>`).join(''));
+$('fpSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fpI = +b.dataset.i; fpRender(); hovF(fpI); });
+function openPlan(b, i) {
+  if (busy || mode !== 'fac') return; fpB = b; fpI = i; fpEl.classList.add('on'); fpEl.setAttribute('aria-hidden', 'false'); B.classList.toggle('port', PORT());
+  requestAnimationFrame(() => { fpRender(); PV.forEach(p => p.reset(false)); }); hArm();
+}
+function closePlan() { fpEl.classList.remove('on'); fpEl.setAttribute('aria-hidden', 'true'); hovF(null); }
+$('fpX').addEventListener('click', closePlan);
+
+/* ================= geri / klavye / geçmiş ================= */
+$('back').addEventListener('click', () => { if (fpEl.classList.contains('on')) closePlan(); else backToAer(); });
+addEventListener('keydown', e => {
+  if (e.key === 'Escape' || e.key === 'Backspace') { if (fpEl.classList.contains('on')) closePlan(); else if (mode === 'orbit') closeOrbit(); else if (mode !== 'aer' && mode !== 'intro') backToAer(); }
+  else if (mode === 'orbit' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { oTgt += (e.key === 'ArrowRight' ? 1 : -1) * 6; }
+  else if (mode === 'fac' && !fpEl.classList.contains('on')) {
+    const cur = KP.findIndex(k => k.classList.contains('hov'));
+    if (e.key === 'ArrowUp') { hovF(clamp(cur < 0 ? 4 : cur - 1, 0, 4)); e.preventDefault(); }
+    else if (e.key === 'ArrowDown') { hovF(clamp(cur < 0 ? 0 : cur + 1, 0, 4)); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { const o = ['A', 'B', 'C'], n = o[clamp(o.indexOf(curB) + (e.key === 'ArrowRight' ? 1 : -1), 0, 2)]; if (n !== curB) selBlock(n); }
+    else if ((e.key === 'Enter' || e.key === ' ') && cur >= 0 && !(document.activeElement && document.activeElement.tagName === 'BUTTON')) openPlan(curB, cur);
+  } else if (mode === 'intro' && e.key === 'Enter') iGo.click();
+});
+let hArmed = false;
+function hArm() { if (hArmed) return; try { history.pushState({ msk: 1 }, ''); hArmed = true; } catch (e) {} }
+addEventListener('popstate', () => {
+  hArmed = false; let stay = true;
+  if (fpEl.classList.contains('on')) closePlan();
+  else if (mode === 'orbit') closeOrbit();
+  else if (mode === 'fac' || mode === 'area') backToAer();
+  else stay = false;
+  if (stay) hArm();
+});
+
+/* ================= boyut değişimi ================= */
+let rT = 0;
+addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => {
+  B.classList.toggle('port', PORT()); ZL.forEach(el => el._wh = 0); BP.forEach(el => el._w = 0);
+  if (mode === 'aer' && !busy) aSet(aBase()); else if (mode === 'aer') aApply();
+  if ((mode === 'fac' || mode === 'orbit') && !busy) { Object.assign(FC, mode === 'orbit' && PORT() ? { ...fBase(curB), cx: FW / 2 } : fBase(curB)); fApply(); selBlock(curB, false); }
+  if (mode === 'area') { Object.assign(ARC, arBaseEnd(AREA[curArea])); arApply(); }
+  dnMove(); if (fpEl.classList.contains('on')) { fpRender(); PV.forEach(p => p.reset(false)); }
+}, 120); });
+B.classList.toggle('port', PORT());
+window.__s = () => ({ mode, busy, night, curB, oCur, oLoaded, hi: OHI.size, area: curArea });
+})();
 </script>
 </body>
 </html>

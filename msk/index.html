@@ -1041,7 +1041,7 @@ const uName = n => SHOP(n) ? `İşyeri ${n - 100}` : `Daire ${n}`, uNum = n => S
 const uType = n => SHOP(n) ? 'Ticari Alan' : DUP(n) ? '4+1 Dubleks' : '3+1';
 /* planlardaki oda alanlarının toplamı (balkon/teras dahil) */
 const UM2 = { 1: [139], 2: [139], 3: [139.5], 4: [139.5], 9: [143, 126], 10: [143, 126], 11: [141.5, 125.5], 12: [141.5, 125.5], 101: [259, 2], 102: [251, 2] };
-const UBRUT = { 1: 160.5, 2: 160.5, 3: 160.5, 4: 160.5, 9: 321 };   // satış broşüründeki TOPLAM BRÜT ALAN
+const UBRUT = { 1: 160.5, 2: 160.5, 3: 160.5, 4: 160.5, 9: 321, 10: 321, 11: 321, 12: 321 };   // satış broşüründeki TOPLAM BRÜT ALAN
 const uArea = n => UBRUT[uKey(n)] || uM2(n), uAreaT = n => m2f(uArea(n)) + (UBRUT[uKey(n)] || SHOP(n) ? '' : ' net');
 const UTERAS = { 9: 60, 10: 60, 11: 60, 12: 60 };
 const m2f = v => v.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' m²';
@@ -1132,7 +1132,7 @@ function dpOpen(n) {
   dpN = n; dpPart = DUP(n) ? (fpI === 0 ? 'u' : 'a') : 'a';
   const j = UPOS[FPL[fpI].key].indexOf(String(uKey(n)));
   dpEl.style.setProperty('--c', UCOL[Math.max(0, j)]); $('dpNum').textContent = uNum(n); $('dpT').textContent = `${uName(n)} · ${uType(n)}`;
-  const mm = UM2[uKey(n)], bru = UBRUT[uKey(n)]; $('dpM').innerHTML = (bru ? `<span class="br"><small>Toplam brüt alan</small>${m2f(bru)}</span>` : `<span class="tot"><small>${SHOP(n) ? 'Toplam' : 'Net toplam'}</small>${m2f(uM2(n))}</span>`) + (SHOP(n) ? `<span><small>İşyeri</small>${m2f(mm[0])}</span><span><small>WC</small>${m2f(mm[1])}</span>` : DUP(n) ? `<span><small>Alt kat</small>${m2f(mm[0])}</span><span><small>Üst kat</small>${m2f(mm[1])}</span><span><small>Teras</small>${m2f(UTERAS[uKey(n)])}</span>` : '')
+  const mm = UM2[uKey(n)], bru = UBRUT[uKey(n)]; $('dpM').innerHTML = (bru ? `<span class="br"><small>Toplam brüt alan</small>${m2f(bru)}</span>` : `<span class="tot"><small>${SHOP(n) ? 'Toplam' : 'Net toplam'}</small>${m2f(uM2(n))}</span>`) + (SHOP(n) ? `<span><small>İşyeri</small>${m2f(mm[0])}</span><span><small>WC</small>${m2f(mm[1])}</span>` : DUP(n) && fpI !== 0 ? `<span><small>Alt kat</small>${m2f(mm[0])}</span><span><small>Üst kat</small>${m2f(mm[1])}</span><span><small>Teras</small>${m2f(UTERAS[uKey(n)])}</span>` : '')
 ;
   $('dpBackT').textContent = `${FN[fpI]} planı`; $('dpSeg').hidden = !DUP(n);
   dpEl.classList.add('on'); dpEl.setAttribute('aria-hidden', 'false'); requestAnimationFrame(() => dpShow());

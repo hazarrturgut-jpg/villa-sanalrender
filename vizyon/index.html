@@ -565,7 +565,12 @@ function parseCSV(t) { const rows = []; let r = [], c = '', q = false;
   if (c || r.length) { r.push(c); rows.push(r); } return rows; }
 const norm = v => String(v || '').trim().toLocaleLowerCase('tr-TR');
 function loadStatus() {
-  if (!SHEET_CSV) return;
+  if (!SHEET_CSV) {                                     // satış paneli (api/durum) — sayfa açıkken dakikada bir de yenilenir
+    fetch('/api/durum?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).then(j => {
+      const st = {}; Object.entries(j.durum || {}).forEach(([k, v]) => { st[k] = v; });
+      if (JSON.stringify(st) !== JSON.stringify(STATUS)) { STATUS = st; statusApplied(); } }).catch(() => {});
+    return;
+  }
   fetch(SHEET_CSV + (SHEET_CSV.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject()).then(txt => {
     const rows = parseCSV(txt), h = rows.shift().map(norm), ib = h.findIndex(x => x.startsWith('blok')), ik = h.findIndex(x => x.startsWith('kat')), id = h.findIndex(x => x.startsWith('daire')), is = h.findIndex(x => x.startsWith('durum'));
     const st = {};
@@ -1159,7 +1164,7 @@ addEventListener('resize', () => {
 
 /* ================= START ================= */
 function ready() {
-  cur = tgt = FRONT; buildBlocks(); layout(); crumb(); loadStatus(); document.addEventListener('visibilitychange', () => { if (!document.hidden) loadStatus(); }); setTimeout(loadRest, 1500); setTimeout(loadLater, 2500);
+  cur = tgt = FRONT; buildBlocks(); layout(); crumb(); loadStatus(); document.addEventListener('visibilitychange', () => { if (!document.hidden) loadStatus(); }); setInterval(() => { if (!document.hidden) loadStatus(); }, 60000); setTimeout(loadRest, 1500); setTimeout(loadLater, 2500);
   document.body.classList.add('ready');
   const ld = $('loader'); ld.style.opacity = 0; setTimeout(() => ld.remove(), 900);
   lastKey = ''; render(); requestAnimationFrame(loop);

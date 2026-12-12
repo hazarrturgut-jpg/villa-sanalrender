@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0b0c0e">
+<title>Satış Paneli · Vizyon Eskipazar</title>
+<style>
+:root{--bg:#0b0c0e;--card:rgba(255,255,255,.045);--hair:rgba(255,255,255,.1);--mute:rgba(255,255,255,.55);--or:#f07a2a;--sold:#ff5a5a;--res:#ffb020;--ok:#3ddc97;
+ --sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;--e:cubic-bezier(.22,1,.36,1)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--bg);color:#fff;font-family:var(--sf);-webkit-font-smoothing:antialiased;min-height:100%}
+body{background:radial-gradient(120% 70% at 50% -10%,#1b1d22,#0b0c0e 60%) fixed}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.wrap{max-width:1080px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 22px) 20px calc(env(safe-area-inset-bottom) + 40px)}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+header img{height:34px;display:block}
+.who{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+.out{height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--hair);font-size:13px;color:var(--mute);transition:color .3s,border-color .3s}
+.out:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+h1{font-size:clamp(30px,5vw,48px);font-weight:650;letter-spacing:-.035em;line-height:1.02}
+h1 em{font-style:normal;color:var(--mute)}
+.sub{margin-top:10px;color:var(--mute);font-size:15px;line-height:1.5}
+/* giriş */
+#login{min-height:100vh;display:grid;place-items:center;padding:24px}
+.lg{width:min(420px,100%);text-align:center;display:grid;gap:22px;justify-items:center;animation:in .9s var(--e)}
+.lg img{height:44px}
+.lg h1{font-size:34px}
+.field{width:100%;position:relative}
+.field input{width:100%;height:58px;border-radius:18px;border:1px solid var(--hair);background:rgba(255,255,255,.05);color:#fff;font-size:17px;padding:0 60px 0 20px;outline:none;transition:border-color .3s,background .3s}
+.field input:focus{border-color:rgba(240,122,42,.7);background:rgba(255,255,255,.07)}
+.field button{position:absolute;right:7px;top:7px;width:44px;height:44px;border-radius:13px;background:var(--or);display:grid;place-items:center;transition:transform .3s var(--e),opacity .3s}
+.field button:active{transform:scale(.94)}
+.field svg{width:20px;height:20px}
+.err{color:var(--sold);font-size:13px;min-height:18px}
+.shake{animation:sh .45s}
+@keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+/* özet */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 24px}
+.st{padding:18px 18px 16px;border-radius:20px;background:var(--card);border:1px solid var(--hair)}
+.st small{display:block;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.st b{font-size:30px;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.st.s b{color:var(--sold)}.st.r b{color:var(--res)}.st.m b{color:var(--ok)}
+/* seçiciler */
+.seg{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--hair);overflow-x:auto;scrollbar-width:none;position:relative}
+.seg::-webkit-scrollbar{display:none}
+.seg button{flex:1 0 auto;min-width:54px;height:42px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;color:rgba(255,255,255,.75);transition:background .35s var(--e),color .35s;position:relative}
+.seg button.on{background:#fff;color:#0b0c0e}
+.seg button i{position:absolute;top:6px;right:8px;width:7px;height:7px;border-radius:50%;background:var(--sold);font-style:normal}
+.rowh{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 12px}
+.rowh h2{font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.sel{display:grid;gap:12px}
+/* daire kartları */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:16px}
+.ap{position:relative;padding:18px;border-radius:22px;background:var(--card);border:1px solid var(--hair);display:grid;gap:14px;transition:border-color .4s,background .4s,transform .4s var(--e)}
+.ap.satıldı{border-color:rgba(255,90,90,.45);background:rgba(255,90,90,.07)}
+.ap.rezerve{border-color:rgba(255,176,32,.45);background:rgba(255,176,32,.07)}
+.ap .h{display:flex;align-items:baseline;justify-content:space-between}
+.ap .h b{font-size:22px;font-weight:650;letter-spacing:-.02em}
+.ap .h span{font-size:12.5px;color:var(--mute)}
+.ap .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--ok)}
+.ap.satıldı .tag{color:var(--sold)}.ap.rezerve .tag{color:var(--res)}
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.25)}
+.opts button{height:36px;border-radius:11px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.65);transition:background .3s,color .3s}
+.opts button.on[data-d="müsait"]{background:var(--ok);color:#06120c}
+.opts button.on[data-d="satıldı"]{background:var(--sold);color:#1a0505}
+.opts button.on[data-d="rezerve"]{background:var(--res);color:#1a1205}
+.ap.busy{opacity:.6;pointer-events:none}
+/* son işlemler */
+.log{margin-top:34px;border-radius:22px;background:var(--card);border:1px solid var(--hair);overflow:hidden}
+.log li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:13px 18px;border-top:1px solid var(--hair);font-size:14px}
+.log li:first-child{border-top:0}
+.log li span{color:var(--mute);font-size:12.5px;white-space:nowrap}
+.log .d-satıldı{color:var(--sold)}.log .d-rezerve{color:var(--res)}.log .d-müsait{color:var(--ok)}
+.empty{padding:18px;color:var(--mute);font-size:14px}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.links a{color:#fff;text-decoration:none;font-size:13px;padding:10px 14px;border-radius:999px;border:1px solid var(--hair)}
+/* bildirim */
+#toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 24px);transform:translate(-50%,20px);opacity:0;padding:14px 20px;border-radius:999px;background:#fff;color:#0b0c0e;font-size:14px;font-weight:600;box-shadow:0 18px 50px rgba(0,0,0,.45);transition:opacity .35s,transform .5s var(--e);pointer-events:none;z-index:9;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#toast.bad{background:var(--sold);color:#fff}
+#app{display:none}
+body.in #app{display:block;animation:in .7s var(--e)}body.in #login{display:none}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.st b{font-size:26px}.grid{grid-template-columns:1fr 1fr}.ap{padding:14px;gap:12px}.ap .h b{font-size:19px}.opts button{font-size:11.5px;height:34px}}
+@media (max-width:380px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<section id="login">
+  <div class="lg">
+    <img src="../logo.png" alt="Pusula İnşaat">
+    <div><h1>Satış Paneli</h1><p class="sub">Vizyon Eskipazar · yönetici girişi</p></div>
+    <form class="field" id="lf" autocomplete="on">
+      <input id="pw" type="password" name="password" placeholder="Panel şifresi" autocomplete="current-password" required>
+      <button aria-label="Giriş"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </form>
+    <div class="err" id="lerr"></div>
+  </div>
+</section>
+
+<div id="app"><div class="wrap">
+  <header><img src="../logo.png" alt="Pusula İnşaat"><div style="display:flex;gap:12px;align-items:center"><span class="who">Satış Paneli</span><button class="out" id="out">Çıkış</button></div></header>
+  <h1>Vizyon Eskipazar<br><em>satış durumu.</em></h1>
+  <p class="sub">Bir daireye dokunun, durumunu seçin. Değişiklik sitede anında görünür.</p>
+  <div class="stats">
+    <div class="st"><small>Toplam</small><b id="sT">140</b></div>
+    <div class="st m"><small>Müsait</small><b id="sM">–</b></div>
+    <div class="st s"><small>Satıldı</small><b id="sS">–</b></div>
+    <div class="st r"><small>Rezerve</small><b id="sR">–</b></div>
+  </div>
+  <div class="sel">
+    <div class="rowh"><h2>Blok</h2></div>
+    <div class="seg" id="segB"></div>
+    <div class="rowh"><h2>Kat</h2></div>
+    <div class="seg" id="segK"></div>
+  </div>
+  <div class="rowh"><h2 id="gT">A Blok · 1. Kat</h2></div>
+  <div class="grid" id="grid"></div>
+  <div class="rowh" style="margin-top:34px"><h2>Son işlemler</h2></div>
+  <ul class="log" id="log"><li class="empty">Henüz işlem yok.</li></ul>
+  <div class="links"><a href="../" target="_blank" rel="noopener">Siteyi aç ↗</a></div>
+</div></div>
+<div id="toast"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = id => document.getElementById(id);
+const API = '../api/durum';
+const BLOK = 'ABCDEFG'.split(''), TIP = { 1: '3+1', 2: '2+1', 3: '3+1', 4: '3+1', 5: '3+1' };
+const LBL = { 'müsait': 'Müsait', 'satıldı': 'Satıldı', 'rezerve': 'Rezerve' };
+let PW = '', D = {}, blok = 'A', kat = 1;
+try { PW = sessionStorage.getItem('pz_pw') || ''; } catch (e) {}
+const st = k => D[k] || 'müsait';
+function toast(t, bad) { const e = $('toast'); e.textContent = t; e.classList.toggle('bad', !!bad); e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2200); }
+async function api(method, body, q = '') {
+  const r = await fetch(API + q, { method, headers: { 'Content-Type': 'application/json', 'x-panel-sifre': PW }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
+  const j = await r.json().catch(() => ({})); if (!r.ok) { const e = new Error(j.hata || 'Hata'); e.code = r.status; throw e; } return j;
+}
+async function login(p) {
+  PW = p; await api('POST', { kontrol: 1 });
+  try { sessionStorage.setItem('pz_pw', p); } catch (e) {}
+  document.body.classList.add('in'); await load();
+}
+$('lf').addEventListener('submit', async e => { e.preventDefault(); $('lerr').textContent = '';
+  try { await login($('pw').value); } catch (er) { $('lerr').textContent = er.code === 401 ? 'Şifre yanlış.' : er.code === 503 ? 'Veritabanı henüz bağlanmadı.' : 'Bağlantı hatası, tekrar deneyin.'; const f = $('lf'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); PW = ''; } });
+$('out').addEventListener('click', () => { try { sessionStorage.removeItem('pz_pw'); } catch (e) {} PW = ''; location.reload(); });
+async function load() { const j = await api('GET', null, '?log'); D = j.durum || {}; renderAll(); renderLog(j.log || []); }
+function counts(f) { let m = 0, s = 0, r = 0; BLOK.forEach(b => { for (let k = 1; k <= 4; k++) for (let d = 1; d <= 5; d++) { if (f && !f(b, k)) continue; const v = st(`${b}-${k}-${d}`); v === 'satıldı' ? s++ : v === 'rezerve' ? r++ : m++; } }); return { m, s, r }; }
+function renderAll() {
+  const c = counts(); $('sM').textContent = c.m; $('sS').textContent = c.s; $('sR').textContent = c.r;
+  $('segB').innerHTML = BLOK.map(b => { const x = counts(bb => bb === b); return `<button data-b="${b}" class="${b === blok ? 'on' : ''}">${b} Blok${x.m === 0 ? '<i></i>' : ''}</button>`; }).join('');
+  $('segK').innerHTML = [1, 2, 3, 4].map(k => `<button data-k="${k}" class="${k === kat ? 'on' : ''}">${k}. Kat</button>`).join('');
+  renderGrid();
+}
+function renderGrid() {
+  $('gT').textContent = `${blok} Blok · ${kat}. Kat`;
+  $('grid').innerHTML = [1, 2, 3, 4, 5].map(d => { const k = `${blok}-${kat}-${d}`, v = st(k);
+    return `<div class="ap ${v}" data-k="${k}" data-d="${d}"><div class="h"><b>Daire ${String(d).padStart(2, '0')}</b><span>${TIP[d]}</span></div><div class="tag">${LBL[v]}</div>
+      <div class="opts">${['müsait', 'satıldı', 'rezerve'].map(o => `<button data-d="${o}" class="${o === v ? 'on' : ''}">${LBL[o]}</button>`).join('')}</div></div>`; }).join('');
+}
+function renderLog(L) {
+  $('log').innerHTML = L.length ? L.slice(0, 15).map(x => { const [b, k, d] = x.k.split('-'); const t = new Date(x.t);
+    return `<li><div>${b} Blok · ${k}. Kat · Daire ${String(d).padStart(2, '0')} → <b class="d-${x.durum}">${LBL[x.durum]}</b></div><span>${t.toLocaleDateString('tr-TR')} ${t.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}</span></li>`; }).join('') : '<li class="empty">Henüz işlem yok.</li>';
+}
+$('segB').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; blok = b.dataset.b; renderAll(); });
+$('segK').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; kat = +b.dataset.k; renderAll(); });
+$('grid').addEventListener('click', async e => { const o = e.target.closest('.opts button'); if (!o) return; const card = o.closest('.ap'), k = card.dataset.k, v = o.dataset.d;
+  if (st(k) === v) return; const [b, kk, d] = k.split('-'); card.classList.add('busy');
+  try { await api('POST', { blok: b, kat: +kk, daire: +d, durum: v }); if (v === 'müsait') delete D[k]; else D[k] = v; renderAll(); toast(`${b} Blok · ${kk}. Kat · Daire ${String(d).padStart(2, '0')} → ${LBL[v]}`);
+    api('GET', null, '?log').then(j => renderLog(j.log || [])).catch(() => {}); }
+  catch (er) { card.classList.remove('busy'); if (er.code === 401) { toast('Oturum süresi doldu, tekrar giriş yapın.', 1); setTimeout(() => $('out').click(), 1200); } else toast('Kaydedilemedi, tekrar deneyin.', 1); } });
+if (PW) login(PW).catch(() => { PW = ''; try { sessionStorage.removeItem('pz_pw'); } catch (e) {} });
+})();
+</script>
+</body>
+</html>

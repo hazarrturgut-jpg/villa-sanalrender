@@ -272,9 +272,9 @@ body.port #fpBody,html.sm #fpBody{grid-template-columns:1fr!important;grid-templ
 
 .upins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
 .upin{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 5px;border-radius:999px;transform:translate(-50%,-50%);
- font-size:13px;font-weight:600;letter-spacing:-.005em;white-space:nowrap;color:#fff;transition:background .35s,color .35s,box-shadow .35s,transform .45s var(--e),opacity .4s}
+ font-size:13px;font-weight:600;letter-spacing:-.005em;white-space:nowrap;color:#fff;background:rgba(18,20,24,.82);border:1px solid rgba(255,255,255,.16);box-shadow:0 8px 24px rgba(0,0,0,.35);-webkit-backdrop-filter:none;backdrop-filter:none;transition:transform .45s var(--e),box-shadow .35s;will-change:transform}
 .upin i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#0b0c0e;font:700 12.5px/1 var(--sf);box-shadow:0 0 14px var(--c)}
-.upin.on{background:rgba(255,255,255,.96);color:#0b0c0e;transform:translate(-50%,-50%) scale(1.08);box-shadow:0 12px 34px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.6)}
+.upin.on{background:#fff;color:#0b0c0e;border-color:#fff;transform:translate(-50%,-50%) scale(1.08);box-shadow:0 12px 34px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.6)}
 .pv.zm .upin{opacity:.0;pointer-events:none}.pv.zm .upin.on{opacity:1}
 #fpSide{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto;padding:2px;opacity:0;transform:translateY(16px);transition:transform .8s var(--e) .1s,opacity .6s ease .1s}
 #fp.on #fpSide{opacity:1;transform:none}
@@ -1041,8 +1041,8 @@ fpBody.innerHTML = `<div class="pc" id="fpCard"><div class="pv"><div class="pimg
 const fpCard = $('fpCard'), uG = $('uG'), uPins = $('uPins'), uov = fpCard.querySelector('.uov'), fpSide = $('fpSide');
 const FV = viewer(fpCard, anim => uPinPlace(anim));
 let fpB = 'A', fpI = 1, uCur = [], uHov = null;
-function uPinPlace(anim) { uCur.forEach(u => { const [x, y] = FV.proj(u.cx, u.cy); u.pin.style.transition = anim ? 'left .55s cubic-bezier(.22,1,.36,1),top .55s cubic-bezier(.22,1,.36,1),background .35s,color .35s,transform .45s,opacity .4s' : ''; u.pin.style.left = x + 'px'; u.pin.style.top = y + 'px'; }); }
-function uSet(n) { uHov = n; uG.querySelectorAll('.u').forEach(g => g.classList.toggle('on', +g.dataset.n === n)); uov.classList.toggle('dim', n != null);
+function uPinPlace(anim) { uCur.forEach(u => { const [x, y] = FV.proj(u.cx, u.cy); u.pin.style.transition = anim ? 'left .55s cubic-bezier(.22,1,.36,1),top .55s cubic-bezier(.22,1,.36,1),transform .45s,box-shadow .35s' : ''; u.pin.style.left = x + 'px'; u.pin.style.top = y + 'px'; }); }
+function uSet(n) { if (n === uHov && n != null) return; uHov = n; uG.querySelectorAll('.u').forEach(g => g.classList.toggle('on', +g.dataset.n === n)); uov.classList.toggle('dim', n != null);
   const g = n != null && uG.querySelector(`.u[data-n="${n}"] .ua`); if (g) $('uDim').setAttribute('d', 'M-2000 -2000H3438V4576H-2000Z ' + g.getAttribute('d'));
   uCur.forEach(u => u.pin.classList.toggle('on', u.n === n)); fpSide.querySelectorAll('.urow').forEach(r => r.classList.toggle('on', +r.dataset.n === n)); }
 function centroid(p) { let a = 0, x = 0, y = 0; for (let i = 0; i < p.length; i++) { const [x0, y0] = p[i], [x1, y1] = p[(i + 1) % p.length], c = x0 * y1 - x1 * y0; a += c; x += (x0 + x1) * c; y += (y0 + y1) * c; } a /= 2; return [x / (6 * a), y / (6 * a)]; }
@@ -1057,21 +1057,21 @@ function fpFloor() {
   UPOS[f.key].forEach((k, j) => {
     const n = DUP(+k) ? +k : +k + f.off, poly = UNITS[f.key][k], d = 'M' + poly.map(q => q.join(' ')).join('L') + 'Z', [cx, cy] = centroid(poly), c = UCOL[j];
     uG.insertAdjacentHTML('beforeend', `<g class="u" data-n="${n}" style="--c:${c};--cf:${c}30"><path class="ua" d="${d}"/><path class="ug" d="${d}"/><path class="us" pathLength="1" d="${d}"/><path class="ui" d="${d}"/></g>`);
-    const pin = document.createElement('button'); pin.className = 'upin gl'; pin.style.setProperty('--c', c); pin.dataset.n = n; pin.innerHTML = `<i>${n}</i>Daire ${n}`; uPins.append(pin);
+    const pin = document.createElement('button'); pin.className = 'upin'; pin.style.setProperty('--c', c); pin.dataset.n = n; pin.innerHTML = `<i>${n}</i>Daire ${n}`; uPins.append(pin);
     uCur.push({ n, cx, cy, pin });
     side += `<button class="urow" data-n="${n}" style="--c:${c}"><i>${n}</i><div class="t"><b>Daire ${n}</b><span>${uType(n)}${DUP(n) ? (fpI === 0 ? ' · Üst kat' : ' · Alt kat') : ''}</span></div>${ICO('<path d="M9 6l6 6-6 6"/>', 2)}</button>`;
   });
   side += `<div class="uhint">${TOUCH ? 'Planda bir daireye dokunun' : 'Planda bir dairenin üzerine gelin'}, ayrıntılı daire planı açılsın.</div>`;
   fpSide.innerHTML = side; requestAnimationFrame(() => uPinPlace(false));
 }
-uG.addEventListener('pointerover', e => { if (!isMouse(e)) return; const g = e.target.closest('.u'); uSet(g ? +g.dataset.n : null); });
-uov.addEventListener('pointerleave', e => isMouse(e) && uSet(null));
+const fpPv = fpCard.querySelector('.pv');
+fpPv.addEventListener('pointermove', e => { if (!isMouse(e) || fpPv.classList.contains('drag')) return; const t = e.target.closest('.u,.upin'); const n = t ? +t.dataset.n : null; if (n !== uHov) uSet(n); });
+fpPv.addEventListener('pointerleave', e => { if (isMouse(e) && uHov != null) uSet(null); });
 uG.addEventListener('click', e => { const g = e.target.closest('.u'); if (g) uPick(+g.dataset.n); });
 uPins.addEventListener('click', e => { const p = e.target.closest('.upin'); if (p) uPick(+p.dataset.n); });
-uPins.addEventListener('pointerover', e => { if (!isMouse(e)) return; const p = e.target.closest('.upin'); if (p) uSet(+p.dataset.n); });
-uPins.addEventListener('pointerout', e => { if (isMouse(e) && e.target.closest('.upin')) uSet(null); });
+
 fpSide.addEventListener('click', e => { const r = e.target.closest('.urow'); if (r) uPick(+r.dataset.n); });
-fpSide.addEventListener('pointerover', e => { if (!isMouse(e)) return; const r = e.target.closest('.urow'); uSet(r ? +r.dataset.n : null); });
+fpSide.addEventListener('pointerover', e => { if (!isMouse(e)) return; const r = e.target.closest('.urow'); const n = r ? +r.dataset.n : null; if (n !== uHov) uSet(n); });
 fpSide.addEventListener('pointerleave', () => uSet(null));
 function uPick(n) { uSet(n); setTimeout(() => dpOpen(n), TOUCH ? 280 : 120); }
 /* daire detayı */

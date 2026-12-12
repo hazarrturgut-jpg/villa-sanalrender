@@ -335,6 +335,9 @@ body.port .urow svg,html.sm .urow svg{display:none}
 #intro.vis #iBg{opacity:1;transform:scale(1.04)}
 #intro:after{content:"";position:absolute;inset:0;background:radial-gradient(90% 75% at 50% 46%,rgba(10,11,13,.5),rgba(10,11,13,.9))}
 #iIn{position:relative;z-index:1;display:grid;justify-items:center;gap:clamp(18px,3vh,30px);padding:0 24px}
+#iSig{margin:-6px 0 6px;font-size:clamp(12px,1.2vw,15px);font-weight:500;letter-spacing:.34em;text-indent:.34em;text-transform:uppercase;color:#e8cf9a;opacity:0;transform:translateY(8px);transition:opacity 1s ease .35s,transform 1.2s var(--e) .35s}
+#iSig::before,#iSig::after{content:'';display:inline-block;width:22px;height:1px;background:currentColor;opacity:.55;vertical-align:middle;margin:0 12px 3px}
+#intro.vis #iSig{opacity:.95;transform:none}
 #iLogo{height:clamp(54px,8vw,104px);opacity:0;transform:translateY(10px);transition:opacity 1s ease .2s,transform 1.2s var(--e) .2s}
 #iIn h1{font-weight:600;font-size:clamp(30px,5.2vw,72px);letter-spacing:-.04em;line-height:1.02;opacity:0;transform:translateY(12px);transition:opacity 1s ease .45s,transform 1.2s var(--e) .45s}
 #iIn h1 span{color:var(--gold)}
@@ -500,6 +503,7 @@ body.port .urow svg,html.sm .urow svg{display:none}
   <div id="iBg"></div>
   <div id="iIn">
     <img id="iLogo" src="a/logo_w.png" alt="MSK İnşaat">
+    <div id="iSig">Mehmet KARPUZ</div>
     <h1>Üç blok.<br><span>Tek bir yaşam.</span></h1>
     <p>Konut Projesi</p>
     <button id="iGo" disabled><span class="lbl">Projeyi Keşfet</span><span class="ar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></button>

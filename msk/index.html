@@ -1041,7 +1041,8 @@ const uName = n => SHOP(n) ? `İşyeri ${n - 100}` : `Daire ${n}`, uNum = n => S
 const uType = n => SHOP(n) ? 'Ticari Alan' : DUP(n) ? '4+1 Dubleks' : '3+1';
 /* planlardaki oda alanlarının toplamı (balkon/teras dahil) */
 const UM2 = { 1: [139], 2: [139], 3: [139.5], 4: [139.5], 9: [143, 126], 10: [143, 126], 11: [141.5, 125.5], 12: [141.5, 125.5], 101: [259, 2], 102: [251, 2] };
-const UBRUT = { 1: 160.5, 9: 321 };                  // satış broşüründeki toplam brüt alan (gelenler)
+const UBRUT = { 1: 160.5, 2: 160.5, 3: 160.5, 4: 160.5, 9: 321 };   // satış broşüründeki TOPLAM BRÜT ALAN
+const uArea = n => UBRUT[uKey(n)] || uM2(n), uAreaT = n => m2f(uArea(n)) + (UBRUT[uKey(n)] || SHOP(n) ? '' : ' net');
 const UTERAS = { 9: 60, 10: 60, 11: 60, 12: 60 };
 const m2f = v => v.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' m²';
 const uM2 = n => UM2[uKey(n)].reduce((a, b) => a + b, 0);
@@ -1095,9 +1096,9 @@ function fpFloor() {
   UPOS[f.key].forEach((k, j) => {
     const n = (DUP(+k) || SHOP(+k)) ? +k : +k + f.off, poly = UNITS[f.key][k], d = 'M' + poly.map(q => q.join(' ')).join('L') + 'Z', [cx, cy] = centroid(poly), c = UCOL[j];
     uG.insertAdjacentHTML('beforeend', `<g class="u" data-n="${n}" style="--c:${c};--cf:${c}30"><path class="ua" d="${d}"/><path class="ug" d="${d}"/><path class="ug2" d="${d}"/><path class="us" pathLength="1" d="${d}"/><path class="ui" d="${d}"/></g>`);
-    const pin = document.createElement('button'); pin.className = 'upin'; pin.style.setProperty('--c', c); pin.dataset.n = n; pin.innerHTML = `<i>${uNum(n)}</i>${uName(n)}<small>${m2f(uM2(n))}</small>`; uPins.append(pin);
+    const pin = document.createElement('button'); pin.className = 'upin'; pin.style.setProperty('--c', c); pin.dataset.n = n; pin.innerHTML = `<i>${uNum(n)}</i>${uName(n)}<small>${uAreaT(n)}</small>`; uPins.append(pin);
     uCur.push({ n, cx, cy, pin });
-    side += `<button class="urow" data-n="${n}" style="--c:${c}"><i>${uNum(n)}</i><div class="t"><b>${uName(n)}</b><span>${uSub(n, fpI === 0)} · ${m2f(uM2(n))}</span></div>${ICO('<path d="M9 6l6 6-6 6"/>', 2)}</button>`;
+    side += `<button class="urow" data-n="${n}" style="--c:${c}"><i>${uNum(n)}</i><div class="t"><b>${uName(n)}</b><span>${uSub(n, fpI === 0)} · ${uAreaT(n)}</span></div>${ICO('<path d="M9 6l6 6-6 6"/>', 2)}</button>`;
   });
   side += `<div class="uhint">${TOUCH ? 'Planda bir bölüme dokunun' : 'Planda bir bölümün üzerine gelin'}, ayrıntılı planı açılsın.</div>`;
   fpSide.innerHTML = side; requestAnimationFrame(() => uPinPlace(false));
@@ -1131,8 +1132,8 @@ function dpOpen(n) {
   dpN = n; dpPart = DUP(n) ? (fpI === 0 ? 'u' : 'a') : 'a';
   const j = UPOS[FPL[fpI].key].indexOf(String(uKey(n)));
   dpEl.style.setProperty('--c', UCOL[Math.max(0, j)]); $('dpNum').textContent = uNum(n); $('dpT').textContent = `${uName(n)} · ${uType(n)}`;
-  const mm = UM2[uKey(n)]; $('dpM').innerHTML = `<span class="tot"><small>Toplam</small>${m2f(uM2(n))}</span>` + (SHOP(n) ? `<span><small>İşyeri</small>${m2f(mm[0])}</span><span><small>WC</small>${m2f(mm[1])}</span>` : DUP(n) ? `<span><small>Alt kat</small>${m2f(mm[0])}</span><span><small>Üst kat</small>${m2f(mm[1])}</span><span><small>Teras</small>${m2f(UTERAS[uKey(n)])}</span>` : '')
-    + (UBRUT[uKey(n)] ? `<span class="br"><small>Toplam brüt alan</small>${m2f(UBRUT[uKey(n)])}</span>` : '');
+  const mm = UM2[uKey(n)], bru = UBRUT[uKey(n)]; $('dpM').innerHTML = (bru ? `<span class="br"><small>Toplam brüt alan</small>${m2f(bru)}</span>` : `<span class="tot"><small>${SHOP(n) ? 'Toplam' : 'Net toplam'}</small>${m2f(uM2(n))}</span>`) + (SHOP(n) ? `<span><small>İşyeri</small>${m2f(mm[0])}</span><span><small>WC</small>${m2f(mm[1])}</span>` : DUP(n) ? `<span><small>Alt kat</small>${m2f(mm[0])}</span><span><small>Üst kat</small>${m2f(mm[1])}</span><span><small>Teras</small>${m2f(UTERAS[uKey(n)])}</span>` : '')
+;
   $('dpBackT').textContent = `${FN[fpI]} planı`; $('dpSeg').hidden = !DUP(n);
   dpEl.classList.add('on'); dpEl.setAttribute('aria-hidden', 'false'); requestAnimationFrame(() => dpShow());
 }

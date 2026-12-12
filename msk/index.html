@@ -259,14 +259,16 @@ body.port #fpBody,html.sm #fpBody{grid-template-columns:1fr!important;grid-templ
 .uov .u{pointer-events:visiblePainted;cursor:pointer}
 .uov .u path{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;transition:opacity .45s var(--e),fill .45s var(--e),stroke .45s}
 .uov .ua{fill:rgba(255,255,255,0)}
-.uov .ug{fill:none;stroke:var(--c);stroke-width:14;opacity:0;filter:url(#uglow)}
-#uDim{fill:rgba(5,6,8,.58);fill-rule:evenodd;opacity:0;transition:opacity .45s var(--e);pointer-events:none}.uov.dim #uDim{opacity:1}
+.uov .ug{fill:none;stroke:var(--c);stroke-width:12;opacity:0}
+.uov .ug2{fill:none;stroke:var(--c);stroke-width:6;opacity:0}
+#uHi{opacity:0;transition:opacity .4s var(--e);pointer-events:none}.uov.dim #uHi{opacity:1}
+#fpCard .pimg img{transition:opacity .45s var(--e)}#fpCard .pv.dim .pimg img{opacity:.38!important}
 .uov .us{fill:none;stroke:var(--c);stroke-width:3.2;opacity:0;stroke-dasharray:1;stroke-dashoffset:1}
 .uov .ui{fill:none;stroke:rgba(255,255,255,.95);stroke-width:1;opacity:0}
 .uov .u.on .ua{fill:var(--cf)}
 #fpCard{background:radial-gradient(80% 70% at 50% 45%,rgba(255,255,255,.07),rgba(255,255,255,.02))}
-#fpCard .pimg img{filter:drop-shadow(0 30px 60px rgba(0,0,0,.5))}
-.uov .u.on .ug{opacity:.95}
+
+.uov .u.on .ug{opacity:.16}.uov .u.on .ug2{opacity:.38}
 .uov .u.on .us{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s var(--e),opacity .3s}
 .uov .u.on .ui{opacity:.7}
 
@@ -292,7 +294,7 @@ body.port .urow,html.sm .urow{flex:none;width:auto;padding:10px 14px 10px 10px;g
 body.port .urow i,html.sm .urow i{width:32px;height:32px;font-size:14px;border-radius:10px}
 body.port .urow svg,html.sm .urow svg{display:none}
 /* daire detayı */
-#dp{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;background:rgba(8,9,11,.9);-webkit-backdrop-filter:blur(30px) saturate(1.3);backdrop-filter:blur(30px) saturate(1.3);
+#dp{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;background:#0a0b0d;
  opacity:0;visibility:hidden;transform:scale(1.02);transition:opacity .5s ease,transform .7s var(--e),visibility 0s .5s}
 #dp.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .7s var(--e)}
 #dpHead{flex:none;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:calc(var(--st) + 18px) calc(var(--sr) + clamp(18px,3vw,48px)) 12px calc(var(--sl) + clamp(18px,3vw,48px))}
@@ -309,7 +311,7 @@ body.port .urow svg,html.sm .urow svg{display:none}
 #dpSeg i{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;border-radius:999px;background:#fff;transition:transform .5s var(--e),width .5s var(--e)}
 #dpBody{flex:1;min-height:0;display:flex;padding:4px calc(var(--sr) + clamp(18px,3vw,48px)) calc(var(--sb) + clamp(18px,3vh,40px)) calc(var(--sl) + clamp(18px,3vw,48px))}
 #dpBody .pc{flex:1;opacity:1;transform:none}
-#dpBody .pimg img{filter:drop-shadow(0 30px 60px rgba(0,0,0,.45))}
+
 #dpBody .pc{background:radial-gradient(80% 70% at 50% 45%,rgba(255,255,255,.07),rgba(255,255,255,.02))}
 @media (max-width:760px){#dpHead .t{flex-basis:100%;order:2}#dpSeg{order:3}#dpNum{width:44px;height:44px;font-size:19px;border-radius:13px}}
 
@@ -1037,13 +1039,13 @@ function viewer(pc, onT) {
   return { reset, proj, setImg, st, v, im, get img() { return img; } };
 }
 /* kat planı kartı */
-fpBody.innerHTML = `<div class="pc" id="fpCard"><div class="pv"><div class="pimg"><svg class="uov" preserveAspectRatio="none"><defs><filter id="uglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter></defs><path id="uDim" d=""/><g id="uG"></g></svg></div><div class="upins" id="uPins"></div><div id="fpEmpty"></div></div>${TOOLS}</div><aside id="fpSide"></aside>`;
+fpBody.innerHTML = `<div class="pc" id="fpCard"><div class="pv"><div class="pimg"><svg class="uov" preserveAspectRatio="none"><defs><clipPath id="uClip"><path id="uClipP" d=""/></clipPath></defs><image id="uHi" width="1438" height="2576" clip-path="url(#uClip)" preserveAspectRatio="none"/><g id="uG"></g></svg></div><div class="upins" id="uPins"></div><div id="fpEmpty"></div></div>${TOOLS}</div><aside id="fpSide"></aside>`;
 const fpCard = $('fpCard'), uG = $('uG'), uPins = $('uPins'), uov = fpCard.querySelector('.uov'), fpSide = $('fpSide');
-const FV = viewer(fpCard, anim => uPinPlace(anim));
+const FV = viewer(fpCard, anim => uPinPlace(anim)); const fpPv = fpCard.querySelector('.pv');
 let fpB = 'A', fpI = 1, uCur = [], uHov = null;
 function uPinPlace(anim) { uCur.forEach(u => { const [x, y] = FV.proj(u.cx, u.cy); u.pin.style.transition = anim ? 'left .55s cubic-bezier(.22,1,.36,1),top .55s cubic-bezier(.22,1,.36,1),transform .45s,box-shadow .35s' : ''; u.pin.style.left = x + 'px'; u.pin.style.top = y + 'px'; }); }
 function uSet(n) { if (n === uHov && n != null) return; uHov = n; uG.querySelectorAll('.u').forEach(g => g.classList.toggle('on', +g.dataset.n === n)); uov.classList.toggle('dim', n != null);
-  const g = n != null && uG.querySelector(`.u[data-n="${n}"] .ua`); if (g) $('uDim').setAttribute('d', 'M-2000 -2000H3438V4576H-2000Z ' + g.getAttribute('d'));
+  fpPv.classList.toggle('dim', n != null); const g = n != null && uG.querySelector(`.u[data-n="${n}"] .ua`); if (g) $('uClipP').setAttribute('d', g.getAttribute('d'));
   uCur.forEach(u => u.pin.classList.toggle('on', u.n === n)); fpSide.querySelectorAll('.urow').forEach(r => r.classList.toggle('on', +r.dataset.n === n)); }
 function centroid(p) { let a = 0, x = 0, y = 0; for (let i = 0; i < p.length; i++) { const [x0, y0] = p[i], [x1, y1] = p[(i + 1) % p.length], c = x0 * y1 - x1 * y0; a += c; x += (x0 + x1) * c; y += (y0 + y1) * c; } a /= 2; return [x / (6 * a), y / (6 * a)]; }
 function fpFloor() {
@@ -1052,11 +1054,11 @@ function fpFloor() {
   fpCard.querySelector('footer').hidden = !f; fpCard.querySelector('.pimg').style.visibility = f ? '' : 'hidden';
   if (!f) { fpSide.innerHTML = `<h4>Daireler</h4><div class="uhint">Zemin kat planı eklendiğinde daireler burada listelenecek.</div>`; return; }
   const imgEl = FV.img; if (!imgEl || imgEl.getAttribute('src') !== f.img) FV.setImg(f.img, 1438, 2576); else FV.reset(false);
-  uov.setAttribute('viewBox', '0 0 1438 2576');
+  uov.setAttribute('viewBox', '0 0 1438 2576'); $('uHi').setAttribute('href', f.img);
   let side = `<h4>${FN[fpI]} · Daireler</h4>`;
   UPOS[f.key].forEach((k, j) => {
     const n = DUP(+k) ? +k : +k + f.off, poly = UNITS[f.key][k], d = 'M' + poly.map(q => q.join(' ')).join('L') + 'Z', [cx, cy] = centroid(poly), c = UCOL[j];
-    uG.insertAdjacentHTML('beforeend', `<g class="u" data-n="${n}" style="--c:${c};--cf:${c}30"><path class="ua" d="${d}"/><path class="ug" d="${d}"/><path class="us" pathLength="1" d="${d}"/><path class="ui" d="${d}"/></g>`);
+    uG.insertAdjacentHTML('beforeend', `<g class="u" data-n="${n}" style="--c:${c};--cf:${c}30"><path class="ua" d="${d}"/><path class="ug" d="${d}"/><path class="ug2" d="${d}"/><path class="us" pathLength="1" d="${d}"/><path class="ui" d="${d}"/></g>`);
     const pin = document.createElement('button'); pin.className = 'upin'; pin.style.setProperty('--c', c); pin.dataset.n = n; pin.innerHTML = `<i>${n}</i>Daire ${n}`; uPins.append(pin);
     uCur.push({ n, cx, cy, pin });
     side += `<button class="urow" data-n="${n}" style="--c:${c}"><i>${n}</i><div class="t"><b>Daire ${n}</b><span>${uType(n)}${DUP(n) ? (fpI === 0 ? ' · Üst kat' : ' · Alt kat') : ''}</span></div>${ICO('<path d="M9 6l6 6-6 6"/>', 2)}</button>`;
@@ -1064,7 +1066,6 @@ function fpFloor() {
   side += `<div class="uhint">${TOUCH ? 'Planda bir daireye dokunun' : 'Planda bir dairenin üzerine gelin'}, ayrıntılı daire planı açılsın.</div>`;
   fpSide.innerHTML = side; requestAnimationFrame(() => uPinPlace(false));
 }
-const fpPv = fpCard.querySelector('.pv');
 fpPv.addEventListener('pointermove', e => { if (!isMouse(e) || fpPv.classList.contains('drag')) return; const t = e.target.closest('.u,.upin'); const n = t ? +t.dataset.n : null; if (n !== uHov) uSet(n); });
 fpPv.addEventListener('pointerleave', e => { if (isMouse(e) && uHov != null) uSet(null); });
 uG.addEventListener('click', e => { const g = e.target.closest('.u'); if (g) uPick(+g.dataset.n); });

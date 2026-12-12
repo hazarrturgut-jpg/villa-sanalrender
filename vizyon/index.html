@@ -120,6 +120,7 @@ header>*{pointer-events:auto}
 .ap .stampG rect{fill:rgba(229,72,77,.14);stroke:#e5484d;stroke-width:3;vector-effect:non-scaling-stroke}
 .ap .stampG text{fill:#ff5a5a;font-family:Manrope,sans-serif;font-weight:800;letter-spacing:.3em}
 .ap.sold polygon.f{fill:rgba(10,11,12,.38)}
+.ap.res .stampG rect{fill:rgba(255,176,32,.14);stroke:#f5a524}.ap.res .stampG text{fill:#ffb020}#aptList li.res .m{color:#ffb020}
 #fpSvg.hov .ap.sold:not(.on) polygon.f{fill:rgba(10,11,12,.55)}
 .back{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--mute);padding:10px 0}
 .back:hover{color:var(--ink)}
@@ -551,7 +552,32 @@ const APTS = [
 ];
 const T = a => TYPES[a.t];
 // Satış durumu: 'A-2' (blok-kat) → satılan daire numaraları (örnek). Gerçek projede güncellenir.
-const isSold = () => false;
+/* Satış durumu Google E-Tablo'dan okunur (Dosya → Paylaş → Web'de yayınla → CSV linki) */
+const SHEET_CSV = '';
+let STATUS = {};                                         // 'A-2-3' → 'satıldı' | 'rezerve' | 'müsait'
+const stOf = (fl, n, b = S.block) => STATUS[`${b}-${fl}-${n}`] || 'müsait';
+const isSold = (fl, n) => stOf(fl, n) === 'satıldı';
+const isRes = (fl, n) => stOf(fl, n) === 'rezerve';
+function parseCSV(t) { const rows = []; let r = [], c = '', q = false;
+  for (let i = 0; i < t.length; i++) { const ch = t[i];
+    if (q) { if (ch === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+    else if (ch === '"') q = true; else if (ch === ',') { r.push(c); c = ''; } else if (ch === '\n' || ch === '\r') { if (ch === '\r' && t[i + 1] === '\n') i++; r.push(c); rows.push(r); r = []; c = ''; } else c += ch; }
+  if (c || r.length) { r.push(c); rows.push(r); } return rows; }
+const norm = v => String(v || '').trim().toLocaleLowerCase('tr-TR');
+function loadStatus() {
+  if (!SHEET_CSV) return;
+  fetch(SHEET_CSV + (SHEET_CSV.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : Promise.reject()).then(txt => {
+    const rows = parseCSV(txt), h = rows.shift().map(norm), ib = h.findIndex(x => x.startsWith('blok')), ik = h.findIndex(x => x.startsWith('kat')), id = h.findIndex(x => x.startsWith('daire')), is = h.findIndex(x => x.startsWith('durum'));
+    const st = {};
+    rows.forEach(r => { const b = String(r[ib] || '').trim().toLocaleUpperCase('tr-TR').replace(/\s*BLOK\s*/, ''), k = parseInt(r[ik]), d = parseInt(r[id]), v = norm(r[is]);
+      if (!b || !k || !d) return; st[`${b}-${k}-${d}`] = v.startsWith('sat') ? 'satıldı' : v.startsWith('rez') ? 'rezerve' : 'müsait'; });
+    STATUS = st; statusApplied();
+  }).catch(() => {});
+}
+function statusApplied() {
+  document.querySelectorAll('button[data-b] .t').forEach(t => { const b = t.parentNode.dataset.b; let a = 0; for (let f = 1; f <= 4; f++) for (let n = 1; n <= 5; n++) if (stOf(f, n, b) === 'müsait') a++; t.textContent = a ? `Blok · ${a} müsait daire` : 'Blok · Tümü satıldı'; });
+  if (S.view === 'kat' && typeof showFloor === 'function') showFloor();
+}
 const PROJECT = 'Vizyon Eskipazar';
 const GAL = [
   ['g/1.webp', 'Ormanın içinde', 'Kuş bakışı'], ['g/3.webp', 'Yedi blok, tek vizyon', 'Proje geneli'],
@@ -932,19 +958,19 @@ function showFloor() {
   const fs = 30;
   let defs = '<defs><filter id="fb" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="14"/><feColorMatrix type="saturate" values=".35"/></filter>', body = '';
   APTS.forEach(a => {
-    const n = a.n, pts = a.poly.map(q => q.join(',')).join(' '), [lx, ly] = a.label, sold = isSold(S.floor, n), t = T(a);
+    const n = a.n, pts = a.poly.map(q => q.join(',')).join(' '), [lx, ly] = a.label, res = isRes(S.floor, n), sold = isSold(S.floor, n) || res, t = T(a);
     if (sold) defs += `<clipPath id="cp${n}"><polygon points="${pts}"/></clipPath>`;
-    body += `<g class="ap${sold ? ' sold' : ''}" data-n="${n}">` +
+    body += `<g class="ap${sold ? ' sold' : ''}${res ? ' res' : ''}" data-n="${n}">` +
       (sold ? `<image href="kat.webp" width="${FP_W}" height="${FP_H}" filter="url(#fb)" clip-path="url(#cp${n})"/>` : '') +
       `<polygon class="f" points="${pts}"/><polygon class="o" points="${pts}"/>` +
       (sold
-        ? `<g class="stampG" transform="rotate(-8 ${lx} ${ly})"><rect x="${lx - 170}" y="${ly - 52}" width="340" height="104" rx="14"/><text x="${lx + 10}" y="${ly + 20}" text-anchor="middle" font-size="56">SATILDI</text></g>` +
+        ? `<g class="stampG" transform="rotate(-8 ${lx} ${ly})"><rect x="${lx - 170}" y="${ly - 52}" width="340" height="104" rx="14"/><text x="${lx + 10}" y="${ly + 20}" text-anchor="middle" font-size="${res ? 46 : 56}">${res ? 'REZERVE' : 'SATILDI'}</text></g>` +
           `<g class="pill"><rect x="${lx - 105}" y="${ly + 74}" width="210" height="50" rx="25"/><text class="t" x="${lx}" y="${ly + 108}" text-anchor="middle" font-size="${fs * 0.8}">DAİRE ${pad2(n)}</text></g>`
         : `<g class="pill"><rect x="${lx - 150}" y="${ly - 66}" width="300" height="132" rx="22"/><text class="t" x="${lx}" y="${ly - 14}" text-anchor="middle" font-size="${fs * 1.1}">DAİRE ${pad2(n)}</text><text class="m" x="${lx}" y="${ly + 36}" text-anchor="middle" font-size="${fs}">${t.tip} · ${t.total} m²</text></g>`) +
       `</g>`;
   });
   $('fpSvg').innerHTML = defs + '</defs>' + body;
-  $('aptList').innerHTML = APTS.map(a => { const s = isSold(S.floor, a.n), t = T(a); return `<li data-n="${a.n}" class="${s ? 'sold' : ''}"><span class="n">DAİRE ${pad2(a.n)} · ${t.tip}</span><span class="m">${s ? 'Satıldı' : t.total + ' m²'}</span></li>`; }).join('');
+  $('aptList').innerHTML = APTS.map(a => { const r = isRes(S.floor, a.n), s = isSold(S.floor, a.n) || r, t = T(a); return `<li data-n="${a.n}" class="${s ? 'sold' : ''}${r ? ' res' : ''}"><span class="n">DAİRE ${pad2(a.n)} · ${t.tip}</span><span class="m">${r ? 'Rezerve' : s ? 'Satıldı' : t.total + ' m²'}</span></li>`; }).join('');
   const bind = el => { const n = +el.dataset.n; el.addEventListener('pointerenter', () => aptHover(n)); el.addEventListener('pointerleave', () => aptHover(null)); el.addEventListener('click', () => openApt(n)); };
   document.querySelectorAll('#fpSvg .ap, #aptList li').forEach(bind);
   requestAnimationFrame(() => { fitFp(); $('kat').classList.add('show'); });
@@ -1133,7 +1159,7 @@ addEventListener('resize', () => {
 
 /* ================= START ================= */
 function ready() {
-  cur = tgt = FRONT; buildBlocks(); layout(); crumb(); setTimeout(loadRest, 1500); setTimeout(loadLater, 2500);
+  cur = tgt = FRONT; buildBlocks(); layout(); crumb(); loadStatus(); document.addEventListener('visibilitychange', () => { if (!document.hidden) loadStatus(); }); setTimeout(loadRest, 1500); setTimeout(loadLater, 2500);
   document.body.classList.add('ready');
   const ld = $('loader'); ld.style.opacity = 0; setTimeout(() => ld.remove(), 900);
   lastKey = ''; render(); requestAnimationFrame(loop);

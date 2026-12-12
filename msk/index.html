@@ -89,12 +89,15 @@ body.diving #alab,body.diving #dock,body.diving #ahint{opacity:0!important;point
 #fcam{width:2560px;height:1440px}
 #arcam{width:1920px;height:1080px}
 #fcam>img,#arcam>img,#arcam>video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill}
-body.port #fcam,body.port #arcam{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%)}
+body.port:not(.p9) #fcam,body.port.nox #arcam{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%)}
 body.lbox #fcam{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 4%,#000 96%,transparent 100%)}
 #fsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 #f9{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .45s ease;overflow:hidden}
 #fcam{transition:opacity .45s ease}
 body.p9 #f9{opacity:1;pointer-events:auto}body.p9 #fcam,body.p9 #famb{opacity:0}
+body.p9:not(.orbit):not(.oprep) #fcam{visibility:hidden}body.p9 #famb{display:none}
+body:not(.p9) #f9{display:none}
+body.port #aramb{display:none}
 body.p9.orbit #f9{opacity:0;pointer-events:none}body.p9.orbit #fcam{opacity:1}
 #f9cam{position:absolute;left:0;top:0;width:3240px;height:1920px;transform-origin:0 0;will-change:transform}
 #f9cam img{position:absolute;top:0;width:1080px;height:1920px;display:block}
@@ -621,7 +624,7 @@ function loadFac() { if (PORT()) { const p = f9Load(night); if (!facReady) { fim
   if (!facReady) { fimg.src = HI ? 'a/fac.webp' : 'a/fac_m.webp'; $('famb').style.backgroundImage = night ? 'url(a/fac_n_amb.jpg)' : 'url(a/fac_amb.jpg)'; facReady = decoded(fimg); } return night ? Promise.all([facReady, loadFacN()]) : facReady; }
 const stillCache = {};
 function loadStill(k) { if (!stillCache[k]) { const im = new Image(); im.decoding = 'async'; im.src = `a/${AREA[k].vid}_a.webp`; stillCache[k] = decoded(im).then(() => im); } return stillCache[k]; }
-function preloadRest() { loadFac(); loadStill('havuz'); loadStill('park'); setTimeout(() => { if (!aN.getAttribute('src')) aN.src = nSrc; loadFacN(); }, 1500); setTimeout(oStart, 2500); }
+function preloadRest() { loadFac(); loadStill('havuz'); loadStill('park'); setTimeout(() => { if (!aN.getAttribute('src')) aN.src = nSrc; loadFacN(); }, 1500); if (!SM) setTimeout(oStart, 2500); }
 const VQ = () => (!TOUCH && Math.max(W(), H()) * Math.min(devicePixelRatio || 1, 2) > 1600) ? '' : '_t';
 
 
@@ -754,7 +757,7 @@ async function goBlock(b, then) {
     const f = seg(t, .38, .86); fac.style.opacity = E.s(f); aer.style.opacity = 1 - E.s(seg(t, .55, 1));
     const g = E.o(seg(t, .36, 1)); FC.s = fb.s * lerp(1.32, 1.06, g); FC.cy = fb.cy + lerp(90, 14, g); fApply();
   });
-  setMode('fac'); B.classList.remove('diving');
+  setMode('fac'); B.classList.remove('diving'); if (SM) setTimeout(oStart, 900);
   await fFly(fb, 650, E.o);
   aer.classList.remove('on'); aer.style.opacity = ''; fac.style.opacity = '';
   B.classList.add('kon'); fPlace(); busy = false; oStart();
@@ -828,14 +831,14 @@ async function backFromArea() {
   const a0 = { ...AC };
   await tween(1300, t => { area.style.opacity = 1 - E.s(seg(t, 0, .35)); const k = E.io(t);
     AC.s = a0.s * Math.pow(bs.s / a0.s, k); let dr = bs.r - a0.r; if (dr > 180) dr -= 360; if (dr < -180) dr += 360; AC.r = a0.r + dr * k; AC.cx = lerp(a0.cx, bs.cx, k); AC.cy = lerp(a0.cy, bs.cy, k); AC.t = lerp(a0.t, 0, E.o(seg(t, 0, .6))); aApply(); });
-  AC.r = bs.r; area.classList.remove('on', 'play'); arN.removeAttribute('src'); area.style.opacity = ''; arV.pause(); arV.removeAttribute('src'); try { arV.load(); } catch (e) {}
+  AC.r = bs.r; area.classList.remove('on', 'play'); arN.removeAttribute('src'); ['arE','arEA','arEN'].forEach(id => $(id).removeAttribute('src')); area.style.opacity = ''; arV.pause(); arV.removeAttribute('src'); try { arV.load(); } catch (e) {}
   aer.style.opacity = ''; B.classList.remove('diving'); busy = false;
 }
 function go360FromAer() { goBlock('B', () => setTimeout(openOrbit, 150)); }
 
 /* ================= 360 ================= */
 const ocv = $('ocv'), octx = ocv.getContext('2d');
-const OSM = SM, ODIR = OSM ? 'o/m' : 'o/d', OWD = OSM ? 768 : 1280, OHT = OSM ? 432 : 720, OCAP = TOUCH ? 22 : 150;
+const OSM = SM, ODIR = OSM ? 'o/m' : 'o/d', OWD = OSM ? 768 : 1280, OHT = OSM ? 432 : 720, OCAP = SM ? 12 : TOUCH ? 22 : 150;
 ocv.width = OWD; ocv.height = OHT;
 const OB = new Array(ON), OHI = new Map(), OLO = new Array(ON), oDec = new Set();
 let oLoaded = 0, oStarted = false, oOrder = [], oFi = 0, oCur = 0, oTgt = 0, oVel = 0, oRun = false, oDirty = true, oLast = '', oDrag = null;

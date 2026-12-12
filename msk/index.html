@@ -250,6 +250,69 @@ body.port #fpBody,html.sm #fpBody{grid-template-columns:1fr;grid-template-rows:1
 .pc footer button:hover{background:rgba(255,255,255,.12)}
 .pc footer svg{width:17px;height:17px}
 
+
+/* ---------- kat planı: daire seçimi ---------- */
+#fpBody{grid-template-columns:minmax(0,1fr) 300px!important;grid-template-rows:1fr!important}
+body.port #fpBody,html.sm #fpBody{grid-template-columns:1fr!important;grid-template-rows:minmax(0,1fr) auto!important}
+#fpBody .pc{transform:translateY(16px)}
+.uov{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.uov .u{pointer-events:visiblePainted;cursor:pointer}
+.uov .u path{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round;transition:opacity .45s var(--e),fill .45s var(--e),stroke .45s}
+.uov .ua{fill:rgba(255,255,255,0)}
+.uov .ug{fill:none;stroke:var(--c);stroke-width:14;opacity:0;filter:url(#uglow)}
+#uDim{fill:rgba(5,6,8,.58);fill-rule:evenodd;opacity:0;transition:opacity .45s var(--e);pointer-events:none}.uov.dim #uDim{opacity:1}
+.uov .us{fill:none;stroke:var(--c);stroke-width:3.2;opacity:0;stroke-dasharray:1;stroke-dashoffset:1}
+.uov .ui{fill:none;stroke:rgba(255,255,255,.95);stroke-width:1;opacity:0}
+.uov .u.on .ua{fill:var(--cf)}
+#fpCard{background:radial-gradient(80% 70% at 50% 45%,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+#fpCard .pimg img{filter:drop-shadow(0 30px 60px rgba(0,0,0,.5))}
+.uov .u.on .ug{opacity:.95}
+.uov .u.on .us{opacity:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.1s var(--e),opacity .3s}
+.uov .u.on .ui{opacity:.7}
+
+.upins{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.upin{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 5px;border-radius:999px;transform:translate(-50%,-50%);
+ font-size:13px;font-weight:600;letter-spacing:-.005em;white-space:nowrap;color:#fff;transition:background .35s,color .35s,box-shadow .35s,transform .45s var(--e),opacity .4s}
+.upin i{font-style:normal;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#0b0c0e;font:700 12.5px/1 var(--sf);box-shadow:0 0 14px var(--c)}
+.upin.on{background:rgba(255,255,255,.96);color:#0b0c0e;transform:translate(-50%,-50%) scale(1.08);box-shadow:0 12px 34px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.6)}
+.pv.zm .upin{opacity:.0;pointer-events:none}.pv.zm .upin.on{opacity:1}
+#fpSide{min-height:0;display:flex;flex-direction:column;gap:10px;overflow:auto;padding:2px;opacity:0;transform:translateY(16px);transition:transform .8s var(--e) .1s,opacity .6s ease .1s}
+#fp.on #fpSide{opacity:1;transform:none}
+#fpSide h4{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;opacity:.6;font-weight:600;padding:6px 6px 2px}
+.urow{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:14px 16px;border-radius:20px;background:rgba(255,255,255,.04);border:1px solid var(--hair);transition:background .35s,border-color .35s,transform .45s var(--e)}
+.urow i{font-style:normal;flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font:700 16px/1 var(--sf);color:#0b0c0e;background:var(--c);box-shadow:0 0 18px color-mix(in srgb,var(--c) 55%,transparent)}
+.urow .t{display:grid;gap:3px;flex:1}.urow b{font-size:15px;font-weight:600;letter-spacing:-.01em}.urow span{font-size:12px;opacity:.65}
+.urow svg{width:16px;height:16px;opacity:.5;transition:transform .45s var(--e),opacity .3s}
+.urow.on{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28)}.urow.on svg{opacity:1;transform:translateX(3px)}
+.uhint{font-size:12px;opacity:.55;padding:6px;line-height:1.45}
+body.port #fpSide,html.sm #fpSide{flex-direction:row;overflow-x:auto;overflow-y:hidden;gap:8px;padding-bottom:2px;scrollbar-width:none}
+body.port #fpSide::-webkit-scrollbar,html.sm #fpSide::-webkit-scrollbar{display:none}
+body.port #fpSide h4,html.sm #fpSide h4,body.port .uhint,html.sm .uhint{display:none}
+body.port .urow,html.sm .urow{flex:none;width:auto;padding:10px 14px 10px 10px;gap:10px;border-radius:16px}
+body.port .urow i,html.sm .urow i{width:32px;height:32px;font-size:14px;border-radius:10px}
+body.port .urow svg,html.sm .urow svg{display:none}
+/* daire detayı */
+#dp{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;background:rgba(8,9,11,.9);-webkit-backdrop-filter:blur(30px) saturate(1.3);backdrop-filter:blur(30px) saturate(1.3);
+ opacity:0;visibility:hidden;transform:scale(1.02);transition:opacity .5s ease,transform .7s var(--e),visibility 0s .5s}
+#dp.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s ease,transform .7s var(--e)}
+#dpHead{flex:none;display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:calc(var(--st) + 18px) calc(var(--sr) + clamp(18px,3vw,48px)) 12px calc(var(--sl) + clamp(18px,3vw,48px))}
+#dpBack{height:42px;padding:0 16px 0 12px;border-radius:999px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+#dpBack svg{width:16px;height:16px}
+#dpHead .t{display:flex;align-items:center;gap:14px;flex:1;min-width:0}
+#dpNum{flex:none;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font:700 22px/1 var(--sf);color:#0b0c0e;background:var(--c);box-shadow:0 0 30px color-mix(in srgb,var(--c) 60%,transparent)}
+#dpHead .tt{display:grid;gap:4px;min-width:0}#dpHead small{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;opacity:.65}
+#dpHead b{font-size:clamp(22px,2.4vw,36px);font-weight:600;letter-spacing:-.03em;line-height:1}
+#dpSeg{display:flex;padding:4px;gap:2px;border-radius:999px;position:relative}
+#dpSeg[hidden]{display:none}
+#dpSeg button{position:relative;z-index:1;height:34px;padding:0 14px;border-radius:999px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.8);transition:color .35s}
+#dpSeg button.on{color:#0b0c0e}
+#dpSeg i{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;border-radius:999px;background:#fff;transition:transform .5s var(--e),width .5s var(--e)}
+#dpBody{flex:1;min-height:0;display:flex;padding:4px calc(var(--sr) + clamp(18px,3vw,48px)) calc(var(--sb) + clamp(18px,3vh,40px)) calc(var(--sl) + clamp(18px,3vw,48px))}
+#dpBody .pc{flex:1;opacity:1;transform:none}
+#dpBody .pimg img{filter:drop-shadow(0 30px 60px rgba(0,0,0,.45))}
+#dpBody .pc{background:radial-gradient(80% 70% at 50% 45%,rgba(255,255,255,.07),rgba(255,255,255,.02))}
+@media (max-width:760px){#dpHead .t{flex-basis:100%;order:2}#dpSeg{order:3}#dpNum{width:44px;height:44px;font-size:19px;border-radius:13px}}
+
 /* ---------- açılış ---------- */
 #intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;text-align:center;overflow:hidden;transition:opacity 1s ease,visibility 0s 1s}
 #intro.out{opacity:0;visibility:hidden}
@@ -387,6 +450,14 @@ body.port #fpBody,html.sm #fpBody{grid-template-columns:1fr;grid-template-rows:1
     <button id="fpX" class="gl" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div id="fpBody"></div>
+  <div id="dp" aria-hidden="true">
+    <div id="dpHead">
+      <button id="dpBack" class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span id="dpBackT">Kat planı</span></button>
+      <div class="t"><div id="dpNum">1</div><div class="tt"><small id="dpK">A Blok · 1. Kat</small><b id="dpT">Daire 1</b></div></div>
+      <div id="dpSeg" class="gl" hidden><i></i></div>
+    </div>
+    <div id="dpBody"></div>
+  </div>
 </div>
 
 <div id="intro">
@@ -444,7 +515,7 @@ const F9X = { A: 540, B: 1620, C: 2717 };
 const FN = ['Çatı Katı', '3. Kat', '2. Kat', '1. Kat', 'Zemin Kat'], FG = ['Ç', '3', '2', '1', 'Z'];
 const FKIND = ['cati', 'normal', 'normal', 'normal', 'zemin'];
 const BFX = { A: 495, B: 1281, C: 2078 };          // cephede blok merkezleri
-const PLANS = { normal: 'a/plan_normal.webp', cati: 'a/plan_cati.webp' };             // kat planı görselleri gelince: 'a/plan_normal.webp' gibi
+const UNITS = {"p12":{"2":[[1346.6,1277.0],[928.4,1277.1],[927.1,1352.4],[771.3,1352.4],[772.7,1960.2],[705.1,1964.1],[705.2,2479.7],[1058.4,2479.6],[1076.6,2466.6],[1088.3,2440.6],[1089.6,2365.3],[1346.7,2365.3]],"3":[[78.4,1280.1],[77.1,2380.1],[337.0,2380.1],[338.3,2473.0],[698.6,2473.0],[713.7,2454.2],[713.7,1970.7],[657.2,1968.2],[658.5,1462.2],[578.1,1459.7],[578.1,1280.1]],"4":[[719.4,88.1],[364.9,88.1],[346.8,98.4],[337.8,121.6],[336.5,196.4],[78.7,197.7],[78.7,1290.8],[584.0,1290.8],[584.0,1101.3],[657.5,1098.8],[656.2,598.6],[719.4,594.7]],"1":[[1346.7,202.4],[1089.6,202.4],[1088.3,127.1],[1076.6,101.1],[1058.4,88.1],[705.2,88.1],[705.1,603.6],[772.7,607.5],[771.3,1215.3],[927.1,1215.3],[928.4,1290.6],[1346.6,1290.7]]},"p3":{"9":[[720.3,77.9],[720.3,594.4],[779.3,597.3],[777.8,1201.6],[937.5,1203.0],[939.0,1283.6],[1357.7,1283.6],[1357.7,191.6],[1097.3,191.6],[1094.4,108.1],[1084.3,88.0],[1065.6,77.9]],"10":[[1356.5,1277.2],[958.2,1277.2],[955.4,1350.6],[777.4,1350.6],[777.4,1959.3],[723.8,1960.7],[723.8,2477.6],[1069.8,2477.6],[1088.1,2464.9],[1099.4,2445.1],[1100.8,2359.0],[1357.9,2357.6]],"11":[[90.0,1272.9],[88.5,2377.4],[350.2,2378.8],[351.6,2450.7],[363.1,2469.4],[380.4,2476.6],[731.3,2476.6],[731.3,1967.6],[665.1,1964.7],[666.6,1459.9],[594.7,1457.1],[594.7,1273.0]],"12":[[722.3,84.4],[379.5,84.5],[358.7,99.4],[351.2,118.8],[349.8,191.8],[87.4,193.4],[87.6,1285.8],[595.9,1285.8],[594.3,1100.9],[667.4,1098.0],[665.8,592.7],[722.4,589.7]]},"pc":{"9":[[717.2,100.9],[717.3,584.8],[776.4,586.2],[776.5,1210.6],[931.2,1210.6],[934.0,1287.9],[1360.1,1287.9],[1360.1,1079.7],[1343.2,1076.9],[1344.5,212.0],[1068.8,210.6],[1067.4,134.6],[1053.3,110.7],[1035.1,100.9]],"10":[[1359.9,1284.3],[933.4,1284.3],[932.0,1363.4],[772.4,1363.3],[772.3,1983.3],[718.6,1986.2],[720.0,2472.0],[1040.6,2472.0],[1061.8,2456.5],[1070.3,2439.5],[1073.1,2359.0],[1347.1,2359.1],[1345.8,1518.7],[1359.9,1499.0]],"11":[[82.2,1286.6],[82.3,1486.5],[96.7,1505.2],[96.8,2355.0],[375.8,2355.0],[377.2,2439.8],[393.0,2464.3],[413.2,2471.5],[723.8,2471.4],[723.7,1988.3],[666.2,1983.9],[667.5,1467.7],[592.8,1463.4],[594.2,1288.0]],"12":[[723.5,107.9],[401.2,107.9],[380.6,124.1],[371.8,147.7],[370.3,213.9],[95.0,213.9],[95.0,1063.1],[83.2,1086.7],[83.2,1291.3],[585.1,1291.3],[583.6,1108.8],[661.6,1105.9],[660.2,589.2],[723.5,584.8]]}};             // kat planı görselleri gelince: 'a/plan_normal.webp' gibi
 const ON = 440, OTR = [[360, 379]];
 
 /* ================= yükleme / açılış ================= */
@@ -927,52 +998,127 @@ $('b360').addEventListener('click', openOrbit); $('oX').addEventListener('click'
 
 /* ================= kat planları ================= */
 const fpEl = $('fp'), fpBody = $('fpBody');
-const PK = [{ k: 'normal', t: 'Normal Kat', s: '1. · 2. · 3. Kat' }, { k: 'cati', t: 'Çatı Katı', s: 'Teras katı' }];
 const TOOL = { minus: '<path d="M5 12h14"/>', plus: '<path d="M12 5v14M5 12h14"/>', rot: '<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 5v6h-6"/>', fit: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>' };
-fpBody.innerHTML = PK.map(p => `<div class="pc" data-k="${p.k}"><header><div class="t"><b>${p.t}</b><span>${p.s}</span></div><em>Seçili</em></header>
-  <div class="pv"><div class="pimg">${PLANS[p.k] ? `<img src="${PLANS[p.k]}" alt="${p.t} planı">` : ''}</div>${PLANS[p.k] ? '' : `<div class="pempty"><div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="6" width="36" height="36" rx="3"/><path d="M6 22h14v20M20 6v10M30 6v16h12M30 30v12M20 30h10"/></svg><b>${p.t} planı</b><span>Plan görseli eklendiğinde burada yakınlaştırılıp döndürülerek incelenebilir.</span></div></div>`}</div>
-  <footer class="gl"${PLANS[p.k] ? '' : ' hidden'}><button data-a="minus" aria-label="Uzaklaştır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${TOOL.minus}</svg></button><button data-a="plus" aria-label="Yakınlaştır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">${TOOL.plus}</svg></button><button data-a="rot" aria-label="Döndür"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${TOOL.rot}</svg></button><button data-a="fit" aria-label="Sığdır"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${TOOL.fit}</svg></button></footer></div>`).join('');
-const PV = [...fpBody.querySelectorAll('.pc')].map(pc => {
-  const v = pc.querySelector('.pv'), im = pc.querySelector('.pimg'), st = { s: 1, r: 0, x: 0, y: 0, iw: 1200, ih: 900, fit: 1 };
-  const img = im.querySelector('img');
-  const fit = () => { const w = v.clientWidth, h = v.clientHeight, rr = (st.r / 90) % 2 !== 0; st.fit = Math.min(w / (rr ? st.ih : st.iw), h / (rr ? st.iw : st.ih)) * .92; };
-  const ap = (anim) => { im.style.transition = anim ? 'transform .55s cubic-bezier(.22,1,.36,1)' : 'none'; im.style.width = st.iw + 'px'; im.style.height = st.ih + 'px';
-    im.style.transform = `translate(${st.x}px,${st.y}px) rotate(${st.r}deg) scale(${st.fit * st.s}) translate(${-st.iw / 2}px,${-st.ih / 2}px)`; };
-  const reset = a => { st.s = 1; st.x = 0; st.y = 0; fit(); ap(a); };
-  if (img) img.onload = () => { st.iw = img.naturalWidth; st.ih = img.naturalHeight; reset(false); };
+const ICO = (p, w = 1.8) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const TOOLS = `<footer class="gl"><button data-a="minus" aria-label="Uzaklaştır">${ICO(TOOL.minus)}</button><button data-a="plus" aria-label="Yakınlaştır">${ICO(TOOL.plus)}</button><button data-a="rot" aria-label="Döndür">${ICO(TOOL.rot)}</button><button data-a="fit" aria-label="Sığdır">${ICO(TOOL.fit)}</button></footer>`;
+const EMPTY = (t, m) => `<div class="pempty"><div><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="6" width="36" height="36" rx="3"/><path d="M6 22h14v20M20 6v10M30 6v16h12M30 30v12M20 30h10"/></svg><b>${t}</b><span>${m}</span></div></div>`;
+/* kat → plan */
+const FPL = { 3: { img: 'a/plan_12.webp', key: 'p12', off: 0 }, 2: { img: 'a/plan_12.webp', key: 'p12', off: 4 }, 1: { img: 'a/plan_normal.webp', key: 'p3', off: 0 }, 0: { img: 'a/plan_cati.webp', key: 'pc', off: 0 } };
+const UCOL = ['#8FE3FF', '#C9B6FF', '#9DF5C8', '#FFD29A'];                     // 4 daire: buz mavisi, lavanta, nane, şampanya
+const UPOS = { p12: ['1', '2', '3', '4'], p3: ['9', '10', '11', '12'], pc: ['9', '10', '11', '12'] };
+const DUP = n => n >= 9;
+const uType = n => DUP(n) ? '4+1 Dubleks' : '3+1';
+const uBase = n => DUP(n) ? n : ((n - 1) % 4) + 1;                             // 5→1, 6→2 ...
+const uImg = (n, part) => DUP(n) ? `a/d/d${n}${part}.webp` : (uBase(n) === 1 ? '' : `a/d/d${uBase(n)}.webp`);
+/* yakınlaştır / döndür görüntüleyici */
+function viewer(pc, onT) {
+  const v = pc.querySelector('.pv'), im = v.querySelector('.pimg'), st = { s: 1, r: 0, x: 0, y: 0, iw: 1200, ih: 900, fit: 1 };
+  let img = im.querySelector('img'), moved = false;
+  const fit = () => { const w = v.clientWidth, h = v.clientHeight, rr = (st.r / 90) % 2 !== 0; st.fit = Math.min(w / (rr ? st.ih : st.iw), h / (rr ? st.iw : st.ih)) * .9; };
+  const ap = (anim) => { const tr = anim ? 'transform .55s cubic-bezier(.22,1,.36,1)' : 'none'; im.style.transition = tr; im.style.width = st.iw + 'px'; im.style.height = st.ih + 'px';
+    im.style.transform = `translate(${st.x}px,${st.y}px) rotate(${st.r}deg) scale(${st.fit * st.s}) translate(${-st.iw / 2}px,${-st.ih / 2}px)`; v.classList.toggle('zm', st.s > 1.6); onT && onT(anim); };
+  const reset = a => { st.s = 1; st.x = 0; st.y = 0; st.r = 0; fit(); ap(a); };
+  const proj = (x, y) => { const k = st.fit * st.s, a = st.r * Math.PI / 180, dx = (x - st.iw / 2) * k, dy = (y - st.ih / 2) * k;
+    return [v.clientWidth / 2 + st.x + dx * Math.cos(a) - dy * Math.sin(a), v.clientHeight / 2 + st.y + dx * Math.sin(a) + dy * Math.cos(a)]; };
+  const setImg = (src, w, h) => { if (!img) { img = document.createElement('img'); img.alt = ''; im.prepend(img); } img.style.opacity = 0; st.iw = w || st.iw; st.ih = h || st.ih;
+    img.onload = () => { st.iw = img.naturalWidth; st.ih = img.naturalHeight; reset(false); requestAnimationFrame(() => { img.style.transition = 'opacity .45s ease'; img.style.opacity = 1; }); }; img.src = src; };
   const P = new Map(); let g = null;
-  v.addEventListener('pointerdown', e => { if (!img) return; P.set(e.pointerId, [e.clientX, e.clientY]); try { v.setPointerCapture(e.pointerId); } catch (er) {} v.classList.add('drag');
-    const ps = [...P.values()]; g = ps.length === 1 ? { x: e.clientX, y: e.clientY, ox: st.x, oy: st.y } : { d: Math.hypot(ps[0][0] - ps[1][0], ps[0][1] - ps[1][1]), s: st.s, ox: st.x, oy: st.y }; });
+  v.addEventListener('pointerdown', e => { if (!img || !img.getAttribute('src')) return; moved = false; P.set(e.pointerId, [e.clientX, e.clientY]); v.classList.add('drag');
+    const ps = [...P.values()]; g = ps.length === 1 ? { x: e.clientX, y: e.clientY, ox: st.x, oy: st.y } : { d: Math.hypot(ps[0][0] - ps[1][0], ps[0][1] - ps[1][1]), s: st.s }; });
   v.addEventListener('pointermove', e => { if (!g || !P.has(e.pointerId)) return; P.set(e.pointerId, [e.clientX, e.clientY]); const ps = [...P.values()];
-    if (g.d && ps.length > 1) { st.s = clamp(g.s * Math.hypot(ps[0][0] - ps[1][0], ps[0][1] - ps[1][1]) / g.d, 1, 6); } else if (!g.d) { st.x = g.ox + e.clientX - g.x; st.y = g.oy + e.clientY - g.y; } ap(false); });
+    if (g.d && ps.length > 1) { moved = true; st.s = clamp(g.s * Math.hypot(ps[0][0] - ps[1][0], ps[0][1] - ps[1][1]) / g.d, 1, 6); ap(false); }
+    else if (!g.d) { const dx = e.clientX - g.x, dy = e.clientY - g.y; if (!moved && Math.hypot(dx, dy) < 7) return; moved = true; st.x = g.ox + dx; st.y = g.oy + dy; ap(false); } });
   const up = e => { P.delete(e.pointerId); if (!P.size) { g = null; v.classList.remove('drag'); } };
   v.addEventListener('pointerup', up); v.addEventListener('pointercancel', up);
-  v.addEventListener('wheel', e => { if (!img) return; e.preventDefault(); st.s = clamp(st.s * Math.exp(-e.deltaY * .0016), 1, 6); ap(false); }, { passive: false });
-  v.addEventListener('dblclick', () => { if (!img) return; st.s = st.s > 1.5 ? 1 : 2.4; if (st.s === 1) { st.x = st.y = 0; } ap(true); });
+  v.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  v.addEventListener('wheel', e => { if (!img) return; e.preventDefault(); st.s = clamp(st.s * Math.exp(-e.deltaY * .0016), 1, 6); if (st.s === 1) st.x = st.y = 0; ap(false); }, { passive: false });
   pc.querySelector('footer').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const a = b.dataset.a;
-    if (a === 'plus') st.s = clamp(st.s * 1.4, 1, 6); else if (a === 'minus') { st.s = clamp(st.s / 1.4, 1, 6); if (st.s === 1) st.x = st.y = 0; } else if (a === 'rot') { st.r += 90; fit(); } else { st.r = 0; reset(true); return; } ap(true); });
-  return { pc, reset, k: pc.dataset.k };
-});
-let fpB = 'A', fpI = 1;
+    if (a === 'plus') st.s = clamp(st.s * 1.4, 1, 6); else if (a === 'minus') { st.s = clamp(st.s / 1.4, 1, 6); if (st.s === 1) st.x = st.y = 0; } else if (a === 'rot') { st.r += 90; fit(); } else { reset(true); return; } ap(true); });
+  return { reset, proj, setImg, st, v, im, get img() { return img; } };
+}
+/* kat planı kartı */
+fpBody.innerHTML = `<div class="pc" id="fpCard"><div class="pv"><div class="pimg"><svg class="uov" preserveAspectRatio="none"><defs><filter id="uglow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter></defs><path id="uDim" d=""/><g id="uG"></g></svg></div><div class="upins" id="uPins"></div><div id="fpEmpty"></div></div>${TOOLS}</div><aside id="fpSide"></aside>`;
+const fpCard = $('fpCard'), uG = $('uG'), uPins = $('uPins'), uov = fpCard.querySelector('.uov'), fpSide = $('fpSide');
+const FV = viewer(fpCard, anim => uPinPlace(anim));
+let fpB = 'A', fpI = 1, uCur = [], uHov = null;
+function uPinPlace(anim) { uCur.forEach(u => { const [x, y] = FV.proj(u.cx, u.cy); u.pin.style.transition = anim ? 'left .55s cubic-bezier(.22,1,.36,1),top .55s cubic-bezier(.22,1,.36,1),background .35s,color .35s,transform .45s,opacity .4s' : ''; u.pin.style.left = x + 'px'; u.pin.style.top = y + 'px'; }); }
+function uSet(n) { uHov = n; uG.querySelectorAll('.u').forEach(g => g.classList.toggle('on', +g.dataset.n === n)); uov.classList.toggle('dim', n != null);
+  const g = n != null && uG.querySelector(`.u[data-n="${n}"] .ua`); if (g) $('uDim').setAttribute('d', 'M-2000 -2000H3438V4576H-2000Z ' + g.getAttribute('d'));
+  uCur.forEach(u => u.pin.classList.toggle('on', u.n === n)); fpSide.querySelectorAll('.urow').forEach(r => r.classList.toggle('on', +r.dataset.n === n)); }
+function centroid(p) { let a = 0, x = 0, y = 0; for (let i = 0; i < p.length; i++) { const [x0, y0] = p[i], [x1, y1] = p[(i + 1) % p.length], c = x0 * y1 - x1 * y0; a += c; x += (x0 + x1) * c; y += (y0 + y1) * c; } a /= 2; return [x / (6 * a), y / (6 * a)]; }
+function fpFloor() {
+  const f = FPL[fpI]; uCur = []; uG.innerHTML = ''; uPins.innerHTML = ''; uSet(null);
+  $('fpEmpty').innerHTML = f ? '' : EMPTY('Zemin kat planı', 'Zemin kat planı yakında burada olacak.');
+  fpCard.querySelector('footer').hidden = !f; fpCard.querySelector('.pimg').style.visibility = f ? '' : 'hidden';
+  if (!f) { fpSide.innerHTML = `<h4>Daireler</h4><div class="uhint">Zemin kat planı eklendiğinde daireler burada listelenecek.</div>`; return; }
+  const imgEl = FV.img; if (!imgEl || imgEl.getAttribute('src') !== f.img) FV.setImg(f.img, 1438, 2576); else FV.reset(false);
+  uov.setAttribute('viewBox', '0 0 1438 2576');
+  let side = `<h4>${FN[fpI]} · Daireler</h4>`;
+  UPOS[f.key].forEach((k, j) => {
+    const n = DUP(+k) ? +k : +k + f.off, poly = UNITS[f.key][k], d = 'M' + poly.map(q => q.join(' ')).join('L') + 'Z', [cx, cy] = centroid(poly), c = UCOL[j];
+    uG.insertAdjacentHTML('beforeend', `<g class="u" data-n="${n}" style="--c:${c};--cf:${c}30"><path class="ua" d="${d}"/><path class="ug" d="${d}"/><path class="us" pathLength="1" d="${d}"/><path class="ui" d="${d}"/></g>`);
+    const pin = document.createElement('button'); pin.className = 'upin gl'; pin.style.setProperty('--c', c); pin.dataset.n = n; pin.innerHTML = `<i>${n}</i>Daire ${n}`; uPins.append(pin);
+    uCur.push({ n, cx, cy, pin });
+    side += `<button class="urow" data-n="${n}" style="--c:${c}"><i>${n}</i><div class="t"><b>Daire ${n}</b><span>${uType(n)}${DUP(n) ? (fpI === 0 ? ' · Üst kat' : ' · Alt kat') : ''}</span></div>${ICO('<path d="M9 6l6 6-6 6"/>', 2)}</button>`;
+  });
+  side += `<div class="uhint">${TOUCH ? 'Planda bir daireye dokunun' : 'Planda bir dairenin üzerine gelin'}, ayrıntılı daire planı açılsın.</div>`;
+  fpSide.innerHTML = side; requestAnimationFrame(() => uPinPlace(false));
+}
+uG.addEventListener('pointerover', e => { if (!isMouse(e)) return; const g = e.target.closest('.u'); uSet(g ? +g.dataset.n : null); });
+uov.addEventListener('pointerleave', e => isMouse(e) && uSet(null));
+uG.addEventListener('click', e => { const g = e.target.closest('.u'); if (g) uPick(+g.dataset.n); });
+uPins.addEventListener('click', e => { const p = e.target.closest('.upin'); if (p) uPick(+p.dataset.n); });
+uPins.addEventListener('pointerover', e => { if (!isMouse(e)) return; const p = e.target.closest('.upin'); if (p) uSet(+p.dataset.n); });
+uPins.addEventListener('pointerout', e => { if (isMouse(e) && e.target.closest('.upin')) uSet(null); });
+fpSide.addEventListener('click', e => { const r = e.target.closest('.urow'); if (r) uPick(+r.dataset.n); });
+fpSide.addEventListener('pointerover', e => { if (!isMouse(e)) return; const r = e.target.closest('.urow'); uSet(r ? +r.dataset.n : null); });
+fpSide.addEventListener('pointerleave', () => uSet(null));
+function uPick(n) { uSet(n); setTimeout(() => dpOpen(n), TOUCH ? 280 : 120); }
+/* daire detayı */
+const dpEl = $('dp'), dpBody = $('dpBody');
+dpBody.innerHTML = `<div class="pc" id="dpCard"><div class="pv"><div class="pimg"></div><div id="dpEmpty"></div></div>${TOOLS}</div>`;
+const DV = viewer($('dpCard'));
+let dpN = 1, dpPart = 'a';
+function dpShow() {
+  const src = uImg(dpN, dpPart);
+  $('dpEmpty').innerHTML = src ? '' : EMPTY(`Daire ${dpN} planı`, 'Bu dairenin ayrıntılı planı yakında eklenecek.');
+  $('dpCard').querySelector('.pimg').style.visibility = src ? '' : 'hidden'; $('dpCard').querySelector('footer').hidden = !src;
+  if (src) DV.setImg(src, 900, 900);
+  const sg = $('dpSeg'); sg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.p === dpPart));
+  const on = sg.querySelector('button.on'), i = sg.querySelector('i'); if (on) { i.style.width = on.offsetWidth + 'px'; i.style.transform = `translateX(${on.offsetLeft - 4}px)`; }
+  $('dpK').textContent = `${fpB} Blok · ${DUP(dpN) ? (dpPart === 'u' ? 'Çatı Katı · Üst kat' : dpPart === 'b' ? '3. Kat + Çatı · Dubleks' : '3. Kat · Alt kat') : FN[fpI]}`;
+}
+$('dpSeg').innerHTML = '<i></i><button data-p="a">Alt Kat</button><button data-p="u">Üst Kat</button><button data-p="b">İki Kat Birlikte</button>';
+$('dpSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.p === dpPart) return; dpPart = b.dataset.p; dpShow(); });
+function dpOpen(n) {
+  dpN = n; dpPart = DUP(n) ? (fpI === 0 ? 'u' : 'a') : 'a';
+  const j = UPOS[FPL[fpI].key].indexOf(String(DUP(n) ? n : uBase(n)));
+  dpEl.style.setProperty('--c', UCOL[Math.max(0, j)]); $('dpNum').textContent = n; $('dpT').textContent = `Daire ${n} · ${uType(n)}`;
+  $('dpBackT').textContent = `${FN[fpI]} planı`; $('dpSeg').hidden = !DUP(n);
+  dpEl.classList.add('on'); dpEl.setAttribute('aria-hidden', 'false'); requestAnimationFrame(() => dpShow());
+}
+function dpClose() { dpEl.classList.remove('on'); dpEl.setAttribute('aria-hidden', 'true'); uSet(null); }
+$('dpBack').addEventListener('click', dpClose);
 function fpRender() {
   $('fpT').textContent = `${fpB} Blok · ${FN[fpI]}`; $('fpK').textContent = 'Kat Planı';
-  const kind = FKIND[fpI]; PV.forEach(p => p.pc.classList.toggle('act', p.k === kind));
   const sg = $('fpSeg'); sg.querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.i === fpI));
   const on = sg.querySelector('button.on'), i = sg.querySelector('i'); if (on) { i.style.width = on.offsetWidth + 'px'; i.style.transform = `translateX(${on.offsetLeft - 4}px)`; }
+  fpFloor();
 }
 $('fpSeg').insertAdjacentHTML('beforeend', [4, 3, 2, 1, 0].map(i => `<button data-i="${i}">${FG[i] === 'Ç' ? 'Çatı' : FG[i] === 'Z' ? 'Zemin' : FG[i]}</button>`).join(''));
-$('fpSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; fpI = +b.dataset.i; fpRender(); hovF(fpI); });
+$('fpSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || +b.dataset.i === fpI) return; fpI = +b.dataset.i; dpClose(); fpRender(); hovF(fpI); });
 function openPlan(b, i) {
-  if (busy || mode !== 'fac') return; fpB = b; fpI = i; fpEl.classList.add('on'); fpEl.setAttribute('aria-hidden', 'false'); B.classList.toggle('port', PORT());
-  requestAnimationFrame(() => { fpRender(); PV.forEach(p => p.reset(false)); }); hArm();
+  if (busy || mode !== 'fac') return; fpB = b; fpI = i; dpClose(); fpEl.classList.add('on'); fpEl.setAttribute('aria-hidden', 'false'); B.classList.toggle('port', PORT());
+  requestAnimationFrame(() => fpRender()); hArm();
 }
-function closePlan() { fpEl.classList.remove('on'); fpEl.setAttribute('aria-hidden', 'true'); hovF(null); }
+function closePlan() { dpClose(); fpEl.classList.remove('on'); fpEl.setAttribute('aria-hidden', 'true'); hovF(null); }
+const fpBack = () => { if (dpEl.classList.contains('on')) dpClose(); else closePlan(); };
 $('fpX').addEventListener('click', closePlan);
 
 /* ================= geri / klavye / geçmiş ================= */
-$('back').addEventListener('click', () => { if (fpEl.classList.contains('on')) closePlan(); else backToAer(); });
+$('back').addEventListener('click', () => { if (fpEl.classList.contains('on')) fpBack(); else backToAer(); });
 addEventListener('keydown', e => {
-  if (e.key === 'Escape' || e.key === 'Backspace') { if (fpEl.classList.contains('on')) closePlan(); else if (mode === 'orbit') closeOrbit(); else if (mode !== 'aer' && mode !== 'intro') backToAer(); }
+  if (e.key === 'Escape' || e.key === 'Backspace') { if (fpEl.classList.contains('on')) fpBack(); else if (mode === 'orbit') closeOrbit(); else if (mode !== 'aer' && mode !== 'intro') backToAer(); }
   else if (mode === 'orbit' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) { oTgt += (e.key === 'ArrowRight' ? 1 : -1) * 6; }
   else if (mode === 'fac' && !fpEl.classList.contains('on')) {
     const cur = KP.findIndex(k => k.classList.contains('hov'));
@@ -986,7 +1132,7 @@ let hArmed = false;
 function hArm() { if (hArmed) return; try { history.pushState({ msk: 1 }, ''); hArmed = true; } catch (e) {} }
 addEventListener('popstate', () => {
   hArmed = false; let stay = true;
-  if (fpEl.classList.contains('on')) closePlan();
+  if (fpEl.classList.contains('on')) fpBack();
   else if (mode === 'orbit') closeOrbit();
   else if (mode === 'fac' || mode === 'area') backToAer();
   else stay = false;
@@ -1000,7 +1146,7 @@ addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => {
   if (mode === 'aer' && !busy) aSet(aBase()); else if (mode === 'aer') aApply();
   if ((mode === 'fac' || mode === 'orbit') && !busy) { Object.assign(FC, mode === 'orbit' && PORT() ? { ...fBase(curB), cx: FW / 2 } : fBase(curB)); fApply(); selBlock(curB, false); }
   if (mode === 'area') { Object.assign(ARC, arBaseEnd(AREA[curArea])); arApply(); }
-  dnMove(); if (fpEl.classList.contains('on')) { fpRender(); PV.forEach(p => p.reset(false)); }
+  dnMove(); if (fpEl.classList.contains('on')) { FV.reset(false); if (dpEl.classList.contains('on')) DV.reset(false); }
 }, 120); });
 B.classList.toggle('port', PORT()); B.classList.toggle('p9', PORT());
 window.__s = () => ({ mode, busy, night, curB, oCur, oLoaded, hi: OHI.size, area: curArea });

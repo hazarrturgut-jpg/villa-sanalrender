@@ -314,8 +314,9 @@ body.port .urow svg,html.sm .urow svg{display:none}
 #dpBody .pc{flex:1;opacity:1;transform:none}
 
 #dpBody .pc{background:radial-gradient(80% 70% at 50% 45%,rgba(255,255,255,.07),rgba(255,255,255,.02))}
-#dpM{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+#dpM{display:flex;gap:8px;flex-wrap:wrap;order:5;flex-basis:100%;padding-left:calc(var(--bk,0px))}
 #dpM span{display:grid;gap:3px;padding:9px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--hair);font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+#dpM span.br{background:rgba(232,207,154,.14);border-color:rgba(232,207,154,.5)}#dpM span.br small{color:#e8cf9a;opacity:.9}
 #dpM span.tot{background:color-mix(in srgb,var(--c) 18%,transparent);border-color:color-mix(in srgb,var(--c) 45%,transparent)}
 #dpM small{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.65;font-weight:600}
 .upin small{font-size:11px;font-weight:500;opacity:.6;margin-left:2px}.upin.on small{opacity:.7}
@@ -395,10 +396,10 @@ body.port .urow svg,html.sm .urow svg{display:none}
  html #fp .urow b{font-size:12.5px}html #fp .urow span{font-size:10.5px}html #fp .urow svg{display:none}
  html #fp .upin{height:28px;padding:0 3px;gap:0;font-size:0}html #fp .upin i{width:22px;height:22px;font-size:11px}html #fp .upin small{display:none}
  html #fp .pc footer{right:8px;bottom:8px}html #fp .pc footer button{width:30px;height:30px}
- html #fp #dpHead{padding:calc(var(--st) + 8px) calc(var(--sr) + 16px) 6px calc(var(--sl) + 16px);gap:10px;flex-wrap:nowrap}
+ html #fp #dpHead{padding:calc(var(--st) + 8px) calc(var(--sr) + 16px) 6px calc(var(--sl) + 16px);gap:6px 10px;flex-wrap:wrap}
  html #fp #dpHead .t{flex-basis:auto;order:0;flex-wrap:nowrap}html #fp #dpHead b{font-size:17px}html #fp #dpHead small{font-size:9px}
  html #fp #dpNum{width:36px;height:36px;font-size:15px;border-radius:11px}html #fp #dpBack{height:34px;padding:0 10px}html #fp #dpBack span{display:none}
- html #fp #dpM{flex-basis:auto;margin-left:auto;flex-wrap:nowrap}html #fp #dpM span{padding:4px 8px;font-size:11.5px;border-radius:10px}html #fp #dpM small{font-size:8px}
+ html #fp #dpM{flex-basis:100%;padding-left:0;flex-wrap:nowrap;gap:5px;overflow-x:auto;scrollbar-width:none}html #fp #dpM span{padding:4px 8px;font-size:11.5px;border-radius:10px}html #fp #dpM small{font-size:8px}
  html #fp #dpSeg{order:0}html #fp #dpSeg button{height:28px;font-size:10.5px;padding:0 8px}
  html #fp #dpBody{padding:2px calc(var(--sr) + 16px) calc(var(--sb) + 10px) calc(var(--sl) + 16px)}
 }
@@ -481,8 +482,9 @@ body.port .urow svg,html.sm .urow svg{display:none}
   <div id="dp" aria-hidden="true">
     <div id="dpHead">
       <button id="dpBack" class="gl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span id="dpBackT">Kat planı</span></button>
-      <div class="t"><div id="dpNum">1</div><div class="tt"><small id="dpK">A Blok · 1. Kat</small><b id="dpT">Daire 1</b></div><div id="dpM"></div></div>
+      <div class="t"><div id="dpNum">1</div><div class="tt"><small id="dpK">A Blok · 1. Kat</small><b id="dpT">Daire 1</b></div></div>
       <div id="dpSeg" class="gl" hidden><i></i></div>
+      <div id="dpM"></div>
     </div>
     <div id="dpBody"></div>
   </div>
@@ -1039,6 +1041,8 @@ const uName = n => SHOP(n) ? `İşyeri ${n - 100}` : `Daire ${n}`, uNum = n => S
 const uType = n => SHOP(n) ? 'Ticari Alan' : DUP(n) ? '4+1 Dubleks' : '3+1';
 /* planlardaki oda alanlarının toplamı (balkon/teras dahil) */
 const UM2 = { 1: [139], 2: [139], 3: [139.5], 4: [139.5], 9: [143, 126], 10: [143, 126], 11: [141.5, 125.5], 12: [141.5, 125.5], 101: [259, 2], 102: [251, 2] };
+const UBRUT = { 1: 160.5, 9: 321 };                  // satış broşüründeki toplam brüt alan (gelenler)
+const UTERAS = { 9: 60, 10: 60, 11: 60, 12: 60 };
 const m2f = v => v.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' m²';
 const uM2 = n => UM2[uKey(n)].reduce((a, b) => a + b, 0);
 const uSub = (n, cati) => SHOP(n) ? 'İşyeri + WC' : DUP(n) ? (cati ? 'Dubleks üst kat' : 'Dubleks alt kat') : '3+1';
@@ -1127,7 +1131,8 @@ function dpOpen(n) {
   dpN = n; dpPart = DUP(n) ? (fpI === 0 ? 'u' : 'a') : 'a';
   const j = UPOS[FPL[fpI].key].indexOf(String(uKey(n)));
   dpEl.style.setProperty('--c', UCOL[Math.max(0, j)]); $('dpNum').textContent = uNum(n); $('dpT').textContent = `${uName(n)} · ${uType(n)}`;
-  const mm = UM2[uKey(n)]; $('dpM').innerHTML = `<span class="tot"><small>Toplam</small>${m2f(uM2(n))}</span>` + (SHOP(n) ? `<span><small>İşyeri</small>${m2f(mm[0])}</span><span><small>WC</small>${m2f(mm[1])}</span>` : DUP(n) ? `<span><small>Alt kat</small>${m2f(mm[0])}</span><span><small>Üst kat</small>${m2f(mm[1])}</span>` : '');
+  const mm = UM2[uKey(n)]; $('dpM').innerHTML = `<span class="tot"><small>Toplam</small>${m2f(uM2(n))}</span>` + (SHOP(n) ? `<span><small>İşyeri</small>${m2f(mm[0])}</span><span><small>WC</small>${m2f(mm[1])}</span>` : DUP(n) ? `<span><small>Alt kat</small>${m2f(mm[0])}</span><span><small>Üst kat</small>${m2f(mm[1])}</span><span><small>Teras</small>${m2f(UTERAS[uKey(n)])}</span>` : '')
+    + (UBRUT[uKey(n)] ? `<span class="br"><small>Toplam brüt alan</small>${m2f(UBRUT[uKey(n)])}</span>` : '');
   $('dpBackT').textContent = `${FN[fpI]} planı`; $('dpSeg').hidden = !DUP(n);
   dpEl.classList.add('on'); dpEl.setAttribute('aria-hidden', 'false'); requestAnimationFrame(() => dpShow());
 }

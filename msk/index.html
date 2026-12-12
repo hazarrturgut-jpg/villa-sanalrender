@@ -30,7 +30,9 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 #pcam{position:absolute;left:0;top:0;width:1051px;height:1496px;transform-origin:0 0;will-change:transform}
 #pcam img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .nl{opacity:0;transition:opacity 1s ease}
-body.night #aN{opacity:1}
+body.night #aN,body.night #fimgN,body.night #arN{opacity:1}
+#arN{transition:opacity 1.2s ease}
+#famb,#aramb{transition:background-image .8s}
 #zsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 #zsvg .z{pointer-events:visiblePainted;cursor:pointer}
 #zsvg .z .hit{fill:rgba(0,0,0,.001);stroke:none}
@@ -311,6 +313,7 @@ body.port #fpBody,html.sm #fpBody{grid-template-columns:1fr;grid-template-rows:1
   <div id="famb"></div>
   <div id="fcam">
     <img id="fimg" alt="Ön cephe">
+    <img id="fimgN" class="nl" alt="">
     <svg id="fsvg" viewBox="0 0 2560 1440" preserveAspectRatio="none"></svg>
     <canvas id="ocv"></canvas>
   </div>
@@ -319,7 +322,7 @@ body.port #fpBody,html.sm #fpBody{grid-template-columns:1fr;grid-template-rows:1
 
 <section id="area" class="stage" aria-label="Sosyal alan">
   <div id="aramb"></div>
-  <div id="arcam"><img id="arA" alt=""><video id="arV" muted playsinline webkit-playsinline preload="auto"></video></div>
+  <div id="arcam"><img id="arA" alt=""><video id="arV" muted playsinline webkit-playsinline preload="auto"></video><img id="arN" class="nl" alt=""></div>
 </section>
 
 <div id="top">
@@ -423,7 +426,7 @@ const ON = 440, OTR = [[360, 379]];
 const intro = $('intro'), iGo = $('iGo');
 const HI = !SM;                                     // tablet ve bilgisayar: yüksek çözünürlük
 const NKEY = 'msk_gece'; let night = false; try { night = localStorage.getItem(NKEY) === '1'; } catch (e) {}
-$('iBg').style.backgroundImage = 'url(a/fac_m.webp)';
+$('iBg').style.backgroundImage = (function () { try { return localStorage.getItem('msk_gece') === '1'; } catch (e) { return false; } })() ? 'url(a/fac_n_m.webp)' : 'url(a/fac_m.webp)';
 requestAnimationFrame(() => intro.classList.add('vis'));
 const aD = $('aD'), aN = $('aN');
 aD.src = HI ? 'a/day.webp' : 'a/day_m.webp';
@@ -551,21 +554,24 @@ function setNight(v, quiet) {
   const want = !!v, seq = ++dnSeq; night = want; try { localStorage.setItem(NKEY, want ? '1' : '0'); } catch (e) {}
   dnMove(); if (want && !aN.getAttribute('src')) aN.src = nSrc;
   if (quiet) { B.classList.toggle('night', want); return Promise.resolve(); }
+  if (want) loadFacN(); ambUpd(want);
   dnEl.classList.add('wait');
-  return Promise.race([want ? decoded(aN) : decoded(aD), wait(5000)]).then(raf2).then(() => {
+  const lay = mode === 'fac' || mode === 'orbit' ? (want ? loadFacN() : decoded(fimg)) : mode === 'area' ? (want ? decoded(arN) : Promise.resolve()) : (want ? decoded(aN) : decoded(aD));
+  return Promise.race([lay, wait(5000)]).then(raf2).then(() => {
     if (seq !== dnSeq) return; dnEl.classList.remove('wait'); B.classList.toggle('night', want);
   }).then(() => wait(want ? 0 : 950));
 }
 dnEl.addEventListener('click', e => { const b = e.target.closest('button'); if (b && (b.dataset.v === '1') !== night && !busy) setNight(b.dataset.v === '1'); });
 setNight(night, true); addEventListener('resize', dnMove);
 const dayFirst = () => night ? setNight(false) : Promise.resolve();
+function ambUpd(n) { const f = $('famb'); if (f && facReady) f.style.backgroundImage = n ? 'url(a/fac_n_amb.jpg)' : 'url(a/fac_amb.jpg)'; }
 
 /* ================= durum ================= */
 let mode = 'intro', busy = false;
 function setMode(m) {
   mode = m;
   B.classList.toggle('aon', m === 'aer'); B.classList.toggle('fon', m === 'fac' || m === 'orbit'); B.classList.toggle('sub', m !== 'aer' && m !== 'intro');
-  B.classList.toggle('dnoff', m !== 'aer'); $('backT').textContent = 'Kuşbakışı';
+  B.classList.toggle('dnoff', m === 'orbit' || m === 'area'); $('backT').textContent = 'Kuşbakışı';
 }
 
 /* ================= açılış → kuşbakışı ================= */
@@ -584,11 +590,14 @@ function idle(fn) { (window.requestIdleCallback || (f => setTimeout(f, 300)))(fn
 
 /* ================= ön yükleme ================= */
 const fimg = $('fimg'), arA = $('arA'), arV = $('arV');
-let facReady = null;
-function loadFac() { if (!facReady) { fimg.src = HI ? 'a/fac.webp' : 'a/fac_m.webp'; $('famb').style.backgroundImage = 'url(a/fac_amb.jpg)'; facReady = decoded(fimg); } return facReady; }
+var facReady = null;
+const fimgN = $('fimgN'), arN = $('arN');
+let facNReady = null;
+function loadFacN() { if (!facNReady) { fimgN.src = HI ? 'a/fac_n.webp' : 'a/fac_n_m.webp'; facNReady = decoded(fimgN); } return facNReady; }
+function loadFac() { if (!facReady) { fimg.src = HI ? 'a/fac.webp' : 'a/fac_m.webp'; $('famb').style.backgroundImage = night ? 'url(a/fac_n_amb.jpg)' : 'url(a/fac_amb.jpg)'; facReady = decoded(fimg); } return night ? Promise.all([facReady, loadFacN()]) : facReady; }
 const stillCache = {};
 function loadStill(k) { if (!stillCache[k]) { const im = new Image(); im.decoding = 'async'; im.src = `a/${AREA[k].vid}_a.webp`; stillCache[k] = decoded(im).then(() => im); } return stillCache[k]; }
-function preloadRest() { loadFac(); loadStill('havuz'); loadStill('park'); setTimeout(() => { if (!aN.getAttribute('src')) aN.src = nSrc; }, 1500); setTimeout(oStart, 2500); }
+function preloadRest() { loadFac(); loadStill('havuz'); loadStill('park'); setTimeout(() => { if (!aN.getAttribute('src')) aN.src = nSrc; loadFacN(); }, 1500); setTimeout(oStart, 2500); }
 const VQ = () => (!TOUCH && Math.max(W(), H()) * Math.min(devicePixelRatio || 1, 2) > 1600) ? '' : '_t';
 
 
@@ -671,7 +680,6 @@ fac.addEventListener('click', e => { if (fMoved) { e.stopPropagation(); e.preven
 function aTarget(x, y, s, r, t = 0) { return { s, r, cx: x, cy: y, t }; }
 async function goBlock(b, then) {
   if (busy || mode !== 'aer') return; busy = true; hovB(null); hovZ(null); $('ahint').classList.remove('on');
-  await dayFirst();
   B.classList.add('diving');
   const fr = loadFac(); const bs = aBase(), c = BLD[b].c, L = LAND();
   curB = b; const fb = fBase(b); B.classList.toggle('port', PORT());
@@ -717,6 +725,7 @@ async function goArea(k) {
   if (busy || mode !== 'aer') return; busy = true; curArea = k; hovB(null); hovZ(null); $('ahint').classList.remove('on');
   // iOS: videoyu dokunuşun içinde başlat-durdur (sonra gecikmeli oynatma serbest)
   arV.src = `v/${AREA[k].vid}${VQ()}.mp4?v=1`; try { const up = arV.play(); if (up && up.then) up.then(() => { if (!$('area').classList.contains('play')) { arV.pause(); try { arV.currentTime = 0; } catch (e) {} } }, () => {}); } catch (e) {}
+  const wasN = night; arN.src = `a/${AREA[k].vid}_zn.webp`;
   await dayFirst();
   B.classList.add('diving');
   const A = AREA[k], Z = ZON[k], stillP = loadStill(k);
@@ -741,7 +750,7 @@ async function goArea(k) {
   $('arS').textContent = A.eye; $('arT').textContent = A.title; $('arD').textContent = A.desc;
   // video: ilk karesi görselle aynı; hazır olunca oynat
   let done = false;
-  const fin = () => { if (done) return; done = true; $('arCard').classList.add('on'); busy = false; };
+  const fin = () => { if (done) return; done = true; $('arCard').classList.add('on'); busy = false; B.classList.remove('dnoff'); if (wasN && mode === 'area') setNight(true); };
   const cx0 = ARC.cx, cx1 = arBaseEnd(A).cx;
   const pan = () => { if (Math.abs(cx1 - cx0) < 2) return; const d = (arV.duration || 2.4) * 1000; tween(d, t => { if (mode !== 'area') return; ARC.cx = lerp(cx0, cx1, E.io(t)); arApply(); }); };
   const play = () => { arV.currentTime = 0; const p = arV.play(); if (p && p.then) p.then(pan, fin); else pan(); };
@@ -761,7 +770,7 @@ async function backFromArea() {
   const a0 = { ...AC };
   await tween(1300, t => { area.style.opacity = 1 - E.s(seg(t, 0, .35)); const k = E.io(t);
     AC.s = a0.s * Math.pow(bs.s / a0.s, k); let dr = bs.r - a0.r; if (dr > 180) dr -= 360; if (dr < -180) dr += 360; AC.r = a0.r + dr * k; AC.cx = lerp(a0.cx, bs.cx, k); AC.cy = lerp(a0.cy, bs.cy, k); AC.t = lerp(a0.t, 0, E.o(seg(t, 0, .6))); aApply(); });
-  AC.r = bs.r; area.classList.remove('on', 'play'); area.style.opacity = ''; arV.pause(); arV.removeAttribute('src'); try { arV.load(); } catch (e) {}
+  AC.r = bs.r; area.classList.remove('on', 'play'); arN.removeAttribute('src'); area.style.opacity = ''; arV.pause(); arV.removeAttribute('src'); try { arV.load(); } catch (e) {}
   aer.style.opacity = ''; B.classList.remove('diving'); busy = false;
 }
 function go360FromAer() { goBlock('B', () => setTimeout(openOrbit, 150)); }
@@ -832,6 +841,7 @@ const oUp = () => { if (!oDrag) return; const idleT = performance.now() - oDrag.
 fac.addEventListener('pointerup', oUp); fac.addEventListener('pointercancel', oUp);
 async function openOrbit() {
   if (busy || mode !== 'fac') return; busy = true; oStart(); B.classList.remove('kon'); hovF(null);
+  oWasN = night; if (night) await setNight(false);
   oCur = oTgt = 0; oVel = 0; oDirty = true; oLast = ''; oRun = true;
   const fb = fBase(curB), to = PORT() ? { ...fb, cx: FW / 2 } : fb;
   const fl = fFly(to, 700, E.io);
@@ -849,7 +859,9 @@ async function closeOrbit() {
   await wait(460); oRun = false; if (TOUCH) { OHI.forEach(oClose); OHI.clear(); }
   if (PORT()) await fFly(fBase(curB), 650, E.io);
   B.classList.add('kon'); fPlace(); busy = false;
+  if (oWasN && !night && mode === 'fac') { oWasN = false; setNight(true); }
 }
+let oWasN = false;
 $('b360').addEventListener('click', openOrbit); $('oX').addEventListener('click', closeOrbit);
 
 /* ================= kat planları ================= */

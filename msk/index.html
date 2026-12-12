@@ -33,6 +33,11 @@ img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
 body.night #aN,body.night #fimgN,body.night #arN{opacity:1}
 #arN{transition:opacity 1.2s ease}
 #famb,#aramb{transition:background-image .8s}
+#arext{position:absolute;left:0;top:-640px;width:1920px;height:2360px;transform-origin:0 640px;will-change:transform;display:none}
+body.port #arext{display:block}body.port #aramb{opacity:0}
+#arext img{position:absolute;inset:0;width:100%;height:100%;display:block}
+#arE{opacity:0;transition:opacity 2.2s ease}#area.play #arE{opacity:1}
+body.night #arext .nl{opacity:1}
 #zsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 #zsvg .z{pointer-events:visiblePainted;cursor:pointer}
 #zsvg .z .hit{fill:rgba(0,0,0,.001);stroke:none}
@@ -87,6 +92,15 @@ body.diving #alab,body.diving #dock,body.diving #ahint{opacity:0!important;point
 body.port #fcam,body.port #arcam{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 7%,#000 93%,transparent 100%)}
 body.lbox #fcam{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 4%,#000 96%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 4%,#000 96%,transparent 100%)}
 #fsvg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#f9{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .45s ease;overflow:hidden}
+#fcam{transition:opacity .45s ease}
+body.p9 #f9{opacity:1;pointer-events:auto}body.p9 #fcam,body.p9 #famb{opacity:0}
+body.p9.orbit #f9{opacity:0;pointer-events:none}body.p9.orbit #fcam{opacity:1}
+#f9cam{position:absolute;left:0;top:0;width:3240px;height:1920px;transform-origin:0 0;will-change:transform}
+#f9cam img{position:absolute;top:0;width:1080px;height:1920px;display:block}
+#f9svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+body.night #f9 .nl{opacity:1}
+body.orbit #f9svg{opacity:0}
 #fdim{opacity:0;transition:opacity .7s var(--e)}
 body.fsel #fdim{opacity:.5}
 .fl{pointer-events:visiblePainted;cursor:pointer}
@@ -317,11 +331,17 @@ body.port #fpBody,html.sm #fpBody{grid-template-columns:1fr;grid-template-rows:1
     <svg id="fsvg" viewBox="0 0 2560 1440" preserveAspectRatio="none"></svg>
     <canvas id="ocv"></canvas>
   </div>
+  <div id="f9"><div id="f9cam">
+    <img data-b="A" data-t="d" style="left:0" alt=""><img data-b="B" data-t="d" style="left:1080px" alt=""><img data-b="C" data-t="d" style="left:2160px" alt="">
+    <img class="nl" data-b="A" data-t="n" style="left:0" alt=""><img class="nl" data-b="B" data-t="n" style="left:1080px" alt=""><img class="nl" data-b="C" data-t="n" style="left:2160px" alt="">
+    <svg id="f9svg" viewBox="0 0 3240 1920" preserveAspectRatio="none"></svg>
+  </div></div>
   <div id="fpills"></div>
 </section>
 
 <section id="area" class="stage" aria-label="Sosyal alan">
   <div id="aramb"></div>
+  <div id="arext"><img id="arEA" alt=""><img id="arE" alt=""><img id="arEN" class="nl" alt=""></div>
   <div id="arcam"><img id="arA" alt=""><video id="arV" muted playsinline webkit-playsinline preload="auto"></video><img id="arN" class="nl" alt=""></div>
 </section>
 
@@ -416,6 +436,8 @@ const AREA = {
 };
 const FW = 2560, FH = 1440;
 const FLOORS = {"A":[[[80,562],[778,562],[910,667.1],[910,729.5],[778,652],[80,652]],[[80,652],[778,652],[910,729.5],[910,822.4],[778,786],[80,786]],[[80,786],[778,786],[910,822.4],[910,916.8],[778,922],[80,922]],[[80,922],[778,922],[910,916.8],[910,1009.7],[778,1056],[80,1056]],[[80,1056],[778,1056],[910,1009.7],[910,1104.1],[778,1192],[80,1192]]],"B":[[[955,562],[1608,562],[1608,652],[955,652]],[[955,652],[1608,652],[1608,786],[955,786]],[[955,786],[1608,786],[1608,922],[955,922]],[[955,922],[1608,922],[1608,1056],[955,1056]],[[955,1056],[1608,1056],[1608,1192],[955,1192]]],"C":[[[1676,648.7],[1785,562],[2480,562],[2480,652],[1785,652],[1676,716.0]],[[1676,716.0],[1785,652],[2480,652],[2480,786],[1785,786],[1676,816.1]],[[1676,816.1],[1785,786],[2480,786],[2480,922],[1785,922],[1676,917.7]],[[1676,917.7],[1785,922],[2480,922],[2480,1056],[1785,1056],[1676,1017.8]],[[1676,1017.8],[1785,1056],[2480,1056],[2480,1192],[1785,1192],[1676,1119.4]]]};
+const F9F = {"A":[[[-13.2,749.5],[917.5,749.5],[1093.5,889.6],[1093.5,972.8],[917.5,869.5],[-13.3,869.5]],[[-13.3,869.5],[917.5,869.5],[1093.5,972.8],[1093.5,1096.7],[917.5,1048.1],[-13.3,1048.1]],[[-13.3,1048.1],[917.5,1048.1],[1093.5,1096.7],[1093.5,1222.5],[917.4,1229.4],[-13.3,1229.4]],[[-13.3,1229.4],[917.4,1229.4],[1093.5,1222.5],[1093.4,1346.4],[917.4,1408.1],[-13.3,1408.1]],[[-13.3,1408.1],[917.4,1408.1],[1093.4,1346.4],[1093.4,1472.2],[917.4,1589.4],[-13.3,1589.4]]],"B":[[[1185.3,749.4],[2056.0,749.4],[2056.1,869.4],[1185.3,869.4]],[[1185.3,869.4],[2056.1,869.4],[2056.1,1048.1],[1185.4,1048.1]],[[1185.4,1048.1],[2056.1,1048.1],[2056.1,1229.5],[1185.4,1229.4]],[[1185.4,1229.4],[2056.1,1229.5],[2056.1,1408.1],[1185.4,1408.1]],[[1185.4,1408.1],[2056.1,1408.1],[2056.1,1589.5],[1185.5,1589.4]]],"C":[[[2181.4,865.1],[2326.8,749.4],[3253.5,749.4],[3253.5,869.4],[2326.8,869.4],[2181.4,954.8]],[[2181.4,954.8],[2326.8,869.4],[3253.5,869.4],[3253.5,1048.1],[2326.8,1048.1],[2181.4,1088.3]],[[2181.4,1088.3],[2326.8,1048.1],[3253.5,1048.1],[3253.5,1229.4],[2326.8,1229.4],[2181.4,1223.7]],[[2181.4,1223.7],[2326.8,1229.4],[3253.5,1229.4],[3253.4,1408.1],[2326.8,1408.1],[2181.4,1357.2]],[[2181.4,1357.2],[2326.8,1408.1],[3253.4,1408.1],[3253.4,1589.4],[2326.7,1589.4],[2181.4,1492.7]]]};
+const F9X = { A: 540, B: 1620, C: 2717 };
 const FN = ['Çatı Katı', '3. Kat', '2. Kat', '1. Kat', 'Zemin Kat'], FG = ['Ç', '3', '2', '1', 'Z'];
 const FKIND = ['cati', 'normal', 'normal', 'normal', 'zemin'];
 const BFX = { A: 495, B: 1281, C: 2078 };          // cephede blok merkezleri
@@ -426,7 +448,8 @@ const ON = 440, OTR = [[360, 379]];
 const intro = $('intro'), iGo = $('iGo');
 const HI = !SM;                                     // tablet ve bilgisayar: yüksek çözünürlük
 const NKEY = 'msk_gece'; let night = false; try { night = localStorage.getItem(NKEY) === '1'; } catch (e) {}
-$('iBg').style.backgroundImage = (function () { try { return localStorage.getItem('msk_gece') === '1'; } catch (e) { return false; } })() ? 'url(a/fac_n_m.webp)' : 'url(a/fac_m.webp)';
+{ const n0 = (function () { try { return localStorage.getItem('msk_gece') === '1'; } catch (e) { return false; } })();
+  $('iBg').style.backgroundImage = PORT() ? `url(a/p9/B_${n0 ? 'n' : 'd'}.webp)` : n0 ? 'url(a/fac_n_m.webp)' : 'url(a/fac_m.webp)'; }
 requestAnimationFrame(() => intro.classList.add('vis'));
 const aD = $('aD'), aN = $('aN');
 aD.src = HI ? 'a/day.webp' : 'a/day_m.webp';
@@ -569,7 +592,7 @@ function ambUpd(n) { const f = $('famb'); if (f && facReady) f.style.backgroundI
 /* ================= durum ================= */
 let mode = 'intro', busy = false;
 function setMode(m) {
-  mode = m;
+  mode = m; B.classList.toggle('p9', PORT());
   B.classList.toggle('aon', m === 'aer'); B.classList.toggle('fon', m === 'fac' || m === 'orbit'); B.classList.toggle('sub', m !== 'aer' && m !== 'intro');
   B.classList.toggle('dnoff', m === 'orbit' || m === 'area'); $('backT').textContent = 'Kuşbakışı';
 }
@@ -593,8 +616,9 @@ const fimg = $('fimg'), arA = $('arA'), arV = $('arV');
 var facReady = null;
 const fimgN = $('fimgN'), arN = $('arN');
 let facNReady = null;
-function loadFacN() { if (!facNReady) { fimgN.src = HI ? 'a/fac_n.webp' : 'a/fac_n_m.webp'; facNReady = decoded(fimgN); } return facNReady; }
-function loadFac() { if (!facReady) { fimg.src = HI ? 'a/fac.webp' : 'a/fac_m.webp'; $('famb').style.backgroundImage = night ? 'url(a/fac_n_amb.jpg)' : 'url(a/fac_amb.jpg)'; facReady = decoded(fimg); } return night ? Promise.all([facReady, loadFacN()]) : facReady; }
+function loadFacN() { if (PORT()) return f9Load(true); if (!facNReady) { fimgN.src = HI ? 'a/fac_n.webp' : 'a/fac_n_m.webp'; facNReady = decoded(fimgN); } return facNReady; }
+function loadFac() { if (PORT()) { const p = f9Load(night); if (!facReady) { fimg.src = HI ? 'a/fac.webp' : 'a/fac_m.webp'; facReady = decoded(fimg); } return p; }
+  if (!facReady) { fimg.src = HI ? 'a/fac.webp' : 'a/fac_m.webp'; $('famb').style.backgroundImage = night ? 'url(a/fac_n_amb.jpg)' : 'url(a/fac_amb.jpg)'; facReady = decoded(fimg); } return night ? Promise.all([facReady, loadFacN()]) : facReady; }
 const stillCache = {};
 function loadStill(k) { if (!stillCache[k]) { const im = new Image(); im.decoding = 'async'; im.src = `a/${AREA[k].vid}_a.webp`; stillCache[k] = decoded(im).then(() => im); } return stillCache[k]; }
 function preloadRest() { loadFac(); loadStill('havuz'); loadStill('park'); setTimeout(() => { if (!aN.getAttribute('src')) aN.src = nSrc; loadFacN(); }, 1500); setTimeout(oStart, 2500); }
@@ -615,8 +639,26 @@ function fClampX(x, s) { const hw = W() / 2 / s; return FW * s > W() ? clamp(x, 
 function fClampY(y, s) { const hh = H() / 2 / s; return FH * s > H() ? clamp(y, hh, FH - hh) : FH / 2; }
 function fApply() {
   fcam.style.transform = `translate3d(${(W() / 2).toFixed(2)}px,${(H() / 2).toFixed(2)}px,0) scale(${FC.s.toFixed(5)}) translate3d(${(-FC.cx).toFixed(2)}px,${(-FC.cy).toFixed(2)}px,0)`;
-  B.classList.toggle('lbox', !PORT() && FC.s * FH < H() - 2); fPlace();
+  B.classList.toggle('lbox', !PORT() && FC.s * FH < H() - 2); f9Apply(); fPlace();
 }
+/* dikey telefon: blok başına 9:16 görsel şeridi */
+const f9 = $('f9'), f9cam = $('f9cam'), f9svg = $('f9svg'), F9 = { cx: 540 };
+const P9 = () => PORT();
+const S9 = () => Math.max(W() / 1080, H() / 1920);
+let f9Ready = null, f9NReady = null;
+function f9Load(n) {
+  const go = t => Promise.all([...f9cam.querySelectorAll(`img[data-t="${t}"]`)].map(im => { if (!im.getAttribute('src')) im.src = `a/p9/${im.dataset.b}_${t}.webp`; return decoded(im); }));
+  if (!f9Ready) f9Ready = go('d'); if (n && !f9NReady) f9NReady = go('n');
+  return n ? Promise.all([f9Ready, f9NReady]) : f9Ready;
+}
+function f9Clamp(x, s) { const hw = W() / 2 / s; return clamp(x, hw, 3240 - hw); }
+function f9View() { const fb = fBase(curB), k = fb.s ? FC.s / fb.s : 1, s = S9() * k, dy = (FC.cy - fb.cy) * FC.s; return { s, dy }; }
+function f9Apply() {
+  if (!P9()) return; const v = f9View();
+  f9cam.style.transform = `translate3d(${(W() / 2).toFixed(2)}px,${(H() / 2 - v.dy).toFixed(2)}px,0) scale(${v.s.toFixed(5)}) translate3d(${(-F9.cx).toFixed(2)}px,-960px,0)`;
+}
+function f9Fly(cx, ms) { const a = F9.cx; return tween(ms, t => { F9.cx = lerp(a, cx, E.io(t)); f9Apply(); fPlace(); }); }
+const f9Proj = (x, y) => { const v = f9View(); return [W() / 2 + (x - F9.cx) * v.s, H() / 2 - v.dy + (y - 960) * v.s]; };
 function fFly(to, ms, ez = E.io) { const fr = { ...FC }; return tween(ms, t => { const k = ez(t); FC.s = fr.s * Math.pow(to.s / fr.s, k); FC.cx = lerp(fr.cx, to.cx, k); FC.cy = lerp(fr.cy, to.cy, k); fApply(); }); }
 const fProj = (x, y) => [W() / 2 + (x - FC.cx) * FC.s, H() / 2 + (y - FC.cy) * FC.s];
 (function buildFloors() {
@@ -629,6 +671,11 @@ const fProj = (x, y) => [W() / 2 + (x - FC.cx) * FC.s, H() / 2 + (y - FC.cy) * F
     h += '</g>';
   });
   fsvg.innerHTML = h;
+  let h9 = '';
+  Object.entries(F9F).forEach(([b, fl]) => { h9 += `<g class="fb" data-b="${b}">`;
+    fl.forEach((p, i) => { const d = 'M' + p.map(q => q.join(' ')).join('L') + 'Z'; h9 += `<g class="fl" data-b="${b}" data-i="${i}"><path class="fg" d="${d}"/><path class="ff" d="${d}"/><path class="fs" d="${d}"/></g>`; });
+    h9 += '</g>'; });
+  f9svg.innerHTML = h9;
   let ph = '';
   FN.forEach((n, i) => { ph += `<div class="kp" data-i="${i}"><button class="gl" style="--i:${4 - i}"><b>${FG[i]}</b><span>${n}</span></button></div>`; });
   fpills.innerHTML = ph;
@@ -641,6 +688,10 @@ function blockHole(b) { const fl = FLOORS[b], top = fl[0], bot = fl[4];   // blo
 function fPlace() {
   if (mode !== 'fac' && mode !== 'orbit' && !B.classList.contains('kon')) return;
   const fl = FLOORS[curB]; if (!fl) return;
+  if (P9()) { const f = F9F[curB]; KP.forEach((el, i) => { const p = f[i], xs = p.map(q => q[0]), mn = Math.min(...xs), mx = Math.max(...xs);
+      const L = p.filter(q => q[0] <= mn + 40), fyy = L.reduce((a, q) => a + q[1], 0) / L.length;
+      let [sx, sy] = f9Proj(Math.max(mn, F9X[curB] - 520) + (mx - mn) * .05, fyy); sx = clamp(sx, 12, W() - 150);
+      el.style.transform = `translate3d(${sx.toFixed(1)}px,${sy.toFixed(1)}px,0)`; }); return; }
   KP.forEach((el, i) => {
     const p = fl[i], wdt = (curB === 'C' ? 2480 - 1785 : curB === 'A' ? 778 - 80 : 1608 - 955);
     const fx = (curB === 'C' ? 1785 : curB === 'A' ? 80 : 955) + wdt * .06;
@@ -653,27 +704,34 @@ function fPlace() {
 function selBlock(b, fly = true) {
   curB = b; B.classList.add('fsel');
   $('fmHole').setAttribute('d', blockHole(b));
-  fsvg.querySelectorAll('.fb').forEach(g => g.classList.toggle('on', g.dataset.b === b));
+  fac.querySelectorAll('.fb').forEach(g => g.classList.toggle('on', g.dataset.b === b));
   const bk = $('blk'), btn = bk.querySelector(`button[data-b="${b}"]`), i = bk.querySelector('i');
   bk.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === btn)); i.style.width = btn.offsetWidth + 'px'; i.style.transform = `translateX(${btn.offsetLeft - 4}px)`;
   $('ftB').textContent = b + ' Blok';
   B.classList.remove('kon'); void fpills.offsetWidth;
-  if (fly && PORT()) fFly(fBase(b), 750, E.io).then(() => fPlace()); else fPlace();
+  if (P9()) { const tx = f9Clamp(F9X[b], S9()); if (fly) f9Fly(tx, 750).then(() => fPlace()); else { F9.cx = tx; f9Apply(); fPlace(); } }
+  else if (fly && PORT()) fFly(fBase(b), 750, E.io).then(() => fPlace()); else fPlace();
   requestAnimationFrame(() => B.classList.add('kon'));
 }
 $('blk').addEventListener('click', e => { const b = e.target.closest('button'); if (b && mode === 'fac') selBlock(b.dataset.b); });
-function hovF(i) { fsvg.querySelectorAll('.fl').forEach(g => g.classList.toggle('hov', g.dataset.b === curB && +g.dataset.i === i)); KP.forEach(k => k.classList.toggle('hov', +k.dataset.i === i)); }
+function hovF(i) { fac.querySelectorAll('.fl').forEach(g => g.classList.toggle('hov', g.dataset.b === curB && +g.dataset.i === i)); KP.forEach(k => k.classList.toggle('hov', +k.dataset.i === i)); }
 fsvg.addEventListener('pointerover', e => { if (!isMouse(e)) return; const g = e.target.closest('.fl'); if (g && g.dataset.b !== curB) return; hovF(g ? +g.dataset.i : null); });
 fsvg.addEventListener('pointerleave', () => hovF(null));
 KP.forEach(k => { const btn = k.firstElementChild; btn.addEventListener('pointerenter', e => isMouse(e) && hovF(+k.dataset.i)); btn.addEventListener('pointerleave', e => isMouse(e) && hovF(null)); btn.addEventListener('click', () => !fMoved && openPlan(curB, +k.dataset.i)); });
 fsvg.addEventListener('click', e => { if (fMoved || mode !== 'fac') return; const g = e.target.closest('.fl'); if (!g) return; if (g.dataset.b !== curB) { selBlock(g.dataset.b); return; } hovF(+g.dataset.i); setTimeout(() => openPlan(curB, +g.dataset.i), 160); });
 fsvg.addEventListener('pointerdown', e => { if (TOUCH && mode === 'fac') { const g = e.target.closest('.fl'); if (g && g.dataset.b === curB) hovF(+g.dataset.i); } });
+f9svg.addEventListener('click', e => { if (fMoved || mode !== 'fac') return; const g = e.target.closest('.fl'); if (!g || g.dataset.b !== curB) return; hovF(+g.dataset.i); setTimeout(() => openPlan(curB, +g.dataset.i), 160); });
+f9svg.addEventListener('pointerdown', e => { if (TOUCH && mode === 'fac') { const g = e.target.closest('.fl'); if (g && g.dataset.b === curB) hovF(+g.dataset.i); } });
 
 /* cephede yatay kaydırma (dikey ekran) */
 let fMoved = false, fPan = null;
-fac.addEventListener('pointerdown', e => { if (busy || mode !== 'fac' || !PORT()) return; fMoved = false; fPan = { x: e.clientX, cx: FC.cx }; });
-addEventListener('pointermove', e => { if (!fPan) return; const dx = e.clientX - fPan.x; if (!fMoved && Math.abs(dx) > 8) fMoved = true; if (fMoved) { FC.cx = fClampX(fPan.cx - dx / FC.s, FC.s); fApply(); } }, { passive: true });
-addEventListener('pointerup', () => { if (!fPan) return; fPan = null; setTimeout(() => fMoved = false, 0); });
+fac.addEventListener('pointerdown', e => { if (busy || mode !== 'fac' || !PORT()) return; fMoved = false; fPan = { x: e.clientX, cx: FC.cx, c9: F9.cx, t: performance.now() }; });
+addEventListener('pointermove', e => { if (!fPan) return; const dx = e.clientX - fPan.x; if (!fMoved && Math.abs(dx) > 8) { fMoved = true; B.classList.remove('kon'); hovF(null); }
+  if (fMoved) { if (P9()) { const s = S9(); F9.cx = clamp(fPan.c9 - dx / s, W() / 2 / s - 60, 3240 - W() / 2 / s + 60); f9Apply(); } else { FC.cx = fClampX(fPan.cx - dx / FC.s, FC.s); fApply(); } } }, { passive: true });
+addEventListener('pointerup', e => { if (!fPan) return; const p = fPan; fPan = null; setTimeout(() => fMoved = false, 0);
+  if (P9() && fMoved) { const ord = ['A', 'B', 'C'], dx = e.clientX - p.x, fast = Math.abs(dx) > 40 && performance.now() - p.t < 350;
+    let i = ord.indexOf(curB); if (fast || Math.abs(dx) > W() * .28) i = clamp(i + (dx < 0 ? 1 : -1), 0, 2);
+    if (ord[i] !== curB) selBlock(ord[i]); else { f9Fly(f9Clamp(F9X[curB], S9()), 450).then(() => B.classList.add('kon')); } } });
 fac.addEventListener('click', e => { if (fMoved) { e.stopPropagation(); e.preventDefault(); } }, true);
 
 /* ================= geçişler ================= */
@@ -725,7 +783,7 @@ async function goArea(k) {
   if (busy || mode !== 'aer') return; busy = true; curArea = k; hovB(null); hovZ(null); $('ahint').classList.remove('on');
   // iOS: videoyu dokunuşun içinde başlat-durdur (sonra gecikmeli oynatma serbest)
   arV.src = `v/${AREA[k].vid}${VQ()}.mp4?v=1`; try { const up = arV.play(); if (up && up.then) up.then(() => { if (!$('area').classList.contains('play')) { arV.pause(); try { arV.currentTime = 0; } catch (e) {} } }, () => {}); } catch (e) {}
-  const wasN = night; arN.src = `a/${AREA[k].vid}_zn.webp`;
+  const wasN = night; arN.src = `a/${AREA[k].vid}_zn.webp`; if (PORT()) { $('arEA').src = `a/${AREA[k].vid}_exta.webp`; $('arE').src = `a/${AREA[k].vid}_ext.webp`; $('arEN').src = `a/${AREA[k].vid}_extn.webp`; }
   await dayFirst();
   B.classList.add('diving');
   const A = AREA[k], Z = ZON[k], stillP = loadStill(k);
@@ -761,7 +819,7 @@ async function goArea(k) {
 const ARC = { s: 1, cx: 960, cy: 540 };
 function arBaseEnd(A) { return arBase({ ...A, fx: .5 }); }
 function arBase(A) { const w = W(), h = H(); if (PORT()) { const s = Math.max(h * .62 / 1080, w / 1920); const hw = w / 2 / s; return { s, cx: clamp(A.fx * 1920, hw, 1920 - hw), cy: 540 }; } const s = Math.max(w / 1920, h / 1080); return { s, cx: 960, cy: 540 }; }
-function arApply() { $('arcam').style.transform = `translate3d(${W() / 2}px,${H() / 2}px,0) scale(${ARC.s}) translate3d(${-ARC.cx}px,${-ARC.cy}px,0)`; $('aramb').style.backgroundImage = `url(a/${(AREA[curArea] || AREA.havuz).vid}_amb.jpg)`; }
+function arApply() { $('arcam').style.transform = `translate3d(${W() / 2}px,${H() / 2}px,0) scale(${ARC.s}) translate3d(${-ARC.cx}px,${-ARC.cy}px,0)`; $('arext').style.transform = `translate3d(${W() / 2}px,${H() / 2}px,0) scale(${ARC.s}) translate3d(${-ARC.cx}px,${-ARC.cy}px,0)`; $('aramb').style.backgroundImage = `url(a/${(AREA[curArea] || AREA.havuz).vid}_amb.jpg)`; }
 let curArea = 'havuz';
 async function backFromArea() {
   if (busy) return; busy = true; $('arCard').classList.remove('on');
@@ -935,13 +993,13 @@ addEventListener('popstate', () => {
 /* ================= boyut değişimi ================= */
 let rT = 0;
 addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => {
-  B.classList.toggle('port', PORT()); ZL.forEach(el => el._wh = 0); BP.forEach(el => el._w = 0);
+  B.classList.toggle('port', PORT()); B.classList.toggle('p9', PORT()); if (PORT() && (mode === 'fac' || mode === 'orbit')) f9Load(night); ZL.forEach(el => el._wh = 0); BP.forEach(el => el._w = 0);
   if (mode === 'aer' && !busy) aSet(aBase()); else if (mode === 'aer') aApply();
   if ((mode === 'fac' || mode === 'orbit') && !busy) { Object.assign(FC, mode === 'orbit' && PORT() ? { ...fBase(curB), cx: FW / 2 } : fBase(curB)); fApply(); selBlock(curB, false); }
   if (mode === 'area') { Object.assign(ARC, arBaseEnd(AREA[curArea])); arApply(); }
   dnMove(); if (fpEl.classList.contains('on')) { fpRender(); PV.forEach(p => p.reset(false)); }
 }, 120); });
-B.classList.toggle('port', PORT());
+B.classList.toggle('port', PORT()); B.classList.toggle('p9', PORT());
 window.__s = () => ({ mode, busy, night, curB, oCur, oLoaded, hi: OHI.size, area: curArea });
 })();
 </script>

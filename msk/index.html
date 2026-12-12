@@ -317,10 +317,16 @@ body.port .urow svg,html.sm .urow svg{display:none}
 #dpM{display:flex;gap:8px;flex-wrap:wrap;order:5;flex-basis:100%;padding-left:calc(var(--bk,0px))}
 #dpM span{display:grid;gap:3px;padding:9px 14px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid var(--hair);font-size:15px;font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 #dpM span.br{background:rgba(232,207,154,.14);border-color:rgba(232,207,154,.5)}#dpM span.br small{color:#e8cf9a;opacity:.9}
+#dpM span.stt.st-s{background:rgba(255,90,90,.16);border-color:rgba(255,90,90,.6);color:#ff7b7b}#dpM span.stt.st-r{background:rgba(255,176,32,.14);border-color:rgba(255,176,32,.55);color:#ffc04d}
+.uov .u.st-s .ua{fill:rgba(255,90,90,.2)}.uov .u.st-r .ua{fill:rgba(255,176,32,.18)}
+.upin em{font-style:normal;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-left:3px}
+.upin.st-s em{color:#ff7b7b}.upin.st-r em{color:#ffc04d}.upin.on.st-s em{color:#d92d2d}.upin.on.st-r em{color:#b26b00}
+.upin.st-s i{box-shadow:0 0 0 2px #ff5a5a}.upin.st-r i{box-shadow:0 0 0 2px #ffb020}
+.urow em{font-style:normal;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:10.5px}.urow em.st-s{color:#ff7b7b}.urow em.st-r{color:#ffc04d}
 #dpM span.tot{background:color-mix(in srgb,var(--c) 18%,transparent);border-color:color-mix(in srgb,var(--c) 45%,transparent)}
 #dpM small{font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.65;font-weight:600}
 .upin small{font-size:11px;font-weight:500;opacity:.6;margin-left:2px}.upin.on small{opacity:.7}
-@media (max-width:760px){#dpHead .t{flex-basis:100%;order:2;flex-wrap:wrap}.upin small{display:none}.upin{height:32px;font-size:12px}.upin i{width:23px;height:23px;font-size:11px}#dpM{margin-left:0;flex-basis:100%}#dpM span{padding:7px 11px;font-size:13px}#dpSeg{order:3}#dpNum{width:44px;height:44px;font-size:19px;border-radius:13px}}
+@media (max-width:760px){#dpHead .t{flex-basis:100%;order:2;flex-wrap:wrap}.upin small,.upin em{display:none}.upin{height:32px;font-size:12px}.upin i{width:23px;height:23px;font-size:11px}#dpM{margin-left:0;flex-basis:100%}#dpM span{padding:7px 11px;font-size:13px}#dpSeg{order:3}#dpNum{width:44px;height:44px;font-size:19px;border-radius:13px}}
 
 /* ---------- açılış ---------- */
 #intro{position:fixed;inset:0;z-index:60;display:grid;place-items:center;text-align:center;overflow:hidden;transition:opacity 1s ease,visibility 0s 1s}
@@ -394,7 +400,7 @@ body.port .urow svg,html.sm .urow svg{display:none}
  html #fp #fpSide h4,html #fp .uhint{display:none}
  html #fp .urow{width:100%;padding:7px 10px 7px 7px;gap:9px;border-radius:13px}html #fp .urow i{width:28px;height:28px;font-size:12px;border-radius:9px}
  html #fp .urow b{font-size:12.5px}html #fp .urow span{font-size:10.5px}html #fp .urow svg{display:none}
- html #fp .upin{height:28px;padding:0 3px;gap:0;font-size:0}html #fp .upin i{width:22px;height:22px;font-size:11px}html #fp .upin small{display:none}
+ html #fp .upin{height:28px;padding:0 3px;gap:0;font-size:0}html #fp .upin i{width:22px;height:22px;font-size:11px}html #fp .upin small,html #fp .upin em{display:none}
  html #fp .pc footer{right:8px;bottom:8px}html #fp .pc footer button{width:30px;height:30px}
  html #fp #dpHead{padding:calc(var(--st) + 8px) calc(var(--sr) + 16px) 6px calc(var(--sl) + 16px);gap:6px 10px;flex-wrap:wrap}
  html #fp #dpHead .t{flex-basis:auto;order:0;flex-wrap:nowrap}html #fp #dpHead b{font-size:17px}html #fp #dpHead small{font-size:9px}
@@ -725,7 +731,7 @@ function loadFac() { if (PORT()) { const p = f9Load(night); if (!facReady) { fim
   if (!facReady) { fimg.src = HI ? 'a/fac.webp' : 'a/fac_m.webp'; $('famb').style.backgroundImage = night ? 'url(a/fac_n_amb.jpg)' : 'url(a/fac_amb.jpg)'; facReady = decoded(fimg); } return night ? Promise.all([facReady, loadFacN()]) : facReady; }
 const stillCache = {};
 function loadStill(k) { if (!stillCache[k]) { const im = new Image(); im.decoding = 'async'; im.src = `a/${AREA[k].vid}_a.webp`; stillCache[k] = decoded(im).then(() => im); } return stillCache[k]; }
-function preloadRest() { loadFac(); loadStill('havuz'); loadStill('park'); setTimeout(() => { if (!aN.getAttribute('src')) aN.src = nSrc; loadFacN(); }, 1500); if (!SM) setTimeout(oStart, 2500); }
+function preloadRest() { loadUst(); setInterval(() => { if (!document.hidden && fpEl.classList.contains('on')) loadUst(); }, 30000); loadFac(); loadStill('havuz'); loadStill('park'); setTimeout(() => { if (!aN.getAttribute('src')) aN.src = nSrc; loadFacN(); }, 1500); if (!SM) setTimeout(oStart, 2500); }
 const VQ = () => (!TOUCH && Math.max(W(), H()) * Math.min(devicePixelRatio || 1, 2) > 1600) ? '' : '_t';
 
 
@@ -1042,6 +1048,13 @@ const uType = n => SHOP(n) ? 'Ticari Alan' : DUP(n) ? '4+1 Dubleks' : '3+1';
 /* planlardaki oda alanlarının toplamı (balkon/teras dahil) */
 const UM2 = { 1: [139], 2: [139], 3: [139.5], 4: [139.5], 9: [143, 126], 10: [143, 126], 11: [141.5, 125.5], 12: [141.5, 125.5], 101: [259, 2], 102: [251, 2] };
 const UBRUT = { 1: 160.5, 2: 160.5, 3: 160.5, 4: 160.5, 9: 321, 10: 321, 11: 321, 12: 321 };   // satış broşüründeki TOPLAM BRÜT ALAN
+/* satış durumu (MSK satış paneli → /api/msk-durum) */
+let UST = {};
+const uSt = n => UST[`${fpB}-${n}`] || '';
+const STL = { 'satıldı': 'Satıldı', 'rezerve': 'Rezerve' };
+function loadUst() { fetch('/api/msk-durum/?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : Promise.reject()).then(j => {
+  const d = j.durum || {}; if (JSON.stringify(d) === JSON.stringify(UST)) return; UST = d;
+  if (fpEl && fpEl.classList.contains('on')) { fpFloor(); if (dpEl.classList.contains('on')) dpOpen(dpN, true); } }).catch(() => {}); }
 const uArea = n => UBRUT[uKey(n)] || uM2(n), uAreaT = n => m2f(uArea(n)) + (UBRUT[uKey(n)] || SHOP(n) ? '' : ' net');
 const UTERAS = { 9: 60, 10: 60, 11: 60, 12: 60 };
 const m2f = v => v.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' m²';
@@ -1095,10 +1108,10 @@ function fpFloor() {
   let side = `<h4>${FN[fpI]} · ${f.key === 'pz' ? 'İşyerleri' : 'Daireler'}</h4>`;
   UPOS[f.key].forEach((k, j) => {
     const n = (DUP(+k) || SHOP(+k)) ? +k : +k + f.off, poly = UNITS[f.key][k], d = 'M' + poly.map(q => q.join(' ')).join('L') + 'Z', [cx, cy] = centroid(poly), c = UCOL[j];
-    uG.insertAdjacentHTML('beforeend', `<g class="u" data-n="${n}" style="--c:${c};--cf:${c}30"><path class="ua" d="${d}"/><path class="ug" d="${d}"/><path class="ug2" d="${d}"/><path class="us" pathLength="1" d="${d}"/><path class="ui" d="${d}"/></g>`);
-    const pin = document.createElement('button'); pin.className = 'upin'; pin.style.setProperty('--c', c); pin.dataset.n = n; pin.innerHTML = `<i>${uNum(n)}</i>${uName(n)}<small>${uAreaT(n)}</small>`; uPins.append(pin);
+    uG.insertAdjacentHTML('beforeend', `<g class="u${uSt(n) ? ' st-' + (uSt(n) === 'satıldı' ? 's' : 'r') : ''}" data-n="${n}" style="--c:${c};--cf:${c}30"><path class="ua" d="${d}"/><path class="ug" d="${d}"/><path class="ug2" d="${d}"/><path class="us" pathLength="1" d="${d}"/><path class="ui" d="${d}"/></g>`);
+    const pin = document.createElement('button'); pin.className = 'upin'; pin.style.setProperty('--c', c); pin.dataset.n = n; const ss = uSt(n); if (ss) pin.classList.add(ss === 'satıldı' ? 'st-s' : 'st-r'); pin.innerHTML = `<i>${uNum(n)}</i>${uName(n)}${ss ? `<em>${STL[ss]}</em>` : `<small>${uAreaT(n)}</small>`}`; uPins.append(pin);
     uCur.push({ n, cx, cy, pin });
-    side += `<button class="urow" data-n="${n}" style="--c:${c}"><i>${uNum(n)}</i><div class="t"><b>${uName(n)}</b><span>${uSub(n, fpI === 0)} · ${uAreaT(n)}</span></div>${ICO('<path d="M9 6l6 6-6 6"/>', 2)}</button>`;
+    side += `<button class="urow" data-n="${n}" style="--c:${c}"><i>${uNum(n)}</i><div class="t"><b>${uName(n)}</b><span>${uSub(n, fpI === 0)} · ${uSt(n) ? `<em class="${uSt(n) === 'satıldı' ? 'st-s' : 'st-r'}">${STL[uSt(n)]}</em>` : uAreaT(n)}</span></div>${ICO('<path d="M9 6l6 6-6 6"/>', 2)}</button>`;
   });
   side += `<div class="uhint">${TOUCH ? 'Planda bir bölüme dokunun' : 'Planda bir bölümün üzerine gelin'}, ayrıntılı planı açılsın.</div>`;
   fpSide.innerHTML = side; requestAnimationFrame(() => uPinPlace(false));
@@ -1128,11 +1141,11 @@ function dpShow() {
 }
 $('dpSeg').innerHTML = '<i></i><button data-p="a">Alt Kat</button><button data-p="u">Üst Kat</button><button data-p="b">İki Kat Birlikte</button>';
 $('dpSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || b.dataset.p === dpPart) return; dpPart = b.dataset.p; dpShow(); });
-function dpOpen(n) {
-  dpN = n; dpPart = DUP(n) ? (fpI === 0 ? 'u' : 'a') : 'a';
+function dpOpen(n, keep) {
+  if (!keep) { dpN = n; dpPart = DUP(n) ? (fpI === 0 ? 'u' : 'a') : 'a'; }
   const j = UPOS[FPL[fpI].key].indexOf(String(uKey(n)));
   dpEl.style.setProperty('--c', UCOL[Math.max(0, j)]); $('dpNum').textContent = uNum(n); $('dpT').textContent = `${uName(n)} · ${uType(n)}`;
-  const mm = UM2[uKey(n)], bru = UBRUT[uKey(n)]; $('dpM').innerHTML = (bru ? `<span class="br"><small>Toplam brüt alan</small>${m2f(bru)}</span>` : `<span class="tot"><small>${SHOP(n) ? 'Toplam' : 'Net toplam'}</small>${m2f(uM2(n))}</span>`) + (SHOP(n) ? `<span><small>İşyeri</small>${m2f(mm[0])}</span><span><small>WC</small>${m2f(mm[1])}</span>` : DUP(n) && fpI !== 0 ? `<span><small>Alt kat</small>${m2f(mm[0])}</span><span><small>Üst kat</small>${m2f(mm[1])}</span><span><small>Teras</small>${m2f(UTERAS[uKey(n)])}</span>` : '')
+  const mm = UM2[uKey(n)], bru = UBRUT[uKey(n)]; $('dpM').innerHTML = (uSt(n) ? `<span class="stt ${uSt(n) === 'satıldı' ? 'st-s' : 'st-r'}"><small>Durum</small>${STL[uSt(n)]}</span>` : '') + (bru ? `<span class="br"><small>Toplam brüt alan</small>${m2f(bru)}</span>` : `<span class="tot"><small>${SHOP(n) ? 'Toplam' : 'Net toplam'}</small>${m2f(uM2(n))}</span>`) + (SHOP(n) ? `<span><small>İşyeri</small>${m2f(mm[0])}</span><span><small>WC</small>${m2f(mm[1])}</span>` : DUP(n) && fpI !== 0 ? `<span><small>Alt kat</small>${m2f(mm[0])}</span><span><small>Üst kat</small>${m2f(mm[1])}</span><span><small>Teras</small>${m2f(UTERAS[uKey(n)])}</span>` : '')
 ;
   $('dpBackT').textContent = `${FN[fpI]} planı`; $('dpSeg').hidden = !DUP(n);
   dpEl.classList.add('on'); dpEl.setAttribute('aria-hidden', 'false'); requestAnimationFrame(() => dpShow());
@@ -1147,7 +1160,7 @@ function fpRender() {
 }
 $('fpSeg').insertAdjacentHTML('beforeend', [4, 3, 2, 1, 0].map(i => `<button data-i="${i}">${FG[i] === 'Ç' ? 'Çatı' : FG[i] === 'Z' ? 'Zemin' : FG[i]}</button>`).join(''));
 $('fpSeg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || +b.dataset.i === fpI) return; fpI = +b.dataset.i; dpClose(); fpRender(); hovF(fpI); });
-function openPlan(b, i) {
+function openPlan(b, i) { loadUst();
   if (busy || mode !== 'fac') return; fpB = b; fpI = i; dpClose(); fpEl.classList.add('on'); fpEl.setAttribute('aria-hidden', 'false'); B.classList.toggle('port', PORT());
   requestAnimationFrame(() => fpRender()); hArm();
 }

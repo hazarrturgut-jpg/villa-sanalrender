@@ -1,10 +1,10 @@
-// msk-insaat.vercel.app → /msk/ klasörünü kökten sun (adres çubuğu temiz kalır)
-export const config = {
-  matcher: '/((?!msk/|api/).*)',
-};
+export const config = { matcher: '/((?!msk/|duzce/|api/).*)' };
+// Ayrı alan adları -> repodaki klasör
+const HOSTS = { 'msk-insaat.vercel.app': '/msk', 'arz-duzce.vercel.app': '/duzce' };
 export default function middleware(request) {
   const url = new URL(request.url);
-  if (url.hostname !== 'msk-insaat.vercel.app' || url.pathname.startsWith('/msk/') || url.pathname.startsWith('/api/')) return;
-  url.pathname = '/msk' + (url.pathname === '/' ? '/' : url.pathname);
+  const base = HOSTS[url.hostname];
+  if (!base || url.pathname.startsWith(base + '/') || url.pathname.startsWith('/api/')) return;
+  url.pathname = base + (url.pathname === '/' ? '/' : url.pathname);
   return new Response(null, { headers: { 'x-middleware-rewrite': url.toString() } });
 }

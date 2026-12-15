@@ -1128,7 +1128,7 @@ addEventListener('resize', () => { if (fpEl.classList.contains('on')) { fpLay(tr
 
 
 /* --- 360° döndürme (kuşbakışı → iniş → parmakla tur) --- */
-const ON = 427, OTR = [[203, 216], [262, 275], [309, 322], [409, 422]];
+const ON = 346, OTR = [[152, 159], [186, 198], [310, 335]];   // ön plandaki palmiye geçişleri + tur birleşimi: burada durulmaz
 const OSM = innerHeight <= 500 && innerWidth > innerHeight, ODIR = OSM ? 'o/m' : 'o/d', OWD = OSM ? 768 : 1152, OHT = OSM ? 432 : 648;
 const OCAP = TOUCH ? 24 : 140;          // bellekte tutulacak çözülmüş kare sayısı
 const OB = new Array(ON), OHI = new Map(), OLO = new Array(ON), oDec = new Set();
@@ -1151,7 +1151,7 @@ function oStart() {
 }
 function oFetch(tries) {
   if (oFi >= oOrder.length) return; const i = oOrder[oFi++];
-  const get = n => fetch(`${ODIR}/${i}.webp?v=2`).then(r => r.ok ? r.blob() : Promise.reject()).catch(e => n > 0 ? new Promise(r => setTimeout(r, 600)).then(() => get(n - 1)) : Promise.reject(e));
+  const get = n => fetch(`${ODIR}/${i}.webp?v=3`).then(r => r.ok ? r.blob() : Promise.reject()).catch(e => n > 0 ? new Promise(r => setTimeout(r, 600)).then(() => get(n - 1)) : Promise.reject(e));
   get(2).then(b => { OB[i] = b; oLoaded++; oProg(); if (i % 6 === 0) oLoQ.push(i), oLoPump(); oDirty = true; }, () => {}).then(() => oFetch());
 }
 // küçük önizleme kareleri (her 6. kare): hızlı çevirirken boşluk kalmasın
@@ -1239,8 +1239,9 @@ function go360() {
   vRun(v, 380, null, () => {
     oCur = oTgt = 0; oVel = 0; oDirty = true; oLast = ''; oRun = true; let n = 0;
     const ready = () => { oPumpHi(); if (!OHI.has(0) && n++ < 60) return setTimeout(ready, 70);
-      document.body.classList.add('orbit', 'oin'); oDraw(); requestAnimationFrame(oLoop);
-      setTimeout(() => { v.classList.remove('on', 'vis'); v.pause(); }, 60);
+      document.body.classList.add('orbit'); oDraw(); requestAnimationFrame(oLoop);
+      requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('oin')));   // iniş videosundan tura yumuşak geçiş
+      setTimeout(() => { v.classList.remove('on', 'vis'); v.pause(); }, 620);
       $('oHint').classList.add('on'); if (oLoaded < ON) $('oLoad').classList.add('on'); zBusy = false; };
     ready();
   });
@@ -1259,7 +1260,7 @@ function goBird() {
           setTimeout(() => zFly(zOver(), 950, 0, () => { document.body.classList.remove('vplay'); oTween = false; }), 300); }); }, 450);
       return; }
     const v = zVid('OR'); v.classList.add('vis');
-    vRun(v, 0, () => setTimeout(() => { oRun = false; document.body.classList.remove('orbit', 'oin'); oFreeHi(); sOut('O', 10); }, 80), () => {
+    vRun(v, 0, () => setTimeout(() => { document.body.classList.remove('oin'); setTimeout(() => { oRun = false; document.body.classList.remove('orbit'); oFreeHi(); }, 520); sOut('O', 10); }, 80), () => {
       document.body.classList.remove('vplay'); oTween = false; if (PORT()) zFly(zOver(), 750);
       setTimeout(() => { v.classList.remove('on'); setTimeout(() => { v.classList.remove('vis'); v.pause(); vFree([]); }, 320); }, 30); });
   };

@@ -763,8 +763,9 @@ function intro() {
 /* --- projeye git: drone yaklaşması --- */
 const pimg = $('pimg'), proje = $('proje');
 let busy = false;
-function pState(k, rot, op, mask) {
-  pimg.style.transform = `translate(-50%,-50%) rotate(${rot}deg) scale(${k})`;
+// p = kamera eğimi (derece): 0 = tam tepeden; büyükken drone öne bakıyor gibi (binalar karşıdan gelir)
+function pState(k, rot, op, mask, p = 0, dy = 0) {
+  pimg.style.transform = `translate(-50%,calc(-50% + ${dy.toFixed(1)}px)) perspective(${Math.round(innerHeight * 1.25)}px) rotateX(${p.toFixed(2)}deg) rotate(${rot}deg) scale(${k})`;
   pimg.style.opacity = op;
   const m = mask >= 1.5 ? 'none' : `radial-gradient(circle at 50% 50%,#000 ${mask * 100}%,transparent ${mask * 100 + 14}%)`;
   pimg.style.webkitMaskImage = pimg.style.maskImage = m;
@@ -776,14 +777,19 @@ function goProject() {
   const W = innerWidth, H = innerHeight;
   const kz = Math.min(4.2, (W * .34) / (110 * box.s));
   camTo(clampCam(camAt(kz, PROJ, [W / 2, H / 2])), 1700, t => t * t * (3 - 2 * t));
-  proje.classList.add('on'); pState(.34, -38, 0, .2);
+  const kon = $('konum'), f0 = performance.now(); kon.style.transformOrigin = '50% 62%';
+  const fly = now => { const k = Math.min(1, (now - f0) / 1900), e = ease(k);   // drone öne eğilip hedefe süzülür
+    kon.style.transform = `perspective(${Math.round(H * 1.15)}px) rotateX(${(17 * e).toFixed(2)}deg) rotateZ(${(-2.6 * (W < H ? .6 : 1) * Math.sin(Math.PI * k)).toFixed(2)}deg) scale(${(1 + .26 * e + .08 * Math.sin(Math.PI * k)).toFixed(3)})`;
+    if (k < 1) requestAnimationFrame(fly); };
+  requestAnimationFrame(fly);
+  proje.classList.add('on'); pState(.34, -38, 0, .2, 58, -H * .1);
   const t0 = performance.now() + 750, D = 1750, hz = $('haze'), h0 = performance.now();
   const haze = now => { const k = Math.min(1, (now - h0) / 2300); hz.style.opacity = (Math.sin(Math.PI * Math.min(1, Math.max(0, (k - .18) / .7))) * .55).toFixed(3); if (k < 1) requestAnimationFrame(haze); else hz.style.opacity = 0; };
   requestAnimationFrame(haze);
   zLayout(); zSet(zOver(), 1.08);
   const step = now => {
     const k = Math.max(0, Math.min(1, (now - t0) / D)), e = easeOut(k);
-    pState(lerp(.34, 1, e), lerp(-38, 0, e), Math.min(1, k * 1.8), lerp(.2, 1.6, ease(k)));
+    pState(lerp(.34, 1, e), lerp(-38, 0, e), Math.min(1, k * 1.8), .2 + 1.4 * Math.pow(k, 2.7), lerp(58, 0, e), lerp(-H * .1, 0, e));   // kenarlar, eğim bitene kadar maskede kalır
     if (k < 1) requestAnimationFrame(step);
     else { proje.classList.add('done'); zFly(zOver(), 1400); setTimeout(zStart, 700); busy = false; }
   };
@@ -796,9 +802,14 @@ function backToMap() {
   proje.classList.remove('done');
   const t0 = performance.now(), D = 1100;
   const step = now => { const k = Math.min(1, (now - t0) / D), e = ease(k);
-    pState(lerp(1, .34, e), lerp(0, -38, e), 1 - Math.max(0, (k - .45) / .55), lerp(1.6, .2, e));
+    pState(lerp(1, .34, e), lerp(0, -38, e), 1 - Math.max(0, (k - .45) / .55), .2 + 1.4 * Math.pow(1 - k, 2.7), lerp(0, 58, e), lerp(0, -innerHeight * .1, e));
     if (k < 1) requestAnimationFrame(step); else proje.classList.remove('on'); };
   requestAnimationFrame(step);
+  const kon = $('konum'), H = innerHeight, f0 = performance.now() + 250;   // konum eğimi geri düzelir
+  const unfly = now => { const k = Math.max(0, Math.min(1, (now - f0) / 1600)), e = 1 - ease(k);
+    kon.style.transform = e > .001 ? `perspective(${Math.round(H * 1.15)}px) rotateX(${(17 * e).toFixed(2)}deg) scale(${(1 + .26 * e).toFixed(3)})` : '';
+    if (k < 1) requestAnimationFrame(unfly); };
+  requestAnimationFrame(unfly);
   setTimeout(() => camTo({ k: 1, tx: 0, ty: 0 }, 1600, ease, () => { busy = false; }), 350);
   setTimeout(() => { document.body.classList.add('t1', 't2'); $('mP').classList.add('on'); }, 1300);
   setTimeout(() => { $('mU').classList.add('on'); $('badge').classList.add('on'); $('route').classList.add('flow'); cometStart(); }, 1600);

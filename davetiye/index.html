@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>İlayda & Arınç · Düğün Davetiyesi</title>
+<meta name="claude:search" content="A digital wedding invitation that opens like a real wax-sealed envelope: the sealed flap lifts, the satin ribbon unties and the invitation card rises out. Below, one continuous page scrolls through a live countdown, venue with calendar and map, a dress code with dancing guests, the wedding programme and an RSVP form, with swaying leaves, candle light and floating gold dust. Ivory, pearl and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#5a3a1c;--gold:#a87a3f;--cw:min(100vw,520px);--sw:min(var(--cw),100svh*941/1672)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{background:#efe2cf}
+body{color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body.closed{overflow:hidden;height:100svh}
+main{width:var(--cw);margin:0 auto;position:relative;box-shadow:0 0 80px rgba(90,58,28,.16);background:#f6ead8}
+.st{position:relative;aspect-ratio:941/1672;width:100%;container-type:inline-size;overflow:hidden}
+.st>img.bg,.ly{position:absolute;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.st>img.bg{inset:0;width:100%;height:100%}
+.ly{will-change:transform}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="closed">
+
+<canvas id="dust" aria-hidden="true"></canvas>
+<style>
+#dust{position:fixed;top:0;left:50%;transform:translateX(-50%);width:var(--cw);height:100svh;pointer-events:none;z-index:3;mix-blend-mode:screen}
+</style>
+
+<main id="m">
+
+<style>
+#p1{height:100svh;display:grid;place-items:center;position:relative;overflow:hidden}
+#p1::before{content:"";position:absolute;inset:-40px;background:url(i/p1_bg.webp) center/cover;filter:blur(26px);opacity:.9}
+#p1 .st{width:var(--sw)}
+.ch{position:absolute;left:27.84%;top:11.96%;width:44.42%;height:22.73%;transform-origin:49.8% 1.3%;animation:sway 7s ease-in-out infinite}
+.ch img{width:100%;height:100%;display:block}
+.ch::before{content:"";position:absolute;left:0;right:0;top:5%;height:55%;background:radial-gradient(closest-side,rgba(255,205,130,.42),transparent);mix-blend-mode:screen;animation:amb 3.1s ease-in-out infinite}
+.ch i{position:absolute;width:9cqw;height:11cqw;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,238,175,1),rgba(255,180,80,.5) 45%,transparent);mix-blend-mode:screen;animation:fl 1.7s infinite}
+.sheen{position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgba(255,248,230,.38) 50%,transparent 60%);background-size:300% 100%;mix-blend-mode:soft-light;animation:sheen 9s ease-in-out infinite;pointer-events:none}
+@keyframes sway{0%,100%{transform:rotate(1.2deg)}50%{transform:rotate(-1.2deg)}}
+@keyframes fl{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(1)}20%{opacity:1;transform:translate(-50%,-53%) scale(1.08,1.18)}40%{opacity:.6;transform:translate(-49%,-50%) scale(.94)}60%{opacity:.95;transform:translate(-51%,-51%) scale(1.05,1.12)}80%{opacity:.7;transform:translate(-50%,-49%) scale(.98)}}
+@keyframes amb{50%{opacity:.55}}
+@keyframes sheen{0%,30%{background-position:130% 0}70%,100%{background-position:-30% 0}}
+.hint{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);opacity:0;transition:opacity .8s;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;z-index:2}
+.hint i{width:12px;height:12px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);animation:bob 1.8s ease-in-out infinite}
+body.ready .hint{opacity:.9}
+@keyframes bob{50%{translate:0 5px}}
+</style>
+<section id="p1">
+  <div class="st"><img class="bg" src="i/p1_bg.webp" alt="İlayda & Arınç düğün davetiyesi, 06 Haziran, Çırağan Sarayı, İstanbul">
+    <div class="ch"><img src="i/ch.webp" alt=""><i style="left:11.5%;top:31%"></i><i style="left:25.4%;top:25%;animation-delay:-.7s"></i><i style="left:49.8%;top:26%;animation-delay:-1.3s"></i><i style="left:73.7%;top:25%;animation-delay:-.4s"></i><i style="left:87.6%;top:31%;animation-delay:-1.9s"></i></div>
+    <div class="sheen"></div>
+  </div>
+  <div class="hint">Kaydırın<i></i></div>
+</section>
+
+<style>
+.cd{position:absolute;top:48.15%;transform:translate(-50%,-50%);font-size:7.6cqw;font-weight:500;color:#6b4120;line-height:1;font-variant-numeric:lining-nums tabular-nums}
+.lf{animation:leaf 8s ease-in-out infinite}
+@keyframes leaf{0%,100%{transform:rotate(var(--a))}50%{transform:rotate(calc(var(--a)*-1))}}
+.rv{opacity:0;transform:translateY(18px);transition:opacity 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.in .rv{opacity:1;transform:none}
+</style>
+<section id="p2"><div class="st"><img class="bg" src="i/p2.webp" alt="Büyük günümüze kalan süre">
+  <b class="cd" id="cd0" style="left:20.7%"></b><b class="cd" id="cd1" style="left:39.9%"></b><b class="cd" id="cd2" style="left:59.8%"></b><b class="cd" id="cd3" style="left:79.9%"></b>
+</div></section>
+
+<style>
+.hot{position:absolute;left:20%;width:60.2%;height:5.6%;border-radius:999px;display:block;z-index:2}
+.hot:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hot:active{background:rgba(168,122,63,.12)}
+.wat{position:absolute;left:4%;width:92%;top:57%;height:8%;background:repeating-linear-gradient(176deg,transparent 0 7px,rgba(255,236,190,.55) 8px,transparent 10px 17px);background-size:200% 100%;mix-blend-mode:soft-light;-webkit-mask:radial-gradient(closest-side,#000 55%,transparent);mask:radial-gradient(closest-side,#000 55%,transparent);animation:wat 6s linear infinite}
+@keyframes wat{to{background-position:-200% 0}}
+.pal{position:absolute;left:14%;width:74%;top:44%;height:13%;background:radial-gradient(closest-side,rgba(255,200,110,.45),transparent);mix-blend-mode:screen;animation:amb 4s ease-in-out infinite}
+</style>
+<section id="p3"><div class="st"><img class="bg" src="i/p3.webp" alt="Düğün mekânı Çırağan Sarayı, Çırağan Caddesi No 32 Beşiktaş İstanbul">
+  <div class="pal"></div><div class="wat"></div>
+  <a class="hot" id="cal" style="top:77.2%" target="_blank" rel="noopener" aria-label="Takvime ekle"></a>
+  <a class="hot" style="top:84.3%" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=%C3%87%C4%B1ra%C4%9Fan+Saray%C4%B1+Kempinski+Be%C5%9Fikta%C5%9F+%C4%B0stanbul" aria-label="Haritada aç"></a>
+</div></section>
+
+<style>
+.dn{transform-origin:50% 96%}
+.d0{animation:d0 2.6s ease-in-out infinite}.d1{animation:d1 3s ease-in-out infinite}.d2{animation:d2 2.2s ease-in-out infinite}
+@keyframes d0{0%,100%{transform:rotate(-2.5deg) translateY(0)}25%{transform:rotate(0) translateY(-1.2%)}50%{transform:rotate(2.5deg) translateY(0)}75%{transform:rotate(0) translateY(-1.2%)}}
+@keyframes d1{0%,100%{transform:rotate(2deg) skewX(-1.5deg)}50%{transform:rotate(-2.5deg) skewX(2deg) translateY(-.8%)}}
+@keyframes d2{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-2.2%) rotate(2deg)}}
+</style>
+<section id="p4"><div class="st"><img class="bg" src="i/p4b.webp" alt="Dress code: Black Tie. Davetimizde tüm misafirlerimizin siyah, şık ve resmi kıyafetler tercih etmesi rica olunur."></div></section>
+
+<style>
+.fo{animation:fo 4.5s ease-in-out infinite}
+@keyframes fo{50%{transform:translateY(-4%)}}
+.rk{animation:rk 3.6s ease-in-out infinite;transform-origin:50% 90%}
+@keyframes rk{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.sp{animation:sp 3.2s ease-in-out infinite;transform-origin:50% 95%}
+@keyframes sp{0%,100%{transform:rotate(-3.5deg) scaleX(1)}50%{transform:rotate(3.5deg) scaleX(.97)}}
+.gl::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(255,250,225,.8) 50%,transparent 60%);background-size:300% 100%;mix-blend-mode:soft-light;animation:sheen 5s ease-in-out infinite}
+</style>
+<section id="p5"><div class="st"><img class="bg" src="i/p5b.webp" alt="Düğün programı: 16:45 karşılama, 17:00 nikâh töreni, 18:00 kokteyl, 19:00 yemek servisi, 20:00 eğlence"></div></section>
+
+<style>
+#f input,#f select,#f textarea{position:absolute;font:inherit;font-size:3.6cqw;color:var(--ink);background:transparent;border:0;outline:0;padding:0 3cqw;z-index:2}
+#f input:focus,#f select:focus,#f textarea:focus{box-shadow:0 0 0 2px rgba(168,122,63,.45);border-radius:1.4cqw}
+#f select{appearance:none;-webkit-appearance:none;background:#fbf2e6;border-radius:1.2cqw;color:#8a6a4c;font-style:italic}
+#f select.on{color:var(--ink);font-style:normal}
+#f textarea{resize:none;padding:2cqw 3cqw}
+.rd{position:absolute;left:7.4%;width:56%;height:3.3%;display:flex;align-items:center;cursor:pointer;z-index:2}
+.rd input{position:absolute;opacity:0;width:1px;height:1px}
+.rd span{width:4.4cqw;height:4.4cqw;border:1.5px solid #7a5534;border-radius:50%;display:grid;place-items:center;margin-left:.6cqw}
+.rd span::after{content:"";width:2.5cqw;height:2.5cqw;border-radius:50%;background:#5a3215;transform:scale(0);transition:transform .2s}
+.rd input:checked+span::after{transform:scale(1)}
+.rd input:focus-visible+span{outline:2px solid var(--gold);outline-offset:2px}
+#send{position:absolute;left:32%;width:36%;top:75.3%;height:3.6%;border:1px solid #8a6238;border-radius:999px;background:#5a3a1c;color:#f6ead8;font:600 3.2cqw "Cormorant Garamond",serif;letter-spacing:.22em;cursor:pointer;z-index:2}
+#ok{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(246,234,216,.95);opacity:0;pointer-events:none;transition:opacity .6s;padding:10cqw;z-index:4}
+#ok.on{opacity:1;pointer-events:auto}
+#ok h2{font-weight:500;font-style:italic;font-size:10cqw;line-height:1.05}
+#ok p{font-size:4.2cqw;margin-top:3cqw}
+#ok small{display:block;margin-top:6cqw;font-size:3cqw;letter-spacing:.12em;opacity:.7}
+#err{position:absolute;left:0;right:0;top:79.6%;text-align:center;font-size:3.2cqw;color:#9a3b1f;font-style:italic;z-index:2}
+</style>
+<section id="p6"><form class="st" id="f" novalidate><img class="bg" src="i/p6b.webp" alt="LCV formu">
+  <input id="ad" name="ad" autocomplete="name" aria-label="Ad Soyad" style="left:8.5%;top:35.8%;width:64.6%;height:4.1%">
+  <label class="rd" style="top:45.6%"><input type="radio" name="kat" id="evet" value="evet" checked><span></span></label>
+  <label class="rd" style="top:49%"><input type="radio" name="kat" id="hayir" value="hayir"><span></span></label>
+  <select id="kisi" name="kisi" aria-label="Katılacak kişi sayısı" style="left:8.5%;top:57.4%;width:63.1%;height:3.8%"><option value="">Kişi sayısını seçiniz</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+  <textarea id="not" name="not" aria-label="Notunuz" style="left:8.5%;top:67.3%;width:83.1%;height:7.5%"></textarea>
+  <button id="send" type="submit">GÖNDER</button>
+  <div id="err" role="alert"></div>
+  <div id="ok"><div><h2>Teşekkür ederiz</h2><p id="okt"></p><small>Örnek davetiye · yanıtlar kaydedilmez</small></div></div>
+</form></section>
+
+</main>
+
+<style>
+#re{position:fixed;top:calc(12px + env(safe-area-inset-top));right:max(12px,calc(50vw - var(--cw)/2 + 12px));z-index:9;border:1px solid rgba(168,122,63,.5);background:rgba(250,242,230,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#6b4120;font:600 15px "Cormorant Garamond",serif;letter-spacing:.08em;padding:9px 16px;border-radius:999px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s}
+body.ready #re{opacity:1;pointer-events:auto}
+
+#cv{position:fixed;inset:0;display:grid;place-items:center;z-index:8;transition:opacity 1.2s;overflow:hidden}
+#cv::before{content:"";position:absolute;inset:-40px;background:url(i/kapak.webp) center/cover;filter:blur(26px);transition:opacity 2s 4.4s}
+#cv .st{width:var(--sw);overflow:visible;container-type:inline-size;perspective:1700px;clip-path:inset(-60% -10% 0 -10%)}
+.lin{position:absolute;inset:0;background:linear-gradient(#cdb89c,#e9dac5 40%,#f2e7d7);box-shadow:inset 0 0 40px rgba(90,58,28,.35);transition:opacity 1.4s 5.6s}
+.card{position:absolute;inset:0;transform:translateY(16%) scale(.86);box-shadow:0 12px 40px rgba(90,58,28,.25)}
+@keyframes cardk{0%{transform:translateY(16%) scale(.86)}42%,66%{transform:translateY(1%) scale(.86)}100%{transform:none}}
+.card>img{width:100%;height:100%;display:block}
+.card svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.pocket{position:absolute;inset:0;background:url(i/kapak_ns.webp) 0 0/100% 100%;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);transition:transform 1.9s cubic-bezier(.55,0,.6,1) 2.6s,opacity 1.1s 3.3s;filter:drop-shadow(0 -4px 8px rgba(90,58,28,.18))}
+.pocket::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 26% 16% at 50% 53%,rgba(110,80,45,.38),rgba(110,80,45,.12) 55%,transparent);pointer-events:none}
+.flap{position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 2.4s cubic-bezier(.45,.05,.25,1) .5s,opacity 1s 2.6s;z-index:3}
+.flap>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;clip-path:polygon(0 0,100% 0,50% 52%)}
+.flap>.fr{background:url(i/kapak_ns.webp) 0 0/100% 100%}
+.flap>.fr::after{content:"";position:absolute;inset:0;background:#3c2814;opacity:0;transition:opacity 1.2s .6s}
+.flap>.bk{background:linear-gradient(#e7d8c2,#d8c4a6);transform:rotateX(180deg);clip-path:polygon(0 100%,100% 100%,50% 48%)}
+#seal{position:absolute;left:30.5%;top:40.2%;width:37.2%;height:23.9%;border-radius:50%;background:url(i/kapak.webp) 48.6% 52.8%/268.8% 418.4%;cursor:pointer;border:0;padding:0;transform:translateZ(2px);backface-visibility:hidden;-webkit-backface-visibility:hidden;filter:drop-shadow(0 6px 10px rgba(70,40,10,.28));transition:transform .35s}
+#seal:active{transform:translateZ(2px) scale(.97)}
+#seal:focus-visible{outline:2px solid var(--gold);outline-offset:6px}
+#seal::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(115deg,transparent 35%,rgba(255,240,200,.6) 50%,transparent 65%);background-size:250% 100%;animation:sh 3.2s ease-in-out infinite;mix-blend-mode:soft-light}
+@keyframes sh{0%,40%{background-position:120% 0}80%,100%{background-position:-120% 0}}
+.tap{position:absolute;left:50%;top:67%;transform:translateX(-50%);font-size:3.3cqw;letter-spacing:.24em;color:#8a6238;text-transform:uppercase;animation:pul 2.4s ease-in-out infinite;white-space:nowrap;z-index:4;pointer-events:none;transition:opacity .4s}
+@keyframes pul{50%{opacity:.35}}
+/* ribbon */
+.rb g{transition:transform 1.5s cubic-bezier(.55,0,.4,1),opacity 1s}
+.rb .kn{transition:transform 1s cubic-bezier(.6,0,.4,1) 4.7s,opacity .8s 4.9s;transform-origin:470px 812px}
+.rb .lp{transition:transform 1.3s cubic-bezier(.6,0,.4,1) 4.5s,opacity 1s 4.9s}
+.rb .lpl{transform-origin:450px 812px}.rb .lpr{transform-origin:490px 812px}
+.rb .hl{transition:transform 1.7s cubic-bezier(.6,0,.35,1) 5.1s,opacity .7s 6.1s}
+body.opening .tap{opacity:0;animation:none}
+body.opening .flap{transform:rotateX(172deg);opacity:0}
+body.opening .flap>.fr::after{opacity:.35}
+body.opening .card{animation:cardk 5.2s cubic-bezier(.45,.05,.25,1) 2.2s both}
+body.opening .pocket{transform:translateY(105%);opacity:0}
+body.opening .lin{opacity:0}
+body.opening #cv::before{opacity:0}
+body.opening .rb .kn{transform:scale(.2);opacity:0}
+body.opening .rb .lpl{transform:rotate(-35deg) scale(.15,.4);opacity:0}
+body.opening .rb .lpr{transform:rotate(35deg) scale(.15,.4);opacity:0}
+body.opening .rb .hll{transform:translateX(-120%) skewY(-4deg);opacity:0}
+body.opening .rb .hlr{transform:translateX(120%) skewY(4deg);opacity:0}
+body.open #cv{opacity:0;pointer-events:none}
+body.noanim *,body.noanim *::before,body.noanim *::after{transition:none!important}
+</style>
+<button id="re" type="button">↺ Başa dön</button>
+<div id="cv">
+  <div class="st">
+    <div class="lin"></div>
+    <div class="card"><img src="i/p1.webp" alt="">
+      <svg class="rb" viewBox="0 0 941 1672" aria-hidden="true">
+        <defs>
+          <linearGradient id="sat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dccab2"/><stop offset=".22" stop-color="#f7efe3"/><stop offset=".42" stop-color="#fffdf8"/><stop offset=".6" stop-color="#efe3d2"/><stop offset=".85" stop-color="#e2d0b7"/><stop offset="1" stop-color="#cdb698"/></linearGradient>
+          <linearGradient id="lpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf1"/><stop offset=".45" stop-color="#f1e5d3"/><stop offset=".7" stop-color="#fffdf7"/><stop offset="1" stop-color="#d6c1a4"/></linearGradient>
+          <linearGradient id="tlg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9c5aa"/><stop offset=".35" stop-color="#fbf6ee"/><stop offset=".6" stop-color="#efe2cf"/><stop offset="1" stop-color="#d3bd9f"/></linearGradient>
+          <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#5a3a1c" flood-opacity=".28"/></filter>
+        </defs>
+        <g filter="url(#sh)">
+          <g class="hl hll"><rect x="-20" y="775" width="490" height="74" fill="url(#sat)"/></g>
+          <g class="hl hlr"><rect x="470" y="775" width="491" height="74" fill="url(#sat)"/></g>
+          <g class="hl hll"><path d="M452 830 C430 900 400 960 352 1030 L392 1046 C430 984 455 920 470 846Z" fill="url(#tlg)"/></g>
+          <g class="hl hlr"><path d="M488 830 C512 905 548 968 598 1030 L560 1048 C522 990 492 925 470 846Z" fill="url(#tlg)"/></g>
+          <g class="lp lpl"><path d="M450 812 C390 740 300 700 262 742 C228 780 262 860 330 872 C380 880 425 850 450 812Z" fill="url(#lpg)"/><path d="M445 812 C395 770 330 748 300 768 C335 772 380 795 445 812Z" fill="#dcc8ac" opacity=".65"/></g>
+          <g class="lp lpr"><path d="M490 812 C550 740 640 700 678 742 C712 780 678 860 610 872 C560 880 515 850 490 812Z" fill="url(#lpg)"/><path d="M495 812 C545 770 610 748 640 768 C605 772 560 795 495 812Z" fill="#dcc8ac" opacity=".65"/></g>
+          <g class="kn"><rect x="440" y="780" width="60" height="66" rx="22" fill="url(#sat)"/><path d="M448 792 C462 786 478 786 492 792" stroke="#d7c3a6" stroke-width="3" fill="none"/></g>
+        </g>
+      </svg>
+    </div>
+    <div class="pocket"></div>
+    <div class="flap"><div class="fr"></div><div class="bk"></div><button id="seal" aria-label="Davetiyeyi aç"></button></div>
+    <div class="tap">Açmak için mühre dokunun</div>
+  </div>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i),B=document.body.classList;
+const meta={"f0":[7.014,48.445,17.109,26.136],"f1":[22.954,48.445,15.515,26.256],"f2":[37.301,50.778,14.878,23.565],"f3":[51.01,52.153,13.496,22.548],"f4":[63.337,50.837,13.39,24.043],"f5":[75.558,51.914,19.979,22.847],"ic0":[12.327,20.634,31.668,14.055],"ic1":[16.366,36.722,21.785,7.835],"ic2":[16.472,45.813,21.148,12.5],"ic3":[9.352,59.868,33.156,9.868],"ic4":[14.24,70.933,28.48,14.773],"vf":[66.206,34.51,31.668,18.421],"p2t":[0,0,100,28.11],"p2b":[0,62.201,100,37.799],"p4tl":[0,0,42.508,20.634],"p4tr":[59.511,0,40.489,19.737],"p4bl":[0,77.153,35.069,22.847],"p4br":[63.762,75.06,36.238,24.94],"p6tl":[0,0,35.6,17.943],"p6tr":[62.699,0,37.301,19.737],"p6bl":[0,79.545,31.881,20.455],"p6br":[63.762,77.751,31.987,22.249]};
+meta.p6br=[68.013,77.751,31.987,22.249];
+// [section, layer, class, transform-origin, delay, --a]
+const L=[
+ ['p2','p2t','lf','50% -80%',0,'.9deg'],['p2','p2b','lf','50% 180%',-3,'.9deg'],
+ ['p4','p4tl','lf','0 0',0,'2deg'],['p4','p4tr','lf','100% 0',-2,'-2deg'],['p4','p4bl','lf','0 100%',-4,'-2deg'],['p4','p4br','lf','100% 100%',-1,'2deg'],
+ ['p4','f0','dn d0','',0],['p4','f1','dn d1','',-.6],['p4','f2','dn d2','',-.3],['p4','f3','dn d1','',-1.4],['p4','f4','dn d0','',-1.1],['p4','f5','dn d1','',-2.1],
+ ['p5','ic0','fo gl','',0],['p5','ic1','rk gl','',-.8],['p5','ic2','rk','',-1.6],['p5','ic3','fo gl','',-2.2],['p5','ic4','sp','',-.4],
+ ['p6','p6tl','lf','0 0',0,'2deg'],['p6','p6tr','lf','100% 0',-2.5,'-2deg'],['p6','p6bl','lf','0 100%',-4,'-2deg'],['p6','p6br','lf','100% 100%',-1.5,'2deg'],
+ ['p6','vf','rk','56% 100%',-1]
+];
+L.forEach(([s,n,c,o,d,a])=>{
+  const [x,y,w,h]=meta[n],el=document.createElement('div');
+  el.className='ly '+c;el.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%;animation-delay:${d}s;${o?'transform-origin:'+o+';':''}${a?'--a:'+a+';':''}`;
+  el.innerHTML=`<img src="i/${n}.webp" alt="" style="width:100%;height:100%;display:block">`;
+  const st=document.querySelector('#'+s+' .st'),ref=st.querySelector('.bg');ref.after(el);
+});
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('in',e.isIntersecting)),{threshold:.2});
+document.querySelectorAll('section').forEach(s=>io.observe(s));
+
+// opening
+let tm=[];
+const open=()=>{
+  if(B.contains('opening'))return;
+  window.scrollTo(0,0);B.add('opening');
+  tm=[setTimeout(()=>B.add('open'),7500),setTimeout(()=>{B.remove('closed');B.add('ready')},8700)];
+};
+$('seal').addEventListener('click',open);
+$('cv').addEventListener('click',e=>{if(e.target.id!=='seal')open()});
+$('re').addEventListener('click',()=>{
+  tm.forEach(clearTimeout);B.add('noanim');window.scrollTo(0,0);
+  B.remove('opening','open','ready');B.add('closed');
+  void document.body.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>B.remove('noanim')));
+});
+
+// countdown
+const D=new Date('2027-06-06T16:45:00+03:00'),pad=n=>String(n).padStart(2,'0');
+const tick=()=>{const s=Math.max(0,Math.floor((D-new Date())/1000)),v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];v.forEach((x,i)=>$('cd'+i).textContent=i?pad(x):x)};
+tick();setInterval(tick,1000);
+
+// calendar
+$('cal').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'İlayda & Arınç Düğünü',dates:'20270606T134500Z/20270606T210000Z',location:'Çırağan Sarayı, Çırağan Caddesi No:32, Beşiktaş, İstanbul',details:'Dress code: Black Tie'});
+
+// RSVP
+$('kisi').addEventListener('change',e=>e.target.classList.toggle('on',!!e.target.value));
+$('f').addEventListener('submit',e=>{
+  e.preventDefault();
+  const ad=$('ad').value.trim(),gel=$('evet').checked,k=$('kisi').value;
+  if(!ad){$('err').textContent='Lütfen adınızı ve soyadınızı yazın.';$('ad').focus();return}
+  if(gel&&!k){$('err').textContent='Lütfen katılacak kişi sayısını seçin.';$('kisi').focus();return}
+  $('err').textContent='';
+  $('okt').textContent=gel?`Sevgili ${ad}, ${k} kişi olarak sizi aramızda görmekten mutluluk duyacağız.`:`Sevgili ${ad}, yanıtınız için teşekkürler. Sizi özleyeceğiz.`;
+  $('ok').classList.add('on');
+});
+$('ok').addEventListener('click',()=>{$('ok').classList.remove('on');$('f').reset();$('kisi').classList.remove('on')});
+
+// gold dust
+const cv=$('dust'),cx=cv.getContext('2d');let P=[],w=0,h=0,dpr=Math.min(2,devicePixelRatio||1);
+const rs=()=>{w=cv.clientWidth;h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
+rs();addEventListener('resize',rs);
+const mk=()=>({x:Math.random()*w,y:h+Math.random()*h,r:.6+Math.random()*1.8,v:.12+Math.random()*.35,s:Math.random()*6.28,o:.25+Math.random()*.5});
+for(let i=0;i<42;i++){const p=mk();p.y=Math.random()*h;P.push(p)}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fr=t=>{cx.clearRect(0,0,w,h);for(const p of P){p.y-=p.v;p.x+=Math.sin(t/1800+p.s)*.25;if(p.y<-10)Object.assign(p,mk());const a=p.o*(.55+.45*Math.sin(t/700+p.s*3));const g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,`rgba(255,226,160,${a})`);g.addColorStop(1,'rgba(255,200,120,0)');cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*4,0,6.29);cx.fill()}if(!still)requestAnimationFrame(fr)};
+requestAnimationFrame(fr);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -139,12 +139,8 @@ body.ready #re{opacity:1;pointer-events:auto}
 
 #cv{position:fixed;top:0;bottom:0;left:50%;width:var(--cw);transform:translateX(-50%);display:grid;place-items:center;z-index:8;overflow:hidden}
 #cv .st{width:var(--sw);flex:none;overflow:visible;container-type:inline-size;perspective:1700px}
-.pk{position:absolute;inset:0;background:url(i/kapak_ns.webp) 0 0/100% 100%;transition:transform 2.2s cubic-bezier(.55,0,.35,1);filter:drop-shadow(0 -3px 6px rgba(90,58,28,.22))}
-.pk.l{clip-path:polygon(0 0,50% 52%,0 100%);transition-delay:2.05s}
-.pk.r{clip-path:polygon(100% 0,100% 100%,50% 52%);transition-delay:2.05s}
-.pk.b{clip-path:polygon(0 100%,50% 52%,100% 100%);transition-delay:1.9s;z-index:1}
-.pk.b::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 26% 14% at 50% 53%,rgba(110,80,45,.3),transparent);}
-.flap{position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 2.4s cubic-bezier(.45,.05,.25,1) .4s,opacity .8s 2.3s;z-index:3}
+.pk{position:absolute;inset:0;background:url(i/kapak_ns.webp) 0 0/100% 100%;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);transition:transform 4s cubic-bezier(.65,0,.35,1) .3s;filter:drop-shadow(0 -3px 6px rgba(90,58,28,.22))}
+.flap{position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 4s cubic-bezier(.65,0,.35,1) .3s,opacity 1.2s 3s;z-index:3}
 .flap>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;clip-path:polygon(0 0,100% 0,50% 52%)}
 .flap>.fr{background:url(i/kapak_ns.webp) 0 0/100% 100%}
 .flap>.fr::after{content:"";position:absolute;inset:0;background:#3c2814;opacity:0;transition:opacity 1.2s .6s}
@@ -166,7 +162,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{transition:none!importa
 <button id="re" type="button">↺ Başa dön</button>
 <div id="cv">
   <div class="st">
-    <div class="pk l"></div><div class="pk r"></div><div class="pk b"></div>
+    <div class="pk"></div>
     <div class="flap"><div class="fr"></div><div class="bk"></div><button id="seal" aria-label="Davetiyeyi aç"></button></div>
     <div class="tap">Açmak için mühre dokunun</div>
   </div>
@@ -202,7 +198,7 @@ let tm=[];
 const open=()=>{
   if(B.contains('opening'))return;
   window.scrollTo(0,0);B.add('opening');
-  tm=[setTimeout(()=>{B.add('open');B.remove('closed');B.add('ready')},4600)];
+  tm=[setTimeout(()=>{B.add('open');B.remove('closed');B.add('ready')},4500)];
 };
 $('seal').addEventListener('click',open);
 $('cv').addEventListener('click',e=>{if(e.target.id!=='seal')open()});

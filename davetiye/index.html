@@ -28,6 +28,17 @@ main{width:var(--cw);margin:0 auto;position:relative;box-shadow:0 0 80px rgba(90
 #dust{position:fixed;top:0;left:50%;transform:translateX(-50%);width:var(--cw);height:100svh;pointer-events:none;z-index:3;mix-blend-mode:screen}
 </style>
 
+<style>
+/* tek parça akış */
+main{background:rgb(251,239,230)}
+main>section:not(#p1){position:relative;margin-top:calc(-1.77683% * var(--o));pointer-events:none}
+main>section:not(#p1)>.st{--g:linear-gradient(#0000 0%,#0004 calc(var(--t)*.35%),#000b calc(var(--t)*.7%),#000 calc(var(--t)*1%),#000 calc(100% - var(--b)*1%),#000b calc(100% - var(--b)*.7%),#0004 calc(100% - var(--b)*.35%),#0000 100%);-webkit-mask-image:var(--g);mask-image:var(--g)}
+main>section :is(a,input,select,textarea,button,label){pointer-events:auto}
+#p2{--o:8;--t:16;--b:15}#p3{--o:8;--t:9;--b:9}#p4{--o:7;--t:12;--b:15}#p5{--o:9;--t:10;--b:10}#p6{--o:8;--t:12;--b:10}
+#p1::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(rgba(251,239,230,0),rgba(251,239,230,.45) 40%,rgba(251,239,230,.9) 72%,rgb(251,239,230));pointer-events:none}
+.hint{z-index:5}
+body.ready.scrolled .hint{opacity:0}
+</style>
 <main id="m">
 
 <style>
@@ -246,6 +257,7 @@ $('re').addEventListener('click',()=>{
 const D=new Date('2027-06-06T16:45:00+03:00'),pad=n=>String(n).padStart(2,'0');
 const tick=()=>{const s=Math.max(0,Math.floor((D-new Date())/1000)),v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];v.forEach((x,i)=>$('cd'+i).textContent=i?pad(x):x)};
 tick();setInterval(tick,1000);
+addEventListener('scroll',()=>B.toggle('scrolled',scrollY>30),{passive:true});
 
 // calendar
 const apple=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);

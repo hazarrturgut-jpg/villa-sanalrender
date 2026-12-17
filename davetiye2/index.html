@@ -132,6 +132,7 @@ body.ready #re{opacity:1;pointer-events:auto}
 @keyframes pul{50%{box-shadow:0 4px 28px rgba(255,240,200,.55)}}
 #go:focus-visible{outline:2px solid var(--ol);outline-offset:3px}
 body.opening #go{opacity:0;animation:none}
+#lv{transition:opacity .35s}body.playing #lv{opacity:0}
 #cv{transition:opacity 1s}
 body.vdone #cv{opacity:0;pointer-events:none}
 body.noanim *,body.noanim *::before,body.noanim *::after{transition:none!important}
@@ -139,6 +140,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{transition:none!importa
 <button id="re" type="button">↺ Başa dön</button>
 <div id="cv"><div class="st">
   <video id="kv" class="kv" src="i/perde.mp4" poster="i/kapak.webp" muted playsinline preload="auto"></video>
+  <video id="lv" class="kv" src="i/perde_loop.mp4" poster="i/kapak.webp" muted playsinline autoplay loop preload="auto" aria-hidden="true"></video>
   <button id="go" type="button">AÇMAK İÇİN DOKUNUN</button>
 </div></div>
 
@@ -159,8 +161,10 @@ const kv=$('kv');
 const done=()=>{if(B.contains('vdone'))return;B.add('vdone');tm.push(setTimeout(()=>B.add('shown'),500),setTimeout(()=>{B.remove('closed');B.add('ready')},2800))};
 kv.addEventListener('ended',done);kv.addEventListener('timeupdate',()=>{if(kv.duration&&kv.currentTime>kv.duration-.3)done()});
 const open=()=>{if(B.contains('opening'))return;window.scrollTo(0,0);B.add('opening');tm=[];kv.currentTime=0;kv.play().catch(done)};
+kv.addEventListener('playing',()=>{if(!B.contains('opening'))return;B.add('playing');setTimeout(()=>lv.pause(),400)});
+const lv=$('lv');lv.play().catch(()=>{});
 $('cv').addEventListener('click',open);
-$('re').addEventListener('click',()=>{tm.forEach(clearTimeout);B.add('noanim');window.scrollTo(0,0);B.remove('opening','shown','ready','vdone');B.add('closed');kv.pause();kv.currentTime=0;void document.body.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>B.remove('noanim')))});
+$('re').addEventListener('click',()=>{tm.forEach(clearTimeout);B.add('noanim');window.scrollTo(0,0);B.remove('opening','shown','ready','vdone','playing');lv.currentTime=0;lv.play().catch(()=>{});B.add('closed');kv.pause();kv.currentTime=0;void document.body.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>B.remove('noanim')))});
 
 const D=new Date('2027-10-03T15:15:00+03:00'),pad=n=>String(n).padStart(2,'0');
 const tick=()=>{const s=Math.max(0,Math.floor((D-new Date())/1000)),v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];v.forEach((x,i)=>$('cd'+i).textContent=i?pad(x):x)};

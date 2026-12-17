@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>İlayda & Arınç · Düğün Davetiyesi</title>
-<meta name="claude:search" content="A digital wedding invitation that opens like a real wax-sealed envelope: the sealed flap lifts, the satin ribbon unties and the invitation card rises out. Below, one continuous page scrolls through a live countdown, venue with calendar and map, a dress code with dancing guests, the wedding programme and an RSVP form, with swaying leaves, candle light and floating gold dust. Ivory, pearl and gold.">
+<meta name="claude:search" content="A digital wedding invitation that opens like a real wax-sealed envelope: the sealed flap lifts and the three lower flaps slide down to reveal the full-screen invitation. Below, one continuous page scrolls through a live countdown, venue with calendar and map, a dress code with dancing guests, the wedding programme and an RSVP form, with swaying leaves, candle light and floating gold dust. Ivory, pearl and gold.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#5a3a1c;--gold:#a87a3f;--cw:min(100vw,520px);--sw:min(var(--cw),100svh*941/1672)}
+:root{--ink:#5a3a1c;--gold:#a87a3f;--cw:min(100vw,520px);--sw:max(var(--cw),100svh*941/1672)}
 *{box-sizing:border-box;margin:0;min-width:0}
 html{background:#efe2cf}
 body{color:var(--ink);font-family:"Cormorant Garamond",Georgia,serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
@@ -32,7 +32,6 @@ main{width:var(--cw);margin:0 auto;position:relative;box-shadow:0 0 80px rgba(90
 
 <style>
 #p1{height:100svh;display:grid;place-items:center;position:relative;overflow:hidden}
-#p1::before{content:"";position:absolute;inset:-40px;background:url(i/p1_bg.webp) center/cover;filter:blur(26px);opacity:.9}
 #p1 .st{width:var(--sw)}
 .ch{position:absolute;left:27.84%;top:11.96%;width:44.42%;height:22.73%;transform-origin:49.8% 1.3%;animation:sway 7s ease-in-out infinite}
 .ch img{width:100%;height:100%;display:block}
@@ -138,17 +137,14 @@ body.ready .hint{opacity:.9}
 #re{position:fixed;top:calc(12px + env(safe-area-inset-top));right:max(12px,calc(50vw - var(--cw)/2 + 12px));z-index:9;border:1px solid rgba(168,122,63,.5);background:rgba(250,242,230,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#6b4120;font:600 15px "Cormorant Garamond",serif;letter-spacing:.08em;padding:9px 16px;border-radius:999px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s}
 body.ready #re{opacity:1;pointer-events:auto}
 
-#cv{position:fixed;inset:0;display:grid;place-items:center;z-index:8;transition:opacity 1.2s;overflow:hidden}
-#cv::before{content:"";position:absolute;inset:-40px;background:url(i/kapak.webp) center/cover;filter:blur(26px);transition:opacity 2s 4.4s}
-#cv .st{width:var(--sw);overflow:visible;container-type:inline-size;perspective:1700px;clip-path:inset(-60% -10% 0 -10%)}
-.lin{position:absolute;inset:0;background:linear-gradient(#cdb89c,#e9dac5 40%,#f2e7d7);box-shadow:inset 0 0 40px rgba(90,58,28,.35);transition:opacity 1.4s 5.6s}
-.card{position:absolute;inset:0;transform:translateY(16%) scale(.86);box-shadow:0 12px 40px rgba(90,58,28,.25)}
-@keyframes cardk{0%{transform:translateY(16%) scale(.86)}42%,66%{transform:translateY(1%) scale(.86)}100%{transform:none}}
-.card>img{width:100%;height:100%;display:block}
-.card svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.pocket{position:absolute;inset:0;background:url(i/kapak_ns.webp) 0 0/100% 100%;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);transition:transform 1.9s cubic-bezier(.55,0,.6,1) 2.6s,opacity 1.1s 3.3s;filter:drop-shadow(0 -4px 8px rgba(90,58,28,.18))}
-.pocket::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 26% 16% at 50% 53%,rgba(110,80,45,.38),rgba(110,80,45,.12) 55%,transparent);pointer-events:none}
-.flap{position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 2.4s cubic-bezier(.45,.05,.25,1) .5s,opacity 1s 2.6s;z-index:3}
+#cv{position:fixed;top:0;bottom:0;left:50%;width:var(--cw);transform:translateX(-50%);display:grid;place-items:center;z-index:8;overflow:hidden}
+#cv .st{width:var(--sw);flex:none;overflow:visible;container-type:inline-size;perspective:1700px}
+.pk{position:absolute;inset:0;background:url(i/kapak_ns.webp) 0 0/100% 100%;transition:transform 2.2s cubic-bezier(.55,0,.35,1);filter:drop-shadow(0 -3px 6px rgba(90,58,28,.22))}
+.pk.l{clip-path:polygon(0 0,50% 52%,0 100%);transition-delay:2.05s}
+.pk.r{clip-path:polygon(100% 0,100% 100%,50% 52%);transition-delay:2.05s}
+.pk.b{clip-path:polygon(0 100%,50% 52%,100% 100%);transition-delay:1.9s;z-index:1}
+.pk.b::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 26% 14% at 50% 53%,rgba(110,80,45,.3),transparent);}
+.flap{position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 2.4s cubic-bezier(.45,.05,.25,1) .4s,opacity .8s 2.3s;z-index:3}
 .flap>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;clip-path:polygon(0 0,100% 0,50% 52%)}
 .flap>.fr{background:url(i/kapak_ns.webp) 0 0/100% 100%}
 .flap>.fr::after{content:"";position:absolute;inset:0;background:#3c2814;opacity:0;transition:opacity 1.2s .6s}
@@ -160,51 +156,17 @@ body.ready #re{opacity:1;pointer-events:auto}
 @keyframes sh{0%,40%{background-position:120% 0}80%,100%{background-position:-120% 0}}
 .tap{position:absolute;left:50%;top:67%;transform:translateX(-50%);font-size:3.3cqw;letter-spacing:.24em;color:#8a6238;text-transform:uppercase;animation:pul 2.4s ease-in-out infinite;white-space:nowrap;z-index:4;pointer-events:none;transition:opacity .4s}
 @keyframes pul{50%{opacity:.35}}
-/* ribbon */
-.rb g{transition:transform 1.5s cubic-bezier(.55,0,.4,1),opacity 1s}
-.rb .kn{transition:transform 1s cubic-bezier(.6,0,.4,1) 4.7s,opacity .8s 4.9s;transform-origin:470px 812px}
-.rb .lp{transition:transform 1.3s cubic-bezier(.6,0,.4,1) 4.5s,opacity 1s 4.9s}
-.rb .lpl{transform-origin:450px 812px}.rb .lpr{transform-origin:490px 812px}
-.rb .hl{transition:transform 1.7s cubic-bezier(.6,0,.35,1) 5.1s,opacity .7s 6.1s}
 body.opening .tap{opacity:0;animation:none}
 body.opening .flap{transform:rotateX(172deg);opacity:0}
 body.opening .flap>.fr::after{opacity:.35}
-body.opening .card{animation:cardk 5.2s cubic-bezier(.45,.05,.25,1) 2.2s both}
-body.opening .pocket{transform:translateY(105%);opacity:0}
-body.opening .lin{opacity:0}
-body.opening #cv::before{opacity:0}
-body.opening .rb .kn{transform:scale(.2);opacity:0}
-body.opening .rb .lpl{transform:rotate(-35deg) scale(.15,.4);opacity:0}
-body.opening .rb .lpr{transform:rotate(35deg) scale(.15,.4);opacity:0}
-body.opening .rb .hll{transform:translateX(-120%) skewY(-4deg);opacity:0}
-body.opening .rb .hlr{transform:translateX(120%) skewY(4deg);opacity:0}
-body.open #cv{opacity:0;pointer-events:none}
+body.opening .pk{transform:translateY(105%)}
+body.open #cv{visibility:hidden;pointer-events:none}
 body.noanim *,body.noanim *::before,body.noanim *::after{transition:none!important}
 </style>
 <button id="re" type="button">↺ Başa dön</button>
 <div id="cv">
   <div class="st">
-    <div class="lin"></div>
-    <div class="card"><img src="i/p1.webp" alt="">
-      <svg class="rb" viewBox="0 0 941 1672" aria-hidden="true">
-        <defs>
-          <linearGradient id="sat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dccab2"/><stop offset=".22" stop-color="#f7efe3"/><stop offset=".42" stop-color="#fffdf8"/><stop offset=".6" stop-color="#efe3d2"/><stop offset=".85" stop-color="#e2d0b7"/><stop offset="1" stop-color="#cdb698"/></linearGradient>
-          <linearGradient id="lpg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf1"/><stop offset=".45" stop-color="#f1e5d3"/><stop offset=".7" stop-color="#fffdf7"/><stop offset="1" stop-color="#d6c1a4"/></linearGradient>
-          <linearGradient id="tlg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d9c5aa"/><stop offset=".35" stop-color="#fbf6ee"/><stop offset=".6" stop-color="#efe2cf"/><stop offset="1" stop-color="#d3bd9f"/></linearGradient>
-          <filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#5a3a1c" flood-opacity=".28"/></filter>
-        </defs>
-        <g filter="url(#sh)">
-          <g class="hl hll"><rect x="-20" y="775" width="490" height="74" fill="url(#sat)"/></g>
-          <g class="hl hlr"><rect x="470" y="775" width="491" height="74" fill="url(#sat)"/></g>
-          <g class="hl hll"><path d="M452 830 C430 900 400 960 352 1030 L392 1046 C430 984 455 920 470 846Z" fill="url(#tlg)"/></g>
-          <g class="hl hlr"><path d="M488 830 C512 905 548 968 598 1030 L560 1048 C522 990 492 925 470 846Z" fill="url(#tlg)"/></g>
-          <g class="lp lpl"><path d="M450 812 C390 740 300 700 262 742 C228 780 262 860 330 872 C380 880 425 850 450 812Z" fill="url(#lpg)"/><path d="M445 812 C395 770 330 748 300 768 C335 772 380 795 445 812Z" fill="#dcc8ac" opacity=".65"/></g>
-          <g class="lp lpr"><path d="M490 812 C550 740 640 700 678 742 C712 780 678 860 610 872 C560 880 515 850 490 812Z" fill="url(#lpg)"/><path d="M495 812 C545 770 610 748 640 768 C605 772 560 795 495 812Z" fill="#dcc8ac" opacity=".65"/></g>
-          <g class="kn"><rect x="440" y="780" width="60" height="66" rx="22" fill="url(#sat)"/><path d="M448 792 C462 786 478 786 492 792" stroke="#d7c3a6" stroke-width="3" fill="none"/></g>
-        </g>
-      </svg>
-    </div>
-    <div class="pocket"></div>
+    <div class="pk l"></div><div class="pk r"></div><div class="pk b"></div>
     <div class="flap"><div class="fr"></div><div class="bk"></div><button id="seal" aria-label="Davetiyeyi aç"></button></div>
     <div class="tap">Açmak için mühre dokunun</div>
   </div>
@@ -240,7 +202,7 @@ let tm=[];
 const open=()=>{
   if(B.contains('opening'))return;
   window.scrollTo(0,0);B.add('opening');
-  tm=[setTimeout(()=>B.add('open'),7500),setTimeout(()=>{B.remove('closed');B.add('ready')},8700)];
+  tm=[setTimeout(()=>{B.add('open');B.remove('closed');B.add('ready')},4600)];
 };
 $('seal').addEventListener('click',open);
 $('cv').addEventListener('click',e=>{if(e.target.id!=='seal')open()});

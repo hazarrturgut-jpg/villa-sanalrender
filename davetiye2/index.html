@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gülçin & Volkan · Düğün Davetiyesi</title>
+<meta name="claude:search" content="A digital wedding invitation that opens with a beaded pearl curtain: tap to part it and reveal a candlelit garden table and the couple's names. One continuous page follows with a live countdown under twinkling string lights, venue details with directions and add-to-calendar, the wedding programme, a dress code with dancing couples and an RSVP form, all with gentle motion and candle light.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--ol:#5c6a2e;--cw:min(100vw,520px);--sw:max(var(--cw),100svh*941/1672)}
+*{box-sizing:border-box;margin:0;min-width:0}
+html{background:#efe8d8}
+body{color:var(--ol);font-family:"Cormorant Garamond",Georgia,serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body.closed{overflow:hidden;height:100svh}
+main{width:var(--cw);margin:0 auto;position:relative;box-shadow:0 0 80px rgba(70,70,30,.14);background:#f5efe3}
+.st{position:relative;aspect-ratio:941/1672;width:100%;container-type:inline-size;overflow:hidden}
+.st>img.bg,.ly{position:absolute;display:block;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.st>img.bg{inset:0;width:100%;height:100%}
+.ly img{width:100%;height:100%;display:block}
+.fl{position:absolute;width:6cqw;height:8cqw;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,240,180,.95),rgba(255,185,85,.45) 45%,transparent);mix-blend-mode:screen;animation:fl 1.6s infinite;pointer-events:none}
+.bu{position:absolute;width:5cqw;height:5cqw;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,170,.9),rgba(255,190,90,.35) 50%,transparent);mix-blend-mode:screen;animation:tw 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes fl{0%,100%{opacity:.75;transform:translate(-50%,-50%) scale(1)}20%{opacity:1;transform:translate(-50%,-54%) scale(1.08,1.2)}40%{opacity:.6;transform:translate(-49%,-50%) scale(.93)}60%{opacity:.95;transform:translate(-51%,-52%) scale(1.05,1.12)}80%{opacity:.7;transform:translate(-50%,-49%) scale(.97)}}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes drp{0%,100%{transform:skewX(.8deg)}50%{transform:skewX(-.8deg)}}
+@keyframes rs{0%,100%{transform:skewX(-1.2deg)}50%{transform:skewX(1.2deg)}}
+@keyframes d0{0%,100%{transform:rotate(-2.5deg)}25%{transform:rotate(0) translateY(-1.5%)}50%{transform:rotate(2.5deg)}75%{transform:rotate(0) translateY(-1.5%)}}
+@keyframes d1{0%,100%{transform:rotate(2deg) skewX(-1.5deg)}50%{transform:rotate(-2.5deg) skewX(2deg) translateY(-1%)}}
+@keyframes d2{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-2.5%) rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="closed">
+
+<canvas id="dust" aria-hidden="true"></canvas>
+<style>#dust{position:fixed;top:0;left:50%;transform:translateX(-50%);width:var(--cw);height:100svh;pointer-events:none;z-index:3;mix-blend-mode:screen}</style>
+
+<main>
+
+<style>
+#p1{height:100svh;display:grid;place-items:center;position:relative;overflow:hidden}
+#p1 .st{width:var(--sw);flex:none}
+.dr{animation:drp 7s ease-in-out infinite;transform-origin:50% 0}
+.tx p{position:absolute;left:0;right:0;text-align:center;transform:translateY(-50%);white-space:nowrap;opacity:0;filter:blur(6px);transition:opacity 1.8s ease,filter 1.8s ease}
+.tx .cap{font:500 3.2cqw "Cormorant Garamond",serif;letter-spacing:.45em;padding-left:.45em}
+.tx .nm{font:italic 500 9.6cqw/1.2 "Cormorant Garamond",serif}
+body.shown .tx p{opacity:1;filter:none}
+body.shown .tx p:nth-child(2){transition-delay:.5s}body.shown .tx p:nth-child(3){transition-delay:1s}
+.hint{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:13px;letter-spacing:.22em;color:var(--ol);opacity:0;transition:opacity .8s;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;z-index:2}
+.hint i{width:12px;height:12px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);animation:bob 1.8s ease-in-out infinite}
+body.ready .hint{opacity:.85}
+@keyframes bob{50%{translate:0 5px}}
+</style>
+<section id="p1"><div class="st"><img class="bg" src="i/hero.webp" alt="">
+  <div class="tx" aria-label="Evleniyoruz. Gülçin ve Volkan. 3 Ekim 2027">
+    <p class="cap" style="top:35.3%">EVLENİYORUZ</p>
+    <p class="nm" style="top:43.6%">Gülçin &amp; Volkan</p>
+    <p class="cap" style="top:50.2%">3 EKİM 2027</p>
+  </div>
+</div><div class="hint">KAYDIRIN<i></i></div></section>
+
+<style>.cd{position:absolute;top:46.35%;transform:translate(-50%,-50%);font:italic 500 11.5cqw/1 "Cormorant Garamond",serif;color:var(--ol);font-variant-numeric:lining-nums tabular-nums}</style>
+<section id="p2"><div class="st"><img class="bg" src="i/p2.webp" alt="Düğüne kalan süre">
+  <b class="cd" id="cd0" style="left:16.47%"></b><b class="cd" id="cd1" style="left:38.79%"></b><b class="cd" id="cd2" style="left:61.1%"></b><b class="cd" id="cd3" style="left:83.42%"></b>
+</div></section>
+
+<style>
+.btn{position:absolute;top:90.2%;height:4.9%;width:35%;border-radius:2cqw;z-index:2}
+.btn:focus-visible{outline:2px solid var(--ol);outline-offset:3px}.btn:active{background:rgba(255,255,255,.12)}
+.wat{position:absolute;left:41%;width:22%;top:56.6%;height:4%;background:repeating-linear-gradient(178deg,transparent 0 5px,rgba(255,255,255,.7) 6px,transparent 8px 13px);background-size:200% 100%;mix-blend-mode:soft-light;-webkit-mask:radial-gradient(closest-side,#000 50%,transparent);mask:radial-gradient(closest-side,#000 50%,transparent);animation:wat 5s linear infinite}
+@keyframes wat{to{background-position:-200% 0}}
+.win{position:absolute;left:14%;width:72%;top:38%;height:20%;background:radial-gradient(closest-side,rgba(255,205,120,.35),transparent);mix-blend-mode:screen;animation:tw 4.5s ease-in-out infinite}
+</style>
+<section id="p3"><div class="st"><img class="bg" src="i/p3.webp" alt="Detaylar: Düğün mekânı Swissôtel The Bosphorus, İstanbul. 3 Ekim, 15:15 – 23:00">
+  <div class="win"></div><div class="wat"></div>
+  <a class="btn" style="left:13.3%" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Swiss%C3%B4tel+The+Bosphorus+Istanbul" aria-label="Yol tarifi al"></a>
+  <a class="btn" id="cal" style="left:51.8%" target="_blank" rel="noopener" aria-label="Takvime ekle"></a>
+</div></section>
+
+<section id="p4"><div class="st"><img class="bg" src="i/p4.webp" alt="Program: 15:15 misafirlerin karşılanması, 16:00 nikâh töreni, 16:30 karşılama kokteyli, 19:00 akşam yemeği, 21:00 dans ve eğlence"></div></section>
+
+<section id="p5"><div class="st"><img class="bg" src="i/p5.webp" alt="Dress code: Formal, black tie. Erkekler için smokin veya koyu renk takım elbise, kadınlar için uzun elbise veya kokteyl elbisesi. Beyaz giymemenizi rica ederiz."></div></section>
+
+<style>
+#f input,#f select,#f textarea{position:absolute;font:inherit;font-size:3.6cqw;color:#3f4a1c;background:transparent;border:0;outline:0;padding:0 3cqw;z-index:2}
+#f input:focus,#f select:focus,#f textarea:focus{box-shadow:0 0 0 2px rgba(92,106,46,.45);border-radius:1.4cqw}
+#f select{appearance:none;-webkit-appearance:none;background:#f8f4ec;border-radius:1.2cqw;color:#7d7f63;font-style:italic}
+#f select.on{color:#3f4a1c;font-style:normal}
+#f textarea{resize:none;padding:2cqw 3cqw}
+.rd{position:absolute;left:7.4%;width:56%;height:3.2%;display:flex;align-items:center;cursor:pointer;z-index:2}
+.rd input{position:absolute;opacity:0;width:1px;height:1px}
+.rd span{width:4.4cqw;height:4.4cqw;border:1.5px solid #4a5624;border-radius:50%;display:grid;place-items:center;margin-left:.9cqw}
+.rd span::after{content:"";width:2.5cqw;height:2.5cqw;border-radius:50%;background:#4a5624;transform:scale(0);transition:transform .2s}
+.rd input:checked+span::after{transform:scale(1)}
+.rd input:focus-visible+span{outline:2px solid var(--ol);outline-offset:2px}
+#send{position:absolute;left:34%;width:32%;top:68.9%;height:3%;border:0;border-radius:999px;background:var(--ol);color:#f5efe3;font:600 3cqw "Cormorant Garamond",serif;letter-spacing:.22em;cursor:pointer;z-index:2}
+#ok{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(245,239,227,.95);opacity:0;pointer-events:none;transition:opacity .6s;padding:10cqw;z-index:4}
+#ok.on{opacity:1;pointer-events:auto}
+#ok h2{font-weight:500;font-style:italic;font-size:10cqw;line-height:1.05}
+#ok p{font-size:4.2cqw;margin-top:3cqw}
+#ok small{display:block;margin-top:6cqw;font-size:3cqw;letter-spacing:.12em;opacity:.7}
+#err{position:absolute;left:0;right:0;top:75.8%;text-align:center;font-size:3.2cqw;color:#8a3b1f;font-style:italic;z-index:2}
+</style>
+<section id="p6"><form class="st" id="f" novalidate><img class="bg" src="i/p6.webp" alt="LCV formu, lütfen 19 Eylül tarihine kadar katılım durumunuzu bildiriniz">
+  <input id="ad" name="ad" autocomplete="name" aria-label="Ad Soyad" style="left:8.29%;top:29.13%;width:65.04%;height:4.13%">
+  <label class="rd" style="top:39.2%"><input type="radio" name="kat" id="evet" value="evet" checked><span></span></label>
+  <label class="rd" style="top:42.3%"><input type="radio" name="kat" id="hayir" value="hayir"><span></span></label>
+  <select id="kisi" name="kisi" aria-label="Katılacak kişi sayısı" style="left:8.29%;top:50.9%;width:63.66%;height:3.71%"><option value="">Kişi sayısını seçiniz</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select>
+  <textarea id="not" name="not" aria-label="Notunuz" style="left:8.29%;top:60.77%;width:83.2%;height:7.36%"></textarea>
+  <button id="send" type="submit">GÖNDER</button>
+  <div id="err" role="alert"></div>
+  <div id="ok"><div><h2>Teşekkür ederiz</h2><p id="okt"></p><small>Örnek davetiye · yanıtlar kaydedilmez</small></div></div>
+</form></section>
+
+</main>
+
+<style>
+#re{position:fixed;top:calc(12px + env(safe-area-inset-top));right:max(12px,calc(50vw - var(--cw)/2 + 12px));z-index:9;border:1px solid rgba(92,106,46,.4);background:rgba(245,239,227,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ol);font:600 15px "Cormorant Garamond",serif;letter-spacing:.08em;padding:9px 16px;border-radius:999px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s}
+body.ready #re{opacity:1;pointer-events:auto}
+#cv{position:fixed;top:0;bottom:0;left:50%;width:var(--cw);transform:translateX(-50%);display:grid;place-items:center;z-index:8;overflow:hidden;cursor:pointer}
+#cv .st{width:var(--sw);flex:none;overflow:visible}
+.kv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#go{position:absolute;left:18%;width:64%;top:82.9%;height:5.6%;border:0;border-radius:3cqw;background:rgba(242,236,220,.88);color:var(--ol);font:500 3.4cqw "Cormorant Garamond",serif;letter-spacing:.32em;padding-left:.32em;cursor:pointer;box-shadow:0 4px 18px rgba(60,50,20,.18);transition:opacity .5s;animation:pul 2.6s ease-in-out infinite}
+@keyframes pul{50%{box-shadow:0 4px 28px rgba(255,240,200,.55)}}
+#go:focus-visible{outline:2px solid var(--ol);outline-offset:3px}
+body.opening #go{opacity:0;animation:none}
+#cv{transition:opacity 1s}
+body.vdone #cv{opacity:0;pointer-events:none}
+body.noanim *,body.noanim *::before,body.noanim *::after{transition:none!important}
+</style>
+<button id="re" type="button">↺ Başa dön</button>
+<div id="cv"><div class="st">
+  <video id="kv" class="kv" src="i/perde.mp4" poster="i/kapak.webp" muted playsinline preload="auto"></video>
+  <button id="go" type="button">AÇMAK İÇİN DOKUNUN</button>
+</div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),B=document.body.classList,M={"drL":[0.0, 0.0, 50.266, 54.007],"drR":[49.522, 0.0, 50.478, 54.007],"c0":[2.444,29.844,10.308,17.943],"c1":[12.009,28.828,22.635,19.318],"c2":[33.9,29.844,10.202,17.883],"c3":[43.358,29.187,21.679,18.541],"c4":[64.293,28.947,19.766,18.78],"c5":[83.316,29.785,13.39,18.182],"roses":[0.0,84.809,100.0,15.191],"bulbs":[[1.31,59.89],[97.39,60.23],[94.91,62.62],[6.99,63.53],[3.85,64.59],[88.74,63.62],[11.43,63.3],[97.51,64.97],[16.59,65.85],[93.77,65.62],[83.7,65.86],[21.82,66.11],[9.04,67.25],[78.62,66.35],[93.55,68.78],[13.77,67.8],[85.79,68.26],[27.47,68.23],[73.38,68.04],[17.42,68.28],[31.43,67.99],[5.81,68.62],[68.58,67.94],[38.03,69.22],[63.15,69.66],[58.54,68.9],[43.31,68.99],[72.48,70.33],[25.57,70.22],[50.64,69.95],[54.1,68.98],[39.62,71.65],[51.69,72.34],[16.6,71.68],[23.07,72.07],[92.4,71.69],[61.72,71.91],[98.38,71.44],[88.4,72.12],[95.94,73.86],[1.74,73.47],[15.95,73.86],[90.6,74.16],[25.55,75.21],[84.15,75.28],[12.28,73.82],[97.62,75.85],[31.88,75.38],[87.55,77.06],[80.72,76.38],[5.02,76.94],[22.74,76.48],[35.04,76.98],[75.77,77.4],[7.16,79.3],[39.72,77.01],[32.52,78.78],[83.47,78.29],[44.48,79.16],[71.79,78.93],[42.12,80.77],[2.81,79.68],[49.88,78.4],[64.88,79.2],[11.23,80.23],[61.3,78.6],[54.72,79.58],[52.92,81.59],[56.39,82.43],[74.93,80.93],[63.56,81.85],[67.65,80.75],[13.31,82.16],[87.13,79.98],[9.6,83.15],[63.05,84.68],[51.46,84.36],[17.94,83.54],[13.68,85.05],[22.86,83.58],[98.2,84.34],[27.25,85.56],[30.75,84.67],[18.61,86.33],[43.49,84.34],[38.36,85.4],[39.31,87.73],[94.48,87.37],[22.99,87.21],[52.02,86.94],[90.12,87.88],[29.28,87.51],[20.61,89.03],[96.53,89.5],[85.0,89.51],[32.73,89.77],[38.38,89.91],[92.83,89.98],[80.47,90.13],[76.32,91.88],[87.49,92.07],[29.75,91.63],[43.66,91.59],[33.55,92.0],[49.22,91.74],[70.88,91.62],[55.75,92.98],[66.41,92.53],[42.3,93.85],[60.3,92.32],[64.63,94.46],[78.27,94.01],[53.2,95.08],[68.11,95.14],[56.78,95.47],[42.14,96.04]],"fl1":[[46.65,65.01],[55.37,64.0],[52.18,66.21],[57.7,67.4],[41.76,67.4],[53.67,73.98],[19.98,77.15],[14.56,81.16],[25.61,79.96]],"fl2":[[55.58,2.09],[49.42,3.71],[41.23,4.9],[58.55,4.55],[53.13,8.85],[43.78,16.15],[27.1,14.35],[19.87,12.86],[14.67,15.67]],"fl4":[[27.1,3.47],[29.44,4.78],[24.65,5.68],[68.33,3.47],[65.67,5.14],[72.05,5.26],[42.72,5.5]]};
+const add=(sec,html)=>document.querySelector('#'+sec+' .st .bg').insertAdjacentHTML('afterend',html);
+const ly=(n,cls,st='')=>{const[x,y,w,h]=M[n];return `<div class="ly ${cls}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;${st}"><img src="i/${n}.webp" alt=""></div>`};
+const fl=(pts,c='fl')=>pts.map(([x,y],i)=>`<i class="${c}" style="left:${x}%;top:${y}%;animation-delay:-${(i*0.37%2.4).toFixed(2)}s;animation-duration:${c=='bu'?(1.8+(i*0.53)%2.2).toFixed(2)+'s':'1.6s'}"></i>`).join('');
+add('p1',ly('drL','dr')+ly('drR','dr','animation-delay:-2.2s')+fl(M.fl1));
+add('p2',fl(M.fl2)+fl(M.bulbs,'bu'));
+add('p4',fl(M.fl4));
+add('p5',['c0','c1','c2','c3','c4','c5'].map((n,i)=>ly(n,'',`transform-origin:50% 96%;animation:${['d0','d1','d2'][i%3]} ${(2.4+i*.3).toFixed(1)}s ease-in-out -${(i*.7).toFixed(1)}s infinite`)).join(''));
+add('p6',ly('roses','','transform-origin:50% 100%;animation:rs 6s ease-in-out infinite'));
+
+let tm=[];
+const kv=$('kv');
+const done=()=>{if(B.contains('vdone'))return;B.add('vdone');tm.push(setTimeout(()=>B.add('shown'),500),setTimeout(()=>{B.remove('closed');B.add('ready')},2800))};
+kv.addEventListener('ended',done);kv.addEventListener('timeupdate',()=>{if(kv.duration&&kv.currentTime>kv.duration-.3)done()});
+const open=()=>{if(B.contains('opening'))return;window.scrollTo(0,0);B.add('opening');tm=[];kv.currentTime=0;kv.play().catch(done)};
+$('cv').addEventListener('click',open);
+$('re').addEventListener('click',()=>{tm.forEach(clearTimeout);B.add('noanim');window.scrollTo(0,0);B.remove('opening','shown','ready','vdone');B.add('closed');kv.pause();kv.currentTime=0;void document.body.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>B.remove('noanim')))});
+
+const D=new Date('2027-10-03T15:15:00+03:00'),pad=n=>String(n).padStart(2,'0');
+const tick=()=>{const s=Math.max(0,Math.floor((D-new Date())/1000)),v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];v.forEach((x,i)=>$('cd'+i).textContent=i?pad(x):x)};
+tick();setInterval(tick,1000);
+
+const apple=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+if(apple){$('cal').href='davet.ics';$('cal').removeAttribute('target')}else $('cal').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'Gülçin & Volkan Düğünü',dates:'20271003T121500Z/20271003T200000Z',location:'Swissôtel The Bosphorus, İstanbul',details:'Dress code: Formal · Black Tie'});
+
+$('kisi').addEventListener('change',e=>e.target.classList.toggle('on',!!e.target.value));
+$('f').addEventListener('submit',e=>{e.preventDefault();const ad=$('ad').value.trim(),gel=$('evet').checked,k=$('kisi').value;
+  if(!ad){$('err').textContent='Lütfen adınızı ve soyadınızı yazın.';$('ad').focus();return}
+  if(gel&&!k){$('err').textContent='Lütfen katılacak kişi sayısını seçin.';$('kisi').focus();return}
+  $('err').textContent='';$('okt').textContent=gel?`Sevgili ${ad}, ${k} kişi olarak sizi aramızda görmekten mutluluk duyacağız.`:`Sevgili ${ad}, yanıtınız için teşekkürler.`;$('ok').classList.add('on')});
+$('ok').addEventListener('click',()=>{$('ok').classList.remove('on');$('f').reset();$('kisi').classList.remove('on')});
+
+const cv=$('dust'),cx=cv.getContext('2d');let P=[],w=0,h=0,dpr=Math.min(2,devicePixelRatio||1);
+const rs=()=>{w=cv.clientWidth;h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};rs();addEventListener('resize',rs);
+const mk=()=>({x:Math.random()*w,y:h+Math.random()*h,r:.6+Math.random()*1.6,v:.1+Math.random()*.3,s:Math.random()*6.28,o:.2+Math.random()*.45});
+for(let i=0;i<36;i++){const p=mk();p.y=Math.random()*h;P.push(p)}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fr=t=>{cx.clearRect(0,0,w,h);for(const p of P){p.y-=p.v;p.x+=Math.sin(t/1800+p.s)*.25;if(p.y<-10)Object.assign(p,mk());const a=p.o*(.55+.45*Math.sin(t/700+p.s*3)),g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,`rgba(255,230,170,${a})`);g.addColorStop(1,'rgba(255,210,140,0)');cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*4,0,6.29);cx.fill()}if(!still)requestAnimationFrame(fr)};requestAnimationFrame(fr);
+}
+</script>
+</body>
+</html>

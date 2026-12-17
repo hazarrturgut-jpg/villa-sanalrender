@@ -37,7 +37,7 @@ main{width:var(--cw);margin:0 auto;position:relative;box-shadow:0 0 80px rgba(90
 .tx p{position:absolute;left:0;right:0;text-align:center;transform:translateY(-50%);margin:0;white-space:nowrap;opacity:0;filter:blur(6px);transition:opacity 1.6s ease,filter 1.6s ease}
 .tx .cap{font:600 3.35cqw 'Cormorant Garamond',serif;letter-spacing:.2em;color:#6b4a2b;padding-left:.2em}
 .tx .sm{font-size:3.2cqw;letter-spacing:.24em}
-.tx .scr{font:400 19cqw/1 'Pinyon Script',cursive;background:linear-gradient(180deg,#9b6a2a,#c99a52 45%,#8a5a1f);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.3em .25em}
+.tx .scr{font:400 17.5cqw/1 'Pinyon Script',cursive;background:linear-gradient(180deg,#9b6a2a,#c99a52 45%,#8a5a1f);-webkit-background-clip:text;background-clip:text;color:transparent;padding:.3em .25em}
 .tx .amp{font-family:'Great Vibes',cursive;font-size:13cqw}
 .tx .dt{font:600 4.3cqw 'Cormorant Garamond',serif;font-variant-numeric:lining-nums;letter-spacing:.12em;color:#6b4a2b;padding-left:.12em}
 .tx .it{font:italic 500 6.2cqw 'Cormorant Garamond',serif;color:#8a5a22}
@@ -227,12 +227,12 @@ let tm=[];
 const kv=$('kv');let primed=false;
 const done=()=>{if(B.contains('vdone'))return;B.add('vdone');tm.push(setTimeout(()=>{B.remove('closed');B.add('ready')},1600))};
 kv.addEventListener('ended',done);
-kv.addEventListener('timeupdate',()=>{if(kv.duration&&kv.currentTime>kv.duration-.25)done()});
+kv.addEventListener('timeupdate',()=>{if(kv.duration&&kv.currentTime>kv.duration-.8)done()});
 const open=()=>{
   if(B.contains('opening'))return;
   window.scrollTo(0,0);B.add('opening');
   if(!primed){primed=true;kv.play().then(()=>{kv.pause();kv.currentTime=0}).catch(()=>{})}
-  tm=[setTimeout(()=>{kv.currentTime=0;kv.play().catch(done)},3900),setTimeout(()=>B.add('open'),4500)];
+  tm=[setTimeout(()=>{kv.currentTime=0;kv.play().catch(done)},1800),setTimeout(()=>B.add('open'),4500)];
 };
 $('seal').addEventListener('click',open);
 $('cv').addEventListener('click',e=>{if(e.target.id!=='seal')open()});

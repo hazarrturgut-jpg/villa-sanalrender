@@ -27,6 +27,14 @@ main{width:var(--cw);margin:0 auto;position:relative;box-shadow:0 0 80px rgba(70
 @keyframes d0{0%,100%{transform:rotate(-2.5deg)}25%{transform:rotate(0) translateY(-1.5%)}50%{transform:rotate(2.5deg)}75%{transform:rotate(0) translateY(-1.5%)}}
 @keyframes d1{0%,100%{transform:rotate(2deg) skewX(-1.5deg)}50%{transform:rotate(-2.5deg) skewX(2deg) translateY(-1%)}}
 @keyframes d2{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-2.5%) rotate(2deg)}}
+/* tek parça akış: her sayfa bir öncekinin altına girip yumuşakça karışır */
+main>section:not(#p1){position:relative;margin-top:calc(-1.77683% * var(--o));pointer-events:none}
+main>section:not(#p1)>.st{-webkit-mask-image:linear-gradient(#0000 0,#0000001a calc(var(--f)*.18%),#00000059 calc(var(--f)*.42%),#000000b3 calc(var(--f)*.66%),#000000e6 calc(var(--f)*.85%),#000 calc(var(--f)*1%));mask-image:linear-gradient(#0000 0,#0000001a calc(var(--f)*.18%),#00000059 calc(var(--f)*.42%),#000000b3 calc(var(--f)*.66%),#000000e6 calc(var(--f)*.85%),#000 calc(var(--f)*1%))}
+main>section :is(a,input,select,textarea,button,label){pointer-events:auto}
+#p2{--o:32}
+main>section#p2>.st{-webkit-mask-image:linear-gradient(#0000 28%,#000 31.5%);mask-image:linear-gradient(#0000 28%,#000 31.5%)}
+#p1::after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(rgba(245,231,215,0),rgba(245,231,215,.35) 35%,rgba(245,231,215,.8) 70%,rgb(245,231,215));pointer-events:none}#p3{--o:9;--f:7.5}#p4{--o:5;--f:3}#p5{--o:10;--f:12}#p6{--o:16;--f:8.5}
+.hint{z-index:5}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -48,7 +56,7 @@ body.shown .tx p{opacity:1;filter:none}
 body.shown .tx p:nth-child(2){transition-delay:.5s}body.shown .tx p:nth-child(3){transition-delay:1s}
 .hint{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);font-size:13px;letter-spacing:.22em;color:var(--ol);opacity:0;transition:opacity .8s;display:flex;flex-direction:column;align-items:center;gap:4px;pointer-events:none;z-index:2}
 .hint i{width:12px;height:12px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);animation:bob 1.8s ease-in-out infinite}
-body.ready .hint{opacity:.85}
+body.ready:not(.scrolled) .hint{opacity:.85}
 @keyframes bob{50%{translate:0 5px}}
 </style>
 <section id="p1"><div class="st"><img class="bg" src="i/hero.webp" alt="">
@@ -157,6 +165,7 @@ $('re').addEventListener('click',()=>{tm.forEach(clearTimeout);B.add('noanim');w
 const D=new Date('2027-10-03T15:15:00+03:00'),pad=n=>String(n).padStart(2,'0');
 const tick=()=>{const s=Math.max(0,Math.floor((D-new Date())/1000)),v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];v.forEach((x,i)=>$('cd'+i).textContent=i?pad(x):x)};
 tick();setInterval(tick,1000);
+addEventListener('scroll',()=>B.toggle('scrolled',scrollY>30),{passive:true});
 
 const apple=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
 if(apple){$('cal').href='davet.ics';$('cal').removeAttribute('target')}else $('cal').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'Gülçin & Volkan Düğünü',dates:'20271003T121500Z/20271003T200000Z',location:'Swissôtel The Bosphorus, İstanbul',details:'Dress code: Formal · Black Tie'});

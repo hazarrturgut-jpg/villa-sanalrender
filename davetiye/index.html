@@ -214,7 +214,8 @@ const tick=()=>{const s=Math.max(0,Math.floor((D-new Date())/1000)),v=[Math.floo
 tick();setInterval(tick,1000);
 
 // calendar
-$('cal').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'İlayda & Arınç Düğünü',dates:'20270606T134500Z/20270606T210000Z',location:'Çırağan Sarayı, Çırağan Caddesi No:32, Beşiktaş, İstanbul',details:'Dress code: Black Tie'});
+const apple=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+if(apple){$('cal').href='davet.ics';$('cal').removeAttribute('target')}else $('cal').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'İlayda & Arınç Düğünü',dates:'20270606T134500Z/20270606T210000Z',location:'Çırağan Sarayı, Çırağan Caddesi No:32, Beşiktaş, İstanbul',details:'Dress code: Black Tie'});
 
 // RSVP
 $('kisi').addEventListener('change',e=>e.target.classList.toggle('on',!!e.target.value));

@@ -44,9 +44,9 @@ body.zoom #intro{transition:none}
 #door .fr img,#door .bk img{width:343px;height:344px;display:block}
 #door .fr i,#door .bk i{position:absolute;left:2.3px;top:3px;width:337.2px;height:337.2px;border-radius:50%}
 #door .fr i{background:#0a0c30;opacity:0}
-#door .bk{transform:translateZ(-12.5px) rotateY(180deg)}
-#door .bk i{background:radial-gradient(circle at 38% 34%,rgba(255,238,196,.16),rgba(12,14,52,.36) 78%)}
-#door .st{left:2.3px;top:3px;width:337.2px;height:337.2px;border-radius:50%;background:linear-gradient(90deg,#7d5717,#d8ad52 35%,#f3d58a 50%,#c9963c 70%,#7d5717)}
+#door .bk{transform:translateZ(-26.4px) rotateY(180deg)}
+#door .bk i{background:radial-gradient(circle at 38% 34%,rgba(255,240,205,.16),rgba(12,14,52,.1) 80%)}
+#door .st{left:2.3px;top:3px;width:337.2px;height:337.2px;border-radius:50%;background:linear-gradient(90deg,#8a611c,#ddb45a 30%,#f6dc95 48%,#d4a24a 68%,#8a611c)}
 #rip{left:338px;top:339px;width:342px;height:342px;pointer-events:none}
 #rip i{position:absolute;inset:0;border-radius:50%;border:3px solid rgba(255,216,135,.8);box-shadow:0 0 18px rgba(255,210,120,.5),inset 0 0 12px rgba(255,210,120,.35);opacity:0;animation:rp 2.8s cubic-bezier(.2,.6,.3,1) infinite}
 #rip i:nth-child(2){animation-delay:1.4s}
@@ -92,8 +92,8 @@ body.done .ui{opacity:1;pointer-events:auto}
 #snd{right:calc(16px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;display:grid;place-items:center}
 #snd svg{width:22px;height:22px}
 #snd .x{display:none}#snd.mute .x{display:block}#snd.mute .w{display:none}
-#rst{left:calc(14px + env(safe-area-inset-left));top:calc(14px + env(safe-area-inset-top));height:38px;padding:0 16px 0 13px;border-radius:19px;font:600 16px 'Cormorant Garamond',serif;letter-spacing:.03em;display:flex;align-items:center;gap:7px}
-#rst svg{width:15px;height:15px}
+#rst{left:calc(16px + env(safe-area-inset-left));bottom:calc(25px + env(safe-area-inset-bottom));height:32px;padding:0 13px 0 11px;border-radius:16px;font:600 13.5px 'Cormorant Garamond',serif;letter-spacing:.04em;display:flex;align-items:center;gap:6px}
+#rst svg{width:12px;height:12px}
 #snd0{position:fixed;z-index:9;right:calc(16px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(255,248,236,.14);color:#f6dc95;box-shadow:inset 0 0 0 1px rgba(246,220,149,.45);transition:opacity .6s ease;opacity:0}
 body.ready #snd0{opacity:1}body.done #snd0{display:none}
 #snd0 svg{width:22px;height:22px}#snd0 .x{display:none}#snd0.mute .x{display:block}#snd0.mute .w{display:none}
@@ -120,7 +120,7 @@ body.ready #snd0{opacity:1}body.done #snd0{display:none}
  <div id="rip"><i></i><i></i></div>
  <div id="dp"><div id="door">
   <div class="bk"><img src="i/door.webp" alt=""><i></i></div>
-  <i class="st" style="transform:translateZ(-11.4px)"></i><i class="st" style="transform:translateZ(-10.1px)"></i><i class="st" style="transform:translateZ(-8.8px)"></i><i class="st" style="transform:translateZ(-7.5px)"></i><i class="st" style="transform:translateZ(-6.2px)"></i><i class="st" style="transform:translateZ(-4.9px)"></i><i class="st" style="transform:translateZ(-3.6px)"></i><i class="st" style="transform:translateZ(-2.3px)"></i><i class="st" style="transform:translateZ(-1.1px)"></i>
+  <i class="st" style="transform:translateZ(-25.2px)"></i><i class="st" style="transform:translateZ(-23.8px)"></i><i class="st" style="transform:translateZ(-22.4px)"></i><i class="st" style="transform:translateZ(-21.0px)"></i><i class="st" style="transform:translateZ(-19.6px)"></i><i class="st" style="transform:translateZ(-18.2px)"></i><i class="st" style="transform:translateZ(-16.8px)"></i><i class="st" style="transform:translateZ(-15.4px)"></i><i class="st" style="transform:translateZ(-14.0px)"></i><i class="st" style="transform:translateZ(-12.6px)"></i><i class="st" style="transform:translateZ(-11.2px)"></i><i class="st" style="transform:translateZ(-9.8px)"></i><i class="st" style="transform:translateZ(-8.4px)"></i><i class="st" style="transform:translateZ(-7.0px)"></i><i class="st" style="transform:translateZ(-5.6px)"></i><i class="st" style="transform:translateZ(-4.2px)"></i><i class="st" style="transform:translateZ(-2.8px)"></i><i class="st" style="transform:translateZ(-1.4px)"></i>
   <div class="fr"><img src="i/door.webp" alt=""><i></i><b class="tap"><span>Dokunun</span></b></div>
   <img id="latch" src="i/latch.webp" alt="">
  </div></div>
@@ -272,25 +272,25 @@ function emitGold(h,n){for(let i=0;i<n;i++){const a=Math.random()*6.283,rr=Math.
 function open(){if(opened||!B.classList.contains('ready'))return;opened=true;B.classList.add('opening');track=true;wP.start();
  const h=holeScreen();s0=need(h,h.r,QE(h))*1.05;
  playSfx();
- const D=4300,o=ms=>ms/D;
- $('latch').animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-78deg)',offset:.82},{transform:'rotateY(-72deg)'}],{duration:520,delay:60,easing:'cubic-bezier(.35,0,.2,1)',fill:'forwards'});
+ const D=5700,o=ms=>ms/D;
+ $('latch').animate([{transform:'rotateY(0deg)'},{transform:'rotateY(-78deg)',offset:.82},{transform:'rotateY(-72deg)'}],{duration:560,delay:60,easing:'cubic-bezier(.35,0,.2,1)',fill:'forwards'});
  $('door').animate([
   {transform:'rotateY(0deg) translateZ(0px)',offset:0},
-  {transform:'rotateY(0deg) translateZ(0px)',offset:o(470),easing:'cubic-bezier(.2,.9,.3,1)'},
-  {transform:'rotateY(-2.8deg) translateZ(7px)',offset:o(640),easing:'ease-in-out'},
-  {transform:'rotateY(-1.7deg) translateZ(5px)',offset:o(760),easing:'ease-in-out'},
-  {transform:'rotateY(-2.4deg) translateZ(6px)',offset:o(880),easing:'ease-in-out'},
-  {transform:'rotateY(-2.2deg) translateZ(6px)',offset:o(1080),easing:'cubic-bezier(.55,0,.25,1)'},
-  {transform:'rotateY(-143.5deg) translateZ(6px)',offset:o(3720),easing:'cubic-bezier(.3,0,.45,1)'},
-  {transform:'rotateY(-137.6deg) translateZ(6px)',offset:o(4040),easing:'ease-in-out'},
-  {transform:'rotateY(-140deg) translateZ(6px)',offset:1}],{duration:D,fill:'forwards'});
- document.querySelector('#door .fr i').animate([{opacity:0,offset:0},{opacity:0,offset:o(1080)},{opacity:.62,offset:o(2350)},{opacity:.62}],{duration:D,fill:'forwards'});
- $('leak').animate([{opacity:0,offset:0},{opacity:0,offset:o(520)},{opacity:.95,offset:o(640)},{opacity:.45,offset:o(900)},{opacity:.6,offset:o(1150)},{opacity:0,offset:o(1700)},{opacity:0}],{duration:D,fill:'forwards'});
- $('hfl').animate([{opacity:0,offset:0},{opacity:0,offset:o(1250)},{opacity:.5,offset:o(2000)},{opacity:.08,offset:o(3600)},{opacity:0}],{duration:D,fill:'forwards'});
- $('dsh').animate([{opacity:0,transform:'translateX(70px) scaleX(.4)',offset:0},{opacity:0,transform:'translateX(70px) scaleX(.4)',offset:o(1200)},{opacity:1,transform:'translateX(0) scaleX(1)',offset:o(3700)},{opacity:1,transform:'translateX(0) scaleX(1)'}],{duration:D,fill:'forwards',easing:'ease-in-out'});
- setTimeout(()=>emitMist(holeScreen()),600);
- let gi=0;const gt=setInterval(()=>{if(++gi>16||zooming){clearInterval(gt);return}emitGold(holeScreen(),gi<4?3:6)},170);setTimeout(()=>{},1400);
- setTimeout(startZoom,4300+650)}
+  {transform:'rotateY(0deg) translateZ(0px)',offset:o(500),easing:'cubic-bezier(.2,.9,.3,1)'},
+  {transform:'rotateY(-2.6deg) translateZ(9px)',offset:o(690),easing:'ease-in-out'},
+  {transform:'rotateY(-1.6deg) translateZ(7px)',offset:o(830),easing:'ease-in-out'},
+  {transform:'rotateY(-2.3deg) translateZ(8px)',offset:o(970),easing:'ease-in-out'},
+  {transform:'rotateY(-2.1deg) translateZ(8px)',offset:o(1200),easing:'cubic-bezier(.64,0,.3,1)'},
+  {transform:'rotateY(-143.5deg) translateZ(8px)',offset:o(5000),easing:'cubic-bezier(.3,0,.45,1)'},
+  {transform:'rotateY(-138.2deg) translateZ(8px)',offset:o(5380),easing:'ease-in-out'},
+  {transform:'rotateY(-140deg) translateZ(8px)',offset:1}],{duration:D,fill:'forwards'});
+ document.querySelector('#door .fr i').animate([{opacity:0,offset:0},{opacity:0,offset:o(1200)},{opacity:.1,offset:o(3000)},{opacity:.1}],{duration:D,fill:'forwards'});
+ $('leak').animate([{opacity:0,offset:0},{opacity:0,offset:o(560)},{opacity:.95,offset:o(690)},{opacity:.45,offset:o(960)},{opacity:.6,offset:o(1250)},{opacity:0,offset:o(1900)},{opacity:0}],{duration:D,fill:'forwards'});
+ $('hfl').animate([{opacity:0,offset:0},{opacity:0,offset:o(1500)},{opacity:.45,offset:o(2600)},{opacity:.06,offset:o(4800)},{opacity:0}],{duration:D,fill:'forwards'});
+ $('dsh').animate([{opacity:0,transform:'translateX(70px) scaleX(.4)',offset:0},{opacity:0,transform:'translateX(70px) scaleX(.4)',offset:o(1400)},{opacity:.55,transform:'translateX(0) scaleX(1)',offset:o(5000)},{opacity:.55,transform:'translateX(0) scaleX(1)'}],{duration:D,fill:'forwards',easing:'ease-in-out'});
+ setTimeout(()=>emitMist(holeScreen()),650);
+ setTimeout(()=>{let gi=0;const gt=setInterval(()=>{if(++gi>16||zooming){clearInterval(gt);return}emitGold(holeScreen(),gi<4?3:6)},220)},1900);
+ setTimeout(startZoom,D+600)}
 function startZoom(){const h=holeScreen();B.classList.add('zoom');track=false;
  const far=Math.max(Math.hypot(h.x,h.y),Math.hypot(VW-h.x,h.y),Math.hypot(h.x,VH-h.y),Math.hypot(VW-h.x,VH-h.y));
  Z={t0:performance.now(),dur:2700,c:{x:h.x,y:h.y},r0:h.r,Send:far/h.r*1.08};zoomC=Z.c;zooming=true}

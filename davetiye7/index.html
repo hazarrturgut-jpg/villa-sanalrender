@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Zeynep & İsmail · Düğün Davetiyesi</title>
+<meta name="theme-color" content="#5c0008">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="i/sim.jpg"><link rel="preload" as="image" href="i/perde0.jpg">
+<style>
+:root{--red:#a30c19;--dred:#7d0712;--cream:#fcf8f5}
+html,body{margin:0;height:100%;overflow:hidden;background:#fcf8f5;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font-family:'Cormorant Garamond',serif;color:var(--red)}
+*{box-sizing:border-box}
+#main{position:fixed;inset:0;overflow:hidden;-webkit-overflow-scrolling:touch;background:#f6efe9}
+body.open #main{overflow-y:auto;overflow-x:hidden}
+.col{width:var(--W);margin:0 auto;background:var(--cream);position:relative}
+section{position:relative;overflow:hidden;width:var(--W)}
+.stg{position:absolute;left:0;top:0;width:941px;transform-origin:0 0}
+.sec .stg{background:var(--cream)}
+.t{position:absolute;left:0;width:941px;text-align:center;line-height:1.05;transform:translateY(-50%);white-space:nowrap;font-variant-numeric:lining-nums}
+.gv{font-family:'Great Vibes',cursive;font-weight:400}
+.caps{text-transform:uppercase}
+/* curtain */
+#c1{height:var(--VH);background:#fbf9f6}
+#c1 video,#c1 .pst{position:absolute;left:0;top:0;width:941px;height:1672px;object-fit:cover;display:block}
+#c1 .t,#c1 .ar{opacity:0;filter:blur(6px);transform:translateY(calc(-50% + 18px));transition:opacity 1.4s ease,filter 1.4s ease,transform 1.4s cubic-bezier(.2,.7,.2,1)}
+body.names #c1 .t,body.names #c1 .ar{opacity:1;filter:blur(0);transform:translateY(-50%)}
+#n0{top:582px;font-weight:700;font-size:30px;letter-spacing:.22em;transition-delay:.1s!important}
+#n1{top:722px;font-style:italic;font-weight:500;font-size:156px;transition-delay:.45s!important}
+#n2{top:832px;font-style:italic;font-weight:500;font-size:92px;transition-delay:.8s!important}
+#n3{top:944px;font-style:italic;font-weight:500;font-size:156px;transition-delay:1.05s!important}
+#n4{top:1172px;font-size:39px;line-height:1.16;white-space:normal;left:205px;width:531px;transition-delay:1.4s!important}
+#n5{top:1502px;font-weight:700;font-size:27px;letter-spacing:.28em;transition-delay:1.9s!important}
+#c1 .ar{position:absolute;left:452px;top:1532px;width:36px;height:46px;transition-delay:2s;transform:none}
+#c1 .ar svg{width:36px;height:46px;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+/* kesfet */
+#c2 .bg{position:absolute;left:0;top:0;width:941px;height:1672px;display:block}
+#k1{top:742px;font-size:136px}
+#k2{top:866px;font-weight:700;font-size:38px;letter-spacing:.32em;padding-left:.32em}
+.rg{position:absolute;width:208px;height:208px;margin:-104px 0 0 -104px;border-radius:50%;cursor:pointer}
+.rg canvas{position:absolute;left:0;top:0;width:208px;height:208px;border-radius:50%}
+.rg b{position:absolute;inset:0;display:grid;place-items:center;font-style:italic;font-weight:700;color:var(--red);font-size:92px;opacity:0;transform:scale(.7);transition:opacity .9s ease .25s,transform 1.1s cubic-bezier(.2,1.4,.3,1) .25s}
+.rg.on b{opacity:1;transform:scale(1)}
+#kh{top:1222px;font-style:italic;font-size:36px;opacity:.85;animation:hp 2.2s ease-in-out infinite;transition:opacity .6s}
+#kh.off{opacity:0;animation:none}
+@keyframes hp{0%,100%{opacity:.45}50%{opacity:1}}
+#k3{top:1338px;font-size:104px;opacity:0;clip-path:inset(0 100% 0 0);transition:clip-path 2.2s cubic-bezier(.45,0,.2,1),opacity .4s}
+#k3.on{opacity:1;clip-path:inset(0 0 0 0)}
+/* countdown & venue */
+#v1{top:200px;font-size:112px}
+.cb{position:absolute;top:305px;width:150px;height:132px;border:2.5px solid var(--red);border-radius:20px;display:grid;place-items:center;font-weight:600;font-size:74px;font-variant-numeric:lining-nums tabular-nums;color:var(--dred);background:rgba(255,255,255,.6)}
+.cl{position:absolute;top:468px;width:190px;margin-left:-20px;text-align:center;font-weight:600;font-size:27px;letter-spacing:.2em;transform:translateY(-50%)}
+#v2{top:562px;font-style:italic;font-size:46px}
+#v3{top:662px;font-weight:700;font-size:31px;letter-spacing:.14em;padding-left:.14em}
+#otelw{position:absolute;left:26px;top:712px;width:890px;height:405px;mix-blend-mode:multiply}
+#otelw img,#otelw canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#otelw.gl img{visibility:hidden}
+#v4{top:1200px;font-weight:600;font-size:66px;color:var(--dred)}
+#v5{top:1278px;font-size:33px;letter-spacing:.1em}
+#v6{top:1318px;font-size:33px;letter-spacing:.1em}
+#v7{position:absolute;left:222px;top:1380px;width:497px;height:22px}
+#v8{top:1478px;font-weight:600;font-size:66px;color:var(--dred)}
+.btns{position:absolute;left:0;top:1560px;width:941px;display:flex;justify-content:center;gap:28px}
+.bt{font:600 30px 'Cormorant Garamond',serif;letter-spacing:.08em;color:var(--red);border:2px solid var(--red);border-radius:40px;padding:14px 34px 13px;text-decoration:none;background:#fff;display:inline-flex;align-items:center;gap:12px;cursor:pointer}
+.bt svg{width:28px;height:28px}
+.bt.f{background:var(--red);color:#fff}
+/* dress */
+#d1{top:240px;font-weight:500;font-size:70px;color:var(--dred)}
+#dansw{position:absolute;left:48px;top:448px;width:845px;height:430px;mix-blend-mode:multiply}
+#dansw img,#dansw canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#dansw.gl img{visibility:hidden}
+#d2{top:1058px;font-size:36px;line-height:1.2;white-space:normal;left:150px;width:641px}
+#d3{top:1230px;font-weight:500;font-size:54px;color:var(--dred)}
+#d4{top:1330px;font-style:italic;font-size:46px}
+/* gift */
+#g1{top:206px;font-weight:500;font-size:35px;letter-spacing:.3em;padding-left:.3em;color:var(--dred)}
+#gift{position:absolute;left:345px;top:280px;width:250px;height:245px;mix-blend-mode:multiply;transform-origin:50% 90%;animation:wig 5s ease-in-out infinite}
+@keyframes wig{0%,70%,100%{transform:rotate(0) scale(1)}74%{transform:rotate(-4deg) scale(1.03)}78%{transform:rotate(3.5deg) scale(1.03)}82%{transform:rotate(-2.5deg)}86%{transform:rotate(1.5deg)}90%{transform:rotate(0)}}
+#g2{top:603px;font-weight:600;font-size:88px;color:var(--dred)}
+#g3{top:812px;font-size:38px;line-height:1.38;white-space:normal;left:120px;width:701px;color:var(--dred)}
+#g4{top:1040px;font-size:88px;color:#c0101e}
+#g5{top:1182px;font-weight:600;font-size:28px;letter-spacing:.32em;padding-left:.32em}
+#gb{position:absolute;left:108px;top:1240px;width:727px;height:232px;border:2.5px solid var(--dred);display:flex;flex-direction:column;justify-content:center;gap:16px;text-align:center;font-size:29px;white-space:nowrap;color:var(--dred);font-variant-numeric:lining-nums}
+#gc{top:1540px}
+/* lcv */
+#cift{position:absolute;left:370px;top:125px;width:195px;height:240px;mix-blend-mode:multiply;transform-origin:50% 95%;animation:sw 4.5s ease-in-out infinite}
+@keyframes sw{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+#l1{top:440px;font-style:italic;font-weight:700;font-size:104px;color:var(--dred)}
+#form{position:absolute;left:124px;top:526px;width:694px;padding:60px 46px 46px;border:1.5px solid #e3a5ab;border-radius:34px;background:rgba(255,255,255,.55)}
+#form label{display:block;font-weight:600;font-size:29px;letter-spacing:.07em;margin:0 0 16px;color:var(--red)}
+#form input,#form textarea{width:100%;font:500 31px 'Cormorant Garamond',serif;color:#4a2b2e;border:1.5px solid #e3a5ab;border-radius:22px;padding:18px 26px;background:#fff;outline:none;-webkit-appearance:none}
+#form textarea{height:170px;resize:none}
+#form input:focus,#form textarea:focus{border-color:var(--red)}
+.ch{display:block;width:100%;font:500 33px 'Cormorant Garamond',serif;color:var(--red);border:2px solid var(--red);border-radius:22px;padding:16px;background:#fff;margin:0 0 26px;cursor:pointer;transition:background .25s,color .25s}
+.ch.sel{background:var(--red);color:#fff}
+#kid{text-align:center;font-style:italic;font-size:33px;margin:4px 0 40px}
+#ok{width:100%;margin-top:40px;font:600 36px 'Cormorant Garamond',serif;color:#fff;background:#850814;border:0;border-radius:24px;padding:22px;display:flex;justify-content:center;align-items:center;gap:16px;cursor:pointer}
+#ok svg{width:36px;height:36px}
+#err{min-height:34px;text-align:center;font-style:italic;font-size:28px;color:#c0101e;margin-top:12px}
+#thx{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(40,4,8,.55);opacity:0;pointer-events:none;transition:opacity .5s}
+#thx.on{opacity:1;pointer-events:auto}
+#thx div{width:min(86vw,400px);background:var(--cream);border-radius:22px;padding:34px 26px;text-align:center;color:var(--red);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+#thx h3{font:400 46px 'Great Vibes',cursive;margin:0 0 10px}#thx p{font-size:20px;margin:0}
+.ft{top:150px;font-size:84px;color:var(--dred)}.ft2{top:240px;font-weight:600;font-size:28px;letter-spacing:.3em}
+/* reveal */
+.rv{opacity:0;transition:opacity 1.2s ease}
+.rv.in{opacity:1}
+/* cover */
+#cover{position:fixed;inset:0;z-index:10;cursor:pointer}
+#cover canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#cv1,#cv2,#cv3,#cv4{position:absolute;left:0;right:0;text-align:center;color:#fff;transition:opacity .5s ease;pointer-events:none;text-shadow:0 2px 14px rgba(40,0,4,.75),0 0 2px rgba(40,0,4,.5)}
+#cv1{top:14.8%;font-style:italic;font-weight:500;font-size:calc(var(--W)*.064)}
+#cv2{top:19.4%;font-weight:500;font-size:calc(var(--W)*.04);letter-spacing:.42em;padding-left:.42em}
+#cv3{top:65.5%;font-family:'Great Vibes',cursive;font-size:calc(var(--W)*.165);line-height:1}
+#cv4{top:76%;font-weight:500;font-size:calc(var(--W)*.072)}
+#cv3 span{animation:glo 2.6s ease-in-out infinite;display:inline-block}
+@keyframes glo{0%,100%{text-shadow:0 2px 14px rgba(40,0,4,.75),0 0 0 rgba(255,220,220,0)}50%{text-shadow:0 2px 14px rgba(40,0,4,.75),0 0 22px rgba(255,210,210,.75)}}
+.band{position:absolute;left:0;right:0;pointer-events:none;background:radial-gradient(closest-side,rgba(40,0,4,.42),rgba(40,0,4,0));transition:opacity .5s}
+body.tapped #cv1,body.tapped #cv2,body.tapped #cv3,body.tapped #cv4,body.tapped .band{opacity:0}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:11}
+/* ui */
+.ui{position:fixed;z-index:12;opacity:0;pointer-events:none;transition:opacity .7s ease}
+body.names .ui{opacity:1;pointer-events:auto}
+#lang{top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));display:flex;border:1.5px solid var(--red);border-radius:20px;background:rgba(255,255,255,.88);padding:2px;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#lang button{border:0;background:none;font:600 15px 'Cormorant Garamond',serif;color:var(--red);padding:5px 13px;border-radius:16px;cursor:pointer}
+#lang button.on{background:var(--dred);color:#fff}
+#snd{right:calc(16px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:1.5px solid var(--red);background:rgba(255,255,255,.9);color:var(--red);display:grid;place-items:center;cursor:pointer}
+#snd svg{width:22px;height:22px}#snd .x{display:none}#snd.mute .x{display:block}#snd.mute .w{display:none}
+#rst{left:calc(16px + env(safe-area-inset-left));bottom:calc(25px + env(safe-area-inset-bottom));height:32px;padding:0 13px 0 11px;border-radius:16px;border:1.5px solid rgba(163,12,25,.5);background:rgba(255,255,255,.9);color:var(--red);font:600 13.5px 'Cormorant Garamond',serif;letter-spacing:.04em;display:flex;align-items:center;gap:6px;cursor:pointer}
+#rst svg{width:12px;height:12px}
+#snd0{position:fixed;z-index:12;right:calc(16px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.55);background:rgba(60,0,8,.35);color:#fff;display:grid;place-items:center;cursor:pointer;transition:opacity .5s}
+#snd0 svg{width:22px;height:22px}#snd0 .x{display:none}#snd0.mute .x{display:block}#snd0.mute .w{display:none}
+body.names #snd0{opacity:0;pointer-events:none}
+#cpy{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--dred);color:#fff;font:600 16px 'Cormorant Garamond',serif;padding:10px 18px;border-radius:20px;opacity:0;transition:opacity .4s;z-index:21;pointer-events:none}
+#cpy.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="main"><div class="col">
+ <section id="c1"><div class="stg" style="height:1672px">
+  <img class="pst" src="i/perde0.jpg" alt="">
+  <video id="vid" src="i/perde.mp4" poster="i/perde0.jpg" playsinline preload="auto" muted></video>
+  <div class="t caps" id="n0" data-tr="Düğünümüze davetlisiniz" data-en="You are invited to our wedding">Düğünümüze davetlisiniz</div>
+  <div class="t" id="n1">Zeynep</div>
+  <div class="t" id="n2" data-tr="ve" data-en="and">ve</div>
+  <div class="t" id="n3">İsmail</div>
+  <div class="t" id="n4" data-tr="Hayatımızın en özel gününü bizimle birlikte kutlamaya davetlisiniz. Bu özel anımızda yanımızda olmanız bizim için büyük bir onur." data-en="You are invited to celebrate the most special day of our lives with us. Having you by our side on this special moment would be a great honour.">Hayatımızın en özel gününü bizimle birlikte kutlamaya davetlisiniz. Bu özel anımızda yanımızda olmanız bizim için büyük bir onur.</div>
+  <div class="t" id="n5" data-tr="KAYDIR" data-en="SCROLL">KAYDIR</div>
+  <div class="ar"><svg viewBox="0 0 24 32" fill="none" stroke="#a30c19" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v25M4 20l8 8 8-8"/></svg></div>
+ </div></section>
+ <section id="c2" class="sec" data-h="1672"><div class="stg" style="height:1672px">
+  <img class="bg" src="i/kesfet.jpg" alt="">
+  <div class="t gv rv" id="k1" data-tr="Keşfet" data-en="Discover">Keşfet</div>
+  <div class="t rv" id="k2" data-tr="DÜĞÜN TARİHİMİZ" data-en="OUR WEDDING DATE">DÜĞÜN TARİHİMİZ</div>
+  <div class="rg" style="left:180px;top:1075px"><b>10</b><canvas width="416" height="416"></canvas></div>
+  <div class="rg" style="left:465px;top:1075px"><b id="mon" data-tr="Eylül" data-en="Sep" style="font-size:86px">Eylül</b><canvas width="416" height="416"></canvas></div>
+  <div class="rg" style="left:750px;top:1075px"><b style="font-size:84px">2027</b><canvas width="416" height="416"></canvas></div>
+  <div class="t" id="kh" data-tr="Halkalara dokunun" data-en="Tap the rings">Halkalara dokunun</div>
+  <div class="t gv" id="k3" data-tr="Evleniyoruz" data-en="We're getting married">Evleniyoruz</div>
+ </div></section>
+ <section id="c3" class="sec" data-h="1660"><div class="stg" style="height:1660px">
+  <div class="t gv rv" id="v1" data-tr="Düğüne Kalan" data-en="Countdown">Düğüne Kalan</div>
+  <div class="cb rv" style="left:113px"><span id="cd">000</span></div><div class="cb rv" style="left:302px"><span id="ch">00</span></div><div class="cb rv" style="left:491px"><span id="cm">00</span></div><div class="cb rv" style="left:680px"><span id="cs">00</span></div>
+  <div class="cl rv" style="left:113px" data-tr="GÜN" data-en="DAYS">GÜN</div><div class="cl rv" style="left:302px" data-tr="SAAT" data-en="HOURS">SAAT</div><div class="cl rv" style="left:491px" data-tr="DAKİKA" data-en="MINUTES">DAKİKA</div><div class="cl rv" style="left:680px" data-tr="SANİYE" data-en="SECONDS">SANİYE</div>
+  <div class="t rv" id="v2" data-tr="Büyük güne çok az kaldı!" data-en="The big day is almost here!">Büyük güne çok az kaldı!</div>
+  <div class="t rv" id="v3" data-tr="DÜĞÜNÜMÜZÜN GERÇEKLEŞECEĞİ YER" data-en="THE VENUE">DÜĞÜNÜMÜZÜN GERÇEKLEŞECEĞİ YER</div>
+  <div id="otelw" class="rv"><img src="i/otel.jpg" alt=""><canvas></canvas></div>
+  <div class="t rv" id="v4">Hilton İstanbul Bosphorus</div>
+  <div class="t rv" id="v5">Harbiye, Cumhuriyet Caddesi No:50</div>
+  <div class="t rv" id="v6">Şişli / İstanbul</div>
+  <svg id="v7" class="rv" viewBox="0 0 497 22"><path d="M0 11h196M301 11h196" stroke="#a30c19" stroke-width="1.6"/><path d="M248 11c-8-9-20-9-20 0s12 9 20 0c8-9 20-9 20 0s-12 9-20 0zM228 11c-6-6-14-6-14 0s8 6 14 0M268 11c6-6 14-6 14 0s-8 6-14 0" fill="none" stroke="#a30c19" stroke-width="1.6"/></svg>
+  <div class="t rv" id="v8" data-tr="10 Eylül 2027" data-en="10 September 2027">10 Eylül 2027</div>
+  <div class="btns rv"><a class="bt f" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hilton+Istanbul+Bosphorus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span data-tr="Yol Tarifi" data-en="Directions">Yol Tarifi</span></a><a class="bt" href="davet.ics"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-tr="Takvime Ekle" data-en="Add to Calendar">Takvime Ekle</span></a></div>
+ </div></section>
+ <section id="c4" class="sec" data-h="1460"><div class="stg" style="height:1460px">
+  <div class="t rv" id="d1">Dress Code</div>
+  <div id="dansw" class="rv"><img src="i/dans.jpg" alt=""><canvas></canvas></div>
+  <div class="t rv" id="d2" data-tr="Bu özel günü bizimle kutlarken şık ve özenli giyinmenizi rica ediyoruz." data-en="We kindly ask you to dress elegantly as you celebrate this special day with us.">Bu özel günü bizimle kutlarken şık ve özenli giyinmenizi rica ediyoruz.</div>
+  <div class="t rv" id="d3" data-tr="Resmî Kıyafet" data-en="Formal Attire">Resmî Kıyafet</div>
+  <div class="t rv" id="d4" data-tr="Lütfen beyaz giymeyiniz." data-en="Please do not wear white.">Lütfen beyaz giymeyiniz.</div>
+ </div></section>
+ <section id="c5" class="sec" data-h="1640"><div class="stg" style="height:1640px">
+  <div class="t rv" id="g1">ZEYNEP & İSMAİL</div>
+  <img id="gift" class="rv" src="i/hediye.jpg" alt="">
+  <div class="t rv" id="g2" data-tr="Hediyeler" data-en="Gifts">Hediyeler</div>
+  <div class="t rv" id="g3" data-tr="Bu özel günümüzde yanımızda olmanız bizim için en güzel hediye. Yeni hayatımıza katkıda bulunmak isterseniz aşağıdaki banka bilgilerini kullanabilirsiniz." data-en="Having you with us on our special day is the most beautiful gift. If you would like to contribute to our new life, you can use the bank details below.">Bu özel günümüzde yanımızda olmanız bizim için en güzel hediye. Yeni hayatımıza katkıda bulunmak isterseniz aşağıdaki banka bilgilerini kullanabilirsiniz.</div>
+  <div class="t gv rv" id="g4" data-tr="Sevgilerimizle" data-en="With love">Sevgilerimizle</div>
+  <div class="t rv" id="g5" data-tr="BANKA BİLGİLERİ" data-en="BANK DETAILS">BANKA BİLGİLERİ</div>
+  <div id="gb" class="rv"><div><span data-tr="Hesap Sahibi" data-en="Account Holder">Hesap Sahibi</span>: Zeynep ve İsmail</div><div>IBAN: <span id="iban">TRXX XXXX XXXX XXXX XXXX XXXX XX</span></div><div><span data-tr="Açıklama" data-en="Reference">Açıklama</span>: <span data-tr="Zeynep ve İsmail Düğün Hediyesi" data-en="Zeynep & İsmail Wedding Gift">Zeynep ve İsmail Düğün Hediyesi</span></div></div>
+  <div class="btns rv" style="top:1545px"><button class="bt" id="cp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span data-tr="IBAN'ı Kopyala" data-en="Copy IBAN">IBAN'ı Kopyala</span></button></div>
+ </div></section>
+ <section id="c6" class="sec" data-h="1660"><div class="stg" style="height:1660px">
+  <img id="cift" class="rv" src="i/cift.jpg" alt="">
+  <div class="t rv" id="l1" data-tr="LCV" data-en="RSVP">LCV</div>
+  <form id="form" class="rv" onsubmit="return false" novalidate>
+   <label data-tr="AD SOYAD *" data-en="FULL NAME *">AD SOYAD *</label>
+   <input id="ad" type="text" data-ph-tr="Adınız ve soyadınız" data-ph-en="Your full name" placeholder="Adınız ve soyadınız" autocomplete="name">
+   <label style="margin-top:44px" data-tr="KATILACAK MISINIZ? *" data-en="WILL YOU ATTEND? *">KATILACAK MISINIZ? *</label>
+   <button type="button" class="ch" data-v="1" data-tr="Evet, katılacağım" data-en="Yes, I will attend">Evet, katılacağım</button>
+   <button type="button" class="ch" data-v="0" data-tr="Hayır, katılamayacağım" data-en="No, I can't attend">Hayır, katılamayacağım</button>
+   <div id="kid" data-tr="Çocuklara iyi uykular" data-en="An adults-only celebration">Çocuklara iyi uykular</div>
+   <label data-tr="ÇİFTE MESAJ (İSTEĞE BAĞLI)" data-en="MESSAGE TO THE COUPLE (OPTIONAL)">ÇİFTE MESAJ (İSTEĞE BAĞLI)</label>
+   <textarea id="msg" data-ph-tr="Bize birkaç güzel söz yazabilirsiniz..." data-ph-en="Write us a few kind words..." placeholder="Bize birkaç güzel söz yazabilirsiniz..."></textarea>
+   <button type="button" id="ok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s-8-4.9-8-10.6A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6c0 5.7-8 10.6-8 10.6z"/></svg><span data-tr="Onayla" data-en="Confirm">Onayla</span></button>
+   <div id="err"></div>
+  </form>
+ </div></section>
+ <section id="c7" class="sec" data-h="420"><div class="stg" style="height:420px">
+  <div class="t gv rv ft">Zeynep & İsmail</div><div class="t rv ft2">10 · 09 · 2027</div>
+ </div></section>
+</div></div>
+<div id="cover"><canvas id="simb"></canvas><canvas id="simt"></canvas>
+ <div class="band" style="top:11%;height:12%"></div><div class="band" style="top:61%;height:20%"></div>
+ <div id="cv1" data-tr="Simlerin altında bir davetiye saklı…" data-en="An invitation is hidden beneath the glitter…">Simlerin altında bir davetiye saklı…</div>
+ <div id="cv2">Z &amp; İ</div>
+ <div id="cv3"><span data-tr="Simlere dokun" data-en="Touch the glitter">Simlere dokun</span></div>
+ <div id="cv4" data-tr="Hafifçe dokunman yeter." data-en="A gentle touch is all it takes.">Hafifçe dokunman yeter.</div>
+</div>
+<canvas id="fx"></canvas>
+<div id="thx"><div><h3 data-tr="Teşekkürler" data-en="Thank you">Teşekkürler</h3><p id="thxp"></p></div></div>
+<div id="cpy" data-tr="IBAN kopyalandı" data-en="IBAN copied">IBAN kopyalandı</div>
+<div class="ui" id="lang"><button data-l="en">EN</button><button data-l="tr" class="on">TR</button></div>
+<button class="ui mute" id="snd" aria-label="Müzik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 6 6m0-6-6 6"/></svg></button>
+<button class="ui" id="rst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg><span data-tr="Başa dön" data-en="Start over">Başa dön</span></button>
+<button id="snd0" class="mute" aria-label="Müzik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor" stroke="none"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 6 6m0-6-6 6"/></svg></button>
+<script>
+const $=id=>document.getElementById(id),B=document.body,TWK=[[194,1361],[75,977],[224,545],[286,51],[916,974],[577,486],[389,901],[725,1633],[62,266],[493,697],[776,1665],[872,295],[565,875],[861,1513],[64,1554],[877,515],[205,1576],[224,1105],[915,436],[711,1581],[931,1358],[576,161],[846,494],[66,449],[880,922],[773,792],[115,60],[873,90],[814,1307],[542,1033],[910,322],[462,1133],[858,624],[17,1648],[38,1288],[101,159],[807,387],[869,32],[39,798],[270,1139],[925,734],[871,818],[161,1473],[753,1175],[874,1339],[924,367],[243,189],[462,573],[857,1170],[690,967],[525,1547],[16,1508],[753,615],[904,159],[195,91],[775,1566],[270,579],[850,1036],[660,800],[26,442],[86,691],[297,1631],[203,1102],[814,1422],[332,1041],[408,1418],[643,1400],[852,715],[317,993],[423,1203],[198,797],[577,1536],[198,1240],[41,873],[724,737],[902,1114],[334,1536],[925,189],[788,1000],[814,924],[464,1376],[769,1260],[626,138],[203,542],[527,1097],[689,394],[423,643],[775,1127],[436,416],[275,1114]];
+let VW=0,VH=0,W=0,EN=false;
+// ---------- layout
+function layout(){VW=innerWidth;VH=innerHeight;W=Math.min(VW,480);document.documentElement.style.setProperty('--W',W+'px');document.documentElement.style.setProperty('--VH',VH+'px');
+ const s=W/941;document.querySelectorAll('section.sec').forEach(sec=>{const h=+sec.dataset.h;sec.style.height=(h*s)+'px';sec.querySelector('.stg').style.transform=`scale(${s})`});
+ const c=Math.max(W/941,VH/1672);const st=$('c1').querySelector('.stg');st.style.transform=`translate(${(W-941*c)/2}px,${(VH-1672*c)/2}px) scale(${c})`;
+ const d=Math.min(devicePixelRatio||1,2);for(const cv of [$('simb'),$('simt'),$('fx')]){cv.width=VW*d;cv.height=VH*d;cv.getContext('2d').setTransform(d,0,0,d,0,0)}
+ if(!tapped)drawBase()}
+// ---------- glitter cover
+const simImg=new Image();simImg.src='i/sim.jpg';let cov={c:1,ox:0,oy:0};
+const bctx=$('simb').getContext('2d'),tctx=$('simt').getContext('2d'),fctx=$('fx').getContext('2d');
+function drawBase(){if(!simImg.complete)return;const c=Math.max(VW/941,VH/1671);cov={c,ox:(VW-941*c)/2,oy:(VH-1671*c)/2};bctx.globalCompositeOperation='source-over';bctx.drawImage(simImg,cov.ox,cov.oy,941*c,1671*c)}
+simImg.onload=drawBase;
+const tw=TWK.map((p,i)=>({x:p[0],y:p[1],ph:Math.random()*6.28,sp:.6+Math.random()*1.6,sz:.6+Math.random()*.9}));
+let tapped=false,tapT=0,tapP={x:0,y:0},Rmax=1,coverOn=true,sweep=0;
+function drawTw(t){tctx.clearRect(0,0,VW,VH);tctx.globalCompositeOperation='lighter';
+ for(const s of tw){const a=Math.pow(Math.max(0,Math.sin(t*.0016*s.sp+s.ph)),3);if(a<.03)continue;const x=cov.ox+s.x*cov.c,y=cov.oy+s.y*cov.c,L=(10+22*a)*s.sz*Math.max(.7,cov.c*1.2);
+  let g=tctx.createRadialGradient(x,y,0,x,y,L*.55);g.addColorStop(0,`rgba(255,255,255,${.95*a})`);g.addColorStop(.25,`rgba(255,200,200,${.45*a})`);g.addColorStop(1,'rgba(255,120,120,0)');tctx.fillStyle=g;tctx.fillRect(x-L,y-L,L*2,L*2);
+  tctx.strokeStyle=`rgba(255,245,245,${.85*a})`;tctx.lineWidth=1.1;tctx.beginPath();tctx.moveTo(x-L,y);tctx.lineTo(x+L,y);tctx.moveTo(x,y-L);tctx.lineTo(x,y+L);tctx.stroke();
+  tctx.lineWidth=.7;tctx.beginPath();tctx.moveTo(x-L*.45,y-L*.45);tctx.lineTo(x+L*.45,y+L*.45);tctx.moveTo(x+L*.45,y-L*.45);tctx.lineTo(x-L*.45,y+L*.45);tctx.stroke()}
+ // slow shimmer sweep
+ sweep=(t*.00012)%1.6-.3;const sx=sweep*VW*1.4-VW*.2;const g2=tctx.createLinearGradient(sx-VW*.25,0,sx+VW*.25,VH*.35);g2.addColorStop(0,'rgba(255,180,180,0)');g2.addColorStop(.5,'rgba(255,190,190,.10)');g2.addColorStop(1,'rgba(255,180,180,0)');tctx.fillStyle=g2;tctx.fillRect(0,0,VW,VH);
+ tctx.globalCompositeOperation='source-over'}
+// particles
+const P=[];const PC=['255,40,60','255,214,214','255,255,255','190,0,27','255,207,122','255,90,90'];
+function spawn(x,y,vx,vy,l,sz){P.push({x,y,vx,vy,a:0,l,sz,c:PC[Math.floor(Math.random()*PC.length)],ph:Math.random()*6})}
+function drawP(dt){fctx.clearRect(0,0,VW,VH);for(let i=P.length-1;i>=0;i--){const p=P[i];p.a+=dt;if(p.a>p.l){P.splice(i,1);continue}p.vy+=420*dt;p.vx*=.985;p.x+=p.vx*dt;p.y+=p.vy*dt;
+ const f=p.a/p.l,al=(1-f)*(.6+.4*Math.sin(p.a*30+p.ph));fctx.globalAlpha=Math.max(0,al);fctx.fillStyle=`rgb(${p.c})`;fctx.fillRect(p.x-p.sz/2,p.y-p.sz/2,p.sz,p.sz)}fctx.globalAlpha=1}
+function dissolve(t,dt){const p=Math.min(1,(t-tapT)/1500),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2,R=e*Rmax;
+ bctx.globalCompositeOperation='destination-out';bctx.beginPath();bctx.arc(tapP.x,tapP.y,R*.9,0,6.283);bctx.fill();
+ for(let i=0;i<46;i++){const a=Math.random()*6.283,r=R*(.86+Math.random()*.16),s=4+Math.random()*16;bctx.beginPath();bctx.arc(tapP.x+Math.cos(a)*r,tapP.y+Math.sin(a)*r,s,0,6.283);bctx.fill()}
+ tctx.globalCompositeOperation='destination-out';tctx.beginPath();tctx.arc(tapP.x,tapP.y,R*1.02,0,6.283);tctx.fill();tctx.globalCompositeOperation='source-over';
+ if(p<1){const n=Math.min(70,Math.floor(dt*240)+6);for(let i=0;i<n;i++){const a=Math.random()*6.283,x=tapP.x+Math.cos(a)*R,y=tapP.y+Math.sin(a)*R;if(x<-10||x>VW+10||y<-10||y>VH+10)continue;const sp=60+Math.random()*220;spawn(x,y,Math.cos(a)*sp,Math.sin(a)*sp-120,.7+Math.random()*1.1,1.2+Math.random()*2.6)}}
+ return p>=1}
+function tapCover(e){if(tapped||!simImg.complete)return;tapped=true;B.classList.add('tapped');tapT=performance.now();const pt=e&&e.touches?e.touches[0]:e;tapP={x:pt&&pt.clientX!=null?pt.clientX:VW/2,y:pt&&pt.clientY!=null?pt.clientY:VH/2};
+ Rmax=Math.max(Math.hypot(tapP.x,tapP.y),Math.hypot(VW-tapP.x,tapP.y),Math.hypot(tapP.x,VH-tapP.y),Math.hypot(VW-tapP.x,VH-tapP.y))*1.08;
+ const v=$('vid');v.muted=!playing;const pr=v.play();if(pr&&pr.then)pr.then(()=>{v.pause();v.currentTime=0}).catch(()=>{});
+ if(playing&&AC){const t=AC.currentTime;[96,100,103,108].forEach((m,i)=>note(m,t+i*.07,1.4,.05))}}
+$('cover').addEventListener('pointerdown',tapCover);
+function curtain(){const v=$('vid');v.currentTime=0;v.muted=!playing;const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{v.muted=true;v.play().catch(()=>names())});
+ let done=false;const fin=()=>{if(done)return;done=true;names()};v.addEventListener('ended',fin);v.addEventListener('timeupdate',()=>{if(v.duration&&v.currentTime>v.duration-.35)fin()});setTimeout(fin,7500)}
+function names(){B.classList.add('names','open');$('c1').querySelector('.pst').style.display='none'}
+// ---------- main loop
+let lastT=performance.now();
+function loop(t){const dt=Math.min(.05,(t-lastT)/1000);lastT=t;
+ if(coverOn){drawTw(t);if(tapped&&dissolve(t,dt)){coverOn=false;$('cover').style.display='none';setTimeout(curtain,420)}}
+ if(P.length||coverOn)drawP(dt);else if(fctx._c!==1){fctx.clearRect(0,0,VW,VH);fctx._c=1}
+ if(P.length)fctx._c=0;
+ requestAnimationFrame(loop)}
+// ---------- rings (kesfet)
+const rings=[...document.querySelectorAll('.rg')];let opened=0;
+function drawRing(cv){const c=cv.getContext('2d');c.save();c.beginPath();c.arc(208,208,206,0,6.283);c.clip();const sx=200+Math.random()*500,sy=300+Math.random()*1000;c.drawImage(simImg,sx,sy,260,260,0,0,416,416);
+ const g=c.createRadialGradient(150,130,10,208,208,210);g.addColorStop(0,'rgba(255,255,255,.22)');g.addColorStop(.6,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(60,0,8,.35)');c.fillStyle=g;c.fillRect(0,0,416,416);c.restore();cv._tw=[...Array(7)].map(()=>({x:40+Math.random()*336,y:40+Math.random()*336,ph:Math.random()*6.28}))}
+function ringTw(t){rings.forEach(r=>{if(r.classList.contains('on')||r._dis)return;const cv=r.querySelector('canvas');if(!cv._base){const b=document.createElement('canvas');b.width=b.height=416;b.getContext('2d').drawImage(cv,0,0);cv._base=b}
+ const c=cv.getContext('2d');c.clearRect(0,0,416,416);c.drawImage(cv._base,0,0);c.globalCompositeOperation='lighter';
+ for(const s of cv._tw){const a=Math.pow(Math.max(0,Math.sin(t*.002+s.ph)),3);if(a<.05)continue;const L=30*a+8;const g=c.createRadialGradient(s.x,s.y,0,s.x,s.y,L*.6);g.addColorStop(0,`rgba(255,255,255,${a})`);g.addColorStop(1,'rgba(255,150,150,0)');c.fillStyle=g;c.fillRect(s.x-L,s.y-L,2*L,2*L);c.strokeStyle=`rgba(255,240,240,${.8*a})`;c.lineWidth=2;c.beginPath();c.moveTo(s.x-L,s.y);c.lineTo(s.x+L,s.y);c.moveTo(s.x,s.y-L);c.lineTo(s.x,s.y+L);c.stroke()}
+ c.globalCompositeOperation='source-over'})}
+function openRing(r){if(r._dis||r.classList.contains('on'))return;r._dis=true;$('kh').classList.add('off');const cv=r.querySelector('canvas'),c=cv.getContext('2d');c.clearRect(0,0,416,416);c.drawImage(cv._base||cv,0,0);
+ const rc=r.getBoundingClientRect(),cx=rc.left+rc.width/2,cy=rc.top+rc.height/2,rr=rc.width/2;const t0=performance.now();
+ for(let i=0;i<70;i++){const a=Math.random()*6.283,d=Math.random()*rr,sp=40+Math.random()*180;spawn(cx+Math.cos(a)*d,cy+Math.sin(a)*d,Math.cos(a)*sp,Math.sin(a)*sp-140,.7+Math.random()*.9,1.4+Math.random()*2.4)}
+ const step=t=>{const p=Math.min(1,(t-t0)/650);c.globalCompositeOperation='destination-out';c.beginPath();c.arc(208,208,230*p,0,6.283);c.fill();for(let i=0;i<20;i++){const a=Math.random()*6.283,rad=230*p+Math.random()*20;c.beginPath();c.arc(208+Math.cos(a)*rad,208+Math.sin(a)*rad,6+Math.random()*12,0,6.283);c.fill()}c.globalCompositeOperation='source-over';
+  if(p<1)requestAnimationFrame(step);else{cv.style.display='none'}};requestAnimationFrame(step);
+ r.classList.add('on');opened++;if(playing&&AC){note(88+opened*3,AC.currentTime,1.6,.06)}
+ if(opened===3)setTimeout(()=>{$('k3').classList.add('on');const k=$('k3').getBoundingClientRect();for(let i=0;i<120;i++){const x=k.left+Math.random()*k.width;spawn(x,k.top-20,(Math.random()-.5)*160,-80-Math.random()*260,1.2+Math.random()*1.2,2+Math.random()*3.5)}},700)}
+rings.forEach(r=>r.addEventListener('pointerdown',()=>openRing(r)));
+// ---------- countdown
+const TARGET=new Date('2027-09-10T19:00:00+03:00').getTime();
+function cd(){let d=Math.max(0,TARGET-Date.now());const D=Math.floor(d/864e5);d-=D*864e5;const h=Math.floor(d/36e5);d-=h*36e5;const m=Math.floor(d/6e4);d-=m*6e4;const s=Math.floor(d/1e3);
+ $('cd').textContent=String(D).padStart(2,'0');$('ch').textContent=String(h).padStart(2,'0');$('cm').textContent=String(m).padStart(2,'0');$('cs').textContent=String(s).padStart(2,'0');$('cd').style.fontSize=D>99?'60px':''}
+cd();setInterval(cd,1000);
+// ---------- warp (webgl)
+function Warp(img,cv,pts,clampEdge,fps){let gl,U,P2,n,Ba,Ca,raf=0,on=false,last=0,iv=1000/(fps||60),host=cv.parentNode;
+ const init=()=>{try{gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});if(!gl)return false;
+  const mf=gl.getParameter(gl.MAX_FRAGMENT_UNIFORM_VECTORS)||64,MP=Math.max(8,Math.min(24,Math.floor((mf-8)/3)));const Wd=img.naturalWidth,Hd=img.naturalHeight;cv.width=Wd;cv.height=Hd;
+  const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw 0;return o};const pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;
+#define MP ${MP}
+uniform sampler2D T;uniform vec2 S;uniform vec4 A[MP];uniform vec4 Bv[MP];uniform vec4 C[MP];uniform int N;uniform float CL;varying vec2 v;
+void main(){vec2 p=v*S,o=vec2(0.);for(int i=0;i<MP;i++){if(i>=N)break;vec2 d=(p-A[i].xy)*A[i].zw;float dd=dot(d,d);if(dd<9.){float w=exp(-dd);vec2 q=p-Bv[i].xy-C[i].xy;float cs=cos(Bv[i].z),sn=sin(Bv[i].z);o+=w*(Bv[i].xy+vec2(cs*q.x+sn*q.y,-sn*q.x+cs*q.y)/Bv[i].w-p);}}
+vec2 u=(p+o)/S;gl_FragColor=texture2D(T,clamp(u,.5/S,1.-.5/S));}`));
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;gl.useProgram(pr);
+  const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+  const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(q=>gl.texParameteri(gl.TEXTURE_2D,q,gl.CLAMP_TO_EDGE));[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(q=>gl.texParameteri(gl.TEXTURE_2D,q,gl.LINEAR));
+  U=q=>gl.getUniformLocation(pr,q);P2=pts.slice(0,MP);n=P2.length;const Aa=new Float32Array(MP*4);Ba=new Float32Array(MP*4);Ca=new Float32Array(MP*4);P2.forEach((q,i)=>Aa.set([q[0],q[1],1/q[2],1/q[3]],i*4));
+  gl.uniform2f(U('S'),Wd,Hd);gl.uniform4fv(U('A'),Aa);gl.uniform1i(U('N'),n);gl.uniform1i(U('T'),0);gl.viewport(0,0,Wd,Hd);return true}catch(e){return false}};
+ const draw=ms=>{raf=on?requestAnimationFrame(draw):0;if(ms-last<iv-2)return;last=ms;const t=ms/1000;P2.forEach((q,i)=>{const ph=6.2832*q[10]*t+q[11],s=Math.sin(ph),s2=Math.sin(ph+.6);Ba[i*4]=q[4];Ba[i*4+1]=q[5];Ba[i*4+2]=q[6]*.017453*s;Ba[i*4+3]=1+q[7]*Math.sin(ph+1.7);Ca[i*4]=q[8]*s2;Ca[i*4+1]=q[9]*s2});
+  gl.uniform4fv(U('Bv'),Ba);gl.uniform4fv(U('C'),Ca);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);host.classList.add('gl')};
+ let ok=null;return{start(){if(ok===null)ok=init();if(!ok||on)return;on=true;raf=requestAnimationFrame(draw)},stop(){on=false;cancelAnimationFrame(raf);raf=0}}}
+// dancers in dans.jpg (845x430): body sways, dresses swirl, raised arms wave
+const DANS=[[65,200,52,4000,70,395,1.3,0,0,0,.42,0],[190,200,60,4000,190,400,1.6,0,0,0,.5,1.2],[335,200,52,4000,335,395,1.3,0,0,0,.44,2.1],[450,200,60,4000,450,405,1.5,0,0,0,.47,.6],[605,200,52,4000,605,395,1.3,0,0,0,.41,2.8],[740,200,60,4000,745,405,1.6,0,0,0,.52,1.7],
+ [190,345,75,55,190,270,3,0,0,0,.5,1.6],[450,350,70,50,450,280,2.6,0,0,0,.47,1],[745,350,75,55,745,280,3,0,0,0,.52,2.1],[250,40,26,40,225,110,7,0,0,0,.9,0],[640,45,26,40,612,120,7,0,0,0,.85,1.5]];
+const OTEL=[[760,200,40,18,760,200,0,0,14,0,.04,0],[640,90,110,40,640,90,0,0,10,0,.03,0],[90,60,70,25,90,60,0,0,8,0,.035,1],[180,250,80,120,180,360,1.2,0,0,0,.25,0],[830,280,70,90,830,370,1.4,0,0,0,.27,1]];
+const wD=Warp($('dansw').querySelector('img'),$('dansw').querySelector('canvas'),DANS,true,30),wO=Warp($('otelw').querySelector('img'),$('otelw').querySelector('canvas'),OTEL,true,30);
+// ---------- reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');if(e.target.id==='dansw')wD.start();if(e.target.id==='otelw')wO.start()}}),{root:$('main'),threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+// ---------- lang
+function setLang(en){EN=en;document.documentElement.lang=en?'en':'tr';document.querySelectorAll('[data-tr]').forEach(el=>{el.textContent=en?el.dataset.en:el.dataset.tr});document.querySelectorAll('[data-ph-tr]').forEach(el=>el.placeholder=en?el.dataset.phEn:el.dataset.phTr);
+ document.querySelectorAll('#lang button').forEach(b=>b.classList.toggle('on',(b.dataset.l==='en')===en));fitAll()}
+document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l==='en')));
+// ---------- form
+let att=null;document.querySelectorAll('.ch').forEach(b=>b.addEventListener('click',()=>{att=b.dataset.v;document.querySelectorAll('.ch').forEach(x=>x.classList.toggle('sel',x===b));$('err').textContent=''}));
+$('ok').addEventListener('click',()=>{const ad=$('ad').value.trim();if(!ad){$('err').textContent=EN?'Please enter your full name.':'Lütfen adınızı ve soyadınızı yazın.';$('ad').focus();return}
+ if(att===null){$('err').textContent=EN?'Please choose whether you will attend.':'Lütfen katılım durumunuzu seçin.';return}$('err').textContent='';
+ $('thxp').textContent=att==='1'?(EN?`Dear ${ad}, we can't wait to celebrate with you.`:`Sevgili ${ad}, sizi aramızda görmek için sabırsızlanıyoruz.`):(EN?`Dear ${ad}, thank you for letting us know. You will be missed.`:`Sevgili ${ad}, yanıtınız için teşekkür ederiz. Sizi özleyeceğiz.`);$('thx').classList.add('on')});
+$('thx').addEventListener('click',()=>$('thx').classList.remove('on'));
+$('cp').addEventListener('click',()=>{const t=$('iban').textContent.replace(/\s/g,'');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove()}).finally(()=>{$('cpy').classList.add('on');setTimeout(()=>$('cpy').classList.remove('on'),1600)})});
+$('rst').addEventListener('click',()=>location.reload());
+// ---------- music
+let AC=null,mg=null,playing=false,nextT=0,step=0,timer=null;
+const prog=[[57,64,69,72,76],[53,60,65,69,72],[60,64,67,72,76],[55,62,67,71,74]];
+const note=(m,t,d,v)=>{const f=440*Math.pow(2,(m-69)/12);[1,2,3].forEach((h,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v/(1+i*2.5),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.05)})};
+const sched=()=>{while(nextT<AC.currentTime+.6){const ch=prog[Math.floor(step/8)%4],k=step%8,pat=[0,2,1,3,4,3,2,1];note(ch[pat[k]],nextT,2.4,k===0?.09:.06);if(k===0)note(ch[0]-12,nextT,3.5,.07);nextT+=.42;step++}};
+const startMusic=()=>{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();mg=AC.createGain();mg.gain.value=.5;const dl=AC.createDelay();dl.delayTime.value=.33;const fb=AC.createGain();fb.gain.value=.3;mg.connect(AC.destination);mg.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(AC.destination)}
+ AC.resume();nextT=AC.currentTime+.05;clearInterval(timer);timer=setInterval(sched,150);playing=true;$('snd').classList.remove('mute');$('snd0').classList.remove('mute');$('vid').muted=false};
+const stopMusic=()=>{clearInterval(timer);playing=false;$('snd').classList.add('mute');$('snd0').classList.add('mute');$('vid').muted=true};
+const tog=e=>{e.stopPropagation();playing?stopMusic():startMusic()};$('snd').addEventListener('click',tog);$('snd0').addEventListener('click',tog);$('snd0').addEventListener('pointerdown',e=>e.stopPropagation());
+// ---------- fit
+const mc=document.createElement('canvas').getContext('2d');
+function fit(el,maxW){const cs=getComputedStyle(el);if(!el.dataset.fs)el.dataset.fs=parseFloat(cs.fontSize);const fs=+el.dataset.fs;mc.font=`${cs.fontStyle} ${cs.fontWeight} ${fs}px ${cs.fontFamily}`;const t=el.textContent,ls=(parseFloat(cs.letterSpacing)||0)/(parseFloat(cs.fontSize)||fs)*fs,w=mc.measureText(t).width+ls*t.length;el.style.fontSize=(w>maxW?fs*maxW/w:fs)+'px'}
+function fitAll(){fit($('n0'),470);fit($('k2'),760);fit($('v3'),860);fit($('v4'),860);fit($('v5'),860);fit($('k3'),820);fit($('g4'),760);fit($('mon'),170);fit($('kh'),700);fit($('v1'),820);fit($('v2'),820);fit($('d3'),820);fit($('d4'),820);
+ const sp=document.querySelector('#cv3 span');fit(sp,W*.9);fit($('cv1'),W*.9);fit($('cv4'),W*.9);fit($('n1'),480);fit($('n3'),480)}
+addEventListener('resize',()=>{layout();fitAll()});
+layout();requestAnimationFrame(loop);
+const go=()=>{rings.forEach(r=>drawRing(r.querySelector('canvas')));fitAll()};
+(simImg.complete?Promise.resolve():new Promise(r=>simImg.addEventListener('load',r))).then(()=>{drawBase();go()});
+if(document.fonts)document.fonts.ready.then(fitAll);
+setInterval(()=>ringTw(performance.now()),50);
+</script>
+</body>
+</html>

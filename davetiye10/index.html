@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Zeynep'in Doğum Günü Partisi · 31.12.2027</title><meta name="theme-color" content="#0f3b26">
+<link rel="preload" as="image" href="i/pocket.webp"><link rel="preload" as="image" href="i/flap.webp"><link rel="preload" as="image" href="i/kart.jpg">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0d2f1f;-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-family:Georgia,serif}
+*{box-sizing:border-box}
+#vw{position:fixed;top:0;bottom:0;left:50%;width:var(--W);transform:translateX(-50%);overflow:hidden;background:#123d28}
+#stg{position:absolute;left:0;top:0;width:941px;height:1672px;transform-origin:0 0;perspective:2000px;perspective-origin:50% 30%}
+#stg>*{position:absolute}
+#ins,#pk{left:0;top:0;width:941px;height:1672px;will-change:transform}
+#ins img,#pk img{display:block;width:100%;height:100%}
+#card{left:0;top:0;width:941px;height:1672px;transform-origin:50% 0;will-change:transform;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#card>*{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#card.gl>img{visibility:hidden}
+#fx{pointer-events:none;mix-blend-mode:screen}
+#shd{left:0;top:0;width:941px;height:1672px;pointer-events:none;background:linear-gradient(rgba(0,20,10,.55),rgba(0,20,10,.25) 55%,rgba(0,20,10,0) 70%)}
+.glo{position:absolute;border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(closest-side,rgba(255,226,150,.7),rgba(255,210,120,.2) 50%,rgba(255,200,100,0));animation:gp 2.6s ease-in-out infinite;opacity:0}
+body.done .glo{opacity:1}
+@keyframes gp{0%,100%{transform:scale(.9);filter:brightness(.8)}50%{transform:scale(1.1);filter:brightness(1.2)}}
+#shine{left:40px;top:70px;width:870px;height:150px;pointer-events:none;mix-blend-mode:overlay;background:linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(255,250,220,.9) 50%,rgba(255,255,255,0) 60%);background-size:300% 100%;animation:sh 5.5s ease-in-out infinite;opacity:0;transition:opacity 1s}
+body.done #shine{opacity:1}
+@keyframes sh{0%,30%{background-position:100% 0}70%,100%{background-position:0 0}}
+#flap{left:0;top:0;width:941px;height:1056px;transform-origin:50% 0;transform-style:preserve-3d;will-change:transform;cursor:pointer}
+#flap img{position:absolute;inset:0;width:100%;height:100%;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+#flap .bk{transform:rotateX(180deg)}
+#vw{background:radial-gradient(120% 80% at 50% 50%,#174a31,#0b2a1b)}
+#seal{position:absolute;left:322px;top:782px;width:282px;height:274px;border-radius:50%;pointer-events:none;mix-blend-mode:overlay;background:linear-gradient(115deg,rgba(255,255,255,0) 38%,rgba(255,245,210,.85) 50%,rgba(255,255,255,0) 62%);background-size:300% 100%;animation:sh 3.4s ease-in-out infinite;backface-visibility:hidden}
+#tapz{left:0;top:0;width:941px;height:1672px;cursor:pointer}
+.ui{position:fixed;z-index:20;transition:opacity .6s}
+#snd{right:calc(16px + env(safe-area-inset-right) + (100vw - var(--W))/2);bottom:calc(18px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:1px solid rgba(205,168,90,.7);background:rgba(15,55,36,.78);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#e2c27c;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+#snd svg{width:21px;height:21px}#snd .x{display:none}#snd.mute .x{display:block}#snd.mute .w{display:none}
+#rst{left:calc(16px + env(safe-area-inset-left) + (100vw - var(--W))/2);bottom:calc(25px + env(safe-area-inset-bottom));height:30px;padding:0 12px 0 10px;border-radius:15px;border:1px solid rgba(205,168,90,.7);background:rgba(15,55,36,.8);color:#e2c27c;font:italic 13.5px Georgia,serif;display:flex;align-items:center;gap:6px;cursor:pointer;opacity:0;pointer-events:none}
+#rst svg{width:11px;height:11px}
+body.done #rst{opacity:1;pointer-events:auto}
+</style></head><body>
+<div id="vw"><div id="stg">
+ <div id="ins"><img src="i/inside.jpg" alt=""></div>
+ <div id="card"><img src="i/kart.jpg" alt="Zeynep'in Doğum Günü Partisi"><canvas id="wc"></canvas><canvas id="fx" width="941" height="1672"></canvas>
+  <i class="glo" style="left:838px;top:560px;width:100px;height:100px"></i><i class="glo" style="left:550px;top:755px;width:90px;height:90px;animation-delay:.6s"></i><i class="glo" style="left:703px;top:755px;width:90px;height:90px;animation-delay:1.1s"></i><i class="glo" style="left:462px;top:582px;width:50px;height:50px;animation-delay:.3s"></i>
+  <div id="shine" style="position:absolute"></div>
+ </div>
+ <div id="shd"></div>
+ <div id="pk"><img src="i/pocket.webp" alt=""></div>
+ <div id="flap"><img src="i/flap.webp" alt=""><img class="bk" src="i/flapb.webp" alt=""><div id="seal"></div></div>
+ <div id="tapz"></div>
+</div></div>
+<button class="ui mute" id="snd" aria-label="Müzik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 6 6m0-6-6 6"/></svg></button>
+<button class="ui" id="rst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Başa dön</button>
+<script>
+const $=id=>document.getElementById(id),B=document.body;let W,VH,FIT=1;
+const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,eo=x=>1-Math.pow(1-x,3),lerp=(a,b,u)=>a+(b-a)*u;
+function Warp(img,cv,pts,clampEdge,fps){let gl,U,P2,n,Ba,Ca,raf=0,on=false,last=0,iv=1000/(fps||60),host=cv.parentNode;
+ const init=()=>{try{gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});if(!gl)return false;
+  const mf=gl.getParameter(gl.MAX_FRAGMENT_UNIFORM_VECTORS)||64,MP=Math.max(8,Math.min(24,Math.floor((mf-8)/3)));const Wd=img.naturalWidth,Hd=img.naturalHeight;cv.width=Wd;cv.height=Hd;
+  const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw 0;return o};const pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;
+#define MP ${MP}
+uniform sampler2D T;uniform vec2 S;uniform vec4 A[MP];uniform vec4 Bv[MP];uniform vec4 C[MP];uniform int N;uniform float CL;varying vec2 v;
+void main(){vec2 p=v*S,o=vec2(0.);for(int i=0;i<MP;i++){if(i>=N)break;vec2 d=(p-A[i].xy)*A[i].zw;float dd=dot(d,d);if(dd<9.){float w=C[i].z>.5?exp(-dd*dd):exp(-dd);vec2 q=p-Bv[i].xy-C[i].xy;float cs=cos(Bv[i].z),sn=sin(Bv[i].z);o+=w*(Bv[i].xy+vec2(cs*q.x+sn*q.y,-sn*q.x+cs*q.y)/Bv[i].w-p);}}
+vec2 u=(p+o)/S;gl_FragColor=texture2D(T,clamp(u,.5/S,1.-.5/S));}`));
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;gl.useProgram(pr);
+  const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+  const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(q=>gl.texParameteri(gl.TEXTURE_2D,q,gl.CLAMP_TO_EDGE));[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(q=>gl.texParameteri(gl.TEXTURE_2D,q,gl.LINEAR));
+  U=q=>gl.getUniformLocation(pr,q);P2=pts.slice(0,MP);n=P2.length;const Aa=new Float32Array(MP*4);Ba=new Float32Array(MP*4);Ca=new Float32Array(MP*4);P2.forEach((q,i)=>Aa.set([q[0],q[1],1/q[2],1/q[3]],i*4));
+  gl.uniform2f(U('S'),Wd,Hd);gl.uniform4fv(U('A'),Aa);gl.uniform1i(U('N'),n);gl.uniform1i(U('T'),0);gl.viewport(0,0,Wd,Hd);return true}catch(e){return false}};
+ const draw=ms=>{raf=on?requestAnimationFrame(draw):0;if(ms-last<iv-2)return;last=ms;const t=ms/1000;P2.forEach((q,i)=>{const ph=6.2832*q[10]*t+q[11],s=Math.sin(ph),s2=Math.sin(ph+.6);Ba[i*4]=q[4];Ba[i*4+1]=q[5];Ba[i*4+2]=q[6]*.017453*s;Ba[i*4+3]=1+q[7]*Math.sin(ph+1.7);Ca[i*4]=q[8]*s2;Ca[i*4+1]=q[9]*s2;Ca[i*4+2]=q[12]||0});
+  gl.uniform4fv(U('Bv'),Ba);gl.uniform4fv(U('C'),Ca);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);host.classList.add('gl')};
+ let ok=null;return{start(){if(ok===null)ok=init();if(!ok||on)return;on=true;raf=requestAnimationFrame(draw)},stop(){on=false;cancelAnimationFrame(raf);raf=0}}}
+// dancers in dans.jpg (845x430): body sways, dresses swirl, raised arms wave
+
+function layout(){const VW=innerWidth;VH=innerHeight;W=Math.min(VW,480);document.documentElement.style.setProperty('--W',W+'px');
+ const s=Math.max(W/941,VH/1672);FIT=Math.min(1,(W/941)/s);if(window.__rd)setT(t);$('stg').style.transform=`translate(${(W-941*s)/2}px,${(VH-1672*s)/2}px) scale(${s})`}
+addEventListener('resize',layout);layout();
+// ---------- timeline
+const T=4.65;
+function setT(t){
+ // flap angle (deg, negative = opening toward viewer/up)
+ let a=0;
+ if(t<.15)a=0;else if(t<.55)a=7*eo((t-.15)/.4);else if(t<.85)a=lerp(7,3.5,eio((t-.55)/.3));else if(t<2.75){const u=clamp((t-.85)/1.9);a=lerp(3.5,78,.5-.5*Math.cos(Math.PI*u))}else a=lerp(78,180,clamp((t-2.75)/.45));
+ const sk=t>.02&&t<.4?Math.sin(t*90)*1.2*(1-t/.4):0;
+ $('flap').style.transform=`rotateX(${a}deg) rotateZ(${sk*.15}deg)`;
+ $('flap').style.visibility=a>178?'hidden':'visible';
+ const op=clamp(Math.sin(Math.min(Math.abs(a),90)*Math.PI/180));
+ const u=eio(clamp((t-2.75)/1.8)),pd=eio(clamp((t-2.7)/1.6));
+ $('pk').style.transform=`translateY(${pd*1780}px)`;$('ins').style.transform=`translateY(${pd*1780}px)`;
+ $('shd').style.opacity=((1-op)*.9*(1-pd)+(1-pd)*.35).toFixed(3);$('shd').style.transform=`translateY(${pd*1780}px)`;
+ const sc=lerp(FIT*.95,FIT,u),ty=lerp(300,836*(1-FIT),u);$('card').style.transform=`translateY(${ty}px) scale(${sc})`;
+ $('card').style.boxShadow=`0 10px 40px rgba(0,0,0,${(.35*(1-u)).toFixed(2)})`;
+ $('seal').style.opacity=t>0?0:1}
+let st=0,t=0,raf=0,dir=0,last=0;
+function run(now){const dt=Math.min(.05,(now-last)/1000);last=now;t=clamp(t+dir*dt*(dir<0?1.7:1),0,T);setT(t);
+ if((dir>0&&t>=T)||(dir<0&&t<=0)){raf=0;if(dir>0){st=2;B.classList.add('done');startFx()}else{st=0}return}raf=requestAnimationFrame(run)}
+function go(d){dir=d;last=performance.now();if(!raf)raf=requestAnimationFrame(run)}
+$('tapz').addEventListener('click',()=>{if(st!==0)return;st=1;$('tapz').style.display='none';if(playing&&AC)chime();go(1)});
+$('rst').addEventListener('click',()=>{if(st!==2)return;st=3;stopFx();B.classList.remove('done');go(-1);setTimeout(()=>{if(st===3||st===0){$('tapz').style.display='';st=0}},3000)});
+setT(0);window.__rd=1;
+// ---------- card animations
+const wimg=$('card').querySelector('img');const wp=Warp(wimg,$('wc'),[[530, 530, 110, 90, 490, 612, 3, 0, 0, 0, 0.3, 0], [100, 960, 90, 70, 190, 1012, 3.5, 0, 0, 0, 0.35, 0.4], [160, 905, 70, 60, 215, 990, 3, 0, 0, 0, 0.32, 1.7], [420, 940, 75, 70, 480, 1002, 3, 0, 0, 0, 0.33, 2.4], [548, 915, 75, 70, 520, 1000, 3, 0, 0, 0, 0.31, 0.9], [812, 930, 72, 70, 790, 1002, 3.2, 0, 0, 0, 0.34, 1.3], [882, 950, 60, 60, 862, 1012, 3, 0, 0, 0, 0.3, 2.8], [786, 466, 22, 26, 776, 492, 6, 0, 0, 0, 0.6, 0], [200, 1060, 82, 56, 205, 1116, 4, 0, 0, 0, 0.5, 0], [482, 1055, 135, 72, 482, 1122, 2.6, 0, 0, 0, 0.45, 1.1], [815, 1060, 66, 52, 812, 1112, 4, 0, 0, 0, 0.5, 2.2], [70, 250, 125, 110, 30, 340, 1.5, 0, 0, 0, 0.22, 0.5], [875, 720, 80, 60, 915, 770, 1.6, 0, 0, 0, 0.25, 1.9], [255, 720, 100, 80, 232, 820, 0, 0.014, 0, 0, 1.0, 0], [350, 505, 210, 48, 350, 505, 0, 0, 2.2, 0, 0.55, 0]],true,30);
+const fx=$('fx'),fc=fx.getContext('2d');let fxOn=false,P=[],R=[],nextB=0,tw=[];
+const COLS=['255,222,140','255,240,200','200,245,215','255,205,120','255,255,255'];
+for(let i=0;i<70;i++)tw.push({x:150+Math.random()*790,y:330+Math.random()*120,ph:Math.random()*6.3,sp:1+Math.random()*2,s:1+Math.random()*1.6});
+for(let i=0;i<22;i++)tw.push({x:345+Math.random()*210,y:600+Math.random()*270,ph:Math.random()*6.3,sp:1.5+Math.random()*2,s:2+Math.random()*2.5,big:1});
+function burst(x,y){const c=COLS[Math.random()*COLS.length|0],c2=COLS[Math.random()*COLS.length|0],n=48+(Math.random()*30|0),v=70+Math.random()*60;
+ for(let i=0;i<n;i++){const a=i/n*6.283+Math.random()*.1,s=v*(.75+Math.random()*.35);P.push({x,y,px:x,py:y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:1.4+Math.random()*.9,a:0,c:Math.random()<.7?c:c2})}}
+function launch(){const x=170+Math.random()*700,y=215+Math.random()*130;R.push({x:x+(Math.random()-.5)*60,y:430,tx:x,ty:y,a:0,d:.55+Math.random()*.25})}
+let lt=0;
+function fxLoop(now){if(!fxOn)return;const dt=Math.min(.05,(now-lt)/1000||.016);lt=now;const t=now/1000;
+ fc.globalCompositeOperation='destination-out';fc.fillStyle='rgba(0,0,0,.28)';fc.fillRect(0,0,941,1672);fc.globalCompositeOperation='lighter';
+ if(t>nextB){launch();nextB=t+.7+Math.random()*1.1}
+ for(let i=R.length-1;i>=0;i--){const r=R[i];r.a+=dt;const u=Math.min(1,r.a/r.d),e=1-Math.pow(1-u,2);const x=r.x+(r.tx-r.x)*e,y=r.y+(r.ty-r.y)*e;
+  fc.fillStyle='rgba(255,230,170,.9)';fc.beginPath();fc.arc(x,y,2.2,0,6.283);fc.fill();if(u>=1){burst(r.tx,r.ty);R.splice(i,1)}}
+ for(let i=P.length-1;i>=0;i--){const p=P[i];p.a+=dt;if(p.a>p.l){P.splice(i,1);continue}p.px=p.x;p.py=p.y;p.vx*=Math.pow(.25,dt);p.vy=p.vy*Math.pow(.25,dt)+40*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+  const f=1-p.a/p.l,fl=.6+.4*Math.sin(p.a*40+i);fc.strokeStyle=`rgba(${p.c},${(f*fl).toFixed(3)})`;fc.lineWidth=2.2;fc.beginPath();fc.moveTo(p.px,p.py);fc.lineTo(p.x,p.y);fc.stroke()}
+ // drawn fireworks pulse + twinkles
+ [[215,330,60],[365,280,85],[840,255,95]].forEach(([x,y,r],i)=>{const a=.18+.14*Math.sin(t*2.2+i*2);const g=fc.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,`rgba(255,225,150,${a})`);g.addColorStop(1,'rgba(255,225,150,0)');fc.fillStyle=g;fc.fillRect(x-r,y-r,2*r,2*r)});
+ for(const s of tw){const a=Math.pow(Math.max(0,Math.sin(t*s.sp+s.ph)),s.big?6:3);if(a<.05)continue;fc.fillStyle=`rgba(255,240,200,${a*.9})`;
+  if(s.big){const L=s.s*4*a;fc.fillRect(s.x-L,s.y-.6,2*L,1.2);fc.fillRect(s.x-.6,s.y-L,1.2,2*L)}else{fc.beginPath();fc.arc(s.x,s.y,s.s*a,0,6.283);fc.fill()}}
+ requestAnimationFrame(fxLoop)}
+function startFx(){if(wimg.complete)wp.start();if(!fxOn){fxOn=true;lt=performance.now();nextB=0;requestAnimationFrame(fxLoop)}}
+function stopFx(){fxOn=false;wp.stop();$('card').classList.remove('gl');fc.clearRect(0,0,941,1672);P=[];R=[]}
+// warp host class goes on canvas parent (#card)
+// ---------- music (yer tutucu)
+let AC=null,mg=null,playing=false,nextT=0,step=0,timer=null;
+const prog=[[57,60,64,69,72],[62,65,69,74,77],[55,59,62,67,71],[60,64,67,72,76]];
+const note=(m,t,d,v)=>{const f=440*Math.pow(2,(m-69)/12);[1,2,3].forEach((h,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v/(1+i*2.5),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.05)})};
+const sched=()=>{while(nextT<AC.currentTime+.6){const ch=prog[Math.floor(step/8)%4],k=step%8,pat=[0,2,1,3,4,3,2,1];note(ch[pat[k]],nextT,2.2,k%2===0?.075:.05);if(k===0)note(ch[0]-12,nextT,3,.06);nextT+=.34;step++}};
+function chime(){const t=AC.currentTime;[84,88,91,96].forEach((m,i)=>note(m,t+i*.1,2.2,.04))}
+const startMusic=()=>{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();mg=AC.createGain();mg.gain.value=.5;const dl=AC.createDelay();dl.delayTime.value=.3;const fb=AC.createGain();fb.gain.value=.28;mg.connect(AC.destination);mg.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(AC.destination)}
+ AC.resume();nextT=AC.currentTime+.05;clearInterval(timer);timer=setInterval(sched,150);playing=true;$('snd').classList.remove('mute')};
+const stopMusic=()=>{clearInterval(timer);playing=false;$('snd').classList.add('mute')};
+$('snd').addEventListener('click',e=>{e.stopPropagation();playing?stopMusic():startMusic()});
+</script></body></html>

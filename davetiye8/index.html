@@ -12,13 +12,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#f2e8de;-webkit-tap-hi
 #main{position:fixed;inset:0;overflow:hidden;background:#f2e8de}
 body.open #main{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 .col{width:var(--W);margin:0 auto;position:relative;background:#f9e9d5}
-#p1{position:relative;height:var(--VH);overflow:hidden;background:linear-gradient(#f3e9df 0,#f3e9df 80%,#fcf2ea 100%);cursor:pointer}
+#p1{position:relative;z-index:0;height:var(--VH);overflow:hidden;background:linear-gradient(#f3e9df 0,#f3e9df 80%,#fcf2ea 100%);cursor:pointer}
 #p1>*{position:absolute}
 #chg{pointer-events:none}#chg .cg{position:absolute}
 #inn{display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
 #inn img,#inn canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #inn.gl img{visibility:hidden}
-#ev,#evl{object-fit:cover;display:block}#ev{z-index:2}#evl{z-index:1}
+#ev,#evl{object-fit:cover;display:block}
+#p1fd{position:absolute;left:0;right:0;bottom:0;height:13%;z-index:3;pointer-events:none;background:linear-gradient(rgba(252,242,234,0),rgba(252,242,234,.85) 60%,#fcf2ea)}#ev{z-index:2}#evl{z-index:1}
 body.done #ev{visibility:hidden}
 #tap{z-index:3}
 #tap{left:0;width:100%;text-align:center;font-weight:500;letter-spacing:.32em;padding-left:.32em;color:#2c3a58;transform:translateY(-50%);white-space:nowrap;transition:opacity .45s ease;animation:tp 2.6s ease-in-out infinite;pointer-events:none}
@@ -68,7 +69,7 @@ body.open #rst{opacity:1;pointer-events:auto}
 <div id="main"><div class="col">
 <section id="p1">
  <video id="evl" src="i/evl.mp4" muted playsinline loop preload="auto"></video><video id="ev" src="i/ev.mp4" poster="i/ev0.jpg" muted playsinline preload="auto"></video>
- <div id="tap">AÇMAK İÇİN DOKUNUN</div>
+ <div id="p1fd"></div><div id="tap">AÇMAK İÇİN DOKUNUN</div>
 </section>
 <section class="pg" id="p2" data-w="899" data-h="1750"><div class="stg" style="width:899px;height:1750px"><div class="wp" id="w_p2" style="width:899px;height:1750px"><img src="i/p2.jpg" alt="" decoding="async"><canvas></canvas></div><div class="chev" style="left:428px;top:1668px"><svg viewBox="0 0 44 24" fill="none" stroke="#24395f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l18 16 18-16"/></svg></div></div></section>
 <section class="pg" id="p3" data-w="899" data-h="1750"><div class="stg" style="width:899px;height:1750px"><div class="wp" id="w_p3" style="width:899px;height:1750px"><img src="i/p3.jpg" alt="" decoding="async"><canvas></canvas></div><div class="cn" style="left:127px"><span id="cd">00</span></div><div class="cn" style="left:289px"><span id="ch">00</span></div><div class="cn" style="left:452px"><span id="cm">00</span></div><div class="cn" style="left:614px"><span id="cs">00</span></div><i class="bulb" style="left:-17px;top:105px;animation-delay:0.00s"></i><i class="bulb" style="left:62px;top:65px;animation-delay:0.37s"></i><i class="bulb" style="left:157px;top:97px;animation-delay:0.74s"></i><i class="bulb" style="left:236px;top:176px;animation-delay:1.11s"></i><i class="bulb" style="left:307px;top:123px;animation-delay:1.48s"></i><i class="bulb" style="left:391px;top:201px;animation-delay:1.85s"></i><i class="bulb" style="left:465px;top:135px;animation-delay:2.22s"></i><i class="bulb" style="left:539px;top:185px;animation-delay:0.29s"></i><i class="bulb" style="left:663px;top:157px;animation-delay:0.66s"></i><i class="bulb" style="left:714px;top:80px;animation-delay:1.03s"></i><i class="bulb" style="left:776px;top:117px;animation-delay:1.40s"></i><i class="bulb" style="left:795px;top:45px;animation-delay:1.77s"></i></div></section>
@@ -124,7 +125,7 @@ function layout(){VW=innerWidth;VH=innerHeight;W=Math.min(VW,480);const R=docume
  const set=(el,x,y,w,h)=>{el.style.left=x+'px';el.style.top=y+'px';el.style.width=w+'px';el.style.height=h+'px'};
  if($('ev'))set($('ev'),vx,vy,1080*sv,1920*sv);set($('evl'),vx,vy,1080*sv,1920*sv);
  const tp=$('tap');if(tp){tp.style.top=(vy+1773*sv)+'px';tp.style.fontSize=Math.max(11,27*sv)+'px'}
- document.querySelectorAll('.pg').forEach(p=>{const w=+p.dataset.w,h=+p.dataset.h,s=W/w;p.style.height=(h*s)+'px';p.style.marginTop=(-60*s)+'px';p.style.setProperty('--ov',(60*s)+'px');p.querySelector('.stg').style.transform=`scale(${s})`});
+ document.querySelectorAll('.pg').forEach(p=>{const w=+p.dataset.w,h=+p.dataset.h,s=W/w;p.style.height=(h*s)+'px';p.style.marginTop=(-150*s)+'px';p.style.setProperty('--ov',(150*s)+'px');p.querySelector('.stg').style.transform=`scale(${s})`});
  }
 addEventListener('resize',layout);layout();
 // ---------- opening (video) -> dancing loop

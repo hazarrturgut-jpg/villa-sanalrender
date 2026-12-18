@@ -22,29 +22,41 @@ main{width:var(--cw);margin:0 auto;position:relative;background:var(--cr);box-sh
 .noanim *,.noanim *::before,.noanim *::after{transition:none!important}
 
 /* ---------- KAPAK ---------- */
-#cv{position:fixed;inset:0;z-index:50;perspective:900px;perspective-origin:50% 72%;overflow:hidden;cursor:pointer}
+#cv{position:fixed;inset:0;z-index:50;overflow:hidden;cursor:pointer}
+.dw{position:absolute;inset:0;perspective:900px;perspective-origin:50% 72%;pointer-events:none}
 body:not(.closed) #cv{display:none}
 #lit{position:absolute;inset:0;background:radial-gradient(40% 55% at 50% 50%,rgba(255,244,222,.95),rgba(255,236,205,.35) 60%,transparent);opacity:0;pointer-events:none}
-#cam{position:absolute;left:50%;top:50%;width:var(--sw);aspect-ratio:852/1847;transform:translate(-50%,-50%) translateZ(0);transform-style:preserve-3d;transition:transform 4s cubic-bezier(.45,.05,.3,1)}
-.door{position:absolute;top:0;height:100%;transform-style:preserve-3d;background-size:100% 100%;transition:transform 3.8s cubic-bezier(.5,0,.25,1)}
+#cam{position:absolute;left:50%;top:50%;width:var(--sw);aspect-ratio:852/1847;transform:translate(-50%,-50%) scale(1);transition:transform 4s cubic-bezier(.45,.05,.3,1)}
+.door{position:absolute;top:0;height:100%;transform-style:preserve-3d;background-size:100% 100%;transition:transform 4.2s cubic-bezier(.62,0,.28,1)}
 .door.L{left:0;width:50.12%;background-image:url(i/k_L.webp);transform-origin:0 50%}
 .door.R{left:50%;width:50%;background-image:url(i/k_R.webp);transform-origin:100% 50%}
 .door>.sh{position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,250,236,.38) 50%,transparent 58%) 0 0/320% 100% no-repeat;animation:sweep 7s linear infinite;pointer-events:none}
 .door.R>.sh{animation-delay:-.6s}
+.door .sl{position:absolute;top:0;height:100%;width:9%;background:linear-gradient(90deg,#5a3812,#a5732e 40%,#d6a95e 60%,#7a4e1b)}
+.door.L .sl{right:0}.door.R .sl{left:0}
 .door .rim{position:absolute;top:0;height:100%;width:1.1%;transform:translateZ(.6px);transition:width 1.6s cubic-bezier(.3,.6,.3,1)}
 body.opening .door .rim{width:4.4%}
 .door.L .rim{right:0;background:linear-gradient(90deg,#7a4e1b,#c9944a 25%,#f4dca4 52%,#b47c33 78%,#3e260b)}
 .door.R .rim{left:0;background:linear-gradient(270deg,#7a4e1b,#c9944a 25%,#f4dca4 52%,#b47c33 78%,#3e260b)}
 #med{position:absolute;left:-42.958%;top:37.033%;width:85.915%;height:20.466%;transform-style:preserve-3d}
-#med img{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .7s ease 2.05s}
+#med img{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .7s ease 2.4s}
 body.opening #med img{opacity:0}
 #med img.f{transform:translateZ(8px);filter:drop-shadow(0 4px 8px rgba(90,60,25,.3))}
 #med img.k{filter:brightness(.62) sepia(.5) saturate(1.4)}
 #med::after{content:"";position:absolute;inset:0;-webkit-mask:url(i/k_med.webp) center/100% 100%;mask:url(i/k_med.webp) center/100% 100%;background:linear-gradient(115deg,transparent 40%,rgba(255,252,240,.75) 50%,transparent 60%) 0 0/300% 100% no-repeat;animation:sweep 4.5s ease-in-out infinite;transform:translateZ(8.5px)}
-#tap{position:absolute;left:27.700%;top:93.882%;width:44.484%;height:1.895%;animation:breathe 2.6s ease-in-out infinite;transition:opacity .5s}
-#tap img{width:100%;height:100%;display:block}
+#tap{position:absolute;left:0;right:0;top:73%;display:flex;flex-direction:column;align-items:center;color:#9a6926;text-align:center;transition:opacity .6s;pointer-events:none}
+#tap::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--sw)*.78);height:calc(var(--sw)*.36);transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,250,240,.75),rgba(255,248,236,.35) 60%,transparent);z-index:-1}
+#tap .tl{display:flex;align-items:center;gap:calc(var(--sw)*.03);font:600 calc(var(--sw)*.029) "Cormorant Garamond",serif;letter-spacing:.36em;text-indent:.36em}
+#tap .tl::before,#tap .tl::after{content:"";width:calc(var(--sw)*.1);height:1px;background:linear-gradient(90deg,transparent,#b8853b)}
+#tap .tl::after{transform:scaleX(-1)}
+#tap i{font:400 calc(var(--sw)*.105)/1.1 "Pinyon Script",cursive;font-style:normal;background:linear-gradient(100deg,#8a5a1c 20%,#e6c07a 45%,#fff2c8 50%,#e6c07a 55%,#8a5a1c 80%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gold 3.2s ease-in-out infinite;padding:0 .25em}
+#tap .dot{position:relative;width:calc(var(--sw)*.05);height:calc(var(--sw)*.05);margin-top:calc(var(--sw)*.025);border-radius:50%;border:1.5px solid #b8853b;background:radial-gradient(closest-side,#fff6dc,#e9c98a)}
+#tap .dot::before,#tap .dot::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:1px solid #c99a4e;animation:ripple 2.4s ease-out infinite}
+#tap .dot::after{animation-delay:1.2s}
+@keyframes ripple{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.4);opacity:0}}
+@keyframes gold{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 body.opening #tap{opacity:0!important;animation:none}
-body.opening #cam{transform:translate(-50%,-50%) translateZ(120px)}
+body.opening #cam{transform:translate(-50%,-50%) scale(1.16)}
 body.opening .door.L{transform:rotateY(-84deg)}
 body.opening .door.R{transform:rotateY(84deg)}
 body.opening #lit{animation:lit 3.4s ease-out forwards}
@@ -150,9 +162,9 @@ body.ready #re{opacity:1;pointer-events:auto}
 <div id="cv" role="button" aria-label="Davetiyeyi açmak için dokunun">
  <div id="lit"></div>
  <div id="cam">
-  <div class="door L"><i class="sh"></i><i class="rim"></i></div>
-  <div class="door R"><i class="sh"></i><i class="rim"></i><div id="med"><img class="k" src="i/k_med.webp" alt="" style="transform:translateZ(1.0px)"><img class="k" src="i/k_med.webp" alt="" style="transform:translateZ(2.1px)"><img class="k" src="i/k_med.webp" alt="" style="transform:translateZ(3.2px)"><img class="k" src="i/k_med.webp" alt="" style="transform:translateZ(4.3px)"><img class="k" src="i/k_med.webp" alt="" style="transform:translateZ(5.4px)"><img class="k" src="i/k_med.webp" alt="" style="transform:translateZ(6.5px)"><img class="f" src="i/k_med.webp" alt="N&G"></div></div>
-  <div id="tap"><img src="i/k_tap.webp" alt="Açmak için dokunun"></div>
+  <div class="dw"><div class="door L"><i class="sl" style="transform:translateZ(-2.2px);filter:brightness(1.000)"></i><i class="sl" style="transform:translateZ(-4.4px);filter:brightness(0.965)"></i><i class="sl" style="transform:translateZ(-6.6px);filter:brightness(0.930)"></i><i class="sl" style="transform:translateZ(-8.8px);filter:brightness(0.895)"></i><i class="sl" style="transform:translateZ(-11.0px);filter:brightness(0.860)"></i><i class="sl" style="transform:translateZ(-13.2px);filter:brightness(0.825)"></i><i class="sl" style="transform:translateZ(-15.4px);filter:brightness(0.790)"></i><i class="sl" style="transform:translateZ(-17.6px);filter:brightness(0.755)"></i><i class="sl" style="transform:translateZ(-19.8px);filter:brightness(0.720)"></i><i class="sl" style="transform:translateZ(-22.0px);filter:brightness(0.685)"></i><i class="sl" style="transform:translateZ(-24.2px);filter:brightness(0.650)"></i><i class="sl" style="transform:translateZ(-26.4px);filter:brightness(0.615)"></i><i class="sl" style="transform:translateZ(-28.6px);filter:brightness(0.580)"></i><i class="sl" style="transform:translateZ(-30.8px);filter:brightness(0.545)"></i><i class="sh"></i><i class="rim"></i></div></div>
+  <div class="dw"><div class="door R"><i class="sl" style="transform:translateZ(-2.2px);filter:brightness(1.000)"></i><i class="sl" style="transform:translateZ(-4.4px);filter:brightness(0.965)"></i><i class="sl" style="transform:translateZ(-6.6px);filter:brightness(0.930)"></i><i class="sl" style="transform:translateZ(-8.8px);filter:brightness(0.895)"></i><i class="sl" style="transform:translateZ(-11.0px);filter:brightness(0.860)"></i><i class="sl" style="transform:translateZ(-13.2px);filter:brightness(0.825)"></i><i class="sl" style="transform:translateZ(-15.4px);filter:brightness(0.790)"></i><i class="sl" style="transform:translateZ(-17.6px);filter:brightness(0.755)"></i><i class="sl" style="transform:translateZ(-19.8px);filter:brightness(0.720)"></i><i class="sl" style="transform:translateZ(-22.0px);filter:brightness(0.685)"></i><i class="sl" style="transform:translateZ(-24.2px);filter:brightness(0.650)"></i><i class="sl" style="transform:translateZ(-26.4px);filter:brightness(0.615)"></i><i class="sl" style="transform:translateZ(-28.6px);filter:brightness(0.580)"></i><i class="sl" style="transform:translateZ(-30.8px);filter:brightness(0.545)"></i><i class="sh"></i><i class="rim"></i><div id="med"><img class="k" src="i/k_med.webp" alt="" style="transform:translateZ(1.0px)"><img class="k" src="i/k_med.webp" alt="" style="transform:translateZ(2.1px)"><img class="k" src="i/k_med.webp" alt="" style="transform:translateZ(3.2px)"><img class="k" src="i/k_med.webp" alt="" style="transform:translateZ(4.3px)"><img class="k" src="i/k_med.webp" alt="" style="transform:translateZ(5.4px)"><img class="k" src="i/k_med.webp" alt="" style="transform:translateZ(6.5px)"><img class="f" src="i/k_med.webp" alt="N&G"></div></div></div>
+  <div id="tap"><span class="tl">DAVETİYENİZİ AÇMAK İÇİN</span><i>dokunun</i><span class="dot"></span></div>
  </div>
 </div>
 <button id="re" type="button">↺ Başa dön</button>
@@ -189,7 +201,7 @@ body.ready #re{opacity:1;pointer-events:auto}
 const $=id=>document.getElementById(id),B=document.body.classList;
 let tm=[];
 const open=()=>{if(B.contains('opening'))return;window.scrollTo(0,0);B.add('opening');
- tm=[setTimeout(()=>B.add('open'),3100),setTimeout(()=>{B.remove('closed');B.add('ready')},3900)]};
+ tm=[setTimeout(()=>B.add('open'),3400),setTimeout(()=>{B.remove('closed');B.add('ready')},4200)]};
 $('cv').addEventListener('click',open);
 $('re').addEventListener('click',()=>{tm.forEach(clearTimeout);B.add('noanim');B.remove('opening','open','ready');B.add('closed');window.scrollTo(0,0);
  document.querySelectorAll('.rv').forEach(e=>e.classList.remove('in'));document.querySelectorAll('.star').forEach(e=>e.classList.remove('on'));

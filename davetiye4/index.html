@@ -75,8 +75,8 @@ body:not(.closed) #cv{display:none}
 #cam>.k{position:absolute;left:0;width:100%;pointer-events:none}
 #cam>.k img{width:100%;height:100%;display:block}
 #bot{top:0;height:100%;transition:transform 3s cubic-bezier(.5,.05,.3,1) .5s}
-#top{top:0;height:50.1794%;transform-origin:50% 0;transition:transform 3s cubic-bezier(.5,.05,.3,1) .5s,opacity .8s ease 2.6s}
-#kv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;transition:opacity .55s ease}
+#top{top:0;height:50.6578%;transform-origin:50% 0;transition:transform 3s cubic-bezier(.5,.05,.3,1) .5s,opacity .8s ease 2.6s}
+#kv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;transition:opacity .2s ease}
 body.split #kv{opacity:0}
 body.split #top{transform:rotateX(-70deg) translateY(-75%);opacity:0}
 body.split #bot{transform:translateY(104%)}
@@ -217,7 +217,7 @@ const $=id=>document.getElementById(id),B=document.body.classList,Q=s=>[...docum
 let tm=[],lang='tr';
 const kv=$('kv');let split=false;
 const doSplit=()=>{if(split)return;split=true;B.add('split');tm.push(setTimeout(()=>B.add("open"),2900),setTimeout(()=>{B.remove("closed");B.add("ready")},3900))};
-kv.addEventListener('ended',doSplit);kv.addEventListener('timeupdate',()=>{if(kv.duration&&kv.currentTime>kv.duration-.35)doSplit()});
+kv.addEventListener('ended',doSplit);kv.addEventListener('timeupdate',()=>{if(kv.duration&&kv.currentTime>kv.duration-.08)doSplit()});
 const open=()=>{if(B.contains('opening'))return;window.scrollTo(0,0);B.add('opening');tm=[];kv.currentTime=0;kv.play().catch(doSplit)};
 $('cv').addEventListener('click',open);
 $('re').addEventListener('click',()=>{tm.forEach(clearTimeout);B.add('noanim');B.remove('opening','open','ready','end','split');split=false;kv.pause();kv.currentTime=0;B.add('closed');window.scrollTo(0,0);

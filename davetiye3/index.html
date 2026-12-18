@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nihan & Gökhan · Düğün Davetiyesi</title>
+<meta name="theme-color" content="#f4eee5">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="i/k_L.webp"><link rel="preload" as="image" href="i/k_R.webp"><link rel="preload" as="image" href="i/s1_base.webp">
+<style>
+:root{--ol:#4e5a2a;--cw:min(100vw,520px);--sw:max(var(--cw),100svh*852/1847);--cr:rgb(246,242,234)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:#ece5d8}
+body{color:var(--ol);font-family:"Cormorant Garamond",Georgia,serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body.closed{overflow:hidden;height:100svh}
+main{width:var(--cw);margin:0 auto;position:relative;background:var(--cr);box-shadow:0 0 80px rgba(70,70,30,.12);overflow:hidden}
+.st{position:relative;width:100%;container-type:inline-size}
+.st>img.bg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.ly,.tx{position:absolute;pointer-events:none}
+.ly img,.tx img{width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
+.noanim *,.noanim *::before,.noanim *::after{transition:none!important}
+
+/* ---------- KAPAK ---------- */
+#cv{position:fixed;inset:0;z-index:50;perspective:1000px;perspective-origin:50% 50%;overflow:hidden;cursor:pointer}
+body:not(.closed) #cv{display:none}
+#lit{position:absolute;inset:0;background:radial-gradient(40% 55% at 50% 50%,rgba(255,244,222,.95),rgba(255,236,205,.35) 60%,transparent);opacity:0;pointer-events:none}
+#cam{position:absolute;left:50%;top:50%;width:var(--sw);aspect-ratio:852/1847;transform:translate(-50%,-50%) translateZ(0);transform-style:preserve-3d;transition:transform 2.9s cubic-bezier(.35,.05,.25,1)}
+.door{position:absolute;top:0;height:100%;transform-style:preserve-3d;background-size:100% 100%;transition:transform 2.05s cubic-bezier(.38,.02,.2,1)}
+.door.L{left:0;width:50.12%;background-image:url(i/k_L.webp)}
+.door.R{left:50%;width:50%;background-image:url(i/k_R.webp)}
+.door::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,250,236,.5) 50%,transparent 58%) 0 0/320% 100% no-repeat;mix-blend-mode:screen;animation:sweep 7s linear infinite;pointer-events:none}
+.door.R::after{animation-delay:-.6s}
+.edge{position:absolute;top:0;height:100%;width:0;transition:width .9s cubic-bezier(.2,.7,.3,1)}
+.door.L .edge{left:100%;background:linear-gradient(90deg,#4a2e0d,#8d5e22 18%,#e9c582 45%,#f7e2b0 55%,#b98236 80%,#6b4417);box-shadow:-2px 0 3px rgba(60,35,10,.35)}
+.door.R .edge{right:100%;background:linear-gradient(270deg,#4a2e0d,#8d5e22 18%,#e9c582 45%,#f7e2b0 55%,#b98236 80%,#6b4417);box-shadow:2px 0 3px rgba(60,35,10,.35)}
+body.opening .edge{width:6.5%}
+#med{position:absolute;left:-42.958%;top:37.033%;width:85.915%;height:20.466%;transform:translateZ(1px)}
+#med img{width:100%;height:100%;display:block;filter:drop-shadow(-1px 0 0 #b07b33) drop-shadow(-1px 0 0 #93622a) drop-shadow(-1px 0 0 #74491b) drop-shadow(0 5px 9px rgba(90,60,25,.35))}
+#med::after{content:"";position:absolute;inset:0;-webkit-mask:url(i/k_med.webp) center/100% 100%;mask:url(i/k_med.webp) center/100% 100%;background:linear-gradient(115deg,transparent 40%,rgba(255,252,240,.85) 50%,transparent 60%) 0 0/300% 100% no-repeat;mix-blend-mode:screen;animation:sweep 4.5s ease-in-out infinite}
+#tap{position:absolute;left:27.700%;top:93.882%;width:44.484%;height:1.895%;animation:breathe 2.6s ease-in-out infinite;transition:opacity .4s}
+#tap img{width:100%;height:100%;display:block}
+body.opening #tap{opacity:0!important;animation:none}
+body.opening #cam{transform:translate(-50%,-50%) translateZ(170px)}
+body.opening .door.L{transform:translateX(-135%)}
+body.opening .door.R{transform:translateX(135%)}
+body.opening #lit{animation:lit 2.6s ease-out forwards}
+@keyframes lit{0%{opacity:0}30%{opacity:.4}100%{opacity:0}}
+@keyframes sweep{0%{background-position:120% 0}55%,100%{background-position:-20% 0}}
+@keyframes breathe{0%,100%{opacity:.5}50%{opacity:1}}
+
+/* ---------- HERO ---------- */
+#p1{position:relative;height:100svh;overflow:hidden}
+.hst{position:absolute;left:50%;top:50%;width:var(--sw);aspect-ratio:852/1847;transform:translate(-50%,-50%);filter:brightness(1.06);transition:filter 2.4s ease}
+body.opening .hst{filter:none}
+.hst>img.bg{position:absolute;inset:0;width:100%;height:100%}
+.rsheen,.ring{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;background:linear-gradient(115deg,transparent 40%,rgba(255,251,238,.55) 50%,transparent 60%) 0 0/300% 100% no-repeat;mix-blend-mode:screen;animation:sweep 8s linear infinite;pointer-events:none}
+.rsheen{-webkit-mask-image:url(i/s1_ring.png);mask-image:url(i/s1_ring.png)}
+.tx{opacity:0;filter:blur(7px);transform:translateY(10px);transition:opacity 1s ease,filter 1s ease,transform 1.1s ease}
+body.open .tx{opacity:1;filter:blur(0);transform:none}
+.t1{transition-delay:.05s!important}.t2{transition-delay:.3s!important}.t3{transition-delay:.6s!important;transition-duration:1.5s!important}.t4{transition-delay:1s!important}.t5{transition-delay:1.15s!important;transition-duration:1.5s!important}.t6{transition-delay:1.65s!important}.t7{transition-delay:1.9s!important}.t8{transition-delay:2.25s!important}.t9{transition-delay:2.35s!important}
+body.open .t9 img{animation:chev 1.8s ease-in-out 3.2s infinite}
+@keyframes chev{0%,100%{transform:translateY(0)}50%{transform:translateY(35%)}}
+#p1::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;background:linear-gradient(rgba(246,242,234,0),rgba(246,242,234,.55) 50%,var(--cr));pointer-events:none}
+
+/* ---------- tek parça akış ---------- */
+.pg{position:relative;margin-top:calc(-1 * var(--o));pointer-events:none}
+.pg>.st{-webkit-mask-image:linear-gradient(#0000 0,#0007 calc(var(--f)*.5),#000 var(--f),#000 calc(100% - var(--b)),#0007 calc(100% - var(--b)*.5),#0000 100%);mask-image:linear-gradient(#0000 0,#0007 calc(var(--f)*.5),#000 var(--f),#000 calc(100% - var(--b)),#0007 calc(100% - var(--b)*.5),#0000 100%)}
+.pg :is(a,input,textarea,button,label,canvas#scr){pointer-events:auto}
+
+/* s23 */
+.sand{position:absolute;background:repeating-linear-gradient(180deg,rgba(208,182,134,.95) 0 1.6px,rgba(208,182,134,.15) 1.6px 3.4px);animation:sand .45s linear infinite;border-radius:2px}
+@keyframes sand{to{background-position:0 6.8px}}
+.num{position:absolute;display:flex;align-items:center;justify-content:center;font-style:italic;font-weight:400;font-size:10.2cqw;line-height:1;color:rgb(73,78,40);font-variant-numeric:lining-nums;letter-spacing:-.01em}
+#rev{position:absolute;display:grid;place-items:center;text-align:center;color:var(--ol);clip-path:ellipse(44% 46% at 50% 50%)}
+#rev i{display:block;font:400 8.6cqw/1.15 "Pinyon Script",cursive;padding:0 .2em}
+#rev b{display:block;font-weight:600;font-size:3.6cqw;letter-spacing:.24em;margin-top:2.2cqw}
+#rev small{display:block;font-weight:500;font-size:2.5cqw;letter-spacing:.24em;margin-top:2.4cqw;opacity:.8}
+#scr{position:absolute;touch-action:none;cursor:crosshair;transition:opacity .9s}
+#scr.clr{opacity:0;pointer-events:none}
+#hand{position:absolute;width:9cqw;height:9cqw;margin:-4.5cqw 0 0 -4.5cqw;pointer-events:none;animation:hand 2.4s ease-in-out infinite;filter:drop-shadow(0 2px 4px rgba(0,0,0,.25));transition:opacity .4s}
+#hand.off{opacity:0;animation:none}
+@keyframes hand{0%,100%{transform:translate(-9cqw,1cqw) rotate(-12deg)}50%{transform:translate(9cqw,-1cqw) rotate(8deg)}}
+#conf{position:fixed;inset:0;width:100vw;height:100svh;pointer-events:none;z-index:40}
+/* s4 */
+.dvL{transform-origin:0 70%;animation:dvL 6.5s ease-in-out infinite}
+.dvR{transform-origin:100% 70%;animation:dvR 6.5s ease-in-out infinite}
+@keyframes dvL{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.6deg) translateY(-1%)}}
+@keyframes dvR{0%,100%{transform:rotate(1.4deg)}50%{transform:rotate(-1.6deg) translateY(-1%)}}
+canvas.pet{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* s5 */
+.water{position:absolute;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.6) 45%,transparent 60%) 0 0/260% 100% no-repeat;mix-blend-mode:screen;animation:sweep 4.5s linear infinite;pointer-events:none}
+.sp,.star{position:absolute;width:3.2cqw;height:3.2cqw;margin:-1.6cqw 0 0 -1.6cqw;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(closest-side,#fff 0 18%,rgba(255,240,200,.7) 40%,transparent);animation:tw 2.6s ease-in-out infinite;opacity:0}
+.sp::before,.star::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 46%,rgba(255,255,255,.9) 50%,transparent 54%),linear-gradient(0deg,transparent 46%,rgba(255,255,255,.9) 50%,transparent 54%)}
+.star{width:5cqw;height:5cqw;margin:-2.5cqw 0 0 -2.5cqw;animation:none}
+.star.on{animation:tw 2.2s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.hot{position:absolute;display:block;border-radius:999px;background:transparent;border:0;cursor:pointer}
+.hot:active{background:rgba(255,255,255,.12)}
+/* s6 */
+.cp{transform-origin:50% 100%;animation:dance 3.4s ease-in-out infinite}
+@keyframes dance{0%,100%{transform:rotate(-1.8deg)}25%{transform:rotate(0) translateY(-1.6%)}50%{transform:rotate(1.8deg)}75%{transform:rotate(0) translateY(-1.6%)}}
+.gar{transform-origin:50% 0;animation:swing 5s ease-in-out infinite}
+@keyframes swing{0%,100%{transform:rotate(-.5deg)}50%{transform:rotate(.5deg) translateY(1.5%)}}
+/* s7 */
+.flow{position:absolute;background:repeating-linear-gradient(180deg,transparent 0 9cqw,rgba(255,252,240,.85) 12cqw,transparent 15cqw 20cqw);animation:flow 1.6s linear infinite;mix-blend-mode:screen;pointer-events:none}
+@keyframes flow{to{background-position:0 20cqw}}
+.bubs{position:absolute;pointer-events:none}
+.bub{position:absolute;bottom:4%;width:calc(1.3cqw * var(--s));aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.95);background:rgba(255,255,255,.35);animation:bub 2.6s ease-in infinite;opacity:0}
+@keyframes bub{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-4.2cqw);opacity:0}}
+.rv{opacity:0;transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.rl{transform:translateX(-5%)}.rv.rr{transform:translateX(5%)}
+.rv.in{opacity:1;transform:none}
+/* s8 */
+.heart{position:absolute;width:30cqw;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(255,150,135,.55),rgba(255,140,130,.18) 55%,transparent);mix-blend-mode:screen;animation:beat 1.7s ease-in-out infinite;pointer-events:none}
+@keyframes beat{0%,100%{transform:translate(-50%,-50%) scale(.88);opacity:.6}15%{transform:translate(-50%,-50%) scale(1.06);opacity:1}30%{transform:translate(-50%,-50%) scale(.94);opacity:.75}45%{transform:translate(-50%,-50%) scale(1.04);opacity:.95}}
+#cp{position:absolute;transform:translate(-50%,-50%);font:600 3.1cqw "Cormorant Garamond",serif;letter-spacing:.22em;color:var(--ol);background:rgba(255,255,255,.55);border:1px solid rgba(78,90,42,.35);border-radius:999px;padding:1.6cqw 4cqw;cursor:pointer;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:rgba(60,70,32,.92);color:#f6f0e2;font:500 16px "Cormorant Garamond",serif;letter-spacing:.08em;padding:10px 20px;border-radius:999px;opacity:0;transition:.4s;z-index:60;pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+/* s9 */
+.rL{transform-origin:0 100%;animation:rL 5.5s ease-in-out infinite}.rR{transform-origin:100% 100%;animation:rR 5.5s ease-in-out infinite}
+@keyframes rL{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes rR{0%,100%{transform:rotate(2deg)}50%{transform:rotate(-2deg)}}
+#f input:not([type=radio]),#f textarea{position:absolute;border:0;background:transparent;font:400 4.3cqw/1.3 "Cormorant Garamond",serif;color:#3e4722;padding:0 3.6cqw;outline:none;border-radius:1cqw}
+#f textarea{padding:2.6cqw 3.6cqw;resize:none}
+#f :is(input,textarea)::placeholder{color:#8f8a73;opacity:1}
+#f :is(input,textarea):focus{box-shadow:0 0 0 2px rgba(240,226,180,.9)}
+.rad{position:absolute;display:block;cursor:pointer}
+.rad input{position:absolute;opacity:0;pointer-events:none}
+.rad i{position:absolute;top:50%;width:3cqw;height:3cqw;border-radius:50%;background:#f3ecd8;transform:translate(-50%,-50%) scale(0);transition:transform .3s cubic-bezier(.3,1.6,.5,1);box-shadow:0 0 8px rgba(255,240,200,.8)}
+.rad input:checked+i{transform:translate(-50%,-50%) scale(1)}
+#send{position:absolute;background:transparent;border:0;border-radius:1cqw;cursor:pointer}
+#send:active{background:rgba(255,255,255,.18)}
+#err{position:absolute;text-align:center;color:#f3d9b0;font:italic 500 3.8cqw "Cormorant Garamond",serif;padding-top:1cqw}
+#ok{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(78,90,48,.94);color:#f5eedf;opacity:0;pointer-events:none;transition:opacity .6s;padding:10cqw;z-index:4}
+#ok.on{opacity:1;pointer-events:auto}
+#ok h2{font:400 13cqw/1.1 "Pinyon Script",cursive}
+#ok p{font-size:4.6cqw;margin-top:4cqw}
+#ok small{display:block;margin-top:7cqw;font-size:3cqw;letter-spacing:.14em;opacity:.7}
+#dust{position:fixed;top:0;left:50%;transform:translateX(-50%);width:var(--cw);height:100svh;pointer-events:none;z-index:3;mix-blend-mode:screen}
+#re{position:fixed;top:calc(12px + env(safe-area-inset-top));right:max(12px,calc(50vw - var(--cw)/2 + 12px));z-index:9;border:1px solid rgba(78,90,42,.4);background:rgba(246,242,234,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ol);font:600 15px "Cormorant Garamond",serif;letter-spacing:.08em;padding:9px 16px;border-radius:999px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s}
+body.ready #re{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body class="closed">
+<div id="cv" role="button" aria-label="Davetiyeyi açmak için dokunun">
+ <div id="lit"></div>
+ <div id="cam">
+  <div class="door L"><i class="edge"></i></div>
+  <div class="door R"><i class="edge"></i><div id="med"><img src="i/k_med.webp" alt="N&G"></div></div>
+  <div id="tap"><img src="i/k_tap.webp" alt="Açmak için dokunun"></div>
+ </div>
+</div>
+<button id="re" type="button">↺ Başa dön</button>
+<canvas id="dust" aria-hidden="true"></canvas>
+<canvas id="conf" aria-hidden="true"></canvas>
+<div id="toast">IBAN kopyalandı</div>
+<main>
+<section id="p1"><div class="hst st"><img class="bg" src="i/s1_base.webp" alt=""><div class="rsheen"></div><div class="tx t1" style="left:30.634%;top:22.523%;width:38.498%;height:1.841%"><img src="i/s1_t1.webp" alt=""></div><div class="tx t2" style="left:34.507%;top:27.017%;width:31.221%;height:1.678%"><img src="i/s1_t2.webp" alt=""></div><div class="tx t3" style="left:28.404%;top:31.727%;width:43.192%;height:9.258%"><img src="i/s1_t3.webp" alt=""></div><div class="tx t4" style="left:47.066%;top:42.610%;width:5.634%;height:2.491%"><img src="i/s1_t4.webp" alt=""></div><div class="tx t5" style="left:26.995%;top:45.966%;width:45.188%;height:8.771%"><img src="i/s1_t5.webp" alt=""></div><div class="tx t6" style="left:25.352%;top:57.661%;width:49.296%;height:4.494%"><img src="i/s1_t6.webp" alt=""></div><div class="tx t7" style="left:24.296%;top:66.053%;width:51.408%;height:4.602%"><img src="i/s1_t7.webp" alt=""></div><div class="tx t8" style="left:22.535%;top:76.827%;width:55.869%;height:2.924%"><img src="i/s1_t8.webp" alt=""></div><div class="tx t9" style="left:22.535%;top:79.426%;width:55.869%;height:3.032%"><img src="i/s1_t9.webp" alt=""></div></div></section>
+<section id="s23" class="pg " style="--o:7.042%;--f:2.055%;--b:2.397%"><div class="st" style="aspect-ratio:852/2920"><img class="bg" src="i/s23.webp" alt=""><div class="sand" style="left:49.707%;top:8.082%;width:0.352%;height:1.747%"></div><div class="num" id="c0" style="left:18.897%;top:21.815%;width:13.263%;height:1.986%">0</div><div class="num" id="c1" style="left:44.366%;top:21.952%;width:8.920%;height:1.712%">0</div><div class="num" id="c2" style="left:70.305%;top:21.815%;width:11.268%;height:1.884%">0</div>
+<div id="rev" style="left:26.408%;top:68.219%;width:49.531%;height:20.719%"><div><i>Evleniyoruz</i><b>23 · 05 · 2027</b><small>ESMA SULTAN YALISI</small></div></div>
+<canvas id="scr" style="left:26.408%;top:68.219%;width:49.531%;height:20.719%"></canvas><div id="hand" style="left:55.164%;top:79.795%"><svg viewBox="0 0 40 40"><path d="M14 22V9a3 3 0 0 1 6 0v9l1-1a3 3 0 0 1 5 1l1-.5a3 3 0 0 1 4 2.2l.6-.2A3 3 0 0 1 35 22.5V28a10 10 0 0 1-10 10h-2.5a10 10 0 0 1-8-4L9 27a3 3 0 0 1 4.6-3.8z" fill="#fff" stroke="#5c6a2e" stroke-width="1.6" stroke-linejoin="round"/></svg></div></div></section>
+<section id="s4" class="pg " style="--o:8.216%;--f:5.853%;--b:0.000%"><div class="st" style="aspect-ratio:852/1196"><img class="bg" src="i/s4.webp" alt=""><div class="ly dvL" style="left:0.000%;top:9.197%;width:25.235%;height:50.586%;"><img src="i/s4_L.webp" alt=""></div><div class="ly dvR" style="left:74.765%;top:9.197%;width:25.235%;height:50.586%;"><img src="i/s4_R.webp" alt=""></div><canvas class="pet" data-n="16"></canvas></div></section>
+<section id="s5" class="pg " style="--o:12.911%;--f:0.867%;--b:0.000%"><div class="st" style="aspect-ratio:852/1846"><img class="bg" src="i/s5.webp" alt=""><div class="ring" style="-webkit-mask-image:url(i/s5_ring.png);mask-image:url(i/s5_ring.png)"></div>
+<div class="water" style="left:57.394%;top:77.844%;width:15.845%;height:4.713%;-webkit-mask-image:url(i/s5_water.png);mask-image:url(i/s5_water.png)"></div><i class="sp" style="left:38.732%;top:78.657%;animation-delay:0s"></i><i class="sp" style="left:46.948%;top:79.632%;animation-delay:0.7s"></i><i class="sp" style="left:55.164%;top:78.007%;animation-delay:1.4s"></i><i class="sp" style="left:63.380%;top:80.607%;animation-delay:0.3s"></i><i class="sp" style="left:71.596%;top:79.090%;animation-delay:1.1s"></i><i class="sp" style="left:76.878%;top:81.257%;animation-delay:1.8s"></i><i class="sp" style="left:42.840%;top:81.528%;animation-delay:2.2s"></i><i class="sp" style="left:59.272%;top:82.069%;animation-delay:0.9s"></i>
+<a class="hot" id="map" style="left:5.516%;top:94.095%;width:43.310%;height:3.575%" href="https://www.google.com/maps/search/?api=1&query=Esma+Sultan+Yal%C4%B1s%C4%B1+Ortak%C3%B6y+Be%C5%9Fikta%C5%9F" target="_blank" rel="noopener" aria-label="Haritada aç"></a>
+<a class="hot" id="cal" style="left:50.822%;top:94.095%;width:43.662%;height:3.575%" href="davet.ics" aria-label="Takvime ekle"></a></div></section>
+<section id="s6" class="pg " style="--o:3.756%;--f:1.818%;--b:0.000%"><div class="st" style="aspect-ratio:852/1540"><img class="bg" src="i/s6.webp" alt=""><div class="ly cp" style="left:17.606%;top:7.468%;width:64.554%;height:22.727%;"><img src="i/s6_cp.webp" alt=""></div><div class="ly gar" style="left:0.000%;top:76.623%;width:100.000%;height:15.584%;"><img src="i/s6_gar.webp" alt=""></div></div></section>
+<section id="s7" class="pg " style="--o:12.911%;--f:1.138%;--b:0.000%"><div class="st" style="aspect-ratio:852/1846"><img class="bg" src="i/s7.webp" alt=""><div class="flow" style="left:46.362%;top:24.648%;width:15.258%;height:70.693%;-webkit-mask-image:url(i/s7_stream.png);mask-image:url(i/s7_stream.png)"></div>
+<div class="bubs" style="left:44.601%;top:91.549%;width:11.737%;height:2.384%"><i class="bub" style="left:46.5%;animation-delay:0s;--s:1"></i><i class="bub" style="left:48.6%;animation-delay:0.8s;--s:0.7"></i><i class="bub" style="left:50.4%;animation-delay:1.5s;--s:0.9"></i><i class="bub" style="left:52.3%;animation-delay:0.4s;--s:0.6"></i><i class="bub" style="left:49.4%;animation-delay:2.1s;--s:0.8"></i><i class="bub" style="left:51.4%;animation-delay:2.8s;--s:1"></i></div><div class="ly rv rl" style="left:6.455%;top:23.835%;width:36.385%;height:12.189%;--d:0s"><img src="i/s7_g1.webp" alt=""></div><div class="ly rv rr" style="left:65.728%;top:33.586%;width:23.474%;height:14.897%;--d:0s"><img src="i/s7_g2.webp" alt=""></div><div class="ly rv rl" style="left:12.911%;top:46.587%;width:26.408%;height:15.439%;--d:0s"><img src="i/s7_g3.webp" alt=""></div><div class="ly rv rr" style="left:62.793%;top:60.943%;width:29.343%;height:13.001%;--d:0s"><img src="i/s7_g4.webp" alt=""></div><div class="ly rv rl" style="left:14.671%;top:72.589%;width:21.714%;height:14.355%;--d:0s"><img src="i/s7_g5.webp" alt=""></div><i class="star" data-g="2" style="left:77.113%;top:35.049%"></i><i class="star" data-g="2" style="left:79.930%;top:36.241%"></i><i class="star" data-g="5" style="left:21.479%;top:73.944%"></i><i class="star" data-g="5" style="left:33.803%;top:73.673%"></i><i class="star" data-g="5" style="left:32.629%;top:77.898%"></i></div></section>
+<section id="s8" class="pg " style="--o:2.347%;--f:1.112%;--b:0.000%"><div class="st" style="aspect-ratio:852/1618"><img class="bg" src="i/s8.webp" alt=""><div class="heart" style="left:49.296%;top:42.398%"></div><canvas class="pet" data-n="12" data-box="left:5.399%;top:7.478%;width:89.202%;height:84.981%"></canvas>
+<button class="hot" id="iban" style="left:11.150%;top:80.222%;width:77.700%;height:3.090%" aria-label="IBAN kopyala"></button>
+<button id="cp" style="left:50.000%;top:88.752%">IBAN'I KOPYALA</button></div></section>
+<section id="s9" class="pg " style="--o:12.911%;--f:2.925%;--b:0.000%"><div class="st" style="aspect-ratio:852/1846"><img class="bg" src="i/s9.webp" alt=""><div class="ly rL" style="left:0.000%;top:92.091%;width:23.474%;height:7.909%;"><img src="i/s9_rL.webp" alt=""></div><div class="ly rR" style="left:76.526%;top:92.091%;width:23.474%;height:7.909%;"><img src="i/s9_rR.webp" alt=""></div><form id="f" novalidate>
+<input id="ad" style="left:14.085%;top:42.145%;width:71.831%;height:4.550%" placeholder="Adınızı ve soyadınızı girin" autocomplete="name">
+<label class="rad" style="left:13.146%;top:54.821%;width:73.709%;height:3.142%"><input type="radio" name="g" id="evet" value="1"><i style="left:4.94%"></i></label>
+<label class="rad" style="left:13.146%;top:58.451%;width:73.709%;height:3.142%"><input type="radio" name="g" id="hayir" value="0"><i style="left:4.94%"></i></label>
+<textarea id="ms" style="left:14.085%;top:69.122%;width:71.831%;height:11.701%" placeholder="Bir dileğinizi, anınızı veya bizimle paylaşmak istediğiniz bir mesajı yazabilirsiniz…"></textarea>
+<button id="send" type="submit" style="left:14.085%;top:84.670%;width:71.831%;height:4.605%" aria-label="LCV gönder"></button>
+<div id="err" style="left:14.085%;top:89.382%;width:71.831%;height:2.709%"></div>
+</form><div id="ok"><div><h2>Teşekkür ederiz</h2><p id="okt"></p><small>Örnek davetiye · yanıtlar kaydedilmez</small></div></div></div></section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id),B=document.body.classList;
+let tm=[];
+const open=()=>{if(B.contains('opening'))return;window.scrollTo(0,0);B.add('opening');
+ tm=[setTimeout(()=>B.add('open'),2200),setTimeout(()=>{B.remove('closed');B.add('ready')},2900)]};
+$('cv').addEventListener('click',open);
+$('re').addEventListener('click',()=>{tm.forEach(clearTimeout);B.add('noanim');B.remove('opening','open','ready');B.add('closed');window.scrollTo(0,0);
+ document.querySelectorAll('.rv').forEach(e=>e.classList.remove('in'));document.querySelectorAll('.star').forEach(e=>e.classList.remove('on'));
+ requestAnimationFrame(()=>requestAnimationFrame(()=>B.remove('noanim')))});
+// takvim
+const apple=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+if(!apple){$('cal').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'Nihan & Gökhan Düğünü',dates:'20270523T140000Z/20270523T220000Z',location:'Esma Sultan Yalısı, Yalı Çıkmazı No. 20, Ortaköy, 34347 Beşiktaş, İstanbul',details:'Nikâh & Kutlama · 23 Mayıs 2027 Pazar, 17.00'});$('cal').target='_blank';$('cal').rel='noopener'}
+// geri sayım
+const T=new Date('2027-05-23T17:00:00+03:00').getTime();
+const tick=()=>{let s=Math.max(0,Math.floor((T-Date.now())/1000));const d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+ $('c0').textContent=d;$('c1').textContent=String(h).padStart(2,'0');$('c2').textContent=String(m).padStart(2,'0')};
+tick();setInterval(tick,10000);
+// görünür olunca
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');const g=e.target.querySelector('img')?.src.match(/s7_g(\d)/);
+ if(g)setTimeout(()=>document.querySelectorAll(`.star[data-g="${g[1]}"]`).forEach(s=>s.classList.add('on')),700)}}),{threshold:.35});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+// kazı kazan
+const sc=$('scr'),sx=sc.getContext('2d'),cov=new Image();let done=false,moves=0,last=null,down=false;
+cov.onload=()=>{sc.width=cov.naturalWidth;sc.height=cov.naturalHeight;sx.drawImage(cov,0,0)};cov.src='i/s23_cover.webp';
+const P=e=>{const r=sc.getBoundingClientRect();return[(e.clientX-r.left)/r.width*sc.width,(e.clientY-r.top)/r.height*sc.height]};
+const scratch=(a,b)=>{sx.globalCompositeOperation='destination-out';sx.lineCap=sx.lineJoin='round';sx.lineWidth=sc.width*.17;sx.beginPath();sx.moveTo(a[0],a[1]);sx.lineTo(b[0],b[1]);sx.stroke();sx.beginPath();sx.arc(b[0],b[1],sc.width*.085,0,7);sx.fill()};
+const check=()=>{const d=sx.getImageData(0,0,sc.width,sc.height).data;let t=0,c=0;for(let i=3;i<d.length;i+=64){t++;if(d[i]<40)c++}
+ if(c/t>.5&&!done){done=true;sc.classList.add('clr');burst()}};
+sc.addEventListener('pointerdown',e=>{if(done)return;down=true;sc.setPointerCapture(e.pointerId);$('hand').classList.add('off');last=P(e);scratch(last,last)});
+sc.addEventListener('pointermove',e=>{if(!down||done)return;const p=P(e);scratch(last,p);last=p;if(++moves%10==0)check()});
+const up=()=>{if(down){down=false;check()}};sc.addEventListener('pointerup',up);sc.addEventListener('pointercancel',up);
+// konfeti
+const cf=$('conf'),cc=cf.getContext('2d');let C=[];
+function burst(){const dpr=Math.min(2,devicePixelRatio||1);cf.width=innerWidth*dpr;cf.height=innerHeight*dpr;cc.setTransform(dpr,0,0,dpr,0,0);
+ const r=sc.getBoundingClientRect(),x0=r.left+r.width/2,y0=r.top+r.height/2,col=['#d4a64e','#f0d28c','#b8862f','#f3c9c2','#e9b2a8','#a9b58a','#fff4dc'];
+ C=Array.from({length:150},()=>{const a=Math.random()*6.28,v=4+Math.random()*9;return{x:x0,y:y0,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,w:4+Math.random()*6,h:6+Math.random()*9,r:Math.random()*6.28,vr:(Math.random()-.5)*.35,c:col[Math.random()*col.length|0],l:1}});
+ const st=performance.now();const fr=t=>{cc.clearRect(0,0,innerWidth,innerHeight);const k=(t-st)/1000;for(const p of C){p.vy+=.22;p.vx*=.985;p.vy*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.l=Math.max(0,1-k/3.2);
+  cc.save();cc.translate(p.x,p.y);cc.rotate(p.r);cc.globalAlpha=p.l;cc.fillStyle=p.c;cc.fillRect(-p.w/2,-p.h/2*Math.abs(Math.cos(p.r*2)),p.w,p.h*Math.abs(Math.cos(p.r*2))+1);cc.restore()}
+  if(k<3.3)requestAnimationFrame(fr);else cc.clearRect(0,0,innerWidth,innerHeight)};requestAnimationFrame(fr)}
+// yapraklar
+const pets=[...document.querySelectorAll('canvas.pet')].map(c=>{if(c.dataset.box)c.setAttribute('style',c.dataset.box);return{c,x:c.getContext('2d'),n:+c.dataset.n,P:[],vis:false}});
+const pio=new IntersectionObserver(es=>es.forEach(e=>{const o=pets.find(p=>p.c===e.target);if(o)o.vis=e.isIntersecting}));pets.forEach(p=>pio.observe(p.c));
+const npet=(w,h,top)=>({x:Math.random()*w,y:top?Math.random()*h:-20,s:.6+Math.random()*.7,v:.25+Math.random()*.35,a:Math.random()*6.28,va:(Math.random()-.5)*.02,ph:Math.random()*6.28,k:Math.random()<.75?0:1});
+function petal(x,p){x.save();x.translate(p.x,p.y);x.rotate(p.a);x.scale(p.s,p.s*(.55+.45*Math.abs(Math.sin(p.ph))));
+ const g=x.createLinearGradient(-8,-12,8,12);if(p.k){g.addColorStop(0,'#cfdcc0');g.addColorStop(1,'#93a57d')}else{g.addColorStop(0,'#fff4ef');g.addColorStop(1,'#f2b9b0')}
+ x.fillStyle=g;x.strokeStyle='rgba(196,150,70,.9)';x.lineWidth=1.1;x.beginPath();x.moveTo(0,-12);x.bezierCurveTo(9,-7,8,7,0,12);x.bezierCurveTo(-8,7,-9,-7,0,-12);x.fill();x.stroke();x.restore()}
+const pfr=t=>{for(const o of pets){if(!o.vis)continue;const c=o.c,dpr=Math.min(2,devicePixelRatio||1),w=c.clientWidth,h=c.clientHeight;
+  if(c.width!==Math.round(w*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr);o.P=Array.from({length:o.n},()=>npet(w,h,true))}
+  const x=o.x;x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);const sz=w/390;
+  for(const p of o.P){p.y+=p.v*sz;p.x+=Math.sin(t/1400+p.ph)*.35*sz;p.a+=p.va;p.ph+=.015;if(p.y>h+20)Object.assign(p,npet(w,h,false));x.save();x.scale(1,1);petal(x,{...p,s:p.s*sz});x.restore()}}
+ requestAnimationFrame(pfr)};requestAnimationFrame(pfr);
+// IBAN
+const IBAN='TRXX XXXX XXXX XXXX XXXX XXXX XX';
+const copy=()=>{(navigator.clipboard?navigator.clipboard.writeText(IBAN):Promise.reject()).catch(()=>{const t=document.createElement('textarea');t.value=IBAN;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}).finally(()=>{$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),1800)})};
+$('iban').addEventListener('click',copy);$('cp').addEventListener('click',copy);
+// LCV
+$('f').addEventListener('submit',e=>{e.preventDefault();const ad=$('ad').value.trim(),ev=$('evet').checked,ha=$('hayir').checked;
+ if(!ad){$('err').textContent='Lütfen adınızı ve soyadınızı yazın.';$('ad').focus();return}
+ if(!ev&&!ha){$('err').textContent='Lütfen katılım durumunuzu seçin.';return}
+ $('err').textContent='';$('okt').textContent=ev?`Sevgili ${ad}, sizi aramızda görmek için sabırsızlanıyoruz.`:`Sevgili ${ad}, yanıtınız için teşekkür ederiz. Sizi özleyeceğiz.`;$('ok').classList.add('on')});
+$('ok').addEventListener('click',()=>{$('ok').classList.remove('on');$('f').reset()});
+// altın toz
+const cv=$('dust'),cx=cv.getContext('2d');let D=[],w=0,h=0,dpr=Math.min(2,devicePixelRatio||1);
+const rs=()=>{w=cv.clientWidth;h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};rs();addEventListener('resize',rs);
+const mk=()=>({x:Math.random()*w,y:h+Math.random()*h,r:.6+Math.random()*1.6,v:.1+Math.random()*.3,s:Math.random()*6.28,o:.2+Math.random()*.45});
+for(let i=0;i<34;i++){const p=mk();p.y=Math.random()*h;D.push(p)}
+const fr=t=>{cx.clearRect(0,0,w,h);for(const p of D){p.y-=p.v;p.x+=Math.sin(t/1800+p.s)*.25;if(p.y<-10)Object.assign(p,mk());const a=p.o*(.55+.45*Math.sin(t/700+p.s*3)),g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,`rgba(255,230,170,${a})`);g.addColorStop(1,'rgba(255,210,140,0)');cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*4,0,6.29);cx.fill()}requestAnimationFrame(fr)};requestAnimationFrame(fr);
+}
+</script>
+</body>
+</html>

@@ -4,7 +4,7 @@
 <title>Hayriye & Çağatay · 15 Temmuz 2027</title><meta name="theme-color" content="#f6ebe1">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Great+Vibes&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="i/house.jpg"><link rel="preload" as="image" href="i/fg.webp"><link rel="preload" as="image" href="i/p1.jpg">
+<link rel="preload" as="image" href="i/ev0.jpg"><link rel="preload" as="image" href="i/p1.jpg">
 <style>
 :root{--navy:#1d2c4c}
 html,body{margin:0;height:100%;overflow:hidden;background:#f2e8de;-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-family:'Source Serif 4',Georgia,serif;color:var(--navy)}
@@ -12,16 +12,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#f2e8de;-webkit-tap-hi
 #main{position:fixed;inset:0;overflow:hidden;background:#f2e8de}
 body.open #main{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
 .col{width:var(--W);margin:0 auto;position:relative;background:#f9e9d5}
-#p1{position:relative;height:var(--VH);overflow:hidden;background:linear-gradient(#f9e9d5 0,#f9e9d5 72%,#fcf2ea 100%);cursor:pointer}
+#p1{position:relative;height:var(--VH);overflow:hidden;background:linear-gradient(#f6ebe1 0,#f6ebe1 72%,#fcf2ea 100%);cursor:pointer}
 #p1>*{position:absolute}
 #inn{display:block;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(transparent,#000 4%,#000 96%,transparent);mask-composite:intersect}
 #inn img,#inn canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #inn.gl img{visibility:hidden}
-#dim{background:#2b1a0c;pointer-events:none;opacity:0}
-#hw{will-change:transform;transform-origin:50% 100%}
-#hw img{display:block;width:100%;height:100%}
-#hsh{position:absolute;left:0;right:0;top:100%;height:9%;background:linear-gradient(rgba(58,36,16,.5),rgba(58,36,16,.18) 40%,rgba(58,36,16,0));pointer-events:none;opacity:0}
-#fg{will-change:transform;display:block;pointer-events:none}
+#ev{object-fit:cover;display:block;transition:opacity .6s ease;z-index:2}
+body.done #ev{opacity:0;pointer-events:none}
+#tap{z-index:3}
 #tap{left:0;width:100%;text-align:center;font-weight:500;letter-spacing:.32em;padding-left:.32em;color:#2c3a58;transform:translateY(-50%);white-space:nowrap;transition:opacity .45s ease;animation:tp 2.6s ease-in-out infinite;pointer-events:none}
 @keyframes tp{0%,100%{opacity:.62}50%{opacity:1}}
 body.go #tap{opacity:0!important;animation:none}
@@ -68,9 +66,7 @@ body.open #rst{opacity:1;pointer-events:auto}
 <section id="p1">
  <div id="inn"><img src="i/p1.jpg" alt=""><canvas></canvas></div>
  <i class="cg" data-p="433,487,17" style="animation-delay:0.00s"></i><i class="cg" data-p="457,468,17" style="animation-delay:0.29s"></i><i class="cg" data-p="470,458,17" style="animation-delay:0.58s"></i><i class="cg" data-p="511,471,17" style="animation-delay:0.87s"></i><i class="cg" data-p="555,458,17" style="animation-delay:1.16s"></i><i class="cg" data-p="567,469,17" style="animation-delay:1.45s"></i><i class="cg" data-p="593,487,17" style="animation-delay:0.04s"></i><i class="cg" data-p="228,848,30" style="animation-delay:0.33s"></i><i class="cg" data-p="376,860,30" style="animation-delay:0.62s"></i><i class="cg" data-p="651,860,30" style="animation-delay:0.91s"></i><i class="cg" data-p="800,848,30" style="animation-delay:1.20s"></i>
- <div id="dim"></div>
- <img id="fg" src="i/fg.webp" alt="">
- <div id="hw"><img src="i/house.jpg" alt=""><div id="hsh"></div></div>
+ <video id="ev" src="i/ev.mp4" poster="i/ev0.jpg" muted playsinline preload="auto"></video>
  <div id="tap">AÇMAK İÇİN DOKUNUN</div>
 </section>
 <section class="pg" id="p2" data-w="899" data-h="1750"><div class="stg" style="width:899px;height:1750px"><div class="wp" id="w_p2" style="width:899px;height:1750px"><img src="i/p2.jpg" alt="" decoding="async"><canvas></canvas></div><div class="chev" style="left:428px;top:1668px"><svg viewBox="0 0 44 24" fill="none" stroke="#24395f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4l18 16 18-16"/></svg></div></div></section>
@@ -121,28 +117,21 @@ function mkWarp(id,key){const h=$(id);if(!h)return;const im=h.querySelector('img
  const ready=()=>im.complete&&im.naturalWidth>0;im.addEventListener('load',()=>{if(want)w.start()});
  warps[key]={start(){want=true;if(ready())w.start();else if(im.loading==='lazy')im.loading='eager'},stop(){want=false;w.stop()}}}
 function layout(){VW=innerWidth;VH=innerHeight;W=Math.min(VW,480);const R=document.documentElement.style;R.setProperty('--W',W+'px');R.setProperty('--VH',VH+'px');
- const sc=Math.max(W/900,VH/1748),ox=(W-900*sc)/2,oy=(VH-1748*sc)/2;
- let si=W/1024;if(1536*si>VH*.97)si=VH*.97/1536;const iw=1024*si,ih=1536*si,ix=(W-iw)/2,iy=(VH-ih)*.3;
- L={sc,ox,oy,si,ix,iy,hb:oy+1262*sc,ft:oy+1073*sc};
+ const sv=Math.max(W/1080,VH/1920),vx=(W-1080*sv)/2,vy=(VH-1920*sv)/2;
+ const iw=1080*sv,ih=1620*sv,ix=vx,iy=vy+90*sv,si=iw/1024;
+ L={sv,vx,vy,si,ix,iy};
  const set=(el,x,y,w,h)=>{el.style.left=x+'px';el.style.top=y+'px';el.style.width=w+'px';el.style.height=h+'px'};
- set($('inn'),ix,iy,iw,ih);set($('dim'),ix,iy,iw,ih);set($('hw'),ox,oy,900*sc,1262*sc);set($('fg'),ox,oy+1073*sc,900*sc,675*sc);
- const tp=$('tap');tp.style.top=(oy+1615*sc)+'px';tp.style.fontSize=Math.max(11,25*sc)+'px';
+ set($('inn'),ix,iy,iw,ih);if($('ev'))set($('ev'),vx,vy,1080*sv,1920*sv);
+ const tp=$('tap');if(tp){tp.style.top=(vy+1773*sv)+'px';tp.style.fontSize=Math.max(11,27*sv)+'px'}
  document.querySelectorAll('#p1 .cg').forEach(g=>{const[x,y,r]=g.dataset.p.split(',').map(Number);set(g,ix+(x-r)*si,iy+(y-r)*si,2*r*si,2*r*si)});
  document.querySelectorAll('.pg').forEach(p=>{const w=+p.dataset.w,h=+p.dataset.h,s=W/w;p.style.height=(h*s)+'px';p.style.marginTop=(-60*s)+'px';p.style.setProperty('--ov',(60*s)+'px');p.querySelector('.stg').style.transform=`scale(${s})`});
  }
 addEventListener('resize',layout);layout();
-// ---------- opening (house lifts)
-let st=0,t0=0;
-const eo=x=>1-Math.pow(1-x,3),ei=x=>x*x*x;
-function lift(u){const a=.1;u=clamp(u);return (u<a?u*u/(2*a):u-a/2)/(1-a/2)}
-function frame(now){const t=(now-t0)/1000;
- const Z=1+.07*eo(clamp(t/.8)),D=L.hb+VH*.1,ly=D*lift((t-.1)/4.25);
- $('hw').style.transform=`translateY(${-ly}px) scale(${Z})`;
- $('hsh').style.opacity=clamp(t/.35);
- $('dim').style.opacity=(.5*(1-eo(clamp((t-.3)/2.4)))).toFixed(3);
- const fd=(VH-L.ft+30)*ei(clamp((t-2.5)/1.35));$('fg').style.transform=`translateY(${fd}px)`;
- if(t<4.5){requestAnimationFrame(frame)}else{['hw','fg','dim','tap'].forEach(i=>$(i).remove());B.classList.add('open');$('p1').style.cursor='default';startInn()}}
-$('p1').addEventListener('click',()=>{if(st)return;st=1;B.classList.add('go');$('dim').style.opacity=.5;t0=performance.now();requestAnimationFrame(frame);if(playing&&AC)chime()});
+// ---------- opening (video)
+let st=0;const ev=$('ev');
+function finish(){if(st===2)return;st=2;B.classList.add('done','open');$('p1').style.cursor='default';setTimeout(()=>{ev.remove();$('tap')&&$('tap').remove()},700);startInn()}
+ev.addEventListener('timeupdate',()=>{if(ev.duration&&ev.currentTime>ev.duration-.25)finish()});ev.addEventListener('ended',finish);
+$('p1').addEventListener('click',()=>{if(st)return;st=1;B.classList.add('go');ev.muted=true;const p=ev.play();if(p&&p.catch)p.catch(()=>finish());setTimeout(finish,9000);if(playing&&AC)chime()});
 function startInn(){mkWarp('inn','p1');warps.p1&&warps.p1.start()}
 // ---------- page warps on visibility
 ['p2','p3','p6','p7','p9','p11'].forEach(k=>mkWarp('w_'+k,k));

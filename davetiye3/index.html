@@ -22,36 +22,39 @@ main{width:var(--cw);margin:0 auto;position:relative;background:var(--cr);box-sh
 .noanim *,.noanim *::before,.noanim *::after{transition:none!important}
 
 /* ---------- KAPAK ---------- */
-#cv{position:fixed;inset:0;z-index:50;perspective:1000px;perspective-origin:50% 50%;overflow:hidden;cursor:pointer}
+#cv{position:fixed;inset:0;z-index:50;perspective:900px;perspective-origin:50% 72%;overflow:hidden;cursor:pointer}
 body:not(.closed) #cv{display:none}
 #lit{position:absolute;inset:0;background:radial-gradient(40% 55% at 50% 50%,rgba(255,244,222,.95),rgba(255,236,205,.35) 60%,transparent);opacity:0;pointer-events:none}
-#cam{position:absolute;left:50%;top:50%;width:var(--sw);aspect-ratio:852/1847;transform:translate(-50%,-50%) translateZ(0);transform-style:preserve-3d;transition:transform 2.9s cubic-bezier(.35,.05,.25,1)}
-.door{position:absolute;top:0;height:100%;transform-style:preserve-3d;background-size:100% 100%;transition:transform 2.05s cubic-bezier(.38,.02,.2,1)}
-.door.L{left:0;width:50.12%;background-image:url(i/k_L.webp)}
-.door.R{left:50%;width:50%;background-image:url(i/k_R.webp)}
-.door::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,250,236,.5) 50%,transparent 58%) 0 0/320% 100% no-repeat;mix-blend-mode:screen;animation:sweep 7s linear infinite;pointer-events:none}
-.door.R::after{animation-delay:-.6s}
-.edge{position:absolute;top:0;height:100%;width:0;transition:width .9s cubic-bezier(.2,.7,.3,1)}
-.door.L .edge{left:100%;background:linear-gradient(90deg,#4a2e0d,#8d5e22 18%,#e9c582 45%,#f7e2b0 55%,#b98236 80%,#6b4417);box-shadow:-2px 0 3px rgba(60,35,10,.35)}
-.door.R .edge{right:100%;background:linear-gradient(270deg,#4a2e0d,#8d5e22 18%,#e9c582 45%,#f7e2b0 55%,#b98236 80%,#6b4417);box-shadow:2px 0 3px rgba(60,35,10,.35)}
-body.opening .edge{width:6.5%}
-#med{position:absolute;left:-42.958%;top:37.033%;width:85.915%;height:20.466%;transform:translateZ(1px)}
-#med img{width:100%;height:100%;display:block;filter:drop-shadow(-1px 0 0 #b07b33) drop-shadow(-1px 0 0 #93622a) drop-shadow(-1px 0 0 #74491b) drop-shadow(0 5px 9px rgba(90,60,25,.35))}
-#med::after{content:"";position:absolute;inset:0;-webkit-mask:url(i/k_med.webp) center/100% 100%;mask:url(i/k_med.webp) center/100% 100%;background:linear-gradient(115deg,transparent 40%,rgba(255,252,240,.85) 50%,transparent 60%) 0 0/300% 100% no-repeat;mix-blend-mode:screen;animation:sweep 4.5s ease-in-out infinite}
-#tap{position:absolute;left:27.700%;top:93.882%;width:44.484%;height:1.895%;animation:breathe 2.6s ease-in-out infinite;transition:opacity .4s}
+#cam{position:absolute;left:50%;top:50%;width:var(--sw);aspect-ratio:852/1847;transform:translate(-50%,-50%) translateZ(0);transform-style:preserve-3d;transition:transform 4s cubic-bezier(.45,.05,.3,1)}
+.door{position:absolute;top:0;height:100%;transform-style:preserve-3d;background-size:100% 100%;transition:transform 3.8s cubic-bezier(.5,0,.25,1)}
+.door.L{left:0;width:50.12%;background-image:url(i/k_L.webp);transform-origin:0 50%}
+.door.R{left:50%;width:50%;background-image:url(i/k_R.webp);transform-origin:100% 50%}
+.door>.sh{position:absolute;inset:0;background:linear-gradient(105deg,transparent 42%,rgba(255,250,236,.38) 50%,transparent 58%) 0 0/320% 100% no-repeat;animation:sweep 7s linear infinite;pointer-events:none}
+.door.R>.sh{animation-delay:-.6s}
+.door .rim{position:absolute;top:0;height:100%;width:1.1%;transform:translateZ(.6px);transition:width 1.6s cubic-bezier(.3,.6,.3,1)}
+body.opening .door .rim{width:4.4%}
+.door.L .rim{right:0;background:linear-gradient(90deg,#7a4e1b,#c9944a 25%,#f4dca4 52%,#b47c33 78%,#3e260b)}
+.door.R .rim{left:0;background:linear-gradient(270deg,#7a4e1b,#c9944a 25%,#f4dca4 52%,#b47c33 78%,#3e260b)}
+#med{position:absolute;left:-42.958%;top:37.033%;width:85.915%;height:20.466%;transform-style:preserve-3d}
+#med img{position:absolute;inset:0;width:100%;height:100%;display:block;transition:opacity .7s ease 2.05s}
+body.opening #med img{opacity:0}
+#med img.f{transform:translateZ(8px);filter:drop-shadow(0 4px 8px rgba(90,60,25,.3))}
+#med img.k{filter:brightness(.62) sepia(.5) saturate(1.4)}
+#med::after{content:"";position:absolute;inset:0;-webkit-mask:url(i/k_med.webp) center/100% 100%;mask:url(i/k_med.webp) center/100% 100%;background:linear-gradient(115deg,transparent 40%,rgba(255,252,240,.75) 50%,transparent 60%) 0 0/300% 100% no-repeat;animation:sweep 4.5s ease-in-out infinite;transform:translateZ(8.5px)}
+#tap{position:absolute;left:27.700%;top:93.882%;width:44.484%;height:1.895%;animation:breathe 2.6s ease-in-out infinite;transition:opacity .5s}
 #tap img{width:100%;height:100%;display:block}
 body.opening #tap{opacity:0!important;animation:none}
-body.opening #cam{transform:translate(-50%,-50%) translateZ(170px)}
-body.opening .door.L{transform:translateX(-135%)}
-body.opening .door.R{transform:translateX(135%)}
-body.opening #lit{animation:lit 2.6s ease-out forwards}
+body.opening #cam{transform:translate(-50%,-50%) translateZ(120px)}
+body.opening .door.L{transform:rotateY(-84deg)}
+body.opening .door.R{transform:rotateY(84deg)}
+body.opening #lit{animation:lit 3.4s ease-out forwards}
 @keyframes lit{0%{opacity:0}30%{opacity:.4}100%{opacity:0}}
 @keyframes sweep{0%{background-position:120% 0}55%,100%{background-position:-20% 0}}
 @keyframes breathe{0%,100%{opacity:.5}50%{opacity:1}}
 
 /* ---------- HERO ---------- */
 #p1{position:relative;height:100svh;overflow:hidden}
-.hst{position:absolute;left:50%;top:50%;width:var(--sw);aspect-ratio:852/1847;transform:translate(-50%,-50%);filter:brightness(1.06);transition:filter 2.4s ease}
+.hst{position:absolute;left:50%;top:50%;width:var(--sw);aspect-ratio:852/1847;transform:translate(-50%,-50%);filter:brightness(1.06);transition:filter 3s ease}
 body.opening .hst{filter:none}
 .hst>img.bg{position:absolute;inset:0;width:100%;height:100%}
 .rsheen,.ring{position:absolute;inset:0;-webkit-mask-size:100% 100%;mask-size:100% 100%;background:linear-gradient(115deg,transparent 40%,rgba(255,251,238,.55) 50%,transparent 60%) 0 0/300% 100% no-repeat;mix-blend-mode:screen;animation:sweep 8s linear infinite;pointer-events:none}
@@ -147,8 +150,8 @@ body.ready #re{opacity:1;pointer-events:auto}
 <div id="cv" role="button" aria-label="Davetiyeyi açmak için dokunun">
  <div id="lit"></div>
  <div id="cam">
-  <div class="door L"><i class="edge"></i></div>
-  <div class="door R"><i class="edge"></i><div id="med"><img src="i/k_med.webp" alt="N&G"></div></div>
+  <div class="door L"><i class="sh"></i><i class="rim"></i></div>
+  <div class="door R"><i class="sh"></i><i class="rim"></i><div id="med"><img class="k" src="i/k_med.webp" alt="" style="transform:translateZ(1.0px)"><img class="k" src="i/k_med.webp" alt="" style="transform:translateZ(2.1px)"><img class="k" src="i/k_med.webp" alt="" style="transform:translateZ(3.2px)"><img class="k" src="i/k_med.webp" alt="" style="transform:translateZ(4.3px)"><img class="k" src="i/k_med.webp" alt="" style="transform:translateZ(5.4px)"><img class="k" src="i/k_med.webp" alt="" style="transform:translateZ(6.5px)"><img class="f" src="i/k_med.webp" alt="N&G"></div></div>
   <div id="tap"><img src="i/k_tap.webp" alt="Açmak için dokunun"></div>
  </div>
 </div>
@@ -186,7 +189,7 @@ body.ready #re{opacity:1;pointer-events:auto}
 const $=id=>document.getElementById(id),B=document.body.classList;
 let tm=[];
 const open=()=>{if(B.contains('opening'))return;window.scrollTo(0,0);B.add('opening');
- tm=[setTimeout(()=>B.add('open'),2200),setTimeout(()=>{B.remove('closed');B.add('ready')},2900)]};
+ tm=[setTimeout(()=>B.add('open'),3100),setTimeout(()=>{B.remove('closed');B.add('ready')},3900)]};
 $('cv').addEventListener('click',open);
 $('re').addEventListener('click',()=>{tm.forEach(clearTimeout);B.add('noanim');B.remove('opening','open','ready');B.add('closed');window.scrollTo(0,0);
  document.querySelectorAll('.rv').forEach(e=>e.classList.remove('in'));document.querySelectorAll('.star').forEach(e=>e.classList.remove('on'));

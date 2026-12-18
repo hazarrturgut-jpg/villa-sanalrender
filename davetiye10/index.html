@@ -7,7 +7,7 @@
 html,body{margin:0;height:100%;overflow:hidden;background:#0d2f1f;-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-family:Georgia,serif}
 *{box-sizing:border-box}
 #vw{position:fixed;top:0;bottom:0;left:50%;width:var(--W);transform:translateX(-50%);overflow:hidden;background:#123d28}
-#stg{position:absolute;left:0;top:0;width:941px;height:1672px;transform-origin:0 0;perspective:1800px;perspective-origin:50% 0%}
+#stg{position:absolute;left:0;top:0;width:941px;height:1672px;transform-origin:0 0;perspective:1800px;perspective-origin:50% 100%}
 #stg>*{position:absolute}
 #ins,#pk{left:0;top:0;width:941px;height:1672px;will-change:transform}
 #ins img,#pk img{display:block;width:100%;height:100%}
@@ -22,7 +22,7 @@ body.done .glo{opacity:1}
 #shine{left:40px;top:70px;width:870px;height:150px;pointer-events:none;mix-blend-mode:overlay;background:linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(255,250,220,.9) 50%,rgba(255,255,255,0) 60%);background-size:300% 100%;animation:sh 5.5s ease-in-out infinite;opacity:0;transition:opacity 1s}
 body.done #shine{opacity:1}
 @keyframes sh{0%,30%{background-position:100% 0}70%,100%{background-position:0 0}}
-#flap{left:0;top:0;width:941px;height:1096px;transform-origin:50% 0;transform-style:preserve-3d;will-change:transform;cursor:pointer}
+#flap{left:0;top:0;width:940px;height:1102px;transform-origin:50% 0;transform-style:preserve-3d;will-change:transform;cursor:pointer}
 #flap img{position:absolute;inset:0;width:100%;height:100%;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden}
 #flap .bk{transform:rotateX(180deg) translateZ(18px)}
 #flap .ed{backface-visibility:visible;-webkit-backface-visibility:visible}
@@ -77,23 +77,19 @@ function layout(){const VW=innerWidth;VH=innerHeight;W=Math.min(VW,480);document
  const s=Math.max(W/941,VH/1672);FIT=Math.min(1,(W/941)/s);if(window.__rd)setT(t);$('stg').style.transform=`translate(${(W-941*s)/2}px,${(VH-1672*s)/2}px) scale(${s})`}
 addEventListener('resize',layout);layout();
 // ---------- timeline
-const T=3.5;
+const T=3.2;
 function setT(t){
- const sm=x=>.5-.5*Math.cos(Math.PI*clamp(x));
- let a=0,lift=0;
- if(t<.12)a=0;else if(t<.5)a=-4*eo((t-.12)/.38);else if(t<.75)a=lerp(-4,-2.5,eio((t-.5)/.25));
- const u=sm((t-.75)/2.7);
- if(t>=.75){a=lerp(-2.5,-68,u);lift=u*1300}
- const sk=t>.02&&t<.45?Math.sin(t*80)*(1-t/.45):0;
- $('flap').style.transform=`translateY(${-lift}px) rotateX(${a}deg) rotateZ(${sk*.18}deg)`;
- $('flap').style.visibility=u>=.999?'hidden':'visible';
- $('pk').style.transform=`translateY(${u*1250}px)`;$('pk').style.visibility=u>=.999?'hidden':'visible';
- $('shd').style.opacity=(.7*(1-u)).toFixed(3);
- const sc=FIT*lerp(.965,1,u);$('card').style.transform=`translateY(${836*(1-sc)}px) scale(${sc})`;
+ const u=clamp(t/T),e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;   // tek, akıcı, ağır hareket
+ const a=lerp(0,58,e),lift=1400*e;
+ $('flap').style.transform=`translateY(${-lift}px) rotateX(${a}deg)`;
+ $('flap').style.visibility=e>=.999?'hidden':'visible';
+ $('pk').style.transform=`translateY(${e*1300}px)`;$('pk').style.visibility=e>=.999?'hidden':'visible';
+ $('shd').style.opacity=(.7*(1-e)).toFixed(3);
+ const sc=FIT*lerp(.965,1,e);$('card').style.transform=`translateY(${836*(1-sc)}px) scale(${sc})`;
  $('card').style.boxShadow='none';
  $('seal').style.opacity=t>0?0:1}
 let st=0,t=0,raf=0,dir=0,last=0;
-function run(now){const dt=Math.min(.05,(now-last)/1000);last=now;t=clamp(t+dir*dt*(dir<0?1.7:1),0,T);setT(t);
+function run(now){const dt=Math.min(.05,(now-last)/1000);last=now;t=clamp(t+dir*dt*(dir<0?1.4:1),0,T);setT(t);
  if((dir>0&&t>=T)||(dir<0&&t<=0)){raf=0;if(dir>0){st=2;B.classList.add('done');startFx()}else{st=0}return}raf=requestAnimationFrame(run)}
 function go(d){dir=d;last=performance.now();if(!raf)raf=requestAnimationFrame(run)}
 $('tapz').addEventListener('click',()=>{if(st!==0)return;st=1;$('tapz').style.display='none';if(playing&&AC)chime();go(1)});

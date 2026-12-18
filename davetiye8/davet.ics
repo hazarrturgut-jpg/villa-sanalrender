@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//The Davessa//Davetiye//TR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:hayriye-cagatay-20270715@davessa
+DTSTAMP:20261218T180000Z
+DTSTART:20270715T140000Z
+DTEND:20270715T210000Z
+SUMMARY:Hayriye & Çağatay Düğünü
+LOCATION:Conrad İstanbul Bosphorus\, Cihannüma Mah.\, Saray Cad. No:5\, 34353 Beşiktaş\, İstanbul
+DESCRIPTION:Hayriye & Çağatay'ın düğününe davetlisiniz.
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Yarın Hayriye & Çağatay'ın düğünü
+END:VALARM
+END:VEVENT
+END:VCALENDAR

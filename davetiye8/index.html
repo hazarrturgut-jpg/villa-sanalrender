@@ -19,7 +19,8 @@ body.open #main{overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:tou
 #inn img,#inn canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #inn.gl img{visibility:hidden}
 #ev,#evl{object-fit:cover;display:block}
-#p1fd{position:absolute;left:0;right:0;bottom:0;height:calc(var(--VH) * .16);z-index:3;pointer-events:none;background:linear-gradient(rgba(243,233,223,0),#f7eee5 45%,#fcf2ea 80%)}
+#p1fd{position:absolute;left:0;right:0;bottom:0;height:calc(var(--VH) * .28);z-index:3;pointer-events:none;background:linear-gradient(rgba(245,236,227,0),rgba(245,236,227,.55) 22%,#f6ede4 43%,#fcf2ea 85%);opacity:0;transition:opacity 1s ease}
+body.open #p1fd{opacity:1}
 body:not(.open) .pg{visibility:hidden}#ev{z-index:2}#evl{z-index:1}
 body.done #ev{visibility:hidden}
 #tap{z-index:3}

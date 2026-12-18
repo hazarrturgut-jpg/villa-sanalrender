@@ -81,10 +81,12 @@ body:not(.closed) #cv{display:none}
 #top>i{position:absolute;inset:0;background:linear-gradient(rgba(60,45,25,0),rgba(60,45,25,.35));-webkit-mask:url(i/k_top.webp) 0 0/100% 100%;mask:url(i/k_top.webp) 0 0/100% 100%;opacity:0;transition:opacity 1.6s ease .5s;-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:translateZ(.5px)}
 body.split #top>i{opacity:1}
 #kv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:2;transition:opacity .2s ease}
-body.split #kv,body.split #kp{opacity:0}
+body.split #kv{opacity:0}
+body.playing #kp,body.split #kp{opacity:0;transition:none}
 #kp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:opacity .2s}
 #top,#bot{visibility:hidden}body.split #top,body.split #bot{visibility:visible}
-body.split #top{transform:rotateX(-165deg)}
+body.split #top{transform:translateY(-115%) rotateX(26deg) scale(1.08)}
+#top>img.f{transition:filter 1s ease .3s}body.split #top>img.f{filter:drop-shadow(0 14px 18px rgba(50,35,15,.38))}
 body.split #bot{transform:translateY(104%)}
 #hint{position:absolute;z-index:3;isolation:isolate;left:0;right:0;bottom:0;height:34%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding-bottom:calc(var(--sw)*.16);transition:opacity .6s;pointer-events:none}
 #hint .seal{position:relative;width:calc(var(--sw)*.15);height:calc(var(--sw)*.15);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#f6e2ad,#c79a4b 55%,#8c6424);box-shadow:0 6px 18px rgba(0,0,0,.35),inset 0 0 0 1.5px rgba(255,240,200,.7),inset 0 -4px 10px rgba(90,60,20,.45)}
@@ -227,8 +229,9 @@ const kv=$('kv');let split=false;
 const doSplit=()=>{if(split)return;split=true;B.add('split');tm.push(setTimeout(()=>B.add("open"),3000),setTimeout(()=>{B.remove("closed");B.add("ready")},4000))};
 kv.addEventListener('ended',doSplit);kv.addEventListener('timeupdate',()=>{if(kv.duration&&kv.currentTime>kv.duration-.08)doSplit()});
 const open=()=>{if(B.contains('opening'))return;window.scrollTo(0,0);B.add('opening');tm=[];kv.currentTime=0;kv.play().catch(doSplit)};
+kv.addEventListener('playing',()=>{if(B.contains('opening'))setTimeout(()=>B.add('playing'),120)});
 $('cv').addEventListener('click',open);
-$('re').addEventListener('click',()=>{tm.forEach(clearTimeout);B.add('noanim');B.remove('opening','open','ready','end','split');split=false;kv.pause();kv.currentTime=0;B.add('closed');window.scrollTo(0,0);
+$('re').addEventListener('click',()=>{tm.forEach(clearTimeout);B.add('noanim');B.remove('opening','open','ready','end','split','playing');split=false;kv.pause();kv.currentTime=0;B.add('closed');window.scrollTo(0,0);
  Q('.rv').forEach(e=>e.classList.remove('in'));requestAnimationFrame(()=>requestAnimationFrame(()=>B.remove('noanim')))});
 // dil
 const setLang=l=>{lang=l;document.documentElement.lang=l;Q('[data-'+l+']').forEach(e=>{e.innerHTML=e.dataset[l]});Q('[data-'+l+'p]').forEach(e=>e.placeholder=e.dataset[l+'p']);

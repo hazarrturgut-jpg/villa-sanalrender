@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lara & Hazar · Düğün Davetiyesi</title>
+<meta name="theme-color" content="#f8efe3">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="i/k_body.webp"><link rel="preload" as="image" href="i/k_flap.webp"><link rel="preload" as="image" href="i/s1.webp">
+<style>
+:root{--ol:#5f5a2a;--cr:#fbf6ea;--cw:min(100vw,520px);--sw:max(var(--cw),100svh*941/1672);--pp:rgb(251,243,231)}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{background:#efe4d4}
+body{color:var(--ol);font-family:"EB Garamond",Georgia,serif;-webkit-tap-highlight-color:transparent;overflow-x:clip}
+body.closed{overflow:hidden;height:100svh}
+main{width:var(--cw);margin:0 auto;position:relative;background:var(--pp);box-shadow:0 0 80px rgba(80,70,30,.12);overflow:hidden}
+.st{position:relative;width:100%;container-type:inline-size}
+.st>img.bg{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;user-select:none;-webkit-user-drag:none}
+.ly{position:absolute;pointer-events:none}.ly img{width:100%;height:100%;display:block}
+.noanim *,.noanim *::before,.noanim *::after{transition:none!important}
+/* text */
+.t{position:absolute;white-space:nowrap;text-align:center;line-height:1.15;color:var(--ol);pointer-events:none}
+.nm{font-family:"Cormorant Garamond",serif;font-weight:500;letter-spacing:-.005em;line-height:1}
+.amp{font-family:"Cormorant Garamond",serif;font-weight:500}
+.big{font-family:"Cormorant Garamond",serif;font-weight:500;line-height:1;font-variant-numeric:lining-nums}
+.cap{font-weight:500;letter-spacing:.24em;text-indent:.24em}
+.cap.wide{letter-spacing:.42em;text-indent:.42em}
+.ven{font-family:"Cormorant Garamond",serif;font-weight:500}
+.ttl{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;line-height:1}
+.sub{font-family:"Cormorant Garamond",serif;font-weight:500;font-variant-numeric:lining-nums}
+.num{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:400;font-variant-numeric:lining-nums;line-height:1}
+.lab{font-weight:400}
+.story{white-space:normal;width:84%;line-height:1.22}
+.story p{margin-top:1.25em}
+.sig{font-family:"Pinyon Script",cursive;line-height:1.2;padding:0 .2em}
+.scr{font-family:"Pinyon Script",cursive;line-height:1.25;padding:0 .2em}
+.itl{font-style:italic}
+.desc{white-space:nowrap;line-height:1.24}
+.tm{letter-spacing:.06em;font-variant-numeric:lining-nums}
+.lbl{font-weight:400}
+.gift{white-space:nowrap;line-height:1.32}
+.foot{font-weight:400}
+.lt{color:var(--cr)}
+.day{font-family:"Cormorant Garamond",serif;font-weight:500;font-variant-numeric:lining-nums}
+.heart{position:absolute;transform:translate(-50%,-50%);aspect-ratio:100/92;animation:beat 1.8s ease-in-out infinite}
+.heart svg{width:100%;height:100%;display:block}
+.heart b{position:absolute;left:50%;top:43%;transform:translate(-50%,-50%);font:500 1em "Cormorant Garamond",serif;color:var(--cr);font-variant-numeric:lining-nums}
+@keyframes beat{0%,100%{transform:translate(-50%,-50%) scale(1)}12%{transform:translate(-50%,-50%) scale(1.08)}24%{transform:translate(-50%,-50%) scale(.98)}36%{transform:translate(-50%,-50%) scale(1.05)}}
+.btnline{position:absolute;display:grid;place-items:center;border:1.5px solid var(--cr);color:var(--cr);font-family:"EB Garamond",serif;letter-spacing:.24em;text-indent:.24em;text-decoration:none;background:transparent;cursor:pointer;transition:background .3s}
+.btnline:active{background:rgba(255,255,255,.12)}
+.btnline.dk{border-color:var(--ol);color:var(--ol);border-width:1.5px}
+.btnline.dk:active{background:rgba(95,90,42,.08)}
+.sp{position:absolute;width:3.4cqw;height:3.4cqw;margin:-1.7cqw 0 0 -1.7cqw;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(closest-side,#fff 0 18%,rgba(255,250,225,.6) 40%,transparent);animation:tw 2.6s ease-in-out infinite;opacity:0}
+.sp::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 46%,rgba(255,255,255,.9) 50%,transparent 54%),linear-gradient(0deg,transparent 46%,rgba(255,255,255,.9) 50%,transparent 54%)}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.rv{opacity:0;transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}
+.rv.rl{transform:translateX(-5%)}.rv.rr{transform:translateX(5%)}
+.rv.in{opacity:1;transform:none}
+div.rv{position:absolute;inset:0;pointer-events:none}
+.ppl{transform-origin:50% 100%;animation:sway 6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-.35deg)}50%{transform:rotate(.35deg) translateY(-.4%)}}
+
+/* ---------- KAPAK ---------- */
+#cv{position:fixed;inset:0;z-index:50;overflow:hidden;cursor:pointer}
+body:not(.closed) #cv{display:none}
+#cam{position:absolute;left:50%;top:50%;width:var(--sw);aspect-ratio:941/1672;transform:translate(-50%,-50%);perspective:1500px;perspective-origin:50% 10%}
+#cam>.k{position:absolute;pointer-events:none}
+#cam>.k img{width:100%;height:100%;display:block}
+#body{inset:0;transition:transform 1.6s cubic-bezier(.55,0,.3,1) 2.85s,opacity .7s ease 3.7s}
+#flap{left:0;top:0;width:100%;height:39.05502392344498%;transform-origin:50% 0;transition:transform 1.75s cubic-bezier(.45,0,.25,1) 1.7s,opacity .55s ease 2.9s;backface-visibility:hidden}
+#flw{left:0;top:0;width:55.89798087141339%;height:38.45693779904306%;transition:opacity 1.2s ease 3.1s}
+#band{left:40.276%;top:0.0%;width:20.616%;height:100.0%;transition:transform 1.15s cubic-bezier(.5,0,.75,.3) .75s,opacity .3s ease 1.7s}
+#bow{left:14.134%;top:50.12%;width:72.582%;height:21.172%;transform-origin:49.34% 21.75%;transition:transform 1.05s cubic-bezier(.55,0,.35,1),opacity .7s ease .35s}
+body.opening #bow{transform:scale(.06,.25);opacity:0}
+body.opening #band{transform:translateY(112%);opacity:0}
+body.opening #flap{transform:rotateX(100deg);opacity:0}
+body.opening #flw{opacity:0}
+body.opening #body{transform:translateY(104%);opacity:0}
+#hint{position:absolute;left:50%;top:82%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:calc(var(--sw)*.012);padding:calc(var(--sw)*.03) calc(var(--sw)*.06);border-radius:999px;background:rgba(251,246,234,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 8px 30px rgba(60,50,20,.18);color:var(--ol);transition:opacity .5s;white-space:nowrap}
+#hint b{font:500 calc(var(--sw)*.026) "EB Garamond",serif;letter-spacing:.3em;text-indent:.3em}
+#hint i{font:400 calc(var(--sw)*.075)/1 "Pinyon Script",cursive;font-style:normal;padding:0 .2em}
+#hint::after{content:"";position:absolute;inset:-6px;border-radius:999px;border:1px solid rgba(251,246,234,.8);animation:ring 2.6s ease-out infinite}
+@keyframes ring{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.18,1.4);opacity:0}}
+body.opening #hint{opacity:0}
+
+/* ---------- HERO ---------- */
+#p1{position:relative;height:100svh;overflow:hidden}
+.hst{position:absolute;left:50%;top:50%;width:var(--sw);aspect-ratio:941/1672;transform:translate(-50%,-50%) scale(1.07);transition:transform 2.6s cubic-bezier(.25,.6,.25,1) 2.7s}
+body.opening .hst{transform:translate(-50%,-50%) scale(1)}
+.hst .t{opacity:0;filter:blur(6px);transition:opacity 1.1s ease,filter 1.1s ease}
+body.open .hst .t{opacity:1;filter:blur(0)}
+.hst .t1{transition-delay:0s}.hst .t2{transition-delay:.25s}.hst .t3{transition-delay:.45s}.hst .t4{transition-delay:.85s}.hst .t5{transition-delay:1s}.hst .t6{transition-delay:1.3s}.hst .t7{transition-delay:1.45s}.hst .t8{transition-delay:1.65s}.hst .t9{transition-delay:1.8s}.hst .t10{transition-delay:2.05s}.hst .t11{transition-delay:2.2s}
+#p1::after{content:"";position:absolute;left:0;right:0;bottom:0;height:13%;background:linear-gradient(rgba(251,243,231,0),var(--pp));pointer-events:none}
+
+/* ---------- akış ---------- */
+.pg{position:relative;margin-top:calc(-1 * var(--o));pointer-events:none}
+.pg>.st{-webkit-mask-image:linear-gradient(#0000 0,#0007 calc(var(--f)*.5),#000 var(--f),#000 calc(100% - var(--b)),#0000 100%);mask-image:linear-gradient(#0000 0,#0007 calc(var(--f)*.5),#000 var(--f),#000 calc(100% - var(--b)),#0000 100%)}
+.pg :is(a,input,textarea,button,label,form){pointer-events:auto}
+/* hediye */
+#acc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .7s cubic-bezier(.3,.7,.2,1);background:var(--pp);pointer-events:auto}
+#acc.on{grid-template-rows:1fr}
+.accin{overflow:hidden;display:flex;flex-direction:column;gap:14px;padding:0 8.5%}
+#acc.on .accin{padding:4px 8.5% 40px}
+.ac{border:1.2px solid var(--ol);background:transparent;color:var(--ol);padding:16px 10px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font-family:"EB Garamond",serif}
+.ac b{font-weight:500;letter-spacing:.2em;font-size:clamp(15px,4.4vw,22px)}
+.ac span{letter-spacing:.04em;font-size:clamp(13px,3.6vw,18px)}
+.ac small{font-style:italic;font-size:13px;opacity:.65}
+/* LCV */
+#f{position:absolute;display:flex;flex-direction:column;gap:.42em;color:var(--ol)}
+#f .q{font-size:1.06em;margin-top:.35em}
+.opt{display:flex;align-items:center;gap:.7em;border:1.2px solid var(--ol);padding:.38em .9em;cursor:pointer;transition:background .25s}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt i{width:1.05em;height:1.05em;border-radius:50%;border:1.3px solid var(--ol);display:grid;place-items:center;flex:none}
+.opt i::after{content:"";width:.5em;height:.5em;border-radius:50%;background:var(--ol);transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.opt:has(input:checked){background:rgba(95,90,42,.08)}
+.opt:has(input:checked) i::after{transform:scale(1)}
+.seg{display:flex;align-self:center;border:1.2px solid var(--ol)}
+.seg button{width:4.3em;height:2.2em;border:0;border-left:1.2px solid var(--ol);background:transparent;color:var(--ol);font:inherit;font-size:1.05em;cursor:pointer;transition:.25s}
+.seg button:first-child{border-left:0}
+.seg button.on{background:var(--ol);color:var(--cr)}
+#cnt{display:flex;flex-direction:column;gap:.42em;transition:opacity .3s}
+#cnt.off{opacity:.35;pointer-events:none}
+#f input:not([type=radio]),#f textarea{border:1.2px solid var(--ol);background:rgba(255,255,255,.25);padding:.42em .9em;font:inherit;color:#3f3c1c;outline:none;border-radius:0}
+#f textarea{height:5.3em;resize:none}
+#f ::placeholder{color:#9a9170;opacity:1}
+#f :is(input,textarea):focus{background:rgba(255,255,255,.55)}
+.kids{display:flex;align-items:center;gap:.8em;font-style:italic;font-size:1.06em;margin:.35em 0 .1em;white-space:nowrap}
+.kids i{flex:1;height:1px;background:var(--ol);opacity:.6}
+.orn{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:1.8cqw}
+.orn i{width:10cqw;height:1px;background:var(--ol);opacity:.7}.orn svg{width:2.2cqw}
+#send{position:absolute;border:0;background:transparent;color:var(--cr);font-family:"EB Garamond",serif;letter-spacing:.14em;text-indent:.14em;cursor:pointer;border-radius:999px}
+#send:active{background:rgba(255,255,255,.12)}
+#err{min-height:1.1em;text-align:center;font-style:italic;color:#9a4a2a;font-size:.95em}
+#ok{position:absolute;inset:0;display:grid;place-items:center;text-align:center;background:rgba(251,243,231,.96);opacity:0;pointer-events:none;transition:opacity .6s;padding:12cqw;z-index:4}
+#ok.on{opacity:1;pointer-events:auto}
+#ok h2{font:400 14cqw/1.1 "Pinyon Script",cursive}
+#ok p{font-size:4.8cqw;margin-top:4cqw}
+#ok small{display:block;margin-top:7cqw;font-size:3.2cqw;letter-spacing:.12em;opacity:.65}
+/* sabit butonlar */
+.ui{position:fixed;z-index:20;opacity:0;pointer-events:none;transition:opacity .6s}
+body.ready .ui{opacity:1;pointer-events:auto}
+#lang{top:calc(14px + env(safe-area-inset-top));right:max(14px,calc(50vw - var(--cw)/2 + 14px));display:flex;padding:4px;border-radius:999px;background:rgba(251,246,234,.92);box-shadow:0 4px 16px rgba(60,50,20,.15);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#lang button{border:0;background:transparent;color:var(--ol);font:500 15px "EB Garamond",serif;letter-spacing:.06em;width:46px;height:30px;border-radius:999px;cursor:pointer;transition:.3s}
+#lang button.on{background:var(--ol);color:var(--cr)}
+.rb{width:52px;height:52px;border-radius:50%;border:0;background:rgba(251,246,234,.92);box-shadow:0 4px 16px rgba(60,50,20,.18);color:var(--ol);display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.rb svg{width:24px;height:24px}
+#snd{bottom:calc(18px + env(safe-area-inset-bottom));right:max(14px,calc(50vw - var(--cw)/2 + 14px))}
+#nxt{bottom:calc(18px + env(safe-area-inset-bottom));left:50%;margin-left:-26px}
+#nxt svg{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(-1px)}50%{transform:translateY(3px)}}
+body.end #nxt{opacity:0;pointer-events:none}
+#snd .off{display:none}#snd.mute .on{display:none}#snd.mute .off{display:block}
+#re{top:calc(14px + env(safe-area-inset-top));left:max(14px,calc(50vw - var(--cw)/2 + 14px));border:0;border-radius:999px;background:rgba(251,246,234,.92);box-shadow:0 4px 16px rgba(60,50,20,.15);color:var(--ol);font:500 14px "EB Garamond",serif;letter-spacing:.04em;padding:8px 14px;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));transform:translate(-50%,16px);background:rgba(95,90,42,.95);color:var(--cr);font:500 16px "EB Garamond",serif;letter-spacing:.05em;padding:10px 20px;border-radius:999px;opacity:0;transition:.4s;z-index:60;pointer-events:none;white-space:nowrap}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#pet{position:fixed;top:0;left:50%;transform:translateX(-50%);width:var(--cw);height:100svh;pointer-events:none;z-index:3}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body class="closed">
+<div id="cv" role="button" aria-label="Davetiyeyi açmak için dokunun">
+ <div id="cam">
+  <div class="k" id="body"><img src="i/k_body.webp" alt=""></div>
+  <div class="k" id="flap"><img src="i/k_flap.webp" alt=""></div>
+  <div class="k" id="flw"><img src="i/k_flw.webp" alt=""></div>
+  <div class="k" id="band"><img src="i/k_band.webp" alt=""></div>
+  <div class="k" id="bow"><img src="i/k_bow.webp" alt=""></div>
+  <div id="hint"><b data-tr="DAVETİYENİZİ AÇMAK İÇİN" data-en="TAP TO OPEN YOUR">DAVETİYENİZİ AÇMAK İÇİN</b><i data-tr="dokunun" data-en="invitation">dokunun</i></div>
+ </div>
+</div>
+<div id="lang" class="ui"><button data-l="tr" class="on">TR</button><button data-l="en">EN</button></div>
+<button id="re" class="ui" type="button" data-tr="↺ Başa dön" data-en="↺ Replay">↺ Başa dön</button>
+<button id="snd" class="ui rb mute" type="button" aria-label="Müzik"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+<button id="nxt" class="ui rb" type="button" aria-label="Sonraki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9.5l6 6 6-6"/></svg></button>
+<div id="toast" data-tr="IBAN kopyalandı" data-en="IBAN copied">IBAN kopyalandı</div>
+<canvas id="pet" aria-hidden="true"></canvas>
+<main>
+<section id="p1"><div class="hst st"><img class="bg" src="i/s1.webp" alt=""><i class="sp" style="left:91.392%;top:53.828%;animation-delay:0s"></i><i class="sp" style="left:93.518%;top:62.799%;animation-delay:1.2s"></i><i class="sp" style="left:90.329%;top:74.761%;animation-delay:0.6s"></i><i class="sp" style="left:95.643%;top:82.536%;animation-delay:1.8s"></i><i class="sp" style="left:88.204%;top:68.780%;animation-delay:2.4s"></i><div class="t nm t1" style="left:49.947%;top:24.222%;font-size:11.902cqw;transform:translate(-50%,-50%);" data-tr="Lara" data-en="Lara">Lara</div><div class="t amp t2" style="left:49.947%;top:29.127%;font-size:5.313cqw;transform:translate(-50%,-50%);" data-tr="&amp;" data-en="&amp;">&amp;</div><div class="t nm t3" style="left:49.947%;top:33.074%;font-size:11.902cqw;transform:translate(-50%,-50%);" data-tr="Hazar" data-en="Hazar">Hazar</div><div class="t cap t4" style="left:49.947%;top:39.294%;font-size:3.082cqw;transform:translate(-50%,-50%);" data-tr="DÜĞÜNÜMÜZÜ KUTLAMAYA" data-en="JOIN US TO CELEBRATE">DÜĞÜNÜMÜZÜ KUTLAMAYA</div><div class="t cap t5" style="left:49.947%;top:41.627%;font-size:3.082cqw;transform:translate(-50%,-50%);" data-tr="SİZİ DAVET EDİYORUZ" data-en="OUR WEDDING">SİZİ DAVET EDİYORUZ</div><div class="t cap t6" style="left:49.947%;top:46.411%;font-size:3.082cqw;transform:translate(-50%,-50%);" data-tr="MAYIS" data-en="MAY">MAYIS</div><div class="t big t7" style="left:49.947%;top:51.435%;font-size:10.414cqw;transform:translate(-50%,-50%);" data-tr="05" data-en="05">05</div><div class="t cap t8" style="left:49.947%;top:56.280%;font-size:2.657cqw;transform:translate(-50%,-50%);" data-tr="ÇARŞAMBA" data-en="WEDNESDAY">ÇARŞAMBA</div><div class="t cap t9" style="left:49.947%;top:59.330%;font-size:2.657cqw;transform:translate(-50%,-50%);" data-tr="2027" data-en="2027">2027</div><div class="t cap t10" style="left:49.947%;top:64.115%;font-size:2.550cqw;transform:translate(-50%,-50%);" data-tr="DÜĞÜN YERİ" data-en="THE VENUE">DÜĞÜN YERİ</div><div class="t ven t11" style="left:49.947%;top:67.524%;font-size:5.313cqw;transform:translate(-50%,-50%);" data-tr="Adile Sultan Sarayı" data-en="Adile Sultan Palace">Adile Sultan Sarayı</div></div></section>
+<section id="s2" class="pg " style="--o:8.502%;--f:4.785%;--b:0.000%"><div class="st" style="aspect-ratio:941/1672"><img class="bg" src="i/s2.webp" alt=""><div class="t ttl" style="left:49.947%;top:10.766%;font-size:8.927cqw;transform:translate(-50%,-50%);" data-tr="Düğüne Kalan" data-en="Counting Down">Düğüne Kalan</div><div class="t sub" style="left:49.947%;top:15.849%;font-size:4.463cqw;transform:translate(-50%,-50%);" data-tr="5 Mayıs 2027" data-en="May 5, 2027">5 Mayıs 2027</div><div class="t num" id="c0" style="left:49.947%;top:34.569%;font-size:8.502cqw;transform:translate(-50%,-50%)">00</div><div class="t lab" style="left:49.947%;top:38.158%;font-size:3.826cqw;transform:translate(-50%,-50%);" data-tr="Gün" data-en="Days">Gün</div><div class="t num" id="c1" style="left:49.947%;top:44.976%;font-size:8.502cqw;transform:translate(-50%,-50%)">00</div><div class="t lab" style="left:49.947%;top:48.565%;font-size:3.826cqw;transform:translate(-50%,-50%);" data-tr="Saat" data-en="Hours">Saat</div><div class="t num" id="c2" style="left:49.947%;top:55.383%;font-size:8.502cqw;transform:translate(-50%,-50%)">00</div><div class="t lab" style="left:49.947%;top:58.971%;font-size:3.826cqw;transform:translate(-50%,-50%);" data-tr="Dakika" data-en="Minutes">Dakika</div><div class="t num" id="c3" style="left:49.947%;top:65.849%;font-size:8.502cqw;transform:translate(-50%,-50%)">00</div><div class="t lab" style="left:49.947%;top:69.438%;font-size:3.826cqw;transform:translate(-50%,-50%);" data-tr="Saniye" data-en="Seconds">Saniye</div></div></section>
+<section id="s3" class="pg " style="--o:15.940%;--f:8.971%;--b:0.000%"><div class="st" style="aspect-ratio:941/1672"><img class="bg" src="i/s3.webp" alt=""><div class="t ttl" style="left:49.947%;top:16.447%;font-size:10.202cqw;transform:translate(-50%,-50%);" data-tr="Hikâyemiz" data-en="Our Story">Hikâyemiz</div><div class="t story" style="left:49.947%;top:26.316%;font-size:3.719cqw;transform:translate(-50%,0)" data-tr="En güzel aşk hikâyelerinden bazıları<br>beklenmedik bir anda başlar.<br>Bizimki de öyle başladı.<p>Tesadüfi bir karşılaşma, kısa sürede<br>bitmek bilmeyen sohbetlere, küçük<br>maceralara ve birlikte biriktirdiğimiz<br>sayısız anıya dönüştü.<p>Bu yolculukta en sevdiğimiz yeri<br>keşfettik: birbirimizin yanı.<p>Şimdi ise en büyük maceramıza hazırız:<br>birlikte geçireceğimiz bir ömre." data-en="Some of the most beautiful love stories<br>begin in an unexpected moment.<br>Ours did too.<p>A chance encounter soon turned into<br>endless conversations, little<br>adventures and countless memories<br>we have gathered together.<p>Along the way we found our favourite<br>place: right beside each other.<p>Now we are ready for our greatest adventure:<br>a lifetime together.">En güzel aşk hikâyelerinden bazıları<br>beklenmedik bir anda başlar.<br>Bizimki de öyle başladı.<p>Tesadüfi bir karşılaşma, kısa sürede<br>bitmek bilmeyen sohbetlere, küçük<br>maceralara ve birlikte biriktirdiğimiz<br>sayısız anıya dönüştü.<p>Bu yolculukta en sevdiğimiz yeri<br>keşfettik: birbirimizin yanı.<p>Şimdi ise en büyük maceramıza hazırız:<br>birlikte geçireceğimiz bir ömre.</div><div class="t sig" style="left:49.947%;top:68.780%;font-size:6.589cqw;transform:translate(-50%,-50%);" data-tr="Lara &amp; Hazar" data-en="Lara &amp; Hazar">Lara &amp; Hazar</div></div></section>
+<section id="s4" class="pg " style="--o:6.376%;--f:3.589%;--b:0.000%"><div class="st" style="aspect-ratio:941/1672"><img class="bg" src="i/s4.webp" alt=""><div class="t ttl lt" style="left:49.947%;top:32.775%;font-size:11.052cqw;transform:translate(-50%,-50%);" data-tr="Düğünümüz" data-en="Our Wedding">Düğünümüz</div><div class="t cap lt" style="left:49.947%;top:37.919%;font-size:2.763cqw;transform:translate(-50%,-50%);" data-tr="NİKÂH VE YEMEK" data-en="CEREMONY &amp; DINNER">NİKÂH VE YEMEK</div><div class="t ven lt" style="left:49.947%;top:52.632%;font-size:6.801cqw;transform:translate(-50%,-50%);" data-tr="Adile Sultan Sarayı" data-en="Adile Sultan Palace">Adile Sultan Sarayı</div><div class="t cap lt" style="left:49.947%;top:56.459%;font-size:2.444cqw;transform:translate(-50%,-50%);" data-tr="KANDİLLİ, ÜSKÜDAR / İSTANBUL" data-en="KANDİLLİ, ÜSKÜDAR / ISTANBUL">KANDİLLİ, ÜSKÜDAR / İSTANBUL</div><div class="t desc lt" style="left:49.947%;top:62.919%;font-size:3.294cqw;transform:translate(-50%,-50%);" data-tr="Boğaz manzarası eşliğinde nikâh törenimiz,<br>ardından yemek ve dans." data-en="Our ceremony overlooking the Bosphorus,<br>followed by dinner and dancing.">Boğaz manzarası eşliğinde nikâh törenimiz,<br>ardından yemek ve dans.</div><div class="t itl lt" style="left:49.947%;top:68.660%;font-size:3.932cqw;transform:translate(-50%,-50%);" data-tr="5 Mayıs 2027, Çarşamba" data-en="Wednesday, May 5, 2027">5 Mayıs 2027, Çarşamba</div><div class="t tm lt" style="left:49.947%;top:72.129%;font-size:4.357cqw;transform:translate(-50%,-50%);" data-tr="17.30" data-en="5.30 PM">17.30</div><a class="btnline" style="left:30.818%;top:75.837%;width:38.470%;height:4.904%;font-size:2.657cqw" href="https://www.google.com/maps/search/?api=1&amp;query=Adile+Sultan+Saray%C4%B1+Kandilli" target="_blank" rel="noopener"><span data-tr="HARİTADA GÖR" data-en="VIEW ON MAP">HARİTADA GÖR</span></a><i class="sp" style="left:48.353%;top:10.467%;animation-delay:0s"></i><i class="sp" style="left:52.604%;top:11.364%;animation-delay:0.8s"></i><i class="sp" style="left:49.947%;top:8.971%;animation-delay:1.5s"></i><i class="sp" style="left:45.696%;top:12.859%;animation-delay:2.2s"></i><i class="sp" style="left:54.198%;top:12.859%;animation-delay:0.4s"></i><i class="sp" style="left:49.947%;top:5.383%;animation-delay:1.1s"></i><i class="sp" style="left:49.947%;top:2.392%;animation-delay:1.9s"></i></div></section>
+<section id="s5" class="pg " style="--o:8.502%;--f:4.785%;--b:0.000%"><div class="st" style="aspect-ratio:941/1672"><img class="bg" src="i/s5.webp" alt=""><div class="t scr" style="left:49.947%;top:27.990%;font-size:13.603cqw;transform:translate(-50%,-50%);" data-tr="Program" data-en="Programme">Program</div><div class="t cap" style="left:49.947%;top:33.134%;font-size:3.082cqw;transform:translate(-50%,-50%);" data-tr="MAYIS 2027" data-en="MAY 2027">MAYIS 2027</div><div class="t day" style="left:26.886%;top:37.081%;font-size:4.463cqw;transform:translate(-50%,-50%);" data-tr="03" data-en="03">03</div><div class="t day" style="left:37.938%;top:37.081%;font-size:4.463cqw;transform:translate(-50%,-50%);" data-tr="04" data-en="04">04</div><div class="t day" style="left:62.062%;top:37.081%;font-size:4.463cqw;transform:translate(-50%,-50%);" data-tr="06" data-en="06">06</div><div class="t day" style="left:73.114%;top:37.081%;font-size:4.463cqw;transform:translate(-50%,-50%);" data-tr="07" data-en="07">07</div><div class="heart" style="left:49.947%;top:37.201%;width:10.202cqw"><svg viewBox="0 0 100 92"><path d="M50 90C22 68 4 52 4 30 4 15 15 4 29 4c9 0 16 5 21 12C55 9 62 4 71 4c14 0 25 11 25 26 0 22-18 38-46 60z" fill="#5f5a2a"/></svg><b style="font-size:4.463cqw">05</b></div><div class="rv rl" data-g="1"><div class="t tm" style="left:44.102%;top:44.139%;font-size:3.507cqw;transform:translate(-100%,-50%);" data-tr="17.30" data-en="5.30 PM">17.30</div><div class="t lbl" style="left:45.909%;top:46.651%;font-size:3.932cqw;transform:translate(-100%,-50%);" data-tr="Misafirlerin Gelişi" data-en="Guest Arrival">Misafirlerin Gelişi</div></div><div class="rv rr" data-g="2"><div class="t tm" style="left:56.004%;top:53.768%;font-size:3.507cqw;transform:translate(0,-50%);" data-tr="18.00" data-en="6.00 PM">18.00</div><div class="t lbl" style="left:56.004%;top:56.340%;font-size:3.932cqw;transform:translate(0,-50%);" data-tr="Kokteyl" data-en="Cocktails">Kokteyl</div></div><div class="rv rl" data-g="3"><div class="t tm" style="left:44.102%;top:64.593%;font-size:3.507cqw;transform:translate(-100%,-50%);" data-tr="19.00" data-en="7.00 PM">19.00</div><div class="t lbl" style="left:45.909%;top:67.165%;font-size:3.932cqw;transform:translate(-100%,-50%);" data-tr="Nikâh" data-en="Ceremony">Nikâh</div></div><div class="rv rr" data-g="4"><div class="t tm" style="left:56.004%;top:74.880%;font-size:3.507cqw;transform:translate(0,-50%);" data-tr="20.00" data-en="8.00 PM">20.00</div><div class="t lbl" style="left:56.004%;top:77.512%;font-size:3.932cqw;transform:translate(0,-50%);" data-tr="Yemek" data-en="Dinner">Yemek</div></div><div class="rv rl" data-g="5"><div class="t tm" style="left:44.102%;top:86.483%;font-size:3.507cqw;transform:translate(-100%,-50%);" data-tr="21.30" data-en="9.30 PM">21.30</div><div class="t lbl" style="left:45.909%;top:89.055%;font-size:3.932cqw;transform:translate(-100%,-50%);" data-tr="Parti ve Dans" data-en="Party &amp; Dancing">Parti ve Dans</div></div><div class="ly rv rr" style="left:53.666%;top:40.371%;width:24.973%;height:10.167%"><img src="i/s5_i1.webp" alt=""></div><div class="ly rv rl" style="left:22.317%;top:50.239%;width:22.848%;height:9.868%"><img src="i/s5_i2.webp" alt=""></div><div class="ly rv rr" style="left:53.666%;top:59.809%;width:28.162%;height:11.663%"><img src="i/s5_i3.webp" alt=""></div><div class="ly rv rl" style="left:23.379%;top:70.275%;width:22.317%;height:12.560%"><img src="i/s5_i4.webp" alt=""></div><div class="ly rv rr" style="left:52.072%;top:81.340%;width:30.818%;height:14.234%"><img src="i/s5_i5.webp" alt=""></div></div></section>
+<section id="s6" class="pg " style="--o:4.251%;--f:2.577%;--b:0.000%"><div class="st" style="aspect-ratio:941/1552"><img class="bg" src="i/s6.webp" alt=""><div class="ly ppl" style="left:1.594%;top:50.902%;width:96.706%;height:33.505%"><img src="i/s6_ppl.webp" alt=""></div><div class="t ttl" style="left:49.947%;top:26.933%;font-size:10.627cqw;transform:translate(-50%,-50%);" data-tr="Dress Code" data-en="Dress Code">Dress Code</div><div class="t cap wide" style="left:49.947%;top:33.505%;font-size:3.188cqw;transform:translate(-50%,-50%);" data-tr="BLACK TIE" data-en="BLACK TIE">BLACK TIE</div><div class="t itl" style="left:49.947%;top:91.624%;font-size:4.888cqw;transform:translate(-50%,-50%);" data-tr="Hayalinizdeki elbiseyi giyin." data-en="Wear the dress of your dreams.">Hayalinizdeki elbiseyi giyin.</div></div></section>
+<section id="s7" class="pg " style="--o:8.502%;--f:5.326%;--b:0.000%"><div class="st" style="aspect-ratio:941/1502"><img class="bg" src="i/s7.webp" alt=""><div class="t ttl" style="left:49.947%;top:13.648%;font-size:8.502cqw;transform:translate(-50%,-50%);" data-tr="Düğün Hediyesi" data-en="Wedding Gift">Düğün Hediyesi</div><div class="t itl" style="left:49.947%;top:20.772%;font-size:4.251cqw;transform:translate(-50%,-50%);" data-tr="Varlığınız bizim için en büyük hediye." data-en="Your presence is our greatest gift.">Varlığınız bizim için en büyük hediye.</div><div class="t gift" style="left:49.947%;top:52.730%;font-size:3.507cqw;transform:translate(-50%,-50%);" data-tr="Bize hediye vermek<br>isterseniz, balayımıza ve<br>birlikte kuracağımız<br>yeni hayatımıza<br>katkılarınızı büyük bir<br>mutluluk ve minnetle<br>karşılarız." data-en="If you would like to<br>give us a gift, we would<br>be deeply grateful for<br>a contribution to our<br>honeymoon and the new<br>life we are building<br>together.">Bize hediye vermek<br>isterseniz, balayımıza ve<br>birlikte kuracağımız<br>yeni hayatımıza<br>katkılarınızı büyük bir<br>mutluluk ve minnetle<br>karşılarız.</div><button class="btnline dk" id="bank" style="left:24.230%;top:88.216%;width:51.647%;height:6.791%;font-size:3.507cqw"><span data-tr="BANKA BİLGİLERİ" data-en="BANK DETAILS">BANKA BİLGİLERİ</span></button></div><div id="acc"><div class="accin">
+<button class="ac" data-iban="TR00 0000 0000 0000 0000 0000 00"><b data-tr="HESAP – LARA" data-en="ACCOUNT – LARA">HESAP – LARA</b><span>IBAN: TR00 0000 0000 0000 0000 0000 00</span><small data-tr="Kopyalamak için dokunun" data-en="Tap to copy">Kopyalamak için dokunun</small></button>
+<button class="ac" data-iban="TR00 0000 0000 0000 0000 0000 00"><b data-tr="HESAP – HAZAR" data-en="ACCOUNT – HAZAR">HESAP – HAZAR</b><span>IBAN: TR00 0000 0000 0000 0000 0000 00</span><small data-tr="Kopyalamak için dokunun" data-en="Tap to copy">Kopyalamak için dokunun</small></button>
+</div></div></section>
+<section id="s9" class="pg " style="--o:0.000%;--f:1.794%;--b:0.000%"><div class="st" style="aspect-ratio:941/1672"><img class="bg" src="i/s9.webp" alt=""><div class="t ttl" style="left:49.947%;top:25.120%;font-size:8.502cqw;transform:translate(-50%,-50%);" data-tr="LCV" data-en="RSVP">LCV</div><div class="orn" style="left:49.947%;top:28.589%"><i></i><svg viewBox="0 0 12 12"><path d="M6 1 11 6 6 11 1 6z" fill="none" stroke="#5f5a2a" stroke-width="1"/></svg><i></i></div><div class="t itl" style="left:49.947%;top:31.220%;font-size:3.082cqw;transform:translate(-50%,-50%);" data-tr="Lütfen 10 Nisan 2027 tarihine kadar yanıtlayınız." data-en="Kindly reply by April 10, 2027.">Lütfen 10 Nisan 2027 tarihine kadar yanıtlayınız.</div><form id="f" novalidate style="left:14.346%;top:33.792%;width:71.307%;height:55.921%;font-size:3.188cqw">
+<label class="q" data-tr="Düğünümüze katılacak mısınız?" data-en="Will you attend our wedding?">Düğünümüze katılacak mısınız?</label>
+<label class="opt"><input type="radio" name="g" id="evet" value="1"><i></i><span data-tr="Memnuniyetle katılacağım" data-en="Joyfully accept">Memnuniyetle katılacağım</span></label>
+<label class="opt"><input type="radio" name="g" id="hayir" value="0"><i></i><span data-tr="Üzülerek katılamayacağım" data-en="Regretfully decline">Üzülerek katılamayacağım</span></label>
+<div id="cnt"><label class="q" data-tr="Katılacak kişi sayısı (en fazla 3)" data-en="Number of guests (up to 3)">Katılacak kişi sayısı (en fazla 3)</label>
+<div class="seg"><button type="button" class="on" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button></div></div>
+<label class="q" data-tr="Asıl Katılımcı" data-en="Main Guest">Asıl Katılımcı</label>
+<input id="ad" autocomplete="name" data-trp="Ad Soyad" data-enp="Full name" placeholder="Ad Soyad">
+<input id="em" type="email" autocomplete="email" data-trp="E-posta adresi" data-enp="Email address" placeholder="E-posta adresi">
+<div class="kids"><i></i><span data-tr="Çocuklara iyi uykular" data-en="Adults only celebration">Çocuklara iyi uykular</span><i></i></div>
+<label class="q" data-tr="Çifte mesajınız" data-en="Your message to the couple">Çifte mesajınız</label>
+<textarea id="ms" data-trp="Mesajınızı yazabilirsiniz." data-enp="Write your message here." placeholder="Mesajınızı yazabilirsiniz."></textarea>
+<div id="err"></div>
+</form>
+<button id="send" form="f" type="submit" style="left:31.881%;top:91.208%;width:36.344%;height:4.067%;font-size:3.401cqw"><span data-tr="YANITI GÖNDER" data-en="SEND REPLY">YANITI GÖNDER</span></button>
+<div id="ok"><div><h2 data-tr="Teşekkürler" data-en="Thank you">Teşekkürler</h2><p id="okt"></p><small data-tr="Örnek davetiye · yanıtlar kaydedilmez" data-en="Sample invitation · replies are not stored">Örnek davetiye · yanıtlar kaydedilmez</small></div></div></div></section>
+<section id="s10" class="pg " style="--o:4.251%;--f:2.392%;--b:0.000%"><div class="st" style="aspect-ratio:941/1672"><img class="bg" src="i/s10.webp" alt=""><div class="t nm" style="left:49.947%;top:32.775%;font-size:11.902cqw;transform:translate(-50%,-50%);" data-tr="Lara" data-en="Lara">Lara</div><div class="t amp" style="left:49.947%;top:37.799%;font-size:5.313cqw;transform:translate(-50%,-50%);" data-tr="&amp;" data-en="&amp;">&amp;</div><div class="t nm" style="left:49.947%;top:42.464%;font-size:11.902cqw;transform:translate(-50%,-50%);" data-tr="Hazar" data-en="Hazar">Hazar</div><div class="t sub" style="left:49.947%;top:49.402%;font-size:4.251cqw;transform:translate(-50%,-50%);" data-tr="5 Mayıs 2027" data-en="May 5, 2027">5 Mayıs 2027</div><div class="t foot" style="left:49.947%;top:95.455%;font-size:2.976cqw;transform:translate(-50%,-50%);" data-tr="The Davéssa tarafından sevgiyle hazırlandı." data-en="Lovingly crafted by The Davéssa.">The Davéssa tarafından sevgiyle hazırlandı.</div><i class="sp" style="left:55.260%;top:66.986%;animation-delay:0s"></i><i class="sp" style="left:63.762%;top:68.780%;animation-delay:0.9s"></i><i class="sp" style="left:59.511%;top:71.172%;animation-delay:1.7s"></i><i class="sp" style="left:49.947%;top:68.182%;animation-delay:2.4s"></i><i class="sp" style="left:69.075%;top:71.770%;animation-delay:0.5s"></i></div></section>
+</main>
+<script>
+{
+const $=id=>document.getElementById(id),B=document.body.classList,Q=s=>[...document.querySelectorAll(s)];
+let tm=[],lang='tr';
+const open=()=>{if(B.contains('opening'))return;window.scrollTo(0,0);B.add('opening');
+ tm=[setTimeout(()=>B.add('open'),4100),setTimeout(()=>{B.remove('closed');B.add('ready')},4700)]};
+$('cv').addEventListener('click',open);
+$('re').addEventListener('click',()=>{tm.forEach(clearTimeout);B.add('noanim');B.remove('opening','open','ready','end');B.add('closed');window.scrollTo(0,0);
+ Q('.rv').forEach(e=>e.classList.remove('in'));requestAnimationFrame(()=>requestAnimationFrame(()=>B.remove('noanim')))});
+// dil
+const setLang=l=>{lang=l;document.documentElement.lang=l;Q('[data-'+l+']').forEach(e=>{e.innerHTML=e.dataset[l]});Q('[data-'+l+'p]').forEach(e=>e.placeholder=e.dataset[l+'p']);
+ Q('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===l));upd()};
+Q('#lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+// geri sayım
+const T=new Date('2027-05-05T17:30:00+03:00').getTime();
+const upd=()=>{let s=Math.max(0,Math.floor((T-Date.now())/1000));const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];v.forEach((x,i)=>$('c'+i).textContent=i?String(x).padStart(2,'0'):x)};
+upd();setInterval(upd,1000);
+// görününce
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.3});
+Q('.rv').forEach(e=>io.observe(e));
+// sonraki
+const secs=Q('main>section');
+$('nxt').addEventListener('click',()=>{const y=scrollY+innerHeight*.35;const n=secs.find(s=>s.getBoundingClientRect().top+scrollY>y+10);(n||secs[secs.length-1]).scrollIntoView({behavior:'smooth'})});
+addEventListener('scroll',()=>B.toggle('end',scrollY+innerHeight>document.documentElement.scrollHeight-40),{passive:true});
+// banka
+$('bank').addEventListener('click',()=>{const on=$('acc').classList.toggle('on');const s=$('bank').firstElementChild;s.dataset.tr=on?'BANKA BİLGİLERİNİ GİZLE':'BANKA BİLGİLERİ';s.dataset.en=on?'HIDE BANK DETAILS':'BANK DETAILS';s.innerHTML=s.dataset[lang]});
+const toast=()=>{$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),1800)};
+Q('.ac').forEach(a=>a.addEventListener('click',()=>{const v=a.dataset.iban;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).catch(()=>{const t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}).finally(toast)}));
+// LCV
+let cnt=1;Q('.seg button').forEach(b=>b.addEventListener('click',()=>{cnt=+b.dataset.n;Q('.seg button').forEach(x=>x.classList.toggle('on',x===b))}));
+Q('input[name=g]').forEach(r=>r.addEventListener('change',()=>$('cnt').classList.toggle('off',$('hayir').checked)));
+$('f').addEventListener('submit',e=>{e.preventDefault();const ad=$('ad').value.trim(),ev=$('evet').checked,ha=$('hayir').checked,en=lang==='en';
+ if(!ev&&!ha){$('err').textContent=en?'Please choose whether you will attend.':'Lütfen katılım durumunuzu seçin.';return}
+ if(!ad){$('err').textContent=en?'Please enter your full name.':'Lütfen adınızı ve soyadınızı yazın.';$('ad').focus();return}
+ $('err').textContent='';$('okt').textContent=ev?(en?`Dear ${ad}, we can't wait to celebrate with you${cnt>1?' and your guests':''}.`:`Sevgili ${ad}, ${cnt} kişi olarak sizi aramızda görmek için sabırsızlanıyoruz.`):(en?`Dear ${ad}, thank you for letting us know. You will be missed.`:`Sevgili ${ad}, yanıtınız için teşekkür ederiz. Sizi özleyeceğiz.`);$('ok').classList.add('on')});
+$('ok').addEventListener('click',()=>{$('ok').classList.remove('on');$('f').reset();$('cnt').classList.remove('off')});
+// müzik (yumuşak müzik kutusu)
+let AC=null,mg=null,playing=false,nextT=0,step=0,timer=null;
+const prog=[[57,64,69,72,76],[53,60,65,69,72],[60,64,67,72,76],[55,62,67,71,74]];
+const note=(m,t,d,v)=>{const f=440*Math.pow(2,(m-69)/12);[1,2,3].forEach((h,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v/(1+i*2.5),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.05)})};
+const sched=()=>{while(nextT<AC.currentTime+.6){const ch=prog[Math.floor(step/8)%4],k=step%8,pat=[0,2,1,3,4,3,2,1];note(ch[pat[k]],nextT,2.4,k===0?.09:.06);if(k===0)note(ch[0]-12,nextT,3.5,.07);nextT+=.42;step++}};
+const startMusic=()=>{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();mg=AC.createGain();mg.gain.value=.55;const dl=AC.createDelay();dl.delayTime.value=.33;const fb=AC.createGain();fb.gain.value=.3;mg.connect(AC.destination);mg.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(AC.destination)}
+ AC.resume();nextT=AC.currentTime+.05;timer=setInterval(sched,150);playing=true;$('snd').classList.remove('mute')};
+const stopMusic=()=>{clearInterval(timer);playing=false;$('snd').classList.add('mute')};
+$('snd').addEventListener('click',()=>playing?stopMusic():startMusic());
+// yaprak
+const cv=$('pet'),cx=cv.getContext('2d');let Pp=[],w=0,h=0,dpr=Math.min(2,devicePixelRatio||1);
+const rs=()=>{w=cv.clientWidth;h=cv.clientHeight;cv.width=w*dpr;cv.height=h*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};rs();addEventListener('resize',rs);
+const mk=t=>({x:Math.random()*w,y:t?Math.random()*h:-20,s:.5+Math.random()*.6,v:.25+Math.random()*.35,a:Math.random()*6.28,va:(Math.random()-.5)*.02,ph:Math.random()*6.28,k:Math.random()<.7?0:1});
+for(let i=0;i<10;i++)Pp.push(mk(true));
+const fr=t=>{cx.clearRect(0,0,w,h);if(B.contains('ready'))for(const p of Pp){p.y+=p.v;p.x+=Math.sin(t/1500+p.ph)*.35;p.a+=p.va;p.ph+=.015;if(p.y>h+20)Object.assign(p,mk(false));
+ cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.scale(p.s,p.s*(.55+.45*Math.abs(Math.sin(p.ph))));const g=cx.createLinearGradient(-8,-12,8,12);
+ if(p.k){g.addColorStop(0,'#fff7d6');g.addColorStop(1,'#f3d27a')}else{g.addColorStop(0,'#fff1ee');g.addColorStop(1,'#f0aeb0')}
+ cx.globalAlpha=.85;cx.fillStyle=g;cx.beginPath();cx.moveTo(0,-12);cx.bezierCurveTo(9,-7,8,7,0,12);cx.bezierCurveTo(-8,7,-9,-7,0,-12);cx.fill();cx.restore()}
+ requestAnimationFrame(fr)};requestAnimationFrame(fr);
+}
+</script>
+</body>
+</html>

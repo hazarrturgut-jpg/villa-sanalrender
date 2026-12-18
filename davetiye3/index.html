@@ -44,7 +44,7 @@ body.opening #med img{opacity:0}
 #med img.f{transform:translateZ(8px);filter:drop-shadow(0 4px 8px rgba(90,60,25,.3))}
 #med img.k{filter:brightness(.62) sepia(.5) saturate(1.4)}
 #med::after{content:"";position:absolute;inset:0;-webkit-mask:url(i/k_med.webp) center/100% 100%;mask:url(i/k_med.webp) center/100% 100%;background:linear-gradient(115deg,transparent 40%,rgba(255,252,240,.75) 50%,transparent 60%) 0 0/300% 100% no-repeat;animation:sweep 4.5s ease-in-out infinite;transform:translateZ(8.5px)}
-#tap{position:absolute;left:0;right:0;top:73%;display:flex;flex-direction:column;align-items:center;color:#9a6926;text-align:center;transition:opacity .6s;pointer-events:none}
+#tap{position:absolute;left:0;right:0;top:73%;isolation:isolate;z-index:2;display:flex;flex-direction:column;align-items:center;color:#9a6926;text-align:center;transition:opacity .6s;pointer-events:none}
 #tap::before{content:"";position:absolute;left:50%;top:50%;width:calc(var(--sw)*.78);height:calc(var(--sw)*.36);transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(253,246,234,.97),rgba(253,246,234,.85) 45%,rgba(255,248,236,.3) 75%,transparent);z-index:-1}
 #tap .tl{display:flex;align-items:center;gap:calc(var(--sw)*.03);font:600 calc(var(--sw)*.029) "Cormorant Garamond",serif;letter-spacing:.36em;text-indent:.36em}
 #tap .tl::before,#tap .tl::after{content:"";width:calc(var(--sw)*.1);height:1px;background:linear-gradient(90deg,transparent,#b8853b)}

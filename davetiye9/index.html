@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Oh Baby! · Baby Shower · 22.05.2027</title><meta name="theme-color" content="#e9dfd3">
+<link rel="preload" as="image" href="i/zarf.jpg"><link rel="preload" as="image" href="i/bg.jpg"><link rel="preload" as="image" href="i/la.webp"><link rel="preload" as="image" href="i/lb.webp">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#ebe2d6;-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-family:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+#vw{position:fixed;top:0;bottom:0;left:50%;width:var(--W);transform:translateX(-50%);overflow:hidden;background:#efe4d4}
+#stg{position:absolute;left:0;top:0;width:941px;height:1672px;transform-origin:0 0}
+#card{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 40%}
+#card>*{position:absolute}
+#bg{left:0;top:0;width:941px;height:1672px;display:block}
+.ly{transform-style:preserve-3d;will-change:transform;backface-visibility:hidden}
+.ly img,.ly canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ly.gl img{visibility:hidden}
+#la{left:2px;top:382px;width:936px;height:617px;transform-origin:50% 553px;transform:rotateX(84deg)}
+#lb{left:27px;top:922px;width:887px;height:194px;transform-origin:50% 100%;transform:rotateX(86deg)}
+#sa,#sb{pointer-events:none;border-radius:50%;background:radial-gradient(closest-side,rgba(90,60,30,.32),rgba(90,60,30,0));opacity:0}
+#sa{left:90px;top:900px;width:760px;height:70px}#sb{left:60px;top:1085px;width:820px;height:60px}
+body.op #la{animation:upA .78s cubic-bezier(.22,1.25,.4,1) .3s both}
+body.op #lb{animation:upB .7s cubic-bezier(.22,1.25,.4,1) .42s both}
+body.op #sa{animation:shd .78s ease .3s both}body.op #sb{animation:shd .7s ease .42s both}
+@keyframes upA{from{transform:rotateX(84deg)}to{transform:rotateX(0)}}
+@keyframes upB{from{transform:rotateX(86deg)}to{transform:rotateX(0)}}
+@keyframes shd{0%{opacity:.9}100%{opacity:0}}
+body.cl #la{animation:dnA .4s cubic-bezier(.5,0,.75,0) both}body.cl #lb{animation:dnB .36s cubic-bezier(.5,0,.75,0) both}
+@keyframes dnA{from{transform:rotateX(0)}to{transform:rotateX(84deg)}}@keyframes dnB{from{transform:rotateX(0)}to{transform:rotateX(86deg)}}
+#zarf{position:absolute;left:0;top:0;width:941px;height:1672px;z-index:5;cursor:pointer;will-change:transform;transition:transform .62s cubic-bezier(.65,0,.35,1);box-shadow:0 18px 40px rgba(60,40,20,0)}
+#zarf img{display:block;width:100%;height:100%}
+#zarf:after{content:'';position:absolute;left:0;right:0;top:100%;height:90px;background:linear-gradient(rgba(70,50,30,.28),rgba(70,50,30,0));pointer-events:none}
+body.op #zarf{transform:translateY(-108%)}
+body.cl #zarf{transition:transform .6s cubic-bezier(.65,0,.35,1) .3s}
+#hint{position:absolute;left:0;width:941px;top:1612px;height:60px;z-index:6;pointer-events:none;background:radial-gradient(closest-side,rgba(255,250,240,.55),rgba(255,250,240,0));animation:hp 2.6s ease-in-out infinite;mix-blend-mode:soft-light}
+@keyframes hp{0%,100%{opacity:.1}50%{opacity:1}}
+body.op #hint{display:none}
+.ui{position:fixed;z-index:20;transition:opacity .6s}
+#snd{right:calc(16px + env(safe-area-inset-right) + (100vw - var(--W))/2);bottom:calc(18px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:1px solid rgba(150,115,60,.45);background:rgba(250,244,234,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#8b6a36;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(80,60,30,.15)}
+#snd svg{width:21px;height:21px}#snd .x{display:none}#snd.mute .x{display:block}#snd.mute .w{display:none}
+#rst{left:calc(16px + env(safe-area-inset-left) + (100vw - var(--W))/2);bottom:calc(25px + env(safe-area-inset-bottom));height:30px;padding:0 12px 0 10px;border-radius:15px;border:1px solid rgba(150,115,60,.45);background:rgba(250,244,234,.85);color:#7d5f30;font:italic 13.5px Georgia,serif;display:flex;align-items:center;gap:6px;cursor:pointer;opacity:0;pointer-events:none}
+#rst svg{width:11px;height:11px}
+body.op #rst{opacity:1;pointer-events:auto;transition-delay:1s}
+</style></head><body>
+<div id="vw"><div id="stg">
+ <div id="card">
+  <img id="bg" src="i/bg.jpg" alt="">
+  <div id="sb"></div><div class="ly" id="lb"><img src="i/lb.webp" alt=""></div>
+  <div id="sa"></div><div class="ly" id="la"><img src="i/la.webp" alt=""><canvas></canvas></div>
+ </div>
+ <div id="zarf"><img src="i/zarf.jpg" alt="Oh Baby! — açmak için dokunun"></div>
+ <div id="hint"></div>
+</div></div>
+<button class="ui mute" id="snd" aria-label="Müzik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 6 6m0-6-6 6"/></svg></button>
+<button class="ui" id="rst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Başa dön</button>
+<script>
+const $=id=>document.getElementById(id),B=document.body;let W,VH;
+function Warp(img,cv,pts,clampEdge,fps){let gl,U,P2,n,Ba,Ca,raf=0,on=false,last=0,iv=1000/(fps||60),host=cv.parentNode;
+ const init=()=>{try{gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});if(!gl)return false;
+  const mf=gl.getParameter(gl.MAX_FRAGMENT_UNIFORM_VECTORS)||64,MP=Math.max(8,Math.min(24,Math.floor((mf-8)/3)));const Wd=img.naturalWidth,Hd=img.naturalHeight;cv.width=Wd;cv.height=Hd;
+  const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw 0;return o};const pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;
+#define MP ${MP}
+uniform sampler2D T;uniform vec2 S;uniform vec4 A[MP];uniform vec4 Bv[MP];uniform vec4 C[MP];uniform int N;uniform float CL;varying vec2 v;
+void main(){vec2 p=v*S,o=vec2(0.);for(int i=0;i<MP;i++){if(i>=N)break;vec2 d=(p-A[i].xy)*A[i].zw;float dd=dot(d,d);if(dd<9.){float w=C[i].z>.5?exp(-dd*dd):exp(-dd);vec2 q=p-Bv[i].xy-C[i].xy;float cs=cos(Bv[i].z),sn=sin(Bv[i].z);o+=w*(Bv[i].xy+vec2(cs*q.x+sn*q.y,-sn*q.x+cs*q.y)/Bv[i].w-p);}}
+vec2 u=(p+o)/S;gl_FragColor=texture2D(T,clamp(u,.5/S,1.-.5/S));}`));
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;gl.useProgram(pr);
+  const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+  const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(q=>gl.texParameteri(gl.TEXTURE_2D,q,gl.CLAMP_TO_EDGE));[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(q=>gl.texParameteri(gl.TEXTURE_2D,q,gl.LINEAR));
+  U=q=>gl.getUniformLocation(pr,q);P2=pts.slice(0,MP);n=P2.length;const Aa=new Float32Array(MP*4);Ba=new Float32Array(MP*4);Ca=new Float32Array(MP*4);P2.forEach((q,i)=>Aa.set([q[0],q[1],1/q[2],1/q[3]],i*4));
+  gl.uniform2f(U('S'),Wd,Hd);gl.uniform4fv(U('A'),Aa);gl.uniform1i(U('N'),n);gl.uniform1i(U('T'),0);gl.viewport(0,0,Wd,Hd);return true}catch(e){return false}};
+ const draw=ms=>{raf=on?requestAnimationFrame(draw):0;if(ms-last<iv-2)return;last=ms;const t=ms/1000;P2.forEach((q,i)=>{const ph=6.2832*q[10]*t+q[11],s=Math.sin(ph),s2=Math.sin(ph+.6);Ba[i*4]=q[4];Ba[i*4+1]=q[5];Ba[i*4+2]=q[6]*.017453*s;Ba[i*4+3]=1+q[7]*Math.sin(ph+1.7);Ca[i*4]=q[8]*s2;Ca[i*4+1]=q[9]*s2;Ca[i*4+2]=q[12]||0});
+  gl.uniform4fv(U('Bv'),Ba);gl.uniform4fv(U('C'),Ca);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);host.classList.add('gl')};
+ let ok=null;return{start(){if(ok===null)ok=init();if(!ok||on)return;on=true;raf=requestAnimationFrame(draw)},stop(){on=false;cancelAnimationFrame(raf);raf=0}}}
+// dancers in dans.jpg (845x430): body sways, dresses swirl, raised arms wave
+
+function layout(){const VW=innerWidth;VH=innerHeight;W=Math.min(VW,480);document.documentElement.style.setProperty('--W',W+'px');
+ const s=Math.max(W/941,VH/1672);$('stg').style.transform=`translate(${(W-941*s)/2}px,${(VH-1672*s)/2}px) scale(${s})`}
+addEventListener('resize',layout);layout();
+const im=$('la').querySelector('img');const wa=Warp(im,$('la').querySelector('canvas'),[[726, 478, 95, 85, 733, 593, 3.5, 0, 0, 0, 0.4, 0], [208, 318, 105, 125, 208, 525, 0.8, 0, 0, 0, 0.3, 0.5], [705, 322, 105, 125, 705, 525, 0.8, 0, 0, 0, 0.32, 1.6], [470, 240, 95, 75, 470, 330, 1.2, 0, 0, 0, 0.27, 0.8], [183, 90, 155, 85, 183, 260, 0.9, 0, 0, 0, 0.24, 2.1], [862, 300, 60, 150, 862, 455, 1.0, 0, 0, 0, 0.26, 2.9]],true,30);
+let st=0,tm=null;
+function open(){if(st!==0)return;st=1;B.classList.remove('cl');B.classList.add('op');if(playing&&AC)chime();clearTimeout(tm);tm=setTimeout(()=>{st=2;if(im.complete)wa.start()},1250)}
+function close(){if(st!==2)return;st=3;wa.stop();$('la').classList.remove('gl');B.classList.remove('op');B.classList.add('cl');clearTimeout(tm);tm=setTimeout(()=>{B.classList.remove('cl');st=0},1000)}
+$('zarf').addEventListener('click',open);$('rst').addEventListener('click',close);
+// music (yer tutucu; kendi parçanız gelince değişecek)
+let AC=null,mg=null,playing=false,nextT=0,step=0,timer=null;
+const prog=[[65,69,72,77,81],[62,65,69,74,77],[58,62,65,70,74],[60,64,67,72,76]];
+const note=(m,t,d,v)=>{const f=440*Math.pow(2,(m-69)/12);[1,2,3].forEach((h,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v/(1+i*2.5),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.05)})};
+const sched=()=>{while(nextT<AC.currentTime+.6){const ch=prog[Math.floor(step/6)%4],k=step%6,pat=[0,2,4,3,2,1];note(ch[pat[k]],nextT,2.4,k===0?.08:.05);if(k===0)note(ch[0]-12,nextT,3.4,.06);nextT+=.5;step++}};
+function chime(){const t=AC.currentTime;[89,93,96,101].forEach((m,i)=>note(m,t+i*.1,2.2,.04))}
+const startMusic=()=>{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();mg=AC.createGain();mg.gain.value=.5;const dl=AC.createDelay();dl.delayTime.value=.33;const fb=AC.createGain();fb.gain.value=.3;mg.connect(AC.destination);mg.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(AC.destination)}
+ AC.resume();nextT=AC.currentTime+.05;clearInterval(timer);timer=setInterval(sched,150);playing=true;$('snd').classList.remove('mute')};
+const stopMusic=()=>{clearInterval(timer);playing=false;$('snd').classList.add('mute')};
+$('snd').addEventListener('click',e=>{e.stopPropagation();playing?stopMusic():startMusic()});
+</script></body></html>

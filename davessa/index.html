@@ -356,6 +356,43 @@ footer .fl p{font-size:13px;line-height:1.8;max-width:300px;opacity:.8}
 .wbadge{position:absolute;top:14px;left:50%;transform:translateX(-50%);z-index:6;pointer-events:none;padding:5px 11px;border-radius:999px;background:#0008;color:#fff;font:600 8.5px Montserrat,sans-serif;letter-spacing:.26em}
 #modal .mside .mnote{font-size:11.5px;opacity:.7;margin-top:-12px}
 .info .pr{font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.6}
+
+/* sepet */
+#cart{position:fixed;inset:0;z-index:95;pointer-events:none}
+#cart .cbg{position:absolute;inset:0;background:#1a050bb3;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;transition:.4s}
+#cart .cpan{position:absolute;top:0;right:0;height:100%;width:min(440px,100vw);background:var(--cream,#f7efe6);color:#2a0a12;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .55s cubic-bezier(.2,.8,.2,1);box-shadow:-30px 0 80px #0005}
+#cart.on{pointer-events:auto}#cart.on .cbg{opacity:1}#cart.on .cpan{transform:none}
+.cpan .chd{display:flex;justify-content:space-between;align-items:center;padding:26px 26px 14px;border-bottom:1px solid #5b0f2222}
+.cpan .chd small{font:600 9.5px Montserrat,sans-serif;letter-spacing:.3em;color:#5b0f22aa}.cpan .chd h3{font:italic 500 30px 'Playfair Display',serif;margin:4px 0 0;color:#5b0f22}
+.cx{width:40px;height:40px;border-radius:50%;border:1px solid #5b0f2233;background:none;color:#5b0f22;cursor:pointer;font-size:14px}
+.steps{display:flex;align-items:center;gap:8px;padding:14px 26px;font:600 9.5px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#5b0f2255}
+.steps i{flex:1;height:1px;background:#5b0f2222}.steps span.on{color:#5b0f22}
+.cs{display:none;flex:1;overflow:auto;padding:6px 26px 20px}.cs.on{display:block}
+.ci{position:relative;display:grid;grid-template-columns:78px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid #5b0f2215}
+.cth{height:118px;border-radius:12px;overflow:hidden;background:#3a0a14}.cth img{width:100%;height:100%;object-fit:cover}
+.cin h5{font:italic 500 19px 'Playfair Display',serif;margin:2px 28px 2px 0;color:#5b0f22}.cin small{font:500 10px Montserrat,sans-serif;letter-spacing:.2em;text-transform:uppercase;opacity:.55}
+.cpk{display:flex;gap:5px;margin:10px 0}.cpk button{flex:1;padding:7px 0;border-radius:999px;border:1px solid #5b0f2230;background:none;font:600 10px Montserrat,sans-serif;letter-spacing:.06em;color:#5b0f22;cursor:pointer;transition:.25s}
+.cpk button.on{background:#5b0f22;color:#f7efe6;border-color:#5b0f22}
+.crow{display:flex;justify-content:space-between;align-items:center}.crow b{font:600 14px Montserrat,sans-serif;color:#5b0f22}
+.cq{display:flex;align-items:center;border:1px solid #5b0f2230;border-radius:999px}.cq button{width:32px;height:32px;border:0;background:none;color:#5b0f22;font-size:16px;cursor:pointer}.cq span{min-width:20px;text-align:center;font:600 12px Montserrat,sans-serif}
+.crm{position:absolute;top:16px;right:0;width:26px;height:26px;border-radius:50%;border:0;background:#5b0f2212;color:#5b0f22;cursor:pointer;font-size:11px}
+.cempty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 10px;gap:16px}.cempty img{width:150px;opacity:.9}.cempty p{font:italic 20px 'Playfair Display',serif;color:#5b0f22;margin:0}
+#cform{display:grid;gap:12px;padding-top:6px}#cform label{display:grid;gap:6px;font:600 10px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#5b0f22bb}
+#cform input,#cform textarea{width:100%;min-width:0;font:400 15px Montserrat,sans-serif;letter-spacing:0;text-transform:none;padding:12px 14px;border-radius:12px;border:1px solid #5b0f2230;background:#fffaf5;color:#2a0a12;outline:0;transition:.2s}
+#cform input:focus,#cform textarea:focus{border-color:#5b0f22;box-shadow:0 0 0 3px #5b0f2214}
+#cform label.err input,#cform label.err textarea{border-color:#b3261e;background:#fff3f2}#cform label.chk.err{color:#b3261e}
+.cf2{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:420px){.cf2{grid-template-columns:1fr}}
+#cform .chk{display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font:400 12px/1.5 Montserrat,sans-serif;color:#2a0a12aa}#cform .chk input{width:18px;height:18px;padding:0;accent-color:#5b0f22;flex:none}
+#cfoot{padding:18px 26px 24px;border-top:1px solid #5b0f2222;background:#f3e8dc}
+.ctot{display:flex;justify-content:space-between;align-items:baseline}.ctot span{font:600 10px Montserrat,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:#5b0f22aa}.ctot b{font:italic 600 24px 'Playfair Display',serif;color:#5b0f22}
+.cinfo{font:400 11px Montserrat,sans-serif;color:#2a0a1288;margin:6px 0 14px}
+#cart .btn.solid{background:#5b0f22;color:#f7efe6}#cart .btn.solid:hover{background:#7a1730}#cart .btn.wline{border:1px solid #5b0f22;color:#5b0f22;background:none}
+.cbtn2{display:flex;gap:10px}.cbtn2 .btn{flex:1;justify-content:center}#cback{flex:.45}
+.cdone{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding:30px 0}.cdone img{width:170px;animation:fly 3s ease-in-out infinite}
+@keyframes fly{50%{transform:translate(6px,-8px) rotate(-3deg)}}
+.cdone h4{font:italic 500 30px 'Playfair Display',serif;color:#5b0f22;margin:6px 0 0}.cdone p{font:400 13px/1.7 Montserrat,sans-serif;color:#2a0a12bb;margin:0}
+.csum{width:100%;margin:10px 0 18px;border-top:1px solid #5b0f2222}.csum div{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #5b0f2215;font:500 12.5px Montserrat,sans-serif}
+#cartBtn.pop{animation:pop .5s}@keyframes pop{40%{transform:scale(1.18)}}
 </style>
 </head>
 <body>
@@ -526,6 +563,32 @@ footer .fl p{font-size:13px;line-height:1.8;max-width:300px;opacity:.8}
  </div>
 </div>
 <div id="toast"></div>
+<div id="cart" aria-hidden="true"><div class="cbg" data-cx></div>
+ <aside class="cpan" role="dialog" aria-label="Sepet">
+  <div class="chd"><div><small>THE DAVÉSSA</small><h3>Sepetiniz</h3></div><button class="cx" data-cx aria-label="Kapat">✕</button></div>
+  <div class="steps"><span class="on">Sepet</span><i></i><span>Bilgiler</span><i></i><span>Onay</span></div>
+  <section class="cs on" id="cs1">
+   <div id="clist"></div>
+   <div class="cempty" id="cempty"><img src="img/bird_full.webp" alt=""><p>Sepetiniz henüz boş.</p><a href="#koleksiyon" class="btn wline" data-cx>Tasarımlara göz atın</a></div>
+  </section>
+  <section class="cs" id="cs2">
+   <form id="cform" novalidate>
+    <div class="cf2"><label>Ad soyad<input id="c_ad" required autocomplete="name"></label><label>Telefon<input id="c_tel" required inputmode="tel" autocomplete="tel"></label></div>
+    <label>E-posta<input id="c_mail" type="email" required autocomplete="email"></label>
+    <div class="cf2"><label>Davetiyedeki isimler<input id="c_isim" placeholder="Örn. Ayşe &amp; Mehmet" required></label><label>Etkinlik tarihi<input id="c_tarih" type="date" required></label></div>
+    <label>Mekân<input id="c_mekan" placeholder="Mekân adı, şehir"></label>
+    <label>Notunuz<textarea id="c_not" rows="3" placeholder="Müzik, renk, dil, program gibi istekleriniz"></textarea></label>
+    <label class="chk"><input type="checkbox" id="c_ok" required> Ön bilgilendirme ve mesafeli satış koşullarını okudum, kabul ediyorum.</label>
+   </form>
+  </section>
+  <section class="cs" id="cs3"><div class="cdone"><img src="img/bird_full.webp" alt=""><h4>Siparişiniz alındı</h4><p id="cdtxt"></p><div class="csum" id="csum"></div><button class="btn solid" data-cx>Alışverişe devam</button></div></section>
+  <footer id="cfoot">
+   <div class="ctot"><span>Toplam</span><b id="ctot">—</b></div>
+   <p class="cinfo">Tek seferlik ödeme · Taslak onayınıza sunulur · Güvenli ödeme</p>
+   <div class="cbtn2"><button class="btn wline" id="cback">Geri</button><button class="btn solid" id="cnext">Siparişe devam et</button></div>
+  </footer>
+ </aside>
+</div>
 
 <script>
 (()=>{
@@ -710,11 +773,56 @@ grid.addEventListener('click',e=>{const t=e.target.closest('.thumb,.p');if(t)ret
 $('#madd').onclick=()=>{add(R[cur].n);closeDemo()};
 
 /* sepet (önizleme — Shopify'da gerçek sepete bağlanacak) */
-let cartN=0;function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)}
-function add(name){cartN++;$('#cartN').textContent=cartN;toast(`${name} sepete eklendi ✦`)}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove('on'),2600)}
+/* ===== SEPET ===== */
+// Fiyatları ve Shopify mağaza adresini buradan girin. SHOP boşsa sipariş site içinde alınır.
+const PRICE={'Zarif':0,'Premium':0,'Atölye':0}, SHOP='';
+const PK=['Zarif','Premium','Atölye'];
+let CART=[];try{CART=JSON.parse(localStorage.getItem('dv_cart')||'[]')}catch(e){}
+let cartN=0,step=1;
+const fmt=v=>v?'₺'+v.toLocaleString('tr-TR'):'—';
+function save(){try{localStorage.setItem('dv_cart',JSON.stringify(CART))}catch(e){}}
+function cRender(){
+ cartN=CART.reduce((a,x)=>a+x.q,0);$('#cartN').textContent=cartN;$('#cartBtn').classList.toggle('has',cartN>0);
+ $('#cempty').style.display=CART.length?'none':'flex';
+ $('#clist').innerHTML=CART.map((x,i)=>{const d=R.find(r=>r.n===x.n);return `<div class="ci">
+  <div class="cth">${d?`<img src="img/t/${d.u}a.webp" alt="">`:`<img src="img/bird_full.webp" alt="" style="object-fit:contain;padding:10px">`}</div>
+  <div class="cin"><h5>${x.n}</h5><small>${d?CATS.find(c=>c.id===d.c).ad:'Paket'}</small>
+   <div class="cpk">${PK.map(p=>`<button class="${x.p===p?'on':''}" data-i="${i}" data-p="${p}">${p}</button>`).join('')}</div>
+   <div class="crow"><div class="cq"><button data-i="${i}" data-d="-1">−</button><span>${x.q}</span><button data-i="${i}" data-d="1">+</button></div><b>${fmt(PRICE[x.p]*x.q)}</b></div></div>
+  <button class="crm" data-rm="${i}" aria-label="Kaldır">✕</button></div>`}).join('');
+ const tot=CART.reduce((a,x)=>a+PRICE[x.p]*x.q,0);$('#ctot').textContent=tot?fmt(tot):(CART.length?'Fiyat onayda':'—');
+ $('#cfoot').style.display=(step===3||!CART.length&&step===1)?'none':'block';
+ save();
+}
+function cStep(n){step=n;['cs1','cs2','cs3'].forEach((id,i)=>$('#'+id).classList.toggle('on',i===n-1));
+ $$('#cart .steps span').forEach((s,i)=>s.classList.toggle('on',i<n));
+ $('#cback').style.display=n===2?'':'none';$('#cnext').textContent=n===1?'Siparişe devam et':'Siparişi tamamla';cRender()}
+function add(name){const pk=PK.find(p=>name.startsWith(p));const n=pk?pk+' Paket':name;
+ const e=CART.find(x=>x.n===n);if(e)e.q++;else CART.push({n,p:pk||'Premium',q:1});cRender();toast(`${n} sepete eklendi ✦`);
+ const b=$('#cartBtn');b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop')}
+function cOpen(){step=1;cStep(1);$('#cart').classList.add('on');$('#cart').setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
+function cClose(){$('#cart').classList.remove('on');$('#cart').setAttribute('aria-hidden','true');document.body.style.overflow='';if(step===3){CART=[];step=1;cRender()}}
+$('#cart').addEventListener('click',e=>{const t=e.target;
+ if(t.closest('[data-cx]')){cClose();if(t.closest('a'))return;}
+ const pk=t.closest('.cpk button');if(pk){CART[+pk.dataset.i].p=pk.dataset.p;cRender()}
+ const q=t.closest('.cq button');if(q){const x=CART[+q.dataset.i];x.q=Math.max(1,x.q+ +q.dataset.d);cRender()}
+ const rm=t.closest('[data-rm]');if(rm){CART.splice(+rm.dataset.rm,1);cRender()}});
+$('#cback').onclick=()=>cStep(1);
+$('#cnext').onclick=()=>{
+ if(step===1){if(!CART.length)return;return cStep(2)}
+ const f=$('#cform'),bad=[...f.querySelectorAll('[required]')].filter(i=>i.type==='checkbox'?!i.checked:!i.value.trim()||(i.type==='email'&&!i.checkValidity()));
+ f.querySelectorAll('.err').forEach(x=>x.classList.remove('err'));bad.forEach(i=>i.closest('label').classList.add('err'));
+ if(bad.length)return toast('Lütfen işaretli alanları doldurun');
+ if(SHOP){location.href=SHOP;return}
+ const no='DV'+Date.now().toString().slice(-6);
+ $('#cdtxt').textContent=`Sipariş no: ${no}. Teşekkürler ${$('#c_ad').value.split(' ')[0]}! Davetiyenizin taslağını hazırlayıp ${$('#c_mail').value} adresine ve telefonunuza ileteceğiz.`;
+ $('#csum').innerHTML=CART.map(x=>`<div><span>${x.n} · ${x.p}${x.q>1?' ×'+x.q:''}</span><b>${fmt(PRICE[x.p]*x.q)}</b></div>`).join('');
+ f.reset();cStep(3)};
+$('#cartBtn').onclick=e=>{e.preventDefault();cOpen()};
 $$('[data-add]').forEach(b=>b.onclick=()=>add(b.dataset.add));
-$('#news').addEventListener('submit',e=>{e.preventDefault();toast('Teşekkürler! Bültenimize katıldınız.');e.target.reset()});
-$('#cartBtn').onclick=e=>{e.preventDefault();toast(cartN?`Sepetinizde ${cartN} ürün var`:'Sepetiniz boş')};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#cart').classList.contains('on'))cClose()});
+cRender();
 
 /* SSS */
 const QA=[['Dijital davetiye nasıl gönderilir?','Davetiyeniz hazır olduğunda size özel bir link veriyoruz. Bu linki WhatsApp, Instagram, SMS veya e-posta ile dilediğiniz kadar kişiye gönderebilirsiniz.'],

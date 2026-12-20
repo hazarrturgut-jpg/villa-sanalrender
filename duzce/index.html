@@ -659,6 +659,29 @@ body.orbit #tNav button{pointer-events:auto}
 #tdive.out{opacity:0;transform:scale(2.7);filter:blur(16px) brightness(1.2);transition:transform .9s cubic-bezier(.3,0,.2,1),filter .9s ease,opacity .8s ease}
 #pimg.zin{animation:zin 1.6s cubic-bezier(.16,1,.3,1) both}
 @keyframes zin{0%{scale:1.14;filter:blur(10px) brightness(1.1)}55%{scale:1.05;filter:blur(4px)}100%{scale:1;filter:none}}
+
+/* A Blok HD cepheler */
+#bhd{position:absolute;inset:0;z-index:2;display:none;overflow:hidden;perspective:2200px;pointer-events:none}
+#bhd.on{display:block}
+#bhd .w{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0;transition:transform 1.4s cubic-bezier(.55,0,.2,1),filter 1.4s ease,opacity 1.1s ease}
+#bhd .w img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+#bhd .wf img.hd{top:-6.48%;height:118.52%;object-fit:fill}
+#bhd .bv{z-index:1}
+#bhd .wf{z-index:2;opacity:0}#bhd .wf .hm{-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 48%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 48%,#000 55%,transparent 100%)}
+#bhd .wf .hf{opacity:0;transition:opacity .45s ease}
+#bhd.go .bv{filter:blur(6px) brightness(1.04)}#bhd.go .wf{opacity:1}
+#bhd.full .wf .hf{opacity:1}#bhd.full .bv{opacity:0;transition:opacity .4s}
+#bhd .wl,#bhd .wr{opacity:0;transform-origin:50% 50%;transition:transform 1s cubic-bezier(.6,0,.2,1),filter 1s ease,opacity .8s ease}
+body.bhd #bhd .wf{transform-origin:50% 50%;transition:transform 1s cubic-bezier(.6,0,.2,1),filter 1s ease,opacity .8s ease}
+#bNav{position:absolute;left:50%;top:clamp(74px,11vh,96px);z-index:5;transform:translate(-50%,-6px);display:flex;padding:4px;border-radius:999px;opacity:0;pointer-events:none;
+ background:rgba(22,22,24,.5);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);border:1px solid rgba(255,255,255,.22);box-shadow:0 12px 34px rgba(0,0,0,.22);
+ transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",sans-serif}
+#bNav button{position:relative;z-index:1;height:34px;padding:0 16px;border:0;background:none;color:rgba(255,255,255,.86);font-size:13px;font-weight:500;letter-spacing:-.01em;cursor:pointer;border-radius:999px;transition:color .35s}
+#bNav button.on{color:#111}
+#bNav i{position:absolute;left:0;top:4px;height:34px;border-radius:999px;background:rgba(255,255,255,.95);box-shadow:0 2px 10px rgba(0,0,0,.18);transition:transform .5s cubic-bezier(.16,1,.3,1),width .5s cubic-bezier(.16,1,.3,1)}
+body.bhd.zoned #bNav{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+@media (max-width:760px){#bNav button{height:30px;padding:0 11px;font-size:12px}#bNav i{height:30px}}
+body.bside #kpills,body.bside .kf{opacity:0!important;pointer-events:none!important}
 </style>
 </head>
 <body>
@@ -1138,19 +1161,19 @@ function zGo(id) {
   if (busy || !proje.classList.contains('zready') || id === zAct || document.body.classList.contains('orbit')) return;
   if (zBusy) { zPend = id; return; }
   if (night && !P9) { vUnlock(id); return dayFirst(() => zGo(id)); }
-  zBusy = true; zPend = null; zHover(null); kHide(); cancelAnimationFrame(zPanRaf);
+  zBusy = true; zPend = null; zHover(null); kHide(); cancelAnimationFrame(zPanRaf); bLeave();
   const from = zAct; zAct = id; document.body.classList.remove('zoned'); document.body.classList.add('vplay');
   zEls('#dock button').forEach(b => b.classList.toggle('on', b.dataset.z === id));
   if (STILL()) { zAmb(id); return z9Dive(id, from); }
   zAmb(id); zFly(zVidView(id), from ? (PORT() ? 300 : 10) : 380, 0);
   const v = zVid(id); if (from) { vOut(from); sOut(from); } v.classList.add('vis');
-  vRun(v, from ? 320 : 400, null, () => {
+  vRun(v, from ? 320 : 400, null, () => bEnter(id, () => {
     zBusy = false; zMark(id); document.body.classList.add('vplay'); kShow(id); vFree([id]);
     zRunPend();
-  });
+  }));
 }
 function zBack() {
-  if (zBusy) return; const id = zAct; zAct = null; zPend = null; kHide(); zMark(null); zAmb(null);
+  if (zBusy) return; bLeave(); const id = zAct; zAct = null; zPend = null; kHide(); zMark(null); zAmb(null);
   if (STILL() && id) { zBusy = true; zFly(z9Peak(zCtr(id)), 620, 0, () => { sOut(id, 340); vOut(id, 340); setTimeout(() => zFly(zOver(), 880, 0, () => { zBusy = false; document.body.classList.remove('vplay'); zRunPend(); }), 260); }); return; }
   if (id) { vOut(id, 400); sOut(id, 400); } document.body.classList.remove('vplay'); if (PORT()) zFly(zOver(), 750);
 }
@@ -1395,7 +1418,7 @@ addEventListener('resize', () => { if (oRun) tPs(); });
 function zJump(id) {
   zBusy = true; zAct = id; zPend = null; zAmb(id); kHide(); cancelAnimationFrame(zAnim); zSet(zVidView(id));
   document.body.classList.add('vplay'); zEls('#dock button').forEach(b => b.classList.toggle('on', b.dataset.z === id));
-  let fired = false; const fin = res => { if (fired) return; fired = true; zBusy = false; zMark(id); kShow(id); res(); };
+  let fired = false; const fin = res => { if (fired) return; fired = true; bEnter(id, () => { zBusy = false; zMark(id); kShow(id); res(); }); };
   if (STILL()) { const im = zStill(id); im.classList.add('vis', 'on'); return new Promise(res => { sReady(im).then(() => fin(res)); setTimeout(() => fin(res), 3000); }); }
   const d = zStill(id); if (!d.querySelector('img.dj')) d.insertAdjacentHTML('afterbegin', `<img class="dj" alt="" decoding="async" src="a/h/${id}.webp">`);
   d.classList.add('vis', 'on');   // blok görünümü anında (görsel), video arkada son kareye sarılır
@@ -1534,6 +1557,53 @@ async function goBird() {
 window.__o = () => ({ cur: tCur, busy: tBusy, run: oRun, gl: !!GP, tex: GT.filter(Boolean).length }); window.__tgo = d => tGo(d); window.__g = { b: d => gBegin(d), s: t => gSet(t), f: c => gFinish(c) };
 b360.addEventListener('click', go360); oBack.addEventListener('click', e => { e.stopPropagation(); goBird(); });
 addEventListener('keydown', e => { if (document.body.classList.contains('orbit') && e.key === 'Escape' && !document.querySelector('#fp.on')) { goBird(); e.stopImmediatePropagation(); } }, true);
+
+
+/* --- A Blok: drone inişi → HD ön cephe, sol / sağ cephe --- */
+const BHD = { A: { H: [[1.375042720716068, -1.2189218552776721e-05, -331.03414126676785], [0.010218953107102743, 1.321687239224283, -31.44530596678885], [1.1648610715256631e-05, -1.4024382218092545e-07, 1.0]], S: [[1.3499187134913488, 0.005841142946237883, -323.26006275963374], [-0.005841142946237883, 1.3499187134913488, -30.447245971450997]] } };
+const bhd = document.createElement('div'); bhd.id = 'bhd';
+bhd.innerHTML = '<div class="w bv"><img alt=""></div><div class="w wf"><img class="hd hm" alt=""><img class="hd hf" alt=""></div><div class="w wl"><img alt=""></div><div class="w wr"><img alt=""></div>';
+$('zvid').insertBefore(bhd, $('ksvg'));
+proje.insertAdjacentHTML('beforeend', `<nav id="bNav"><button data-k="L">Sol cephe</button><button data-k="F">Ön cephe</button><button data-k="R">Sağ cephe</button><i></i></nav>`);
+let bId = null, bCur = 'F', bBusy = false;
+const FA0 = { F: FLOORS.A, P: PILLX.A };
+const hp = (M, x, y) => { const w = M[2][0] * x + M[2][1] * y + M[2][2]; return [(M[0][0] * x + M[0][1] * y + M[0][2]) / w, (M[1][0] * x + M[1][1] * y + M[1][2]) / w]; };
+const FAH = { F: FLOORS.A.map(b => b.map(poly => poly.map(p => hp(BHD.A.H, p[0], p[1]).map(v => +v.toFixed(1))))), P: PILLX.A.map((x, w) => hp(BHD.A.H, x, 300)[0]) };
+const bOk = id => id === 'A' && !P9 && !night;
+const bImg = (el, src) => new Promise(r => { if (el.getAttribute('src') === src && el.complete) return r(); el.onload = () => (el.decode ? el.decode() : Promise.resolve()).catch(() => {}).then(r); el.onerror = r; el.src = src; });
+function bFloors(hd) { FLOORS.A = hd ? FAH.F : FA0.F; PILLX.A = hd ? FAH.P : FA0.P; }
+function bMat(S, inv) {   // benzerlik dönüşümü → CSS matrix (px), kutu 1920 tabanından ölçeklenir
+  let [[a, b, tx], [c, d, ty]] = S; if (inv) { const det = a * d - b * c, ia = d / det, ib = -b / det, ic = -c / det, id = a / det; [a, b, c, d, tx, ty] = [ia, ib, ic, id, -(ia * tx + ib * ty), -(ic * tx + id * ty)]; }
+  const k = bhd.offsetWidth / 1920; return `matrix(${a},${c},${b},${d},${(tx * k).toFixed(2)},${(ty * k).toFixed(2)})`;
+}
+function bNavSet() { const n = $('bNav'), b = n.querySelector(`[data-k="${bCur}"]`); n.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
+  const i = n.querySelector('i'); i.style.width = b.offsetWidth + 'px'; i.style.transform = `translateX(${b.offsetLeft}px)`; }
+async function bEnter(id, done) {
+  if (!bOk(id)) return done();
+  bId = id; bCur = 'F'; bBusy = true; const q = s => bhd.querySelector(s);
+  await Promise.all([bImg(q('.bv img'), `a/h/${id}.webp`), bImg(q('.hm'), `a/x/${id}f.webp?v=1`), bImg(q('.hf'), `a/x/${id}f.webp?v=1`)]);
+  bImg(q('.wl img'), `a/x/${id}l.webp?v=1`); bImg(q('.wr img'), `a/x/${id}r.webp?v=1`);
+  bhd.className = ''; bhd.querySelectorAll('.w').forEach(w => { w.style.transition = 'none'; w.style.transform = ''; w.style.opacity = ''; w.style.filter = ''; });
+  q('.wf').style.transform = bMat(BHD[id].S, true); bhd.classList.add('on'); bhd.getBoundingClientRect();
+  requestAnimationFrame(() => { bhd.querySelectorAll('.w').forEach(w => w.style.transition = ''); q('.bv').style.transform = bMat(BHD[id].S); bhd.classList.add('go'); q('.wf').style.transform = 'none'; });
+  setTimeout(() => bhd.classList.add('full'), 1250);
+  setTimeout(() => { bBusy = false; bFloors(true); document.body.classList.add('bhd'); bNavSet(); done(); }, 1500);
+}
+function bLeave() { if (!bId) return; bId = null; bhd.className = ''; document.body.classList.remove('bhd', 'bside'); bFloors(false); }
+function bSide(to) {
+  if (bBusy || !bId || to === bCur) return; bBusy = true; kHide();
+  const order = { L: -1, F: 0, R: 1 }, dir = order[to] > order[bCur] ? -1 : 1;   // sola dönünce görüntü sağa kayar
+  const el = k => bhd.querySelector(k === 'F' ? '.wf' : k === 'L' ? '.wl' : '.wr'), c = el(bCur), n = el(to);
+  n.style.transition = 'none'; n.style.transform = `translateX(${-dir * 26}%) rotateY(${dir * 16}deg) scale(1.06)`; n.style.filter = 'blur(14px)'; n.style.opacity = '0'; n.style.zIndex = 3; c.style.zIndex = 2;
+  n.getBoundingClientRect();
+  requestAnimationFrame(() => { n.style.transition = ''; c.style.transition = '';
+    c.style.transform = `translateX(${dir * 26}%) rotateY(${-dir * 16}deg) scale(1.06)`; c.style.filter = 'blur(14px)'; c.style.opacity = '0';
+    n.style.transform = 'none'; n.style.filter = 'none'; n.style.opacity = '1'; });
+  bCur = to; bNavSet(); document.body.classList.toggle('bside', to !== 'F');
+  setTimeout(() => { bBusy = false; if (to === 'F' && zAct) kShow(zAct); }, 1050);
+}
+$('bNav').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); bSide(b.dataset.k); });
+new MutationObserver(() => { if (bId && document.body.classList.contains('night')) { bLeave(); if (zAct) kShow(zAct); } }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
 
 /* --- gündüz / gece --- */
 const dnEl = $('dn');

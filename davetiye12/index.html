@@ -2,48 +2,49 @@
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Kuzey 4 Yaşında · 19.06.2027</title><meta name="theme-color" content="#9fb9ad">
-<link rel="preload" as="image" href="i/flap.webp"><link rel="preload" as="image" href="i/pocket.webp"><link rel="preload" as="image" href="i/kart.jpg">
+<link rel="preload" as="image" href="i/kapak.jpg"><link rel="preload" as="image" href="i/p1.jpg"><link rel="preload" as="image" href="i/p2.jpg"><link rel="preload" as="image" href="i/p3.jpg">
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:#8fa99c;-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-family:Georgia,serif}
+html,body{margin:0;height:100%;overflow:hidden;background:#f3ead6;-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-family:Georgia,serif}
 *{box-sizing:border-box}
-#vw{position:fixed;top:0;bottom:0;left:50%;width:var(--W);transform:translateX(-50%);overflow:hidden;background:#7f9a8d}
-#stg{position:absolute;left:0;top:0;width:941px;height:1672px;transform-origin:0 0;perspective:1900px;perspective-origin:50% 100%}
+#vw{position:fixed;top:0;bottom:0;left:50%;width:var(--W);transform:translateX(-50%);overflow:hidden;background:#f3ead6}
+#stg{position:absolute;left:0;top:0;width:941px;height:1672px;transform-origin:0 0;background:linear-gradient(#f5eddc,#efe5cf)}
 #stg>*{position:absolute}
-#inner{left:0;top:0;width:941px;height:1672px;background:url(i/inner.jpg) center/cover}
-#inner::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 40%,rgba(0,0,0,0),rgba(20,40,30,.35))}
-#card{left:0;top:0;width:941px;height:1672px;transform-origin:50% 0;will-change:transform;box-shadow:0 18px 50px rgba(20,40,30,.45)}
+#acc{left:0;top:0;width:941px;height:1672px;perspective:2200px;perspective-origin:50% 40%;pointer-events:none}
+.pn{position:absolute;left:0;width:941px;height:570px;transform-origin:50% 0;transform-style:preserve-3d;will-change:transform}
+.pn>img{position:absolute;left:0;top:0;width:941px;height:570px;display:block;backface-visibility:hidden}
+.pn>.sd{position:absolute;left:0;top:0;width:941px;height:570px;pointer-events:none}
+#p1{top:0}#p2{top:570px}
+#p1>.sd{background:linear-gradient(rgba(60,50,30,.05),rgba(60,50,30,.55))}
+#p2>.sd{background:linear-gradient(rgba(255,252,240,.35),rgba(60,50,30,.12))}
+#p3{left:0;top:1140px;width:941px;height:532px;will-change:transform;box-shadow:0 -6px 18px rgba(80,70,40,.12)}
+#p3 img{display:block;width:100%;height:100%}
+#card{left:0;top:0;width:941px;height:1672px;visibility:hidden}
 #card>*{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 #card.gl>img{visibility:hidden}
+body.done #card{visibility:visible}
 #fx{pointer-events:none}
-#pk{left:0;top:0;width:941px;height:1672px;will-change:transform;filter:drop-shadow(0 -4px 7px rgba(30,50,40,.35))}
-#pk img,#flap img{display:block;width:100%;height:100%}
-#flap{left:0;top:0;width:941px;height:1060px;transform-origin:50% 0;will-change:transform;filter:drop-shadow(0 7px 9px rgba(30,50,40,.35))}
+#env{left:0;top:0;width:941px;height:1672px;will-change:transform;box-shadow:0 10px 30px rgba(40,60,45,.35)}
+#env img{display:block;width:100%;height:100%}
 .shn{position:absolute;pointer-events:none;mix-blend-mode:overlay;background:linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(255,250,220,.95) 50%,rgba(255,255,255,0) 60%);background-size:300% 100%;animation:sh 4.5s ease-in-out infinite}
 @keyframes sh{0%,30%{background-position:100% 0}70%,100%{background-position:0 0}}
 #cfx{left:0;top:0;width:941px;height:1672px;pointer-events:none}
 #tapz{left:0;top:0;width:941px;height:1672px;cursor:pointer}
-#stk{position:absolute;left:305px;top:727px;width:325px;height:308px;pointer-events:none;animation:wob 3.2s ease-in-out infinite;transform-origin:50% 60%}
-@keyframes wob{0%,100%{transform:rotate(0)}50%{transform:rotate(0)}}
 .ui{position:fixed;z-index:20;transition:opacity .6s}
 #snd{right:calc(16px + env(safe-area-inset-right) + (100vw - var(--W))/2);bottom:calc(18px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:1px solid rgba(190,150,70,.7);background:rgba(250,244,228,.85);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#a8812f;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(40,60,40,.2)}
 #snd svg{width:21px;height:21px}#snd .x{display:none}#snd.mute .x{display:block}#snd.mute .w{display:none}
-#rst{left:calc(16px + env(safe-area-inset-left) + (100vw - var(--W))/2);bottom:calc(25px + env(safe-area-inset-bottom));height:30px;padding:0 12px 0 10px;border-radius:15px;border:1px solid rgba(190,150,70,.7);background:rgba(250,244,228,.88);color:#8e6b22;font:italic 13.5px Georgia,serif;display:flex;align-items:center;gap:6px;cursor:pointer;opacity:0;pointer-events:none}
-#rst svg{width:11px;height:11px}
-body.done #rst{opacity:1;pointer-events:auto}
 </style></head><body>
 <div id="vw"><div id="stg">
- <div id="inner"></div>
+ <div id="p3"><img src="i/p3.jpg" alt=""></div>
+ <div id="acc"><div class="pn" id="p1"><img src="i/p1.jpg" alt=""><div class="sd"></div><div class="pn" id="p2"><img src="i/p2.jpg" alt=""><div class="sd"></div></div></div></div>
  <div id="card"><img src="i/kart.jpg" alt="Kuzey'in Doğum Günü Partisi"><canvas id="wc"></canvas><canvas id="fx" width="941" height="1672"></canvas>
   <div class="shn" style="left:90px;top:95px;width:800px;height:95px;animation-delay:1s"></div>
   <div class="shn" style="left:240px;top:1300px;width:470px;height:130px;animation-delay:2.4s"></div>
  </div>
- <div id="pk"><img src="i/pocket.webp" alt=""><div class="shn" style="left:290px;top:1375px;width:360px;height:100px;animation-delay:1.8s"></div><div class="shn" style="left:250px;top:1500px;width:450px;height:80px;animation-delay:2.6s"></div></div>
- <div id="flap"><img src="i/flap.webp" alt=""><div class="shn" style="left:90px;top:470px;width:770px;height:170px"></div></div>
+ <div id="env"><img src="i/kapak.jpg" alt="Zarf"><div class="shn" style="left:90px;top:470px;width:770px;height:170px"></div><div class="shn" style="left:290px;top:1375px;width:360px;height:100px;animation-delay:1.8s"></div></div>
  <canvas id="cfx" width="941" height="1672"></canvas>
  <div id="tapz"></div>
 </div></div>
 <button class="ui mute" id="snd" aria-label="Müzik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 6 6m0-6-6 6"/></svg></button>
-<button class="ui" id="rst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Başa dön</button>
 <script>
 const $=id=>document.getElementById(id),B=document.body;let W,VH;
 const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,lerp=(a,b,u)=>a+(b-a)*u,R=Math.random;
@@ -68,24 +69,29 @@ vec2 u=(p+o)/S;gl_FragColor=texture2D(T,clamp(u,.5/S,1.-.5/S));}`));
 function layout(){const VW=innerWidth;VH=innerHeight;W=Math.min(VW,480);document.documentElement.style.setProperty('--W',W+'px');
  const s=Math.max(W/941,VH/1672);$('stg').style.transform=`translate(${(W-941*s)/2}px,${(VH-1672*s)/2}px) scale(${s})`}
 addEventListener('resize',layout);layout();
-// ---------- zarf açılır, kart içinden çıkar
-const T=4.6;let E1=0;
+// ---------- açılış: zarf yukarı kayar, resim akordeon gibi aşağı açılır (dokununca aç / tekrar dokununca kapan)
+const T=1.25;let ENV=0;
+const eo=x=>1-Math.pow(1-x,3),ei=x=>x*x*x;
 function setT(t){
- const e1=eio(clamp(t/1.5));E1=e1;                       // kapak kalkar
- const e2=eio(clamp((t-.85)/1.9));                       // kart zarftan yükselir
- const e3=eio(clamp((t-2.75)/1.85));                     // cep iner, kart ekrana yerleşir
- $('flap').style.transform=`translateY(${-1250*e1}px) rotateX(${55*e1}deg)`;$('flap').style.visibility=e1>=.999?'hidden':'visible';
- const Y=lerp(lerp(1090,150,e2),0,e3),S=lerp(.8,1,e3);
- $('card').style.transform=`translateY(${Y}px) scale(${S})`;
- $('card').style.boxShadow=`0 18px 50px rgba(20,40,30,${(.45*(1-e3)).toFixed(3)})`;
- $('pk').style.transform=`translateY(${1250*e3}px)`;$('pk').style.visibility=e3>=.999?'hidden':'visible';
- $('inner').style.opacity=(1-e3).toFixed(3)}
+ // zarf: önce hızlı yukarı (altta ~460px şerit kalır), sonra şerit de yukarı çekilir
+ const u1=eo(clamp(t/.32)),u2=eio(clamp((t-.22)/.9));
+ ENV=lerp(0,-1210,u1)+lerp(0,-470,u2);
+ $('env').style.transform=`translateY(${ENV}px)`;$('env').style.visibility=u2>=.999?'hidden':'visible';
+ // akordeon: iki panel 88°'den düze açılır
+ const ua=eio(clamp((t-.18)/.95)),a=88*(1-ua),top=1672+ENV;
+ $('p1').style.transform=`translateY(${top}px) rotateX(${a}deg)`;
+ $('p2').style.transform=`rotateX(${-2*a}deg)`;
+ const sn=Math.sin(a*Math.PI/180);
+ $('p1').querySelector('.sd').style.opacity=sn.toFixed(3);$('p2').querySelector('.sd').style.opacity=sn.toFixed(3);
+ // alt panel hafif aşağıdan yerine oturur
+ $('p3').style.transform=`translateY(${90*(1-eio(clamp((t-.1)/1.05)))}px)`}
 let st=0,t=0,raf=0,dir=0,last=0;
-function run(now){const dt=Math.min(.05,(now-last)/1000);last=now;t=clamp(t+dir*dt*(dir<0?1.6:1),0,T);setT(t);
+function run(now){const dt=Math.min(.05,(now-last)/1000);last=now;t=clamp(t+dir*dt,0,T);setT(t);
  if((dir>0&&t>=T)||(dir<0&&t<=0)){raf=0;if(dir>0){st=2;B.classList.add('done');startFx()}else{st=0}return}raf=requestAnimationFrame(run)}
 function go(d){dir=d;last=performance.now();if(!raf)raf=requestAnimationFrame(run)}
-$('tapz').addEventListener('click',()=>{if(st!==0)return;st=1;$('tapz').style.display='none';burst();if(playing&&AC)chime();go(1)});
-$('rst').addEventListener('click',()=>{if(st!==2)return;st=3;stopFx();B.classList.remove('done');go(-1);setTimeout(()=>{if(st===3||st===0){$('tapz').style.display='';st=0}},3200)});
+$('tapz').addEventListener('click',()=>{
+ if(st===0||(st===3)){st=1;burst();if(playing&&AC)chime();go(1)}
+ else if(st===2||st===1){st=3;stopFx();B.classList.remove('done');go(-1)}});
 setT(0);
 // ---------- kart animasyonları: palmiyeler, dinozorlar, pterodaktil, yumurta, eğrelti otları
 const wimg=$('card').querySelector('img');
@@ -135,11 +141,11 @@ const cfx=$('cfx'),cc=cfx.getContext('2d');const ctw=[];
 for(let i=0;i<20;i++)ctw.push({x:120+R()*720,y:520+R()*110,ph:R()*6.3,sp:1+R()*1.5,s:3+R()*4});
 for(let i=0;i<8;i++)ctw.push({x:320+R()*300,y:1390+R()*70,ph:R()*6.3,sp:1+R()*1.5,s:3+R()*3.5});
 let CP=[];const CC=['233,196,106','146,196,170','247,168,104','118,182,176','255,240,200'];
-function burst(){for(let i=0;i<120;i++){const a=-Math.PI/2+(R()-.5)*2.4,v=300+R()*500;CP.push({x:470+(R()-.5)*200,y:880,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:2.2+R()*1.4,a:0,w:6+R()*8,h:3+R()*4,r:R()*6,vr:(R()-.5)*10,c:CC[R()*CC.length|0]})}}
+function burst(){for(let i=0;i<90;i++){const a=-Math.PI/2+(R()-.5)*2.4,v=300+R()*500;CP.push({x:470+(R()-.5)*500,y:1200,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:2.2+R()*1.4,a:0,w:6+R()*8,h:3+R()*4,r:R()*6,vr:(R()-.5)*10,c:CC[R()*CC.length|0]})}}
 let clt=performance.now(),cv=1;
 function cLoop(now){const dt=Math.min(.05,(now-clt)/1000);clt=now;const t=now/1000;cc.clearRect(0,0,941,1672);
  cv+=((st===0?1:0)-cv)*Math.min(1,dt*4);
- if(cv>.02)for(const s of ctw){const a=Math.pow(Math.max(0,Math.sin(t*s.sp+s.ph)),5);if(a>.04)star(cc,s.x,s.y-(s.y<1000?1250*E1:0),s.s*2.6*a,a*.85*cv)}
+ if(cv>.02)for(const s of ctw){const a=Math.pow(Math.max(0,Math.sin(t*s.sp+s.ph)),5);if(a>.04)star(cc,s.x,s.y+ENV,s.s*2.6*a,a*.85*cv)}
  for(let i=CP.length-1;i>=0;i--){const p=CP[i];p.a+=dt;if(p.a>p.l){CP.splice(i,1);continue}p.vx*=Math.pow(.4,dt);p.vy=p.vy*Math.pow(.4,dt)+260*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;
   cc.save();cc.translate(p.x,p.y);cc.rotate(p.r);cc.globalAlpha=Math.min(1,(p.l-p.a)*2);cc.fillStyle=`rgb(${p.c})`;cc.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2)));cc.restore()}
  requestAnimationFrame(cLoop)}

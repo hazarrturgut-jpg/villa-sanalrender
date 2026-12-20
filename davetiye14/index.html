@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Aslı & Arda · 12.05.2027</title><meta name="theme-color" content="#fcefd8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="i/kapak.jpg"><link rel="preload" as="video" href="i/acilis.mp4">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#7d7a49;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+*{box-sizing:border-box}
+#vw{position:fixed;top:0;bottom:0;left:50%;width:var(--W);transform:translateX(-50%);overflow:hidden;background:#7d7a49;transition:background 1s}
+body.pgon #vw,body.pgon{background:#fcefd8}
+#stg{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+#stg>*{position:absolute}
+.full{left:0;top:0;width:1080px;height:1920px;display:block}
+#vid{opacity:0}body.go #vid{opacity:1}body.done #vid{visibility:hidden}
+#cov{transition:opacity .25s}body.playing #cov{opacity:0;pointer-events:none}
+#tapz{cursor:pointer}body.go #tapz{display:none}
+#hint{left:0;width:1080px;top:1712px;text-align:center;color:#f6ead4;font:500 46px 'Cormorant Garamond',Georgia,serif;letter-spacing:.04em;text-shadow:0 1px 3px rgba(40,35,10,.5);pointer-events:none;animation:hp 2.6s ease-in-out infinite}
+@keyframes hp{0%,100%{opacity:.6}50%{opacity:1}}
+body.go #hint{opacity:0;animation:none;transition:opacity .3s}
+#pg{position:absolute;left:0;top:0;width:863px;height:1823px;transform-origin:0 0;opacity:0;visibility:hidden}
+body.pgon #pg{visibility:visible;opacity:1;transition:opacity .35s}
+body.zoom #pg{transition:opacity .35s,transform 1.4s cubic-bezier(.45,0,.2,1)}
+#pg>img,#pg>canvas{position:absolute;left:0;top:0;width:863px;height:1823px;display:block}
+#pg>canvas{pointer-events:none}
+body.pgon #stg{visibility:hidden;transition:visibility 0s .4s}
+.tx{position:absolute;left:0;width:863px;text-align:center;color:#8a1c26;font-family:'Cormorant Garamond',Georgia,serif;opacity:0;transform:translateY(14px);transition:opacity 1.2s ease,transform 1.2s ease;pointer-events:none;white-space:nowrap}
+body.done .tx{opacity:1;transform:none}
+#t1{top:505px;font-size:31px;font-weight:600;letter-spacing:.38em;padding-left:.38em;transition-delay:.1s}
+#t2{top:560px;font-family:'Pinyon Script',cursive;font-size:152px;line-height:200px;transition-delay:.4s}
+#t3{top:745px;font-size:50px;font-style:italic;transition-delay:.55s}
+#t4{top:790px;font-family:'Pinyon Script',cursive;font-size:152px;line-height:200px;transition-delay:.7s}
+#t5{top:1040px;font-size:44px;font-weight:500;transition-delay:.9s}
+#t6{top:1098px;font-size:38px;font-weight:500;line-height:46px;transition-delay:1.05s}
+#t7{top:1212px;left:266px;width:334px;height:78px;border:2px solid #8a1c26;font-size:27px;font-weight:600;letter-spacing:.22em;padding-left:.22em;line-height:74px;text-decoration:none;display:block;transition-delay:1.25s;pointer-events:none}
+body.done #t7{pointer-events:auto}#t7:active{background:rgba(138,28,38,.08)}
+#t8{top:1778px;font-size:24px;font-style:italic;transition-delay:1.4s}
+#t8 a{color:inherit;text-decoration:underline;text-underline-offset:3px;pointer-events:auto}
+.ui{position:fixed;z-index:20}
+#snd{right:calc(16px + env(safe-area-inset-right) + (100vw - var(--W))/2);bottom:calc(18px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:1px solid rgba(138,28,38,.35);background:rgba(252,239,216,.85);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#8a1c26;display:grid;place-items:center;cursor:pointer}
+#snd svg{width:21px;height:21px}#snd .x{display:none}#snd.mute .x{display:block}#snd.mute .w{display:none}
+</style></head><body>
+<div id="vw"><div id="pg"><img src="i/sayfa.jpg" alt="Aslı & Arda düğün davetiyesi"><canvas id="fx" width="863" height="1823"></canvas>
+ <div class="tx" id="t1">EVLENİYORUZ</div>
+ <div class="tx" id="t2">Aslı</div>
+ <div class="tx" id="t3">&amp;</div>
+ <div class="tx" id="t4">Arda</div>
+ <div class="tx" id="t5">12 Mayıs 2027</div>
+ <div class="tx" id="t6">Çırağan Palace Kempinski<br>Istanbul</div>
+ <a class="tx" id="t7" href="davet.ics">TAKVİME EKLE</a>
+ <div class="tx" id="t8"><a href="https://thedavessa.com" target="_blank" rel="noopener">The Davéssa</a> tarafından sevgiyle hazırlandı</div>
+</div><div id="stg">
+ <video class="full" id="vid" src="i/acilis.mp4" muted playsinline webkit-playsinline preload="auto"></video>
+ <img class="full" id="cov" src="i/kapak.jpg" alt="Zarf — açmak için dokununuz">
+ <div id="hint">Açmak için dokununuz</div>
+ <div class="full" id="tapz"></div>
+</div></div>
+<button class="ui mute" id="snd" aria-label="Müzik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 6 6m0-6-6 6"/></svg></button>
+<script>
+const $=id=>document.getElementById(id),B=document.body,V=$('vid'),R=Math.random;let W,VH;
+let S=1,OX=0,OY=0;
+function pgFrom(){const k=S*1080/863;return`translate(${OX}px,${OY-180*S}px) scale(${k})`}
+function pgFit(){const k=Math.max(W/863,VH/1823);return`translate(${(W-863*k)/2}px,${(VH-1823*k)/2}px) scale(${k})`}
+function layout(){const VW=innerWidth;VH=innerHeight;W=Math.min(VW,480);document.documentElement.style.setProperty('--W',W+'px');
+ S=Math.max(W/1080,VH/1920);OX=(W-1080*S)/2;OY=(VH-1920*S)/2;$('stg').style.transform=`translate(${OX}px,${OY}px) scale(${S})`;
+ $('pg').style.transform=B.classList.contains('zoom')?pgFit():pgFrom()}
+addEventListener('resize',layout);layout();
+let st=0;
+V.addEventListener('playing',()=>B.classList.add('playing'));
+function showPage(){$('pg').style.transform=pgFrom();B.classList.add('pgon');setTimeout(()=>{B.classList.add('zoom');$('pg').style.transform=pgFit()},420);setTimeout(()=>{st=2;B.classList.add('done');startFx()},900)}
+V.addEventListener('ended',showPage);
+$('tapz').addEventListener('click',()=>{if(st)return;st=1;B.classList.add('go');if(playing&&AC)chime();V.currentTime=0;const p=V.play();if(p&&p.catch)p.catch(()=>{B.classList.add('playing');showPage()})});
+// ---------- mum alevi ışığı + süzülen yapraklar + ince parıltılar
+const fx=$('fx'),fc=fx.getContext('2d');let on=false,lt=0;
+const flames=[[818,118],[787,992]];
+const petals=[];for(let i=0;i<9;i++)petals.push({x:R()*863,y:-50-R()*1800,vx:-10+R()*20,vy:28+R()*30,r:R()*6.3,vr:(R()-.5)*1.4,s:9+R()*8,ph:R()*6.3,c:R()<.6?'214,120,140':'238,190,195'});
+const tw=[];for(let i=0;i<26;i++){let x,y;do{x=R()*863;y=R()*1823}while(x>190&&x<680&&y>460&&y<1330);tw.push({x,y,ph:R()*6.3,sp:.7+R()*1.4,s:3+R()*4})}
+function loop(now){if(!on)return;const dt=Math.min(.05,(now-lt)/1000);lt=now;const t=now/1000;fc.clearRect(0,0,863,1823);
+ for(const [x,y] of flames){const f=.75+.15*Math.sin(t*9.3)+.1*Math.sin(t*14.7+1)+.06*(R()-.5);
+  let g=fc.createRadialGradient(x,y,0,x,y,170*f);g.addColorStop(0,`rgba(255,200,120,${.38*f})`);g.addColorStop(.35,`rgba(255,170,90,${.14*f})`);g.addColorStop(1,'rgba(255,160,80,0)');fc.fillStyle=g;fc.fillRect(x-200,y-200,400,400);
+  g=fc.createRadialGradient(x,y-6,0,x,y-6,22*f);g.addColorStop(0,`rgba(255,250,220,${.7*f})`);g.addColorStop(1,'rgba(255,230,160,0)');fc.fillStyle=g;fc.fillRect(x-30,y-36,60,60)}
+ for(const s of tw){const a=Math.pow(Math.max(0,Math.sin(t*s.sp+s.ph)),5);if(a<.05)continue;const L=s.s*2.4*a;fc.fillStyle=`rgba(255,236,200,${a*.8})`;fc.fillRect(s.x-L,s.y-.7,2*L,1.4);fc.fillRect(s.x-.7,s.y-L,1.4,2*L)}
+ for(const p of petals){p.x+=(p.vx+Math.sin(t*.8+p.ph)*22)*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;if(p.y>1860){p.y=-40;p.x=R()*863}
+  fc.save();fc.translate(p.x,p.y);fc.rotate(p.r);fc.scale(1,.55+.45*Math.sin(t*2+p.ph));fc.fillStyle=`rgba(${p.c},.85)`;fc.beginPath();fc.ellipse(0,0,p.s,p.s*.6,0,0,6.283);fc.fill();fc.restore()}
+ requestAnimationFrame(loop)}
+function startFx(){if(on)return;on=true;lt=performance.now();requestAnimationFrame(loop)}
+// ---------- müzik (yer tutucu)
+let AC=null,mg=null,playing=false,nextT=0,step=0,timer=null;
+const prog=[[57,60,64,69,72],[62,65,69,74,77],[55,59,62,67,71],[60,64,67,72,76]];
+const note=(m,t,d,v)=>{const f=440*Math.pow(2,(m-69)/12);[1,2,3].forEach((h,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v/(1+i*2.5),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.05)})};
+const sched=()=>{while(nextT<AC.currentTime+.6){const ch=prog[Math.floor(step/8)%4],k=step%8,pat=[0,2,1,3,4,3,2,1];note(ch[pat[k]],nextT,2.2,k%2===0?.075:.05);if(k===0)note(ch[0]-12,nextT,3,.06);nextT+=.34;step++}};
+function chime(){const t=AC.currentTime;[84,88,91,96].forEach((m,i)=>note(m,t+i*.1,2.2,.04))}
+const startMusic=()=>{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();mg=AC.createGain();mg.gain.value=.5;const dl=AC.createDelay();dl.delayTime.value=.3;const fb=AC.createGain();fb.gain.value=.28;mg.connect(AC.destination);mg.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(AC.destination)}
+ AC.resume();nextT=AC.currentTime+.05;clearInterval(timer);timer=setInterval(sched,150);playing=true;$('snd').classList.remove('mute')};
+const stopMusic=()=>{clearInterval(timer);playing=false;$('snd').classList.add('mute')};
+$('snd').addEventListener('click',e=>{e.stopPropagation();playing?stopMusic():startMusic()});
+</script></body></html>

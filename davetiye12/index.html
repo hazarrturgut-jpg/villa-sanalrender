@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Kuzey 4 Yaşında · 19.06.2027</title><meta name="theme-color" content="#9fb9ad">
+<link rel="preload" as="image" href="i/flap.webp"><link rel="preload" as="image" href="i/pocket.webp"><link rel="preload" as="image" href="i/kart.jpg">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#8fa99c;-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-family:Georgia,serif}
+*{box-sizing:border-box}
+#vw{position:fixed;top:0;bottom:0;left:50%;width:var(--W);transform:translateX(-50%);overflow:hidden;background:#7f9a8d}
+#stg{position:absolute;left:0;top:0;width:941px;height:1672px;transform-origin:0 0;perspective:1900px;perspective-origin:50% 100%}
+#stg>*{position:absolute}
+#inner{left:0;top:0;width:941px;height:1672px;background:url(i/inner.jpg) center/cover}
+#inner::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 40%,rgba(0,0,0,0),rgba(20,40,30,.35))}
+#card{left:0;top:0;width:941px;height:1672px;transform-origin:50% 0;will-change:transform;box-shadow:0 18px 50px rgba(20,40,30,.45)}
+#card>*{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#card.gl>img{visibility:hidden}
+#fx{pointer-events:none}
+#pk{left:0;top:0;width:941px;height:1672px;will-change:transform;filter:drop-shadow(0 -4px 7px rgba(30,50,40,.35))}
+#pk img,#flap img{display:block;width:100%;height:100%}
+#flap{left:0;top:0;width:941px;height:1060px;transform-origin:50% 0;will-change:transform;filter:drop-shadow(0 7px 9px rgba(30,50,40,.35))}
+.shn{position:absolute;pointer-events:none;mix-blend-mode:overlay;background:linear-gradient(100deg,rgba(255,255,255,0) 40%,rgba(255,250,220,.95) 50%,rgba(255,255,255,0) 60%);background-size:300% 100%;animation:sh 4.5s ease-in-out infinite}
+@keyframes sh{0%,30%{background-position:100% 0}70%,100%{background-position:0 0}}
+#cfx{left:0;top:0;width:941px;height:1672px;pointer-events:none}
+#tapz{left:0;top:0;width:941px;height:1672px;cursor:pointer}
+#stk{position:absolute;left:305px;top:727px;width:325px;height:308px;pointer-events:none;animation:wob 3.2s ease-in-out infinite;transform-origin:50% 60%}
+@keyframes wob{0%,100%{transform:rotate(0)}50%{transform:rotate(0)}}
+.ui{position:fixed;z-index:20;transition:opacity .6s}
+#snd{right:calc(16px + env(safe-area-inset-right) + (100vw - var(--W))/2);bottom:calc(18px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:1px solid rgba(190,150,70,.7);background:rgba(250,244,228,.85);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#a8812f;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 14px rgba(40,60,40,.2)}
+#snd svg{width:21px;height:21px}#snd .x{display:none}#snd.mute .x{display:block}#snd.mute .w{display:none}
+#rst{left:calc(16px + env(safe-area-inset-left) + (100vw - var(--W))/2);bottom:calc(25px + env(safe-area-inset-bottom));height:30px;padding:0 12px 0 10px;border-radius:15px;border:1px solid rgba(190,150,70,.7);background:rgba(250,244,228,.88);color:#8e6b22;font:italic 13.5px Georgia,serif;display:flex;align-items:center;gap:6px;cursor:pointer;opacity:0;pointer-events:none}
+#rst svg{width:11px;height:11px}
+body.done #rst{opacity:1;pointer-events:auto}
+</style></head><body>
+<div id="vw"><div id="stg">
+ <div id="inner"></div>
+ <div id="card"><img src="i/kart.jpg" alt="Kuzey'in Doğum Günü Partisi"><canvas id="wc"></canvas><canvas id="fx" width="941" height="1672"></canvas>
+  <div class="shn" style="left:90px;top:95px;width:800px;height:95px;animation-delay:1s"></div>
+  <div class="shn" style="left:240px;top:1300px;width:470px;height:130px;animation-delay:2.4s"></div>
+ </div>
+ <div id="pk"><img src="i/pocket.webp" alt=""><div class="shn" style="left:290px;top:1375px;width:360px;height:100px;animation-delay:1.8s"></div><div class="shn" style="left:250px;top:1500px;width:450px;height:80px;animation-delay:2.6s"></div></div>
+ <div id="flap"><img src="i/flap.webp" alt=""><div class="shn" style="left:90px;top:470px;width:770px;height:170px"></div></div>
+ <canvas id="cfx" width="941" height="1672"></canvas>
+ <div id="tapz"></div>
+</div></div>
+<button class="ui mute" id="snd" aria-label="Müzik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 6 6m0-6-6 6"/></svg></button>
+<button class="ui" id="rst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Başa dön</button>
+<script>
+const $=id=>document.getElementById(id),B=document.body;let W,VH;
+const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,lerp=(a,b,u)=>a+(b-a)*u,R=Math.random;
+function Warp(img,cv,pts,fps){let gl,U,P2,n,Ba,Ca,raf=0,on=false,last=0,iv=1000/(fps||60),host=cv.parentNode;
+ const init=()=>{try{gl=cv.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});if(!gl)return false;
+  const mf=gl.getParameter(gl.MAX_FRAGMENT_UNIFORM_VECTORS)||64,MP=Math.max(8,Math.min(24,Math.floor((mf-8)/3)));const Wd=img.naturalWidth,Hd=img.naturalHeight;cv.width=Wd;cv.height=Hd;
+  const sh=(ty,s)=>{const o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))throw 0;return o};const pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 a;varying vec2 v;void main(){v=vec2(a.x*.5+.5,.5-a.y*.5);gl_Position=vec4(a,0.,1.);}'));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,`precision highp float;
+#define MP ${MP}
+uniform sampler2D T;uniform vec2 S;uniform vec4 A[MP];uniform vec4 Bv[MP];uniform vec4 C[MP];uniform int N;varying vec2 v;
+void main(){vec2 p=v*S,o=vec2(0.);for(int i=0;i<MP;i++){if(i>=N)break;vec2 d=(p-A[i].xy)*A[i].zw;float dd=dot(d,d);if(dd<9.){float w=C[i].z>.5?exp(-dd*dd):exp(-dd);vec2 q=p-Bv[i].xy-C[i].xy;float cs=cos(Bv[i].z),sn=sin(Bv[i].z);o+=w*(Bv[i].xy+vec2(cs*q.x+sn*q.y,-sn*q.x+cs*q.y)/Bv[i].w-p);}}
+vec2 u=(p+o)/S;gl_FragColor=texture2D(T,clamp(u,.5/S,1.-.5/S));}`));
+  gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;gl.useProgram(pr);
+  const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+  const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,img);[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(q=>gl.texParameteri(gl.TEXTURE_2D,q,gl.CLAMP_TO_EDGE));[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(q=>gl.texParameteri(gl.TEXTURE_2D,q,gl.LINEAR));
+  U=q=>gl.getUniformLocation(pr,q);P2=pts.slice(0,MP);n=P2.length;const Aa=new Float32Array(MP*4);Ba=new Float32Array(MP*4);Ca=new Float32Array(MP*4);P2.forEach((q,i)=>Aa.set([q[0],q[1],1/q[2],1/q[3]],i*4));
+  gl.uniform2f(U('S'),Wd,Hd);gl.uniform4fv(U('A'),Aa);gl.uniform1i(U('N'),n);gl.uniform1i(U('T'),0);gl.viewport(0,0,Wd,Hd);return true}catch(e){return false}};
+ const draw=ms=>{raf=on?requestAnimationFrame(draw):0;if(ms-last<iv-2)return;last=ms;const t=ms/1000;P2.forEach((q,i)=>{const ph=6.2832*q[10]*t+q[11],s=Math.sin(ph),s2=Math.sin(ph+.6);Ba[i*4]=q[4];Ba[i*4+1]=q[5];Ba[i*4+2]=q[6]*.017453*s;Ba[i*4+3]=1+q[7]*Math.sin(ph+1.7);Ca[i*4]=q[8]*s2;Ca[i*4+1]=q[9]*s2;Ca[i*4+2]=q[12]||0});
+  gl.uniform4fv(U('Bv'),Ba);gl.uniform4fv(U('C'),Ca);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);host.classList.add('gl')};
+ let ok=null;return{start(){if(ok===null)ok=init();if(!ok||on)return;on=true;raf=requestAnimationFrame(draw)},stop(){on=false;cancelAnimationFrame(raf);raf=0}}}
+function layout(){const VW=innerWidth;VH=innerHeight;W=Math.min(VW,480);document.documentElement.style.setProperty('--W',W+'px');
+ const s=Math.max(W/941,VH/1672);$('stg').style.transform=`translate(${(W-941*s)/2}px,${(VH-1672*s)/2}px) scale(${s})`}
+addEventListener('resize',layout);layout();
+// ---------- zarf açılır, kart içinden çıkar
+const T=4.6;let E1=0;
+function setT(t){
+ const e1=eio(clamp(t/1.5));E1=e1;                       // kapak kalkar
+ const e2=eio(clamp((t-.85)/1.9));                       // kart zarftan yükselir
+ const e3=eio(clamp((t-2.75)/1.85));                     // cep iner, kart ekrana yerleşir
+ $('flap').style.transform=`translateY(${-1250*e1}px) rotateX(${55*e1}deg)`;$('flap').style.visibility=e1>=.999?'hidden':'visible';
+ const Y=lerp(lerp(1090,150,e2),0,e3),S=lerp(.8,1,e3);
+ $('card').style.transform=`translateY(${Y}px) scale(${S})`;
+ $('card').style.boxShadow=`0 18px 50px rgba(20,40,30,${(.45*(1-e3)).toFixed(3)})`;
+ $('pk').style.transform=`translateY(${1250*e3}px)`;$('pk').style.visibility=e3>=.999?'hidden':'visible';
+ $('inner').style.opacity=(1-e3).toFixed(3)}
+let st=0,t=0,raf=0,dir=0,last=0;
+function run(now){const dt=Math.min(.05,(now-last)/1000);last=now;t=clamp(t+dir*dt*(dir<0?1.6:1),0,T);setT(t);
+ if((dir>0&&t>=T)||(dir<0&&t<=0)){raf=0;if(dir>0){st=2;B.classList.add('done');startFx()}else{st=0}return}raf=requestAnimationFrame(run)}
+function go(d){dir=d;last=performance.now();if(!raf)raf=requestAnimationFrame(run)}
+$('tapz').addEventListener('click',()=>{if(st!==0)return;st=1;$('tapz').style.display='none';burst();if(playing&&AC)chime();go(1)});
+$('rst').addEventListener('click',()=>{if(st!==2)return;st=3;stopFx();B.classList.remove('done');go(-1);setTimeout(()=>{if(st===3||st===0){$('tapz').style.display='';st=0}},3200)});
+setT(0);
+// ---------- kart animasyonları: palmiyeler, dinozorlar, pterodaktil, yumurta, eğrelti otları
+const wimg=$('card').querySelector('img');
+const wp=Warp(wimg,$('wc'),[
+ [80,190,150,150,25,340,2.2,0,0,0,.22,0],          // sol büyük palmiye
+ [185,395,70,55,180,455,3,0,0,0,.3,1.2],             // sol küçük palmiye
+ [890,360,95,110,930,470,2.4,0,0,0,.24,2.1],         // sağ palmiye
+ [765,420,55,45,765,470,3,0,0,0,.3,.7],              // sağ küçük palmiye
+ [350,355,40,40,305,440,4,0,0,0,.35,.4],             // uzaktaki uzun boyun
+ [455,560,95,85,410,705,3.2,0,0,0,.42,0],            // ön uzun boyunlu dino
+ [520,735,62,60,505,835,3.5,0,0,-4,.7,.9],           // T-rex
+ [615,760,80,70,625,840,3,0,0,0,.5,2],               // triceratops
+ [795,520,85,40,790,550,0,0,0,-3,.6,1.4],            // stegosaurus
+ [860,228,55,30,860,228,0,0,6,-9,.45,0],             // pterodaktil
+ [155,905,45,45,155,905,0,0,0,-7,.55,.3],            // balonlar
+ [222,935,40,40,222,935,0,0,0,-6,.5,1.8],
+ [805,900,42,42,805,900,0,0,0,-7,.52,2.5],
+ [868,930,40,40,868,930,0,0,0,-6,.58,1],
+ [552,1030,72,72,552,1100,3.5,0,0,0,1.1,0],          // çatlak yumurta kıpırdar
+ [190,1050,120,70,190,1110,2,0,0,0,.35,1.5],         // eğrelti sol
+ [760,1050,120,70,760,1110,2,0,0,0,.33,.2],          // eğrelti sağ
+ [470,1222,50,45,470,1222,0,.03,0,0,.8,0],           // küçük triceratops rozet
+ [70,1330,80,140,50,1440,2.5,0,0,0,.3,.8],           // çerçeve yaprakları
+ [880,1330,80,140,900,1440,2.5,0,0,0,.3,2.2],
+ [470,1585,160,60,470,1640,1.5,0,0,0,.35,1.1],
+ [655,455,30,40,655,455,0,0,0,1.2,2.2,0]             // şelale
+],30);
+const fx=$('fx'),fc=fx.getContext('2d');let fxOn=false,smoke=[],tw=[],lt=0;
+for(let i=0;i<34;i++)tw.push({x:20+R()*900,y:20+R()*1640,ph:R()*6.3,sp:.8+R()*1.6,s:3+R()*5});
+function star(c,x,y,L,a){c.fillStyle=`rgba(255,240,190,${a})`;c.fillRect(x-L,y-.8,2*L,1.6);c.fillRect(x-.8,y-L,1.6,2*L);const g=c.createRadialGradient(x,y,0,x,y,L*.7);g.addColorStop(0,`rgba(255,232,160,${a*.9})`);g.addColorStop(1,'rgba(255,220,140,0)');c.fillStyle=g;c.fillRect(x-L,y-L,2*L,2*L)}
+function fxLoop(now){if(!fxOn)return;const dt=Math.min(.05,(now-lt)/1000||.016);lt=now;const t=now/1000;fc.clearRect(0,0,941,1672);
+ // güneş parlaması
+ const ga=.22+.12*Math.sin(t*1.6);let g=fc.createRadialGradient(785,285,10,785,285,90);g.addColorStop(0,`rgba(255,235,150,${ga})`);g.addColorStop(1,'rgba(255,235,150,0)');fc.fillStyle=g;fc.fillRect(695,195,180,180);
+ // volkan dumanı
+ if(R()<dt*2.2)smoke.push({x:598+(R()-.5)*20,y:292,r:8+R()*6,a:0,l:4+R()*2,vx:6+R()*8});
+ for(let i=smoke.length-1;i>=0;i--){const s=smoke[i];s.a+=dt;if(s.a>s.l){smoke.splice(i,1);continue}const u=s.a/s.l;s.x+=s.vx*dt;s.y-=14*dt;const r=s.r+u*34,al=.32*Math.sin(Math.PI*Math.min(1,u*1.3));
+  g=fc.createRadialGradient(s.x,s.y,0,s.x,s.y,r);g.addColorStop(0,`rgba(250,245,235,${al})`);g.addColorStop(1,'rgba(250,245,235,0)');fc.fillStyle=g;fc.fillRect(s.x-r,s.y-r,2*r,2*r)}
+ // şelale köpükleri
+ for(let i=0;i<10;i++){const k=(t*.9+i/10)%1;const x=640+((i*37)%30),y=435+k*58;fc.fillStyle=`rgba(255,255,255,${.5*(1-k)})`;fc.fillRect(x,y,2,5)}
+ for(let i=0;i<6;i++){const a=.3+.3*Math.sin(t*4+i*1.3);fc.fillStyle=`rgba(255,255,255,${a})`;fc.beginPath();fc.arc(630+i*9,494+Math.sin(t*3+i)*2,2.2,0,6.283);fc.fill()}
+ for(const s of tw){const a=Math.pow(Math.max(0,Math.sin(t*s.sp+s.ph)),5);if(a>.04)star(fc,s.x,s.y,s.s*2.6*a,a*.75)}
+ requestAnimationFrame(fxLoop)}
+function startFx(){if(wimg.complete)wp.start();if(!fxOn){fxOn=true;lt=performance.now();requestAnimationFrame(fxLoop)}}
+function stopFx(){fxOn=false;wp.stop();$('card').classList.remove('gl');fc.clearRect(0,0,941,1672);smoke=[]}
+// ---------- kapak parıltıları + açılışta konfeti
+const cfx=$('cfx'),cc=cfx.getContext('2d');const ctw=[];
+for(let i=0;i<20;i++)ctw.push({x:120+R()*720,y:520+R()*110,ph:R()*6.3,sp:1+R()*1.5,s:3+R()*4});
+for(let i=0;i<8;i++)ctw.push({x:320+R()*300,y:1390+R()*70,ph:R()*6.3,sp:1+R()*1.5,s:3+R()*3.5});
+let CP=[];const CC=['233,196,106','146,196,170','247,168,104','118,182,176','255,240,200'];
+function burst(){for(let i=0;i<120;i++){const a=-Math.PI/2+(R()-.5)*2.4,v=300+R()*500;CP.push({x:470+(R()-.5)*200,y:880,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:2.2+R()*1.4,a:0,w:6+R()*8,h:3+R()*4,r:R()*6,vr:(R()-.5)*10,c:CC[R()*CC.length|0]})}}
+let clt=performance.now(),cv=1;
+function cLoop(now){const dt=Math.min(.05,(now-clt)/1000);clt=now;const t=now/1000;cc.clearRect(0,0,941,1672);
+ cv+=((st===0?1:0)-cv)*Math.min(1,dt*4);
+ if(cv>.02)for(const s of ctw){const a=Math.pow(Math.max(0,Math.sin(t*s.sp+s.ph)),5);if(a>.04)star(cc,s.x,s.y-(s.y<1000?1250*E1:0),s.s*2.6*a,a*.85*cv)}
+ for(let i=CP.length-1;i>=0;i--){const p=CP[i];p.a+=dt;if(p.a>p.l){CP.splice(i,1);continue}p.vx*=Math.pow(.4,dt);p.vy=p.vy*Math.pow(.4,dt)+260*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.r+=p.vr*dt;
+  cc.save();cc.translate(p.x,p.y);cc.rotate(p.r);cc.globalAlpha=Math.min(1,(p.l-p.a)*2);cc.fillStyle=`rgb(${p.c})`;cc.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.r*2)));cc.restore()}
+ requestAnimationFrame(cLoop)}
+requestAnimationFrame(cLoop);
+// ---------- müzik (yer tutucu, neşeli)
+let AC=null,mg=null,playing=false,nextT=0,step=0,timer=null;
+const prog=[[60,64,67,72,76],[65,69,72,77,81],[67,71,74,79,83],[60,64,67,72,76]];
+const note=(m,t,d,v)=>{const f=440*Math.pow(2,(m-69)/12);[1,2,3].forEach((h,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v/(1+i*2.5),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.05)})};
+const sched=()=>{while(nextT<AC.currentTime+.6){const ch=prog[Math.floor(step/8)%4],k=step%8,pat=[0,2,4,2,1,3,4,3];note(ch[pat[k]],nextT,1.2,k%2===0?.075:.05);if(k===0)note(ch[0]-12,nextT,1.8,.06);nextT+=.26;step++}};
+function chime(){const t=AC.currentTime;[84,88,91,96].forEach((m,i)=>note(m,t+i*.08,1.6,.045))}
+const startMusic=()=>{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();mg=AC.createGain();mg.gain.value=.5;mg.connect(AC.destination)}
+ AC.resume();nextT=AC.currentTime+.05;clearInterval(timer);timer=setInterval(sched,150);playing=true;$('snd').classList.remove('mute')};
+const stopMusic=()=>{clearInterval(timer);playing=false;$('snd').classList.add('mute')};
+$('snd').addEventListener('click',e=>{e.stopPropagation();playing?stopMusic():startMusic()});
+</script></body></html>

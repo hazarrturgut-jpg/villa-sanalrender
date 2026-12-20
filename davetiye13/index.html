@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Mira & Mert · 15.06.2027</title><meta name="theme-color" content="#f7f1e8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="i/kapak.jpg"><link rel="preload" as="video" href="i/acilis.mp4"><link rel="preload" as="image" href="i/glit.webp">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#fbf6ef;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+*{box-sizing:border-box}
+#vw{position:fixed;top:0;bottom:0;left:50%;width:var(--W);transform:translateX(-50%);overflow:hidden;background:#fbf6ef}
+#stg{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
+#stg>*{position:absolute}
+.full{left:0;top:0;width:1080px;height:1920px;display:block}
+#vid{opacity:0}body.go #vid{opacity:1}body.done #vid{visibility:hidden}
+#cov{transition:opacity .25s}body.playing #cov{opacity:0;pointer-events:none}
+#s2o{left:263px;top:252px;width:560px;height:910px;overflow:hidden;clip-path:ellipse(274px 447px at 280px 455px);-webkit-clip-path:ellipse(274px 447px at 280px 455px);visibility:hidden}
+#s2o img{position:absolute;left:-263px;top:-252px;width:1080px;height:1920px}
+body.done #s2o{visibility:visible}
+#tx{left:263px;top:252px;width:560px;height:910px;pointer-events:none;visibility:hidden;color:#fff6ef;font-family:'Cormorant Garamond',Georgia,serif;text-align:center;text-shadow:0 1px 3px rgba(60,0,8,.45)}
+body.done #tx{visibility:visible}
+#tx div{position:absolute;left:0;width:560px}
+#e1{top:300px;font-size:31px;font-weight:500;letter-spacing:.42em;padding-left:.42em}
+#e2{top:358px;font-size:84px;font-style:italic;font-weight:500;line-height:110px}
+#e3{top:480px;font-size:31px;font-weight:600;letter-spacing:.3em;padding-left:.3em}
+#e4{top:528px;font-size:34px;font-style:italic}
+#sc{left:263px;top:252px;width:560px;height:910px;touch-action:none;cursor:pointer;visibility:hidden}
+body.done #sc{visibility:visible}
+#full2{opacity:0;transition:opacity 1.1s ease;pointer-events:none}
+body.rev #full2{opacity:1}
+body.rev #tx{z-index:3}
+#hint2{left:263px;width:560px;top:684px;text-align:center;color:#fff3ea;font:500 33px 'Cormorant Garamond',Georgia,serif;letter-spacing:.3em;padding-left:.3em;text-shadow:0 1px 4px rgba(60,0,8,.6);pointer-events:none;opacity:0;transition:opacity .5s}
+body.done #hint2{opacity:1;animation:hp 2.6s ease-in-out infinite}
+body.scr #hint2{opacity:0!important;animation:none}
+@keyframes hp{0%,100%{opacity:.6}50%{opacity:1}}
+#hint1{left:0;width:1080px;top:1790px;text-align:center;color:#9c5d52;font:500 30px 'Cormorant Garamond',Georgia,serif;letter-spacing:.32em;padding-left:.32em;pointer-events:none;animation:hp 2.6s ease-in-out infinite}
+body.go #hint1{opacity:0;animation:none;transition:opacity .3s}
+#cal{left:350px;top:1640px;width:380px;height:62px;border-radius:31px;background:#8f1420;color:#fff2ec;font:600 26px 'Cormorant Garamond',Georgia,serif;letter-spacing:.32em;padding-left:.32em;display:flex;align-items:center;justify-content:center;text-decoration:none;opacity:0;transform:translateY(12px);transition:opacity .9s ease .5s,transform .9s ease .5s;pointer-events:none;box-shadow:0 6px 18px rgba(143,20,32,.22)}
+body.rev #cal{opacity:1;transform:none;pointer-events:auto}
+#cred{left:0;width:1080px;top:1736px;text-align:center;color:#8f1420;font:italic 500 30px 'Cormorant Garamond',Georgia,serif;opacity:0;transition:opacity .8s;pointer-events:none}
+#cred a{color:inherit;text-decoration:underline;text-underline-offset:4px;pointer-events:auto}
+body.done #cred{opacity:1}
+body.done:not(.rev) #cred{top:1736px}
+#fx{pointer-events:none}
+#tapz{cursor:pointer}body.go #tapz{display:none}
+.ui{position:fixed;z-index:20}
+#lang{right:calc(20px + env(safe-area-inset-right) + (100vw - var(--W))/2);top:calc(18px + env(safe-area-inset-top));font:500 17px 'Cormorant Garamond',Georgia,serif;letter-spacing:.28em;color:#8f1420;display:flex;gap:6px;align-items:center;opacity:0;transition:opacity .6s;pointer-events:none}
+body.done #lang{opacity:1;pointer-events:auto}
+#lang b{font-weight:500;cursor:pointer;opacity:.45;padding:6px 2px}#lang b.on{opacity:1}
+#snd{right:calc(16px + env(safe-area-inset-right) + (100vw - var(--W))/2);bottom:calc(18px + env(safe-area-inset-bottom));width:46px;height:46px;border-radius:50%;border:0;background:rgba(240,214,208,.85);color:#8f1420;display:grid;place-items:center;cursor:pointer}
+#snd svg{width:21px;height:21px}#snd .x{display:none}#snd.mute .x{display:block}#snd.mute .w{display:none}
+</style></head><body>
+<div id="vw"><div id="stg">
+ <img class="full" id="kart" src="i/kart.jpg" alt="Mira & Mert düğün davetiyesi">
+ <div id="s2o"><img src="i/s2.jpg" alt=""></div>
+ <img class="full" id="full2" src="i/s2.jpg" alt="">
+ <div id="tx"><div id="e1" data-tr="EVLENİYORUZ" data-en="WE'RE GETTING MARRIED">EVLENİYORUZ</div><div id="e2">Mira &amp; Mert</div><div id="e3" data-tr="15 HAZİRAN 2027" data-en="15 JUNE 2027">15 HAZİRAN 2027</div><div id="e4" data-tr="İzmir Marriott Otel" data-en="İzmir Marriott Hotel">İzmir Marriott Otel</div></div>
+ <canvas id="sc" width="560" height="910"></canvas>
+ <div id="hint2" data-tr="GÖRMEK İÇİN DOKUN" data-en="TOUCH TO REVEAL">GÖRMEK İÇİN DOKUN</div>
+ <a id="cal" href="davet.ics" data-tr="TAKVİME EKLE" data-en="ADD TO CALENDAR">TAKVİME EKLE</a>
+ <div id="cred"><span class="tr"><a href="https://thedavessa.com" target="_blank" rel="noopener">The Davéssa</a> tarafından sevgiyle hazırlandı</span><span class="en" style="display:none">Lovingly made by <a href="https://thedavessa.com" target="_blank" rel="noopener">The Davéssa</a></span></div>
+ <video class="full" id="vid" src="i/acilis.mp4" muted playsinline webkit-playsinline preload="auto"></video>
+ <img class="full" id="cov" src="i/kapak.jpg" alt="">
+ <div id="hint1" data-tr="AÇMAK İÇİN DOKUN" data-en="TAP TO OPEN">AÇMAK İÇİN DOKUN</div>
+ <canvas class="full" id="fx" width="1080" height="1920"></canvas>
+ <div class="full" id="tapz"></div>
+</div></div>
+<div class="ui" id="lang"><b data-l="tr" class="on">TR</b><span>/</span><b data-l="en">EN</b></div>
+<button class="ui mute" id="snd" aria-label="Müzik"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/><path class="x" d="m16 9 6 6m0-6-6 6"/></svg></button>
+<script>
+const $=id=>document.getElementById(id),B=document.body,V=$('vid'),R=Math.random;let W,VH,S=1,OX=0,OY=0;
+function layout(){const VW=innerWidth;VH=innerHeight;W=Math.min(VW,480);document.documentElement.style.setProperty('--W',W+'px');
+ S=Math.max(W/1080,VH/1920);OX=(W-1080*S)/2;OY=(VH-1920*S)/2;$('stg').style.transform=`translate(${OX}px,${OY}px) scale(${S})`}
+addEventListener('resize',layout);layout();
+// ---------- dil
+$('lang').addEventListener('click',e=>{const l=e.target.dataset&&e.target.dataset.l;if(!l)return;document.documentElement.lang=l;
+ document.querySelectorAll('[data-tr]').forEach(n=>n.textContent=n.dataset[l]);document.querySelectorAll('#lang b').forEach(b=>b.classList.toggle('on',b.dataset.l===l));
+ document.querySelector('#cred .tr').style.display=l==='tr'?'':'none';document.querySelector('#cred .en').style.display=l==='en'?'':'none'});
+// ---------- zarf açılışı (video: üst kapak yukarı, alt kısım aşağı, senkron)
+let st=0;
+V.addEventListener('playing',()=>B.classList.add('playing'));
+V.addEventListener('ended',()=>{st=2;B.classList.add('done');initScratch()});
+$('tapz').addEventListener('click',()=>{if(st)return;st=1;B.classList.add('go');if(playing&&AC)chime();V.currentTime=0;const p=V.play();if(p&&p.catch)p.catch(()=>{st=2;B.classList.add('playing','done');initScratch()})});
+// ---------- kazı kazan: pırıltılar parmakla sağa sola saçılır
+const sc=$('sc'),sx=sc.getContext('2d');const gimg=new Image();gimg.src='i/glit.webp';let inited=false,cleared=false,moves=0;
+function initScratch(){if(inited)return;inited=true;const d=()=>{sx.globalCompositeOperation='source-over';sx.clearRect(0,0,560,910);sx.drawImage(gimg,0,0,560,910)};gimg.complete?d():gimg.onload=d}
+const fx=$('fx'),fc=fx.getContext('2d');let P=[];const COL=['196,18,38','230,40,60','150,10,25','255,120,130','255,235,235','120,8,20'];
+function spawn(x,y,n,spread){for(let i=0;i<n;i++){const side=R()<.5?-1:1,a=(side>0?0:Math.PI)+(R()-.5)*1.3,v=(spread||1)*(250+R()*650);
+ P.push({x:x+(R()-.5)*30,y:y+(R()-.5)*30,vx:Math.cos(a)*v,vy:Math.sin(a)*v-120*R(),l:.9+R()*1.3,a:0,s:1.4+R()*3.2,c:COL[R()*COL.length|0],sp:R()<.25})}}
+let down=false,lx=0,ly=0;
+function pos(e){const r=sc.getBoundingClientRect();return[(e.clientX-r.left)/r.width*560,(e.clientY-r.top)/r.height*910]}
+function scratch(x,y){sx.globalCompositeOperation='destination-out';const g=sx.createRadialGradient(x,y,0,x,y,78);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.7,'rgba(0,0,0,.9)');g.addColorStop(1,'rgba(0,0,0,0)');sx.fillStyle=g;sx.beginPath();sx.arc(x,y,78,0,6.283);sx.fill();
+ spawn(263+x,252+y,10)}
+function line(x0,y0,x1,y1){const d=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.ceil(d/22));for(let i=1;i<=n;i++)scratch(x0+(x1-x0)*i/n,y0+(y1-y0)*i/n)}
+function check(){const d=sx.getImageData(0,0,560,910).data;let tot=0,on=0;for(let y=0;y<910;y+=10)for(let x=0;x<560;x+=10){const ex=(x-280)/274,ey=(y-455)/447;if(ex*ex+ey*ey>1)continue;tot++;if(d[(y*560+x)*4+3]>60)on++}return 1-on/tot}
+function finish(){if(cleared)return;cleared=true;const t0=performance.now();
+ for(let i=0;i<46;i++){const a=R()*6.283,r=R();spawn(543+Math.cos(a)*270*r,707+Math.sin(a)*440*r,6,1.3)}
+ (function fade(n){const u=Math.min(1,(n-t0)/700);sc.style.opacity=(1-u).toFixed(3);sc.style.transform=`scale(${1+.04*u})`;if(u<1)requestAnimationFrame(fade);else{sc.style.visibility='hidden'}})(t0);
+ setTimeout(()=>B.classList.add('rev'),350)}
+sc.addEventListener('pointerdown',e=>{if(st!==2||cleared)return;down=true;B.classList.add('scr');sc.setPointerCapture&&sc.setPointerCapture(e.pointerId);[lx,ly]=pos(e);scratch(lx,ly);if(playing&&AC)tick()});
+sc.addEventListener('pointermove',e=>{if(!down||cleared)return;const [x,y]=pos(e);line(lx,ly,x,y);lx=x;ly=y;if(++moves%8===0&&check()>.5)finish()});
+const up=()=>{if(!down)return;down=false;if(!cleared&&check()>.42)finish()};sc.addEventListener('pointerup',up);sc.addEventListener('pointercancel',up);
+// sadece dokunup kalkılırsa da açılsın: 3 dokunuşta kendiliğinden dağılır
+let taps=0;sc.addEventListener('click',()=>{if(cleared)return;if(++taps>=3)finish()});
+let lt=performance.now();
+function loop(now){const dt=Math.min(.05,(now-lt)/1000);lt=now;fc.clearRect(0,0,1080,1920);
+ for(let i=P.length-1;i>=0;i--){const p=P[i];p.a+=dt;if(p.a>p.l){P.splice(i,1);continue}p.vx*=Math.pow(.18,dt);p.vy=p.vy*Math.pow(.18,dt)+420*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+  const f=1-p.a/p.l,fl=p.sp?(.5+.5*Math.sin(p.a*40+i)):1;fc.fillStyle=`rgba(${p.c},${(f*fl).toFixed(3)})`;fc.beginPath();fc.arc(p.x,p.y,p.s,0,6.283);fc.fill()}
+ requestAnimationFrame(loop)}
+requestAnimationFrame(loop);
+// ---------- müzik (yer tutucu)
+let AC=null,mg=null,playing=false,nextT=0,step=0,timer=null;
+const prog=[[57,60,64,69,72],[62,65,69,74,77],[55,59,62,67,71],[60,64,67,72,76]];
+const note=(m,t,d,v)=>{const f=440*Math.pow(2,(m-69)/12);[1,2,3].forEach((h,i)=>{const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f*h;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v/(1+i*2.5),t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(mg);o.start(t);o.stop(t+d+.05)})};
+const sched=()=>{while(nextT<AC.currentTime+.6){const ch=prog[Math.floor(step/8)%4],k=step%8,pat=[0,2,1,3,4,3,2,1];note(ch[pat[k]],nextT,2.2,k%2===0?.075:.05);if(k===0)note(ch[0]-12,nextT,3,.06);nextT+=.34;step++}};
+function chime(){const t=AC.currentTime;[84,88,91,96].forEach((m,i)=>note(m,t+i*.1,2.2,.04))}
+function tick(){note(96+(R()*5|0),AC.currentTime,.4,.02)}
+const startMusic=()=>{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();mg=AC.createGain();mg.gain.value=.5;const dl=AC.createDelay();dl.delayTime.value=.3;const fb=AC.createGain();fb.gain.value=.28;mg.connect(AC.destination);mg.connect(dl);dl.connect(fb);fb.connect(dl);dl.connect(AC.destination)}
+ AC.resume();nextT=AC.currentTime+.05;clearInterval(timer);timer=setInterval(sched,150);playing=true;$('snd').classList.remove('mute')};
+const stopMusic=()=>{clearInterval(timer);playing=false;$('snd').classList.add('mute')};
+$('snd').addEventListener('click',e=>{e.stopPropagation();playing?stopMusic():startMusic()});
+</script></body></html>

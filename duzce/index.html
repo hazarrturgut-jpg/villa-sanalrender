@@ -505,7 +505,7 @@ body.port #pphotoN,html.p9 #pphotoN{-webkit-mask-image:none!important;mask-image
 #zvid .stl.vis{display:block}#zvid .stl.on{opacity:1}
 #zvid .stl img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none;-webkit-user-drag:none}
 #zvid .stl img.n{opacity:0;transition:opacity .9s ease}body.night #zvid .stl img.n{opacity:1}
-#ocv{z-index:2!important;transition:opacity .5s ease,filter 1.1s ease}#ksvg{z-index:3!important}body.orbit #ocv{opacity:0}body.orbit.oin #ocv{opacity:1}
+#ocv{z-index:2!important;transition:opacity .18s ease,filter 1.1s ease}#ksvg{z-index:3!important}body.orbit #ocv{opacity:0}body.orbit.oin #ocv{opacity:1}
 
 body.night #pamb{filter:brightness(.5) saturate(.8)}
 #dn{position:fixed;z-index:31;right:clamp(20px,3.4vw,48px);top:calc(clamp(18px,3.2vh,32px) + clamp(30px,3.2vw,44px) + 14px);display:flex;padding:3px;gap:2px;border-radius:99px;
@@ -671,8 +671,8 @@ body.orbit #tNav button{pointer-events:auto}
 #bhd .wf .hf{opacity:0;transition:opacity .45s ease}
 #bhd.go .bv{filter:blur(6px) brightness(1.04)}#bhd.go .wf{opacity:1}
 #bhd.full .wf .hf{opacity:1}#bhd.full .bv{opacity:0;transition:opacity .4s}
-#bhd .wl,#bhd .wr{opacity:0;transform-origin:50% 50%;transition:transform 1s cubic-bezier(.6,0,.2,1),filter 1s ease,opacity .8s ease}
-body.bhd #bhd .wf{transform-origin:50% 50%;transition:transform 1s cubic-bezier(.6,0,.2,1),filter 1s ease,opacity .8s ease}
+#bhd .wl,#bhd .wr{opacity:0;transform-origin:50% 50%;transition:transform .7s cubic-bezier(.6,0,.2,1),filter .7s ease,opacity .55s ease}
+body.bhd #bhd .wf{transform-origin:50% 50%;transition:transform .7s cubic-bezier(.6,0,.2,1),filter .7s ease,opacity .55s ease}
 #bNav{position:absolute;left:50%;top:clamp(74px,11vh,96px);z-index:5;transform:translate(-50%,-6px);display:flex;padding:4px;border-radius:999px;opacity:0;pointer-events:none;
  background:rgba(22,22,24,.5);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);border:1px solid rgba(255,255,255,.22);box-shadow:0 12px 34px rgba(0,0,0,.22);
  transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",sans-serif}
@@ -682,6 +682,9 @@ body.bhd #bhd .wf{transform-origin:50% 50%;transition:transform 1s cubic-bezier(
 body.bhd.zoned #bNav{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 @media (max-width:760px){#bNav button{height:30px;padding:0 11px;font-size:12px}#bNav i{height:30px}}
 body.bside #kpills,body.bside .kf{opacity:0!important;pointer-events:none!important}
+
+body.snap *,body.snap *::before,body.snap *::after{transition:none!important;animation-delay:0s!important}
+#bhd .wf{opacity:0}
 </style>
 </head>
 <body>
@@ -863,19 +866,13 @@ const cometStart = () => { cometOn = true; if (!cometRaf) { cometRaf = true; req
 /* --- açılış sahnesi --- */
 const timers = [];
 const at = (ms, f) => timers.push(setTimeout(f, ms));
-function intro() {
-  const W = innerWidth, H = innerHeight;
-  const rest = { k: 1, tx: 0, ty: 0 };
-  Object.assign(cam, camAt(band ? 1.9 : 1.5, PROJ, [W * .42, H * (band ? .56 : .6)])); apply();
-  document.body.classList.add('live');
-  camTo(rest, 5200, t => 1 - Math.pow(1 - t, 2.6));
-  at(500, () => document.body.classList.add('t1'));
-  at(1200, () => document.body.classList.add('t2'));
-  at(1500, () => $('area').classList.add('on'));
-  at(2100, () => $('mP').classList.add('on'));
-  at(2500, () => $('route').classList.add('on'));
-  at(4300, () => { $('mU').classList.add('on'); $('route').classList.add('flow'); cometStart(); });
-  at(4700, () => $('badge').classList.add('on'));
+function intro() {   // ekran doğrudan son haliyle açılır; yalnız proje → üniversite çizgisi çizilir
+  Object.assign(cam, { k: 1, tx: 0, ty: 0 }); apply();
+  document.body.classList.add('snap', 'live', 't1', 't2'); $('area').classList.add('on');
+  ['mP', 'mU', 'badge'].forEach(id => $(id).classList.add('on'));
+  requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('snap')));
+  at(300, () => $('route').classList.add('on'));
+  at(2500, () => { $('route').classList.add('flow'); cometStart(); });
 }
 
 /* --- projeye git: drone yaklaşması --- */
@@ -1030,7 +1027,7 @@ function zStart() {
     zTimers.push(setTimeout(() => document.querySelector(`.zg[data-z="${id}"]`).classList.add('drawn'), i * 320));
     zTimers.push(setTimeout(() => { document.querySelector(`.zl[data-z="${id}"]`).classList.add('on'); document.querySelector(`.zg[data-z="${id}"]`).classList.add('live'); }, i * 320 + 1250));
   });
-  zTimers.push(setTimeout(() => { proje.classList.add('zready'); if (STILL()) ['A', 'B', 'P', 'S', 'O'].forEach(k => sReady(zStill(k))); if (P9) { } else if (!TOUCH) { ORDER.forEach(zVid); zVid('O'); setTimeout(() => { tImgDec(TIM[0], tSrc(0)); gLoad(); }, 3000); } else { zVid('A'); if (PORT()) zHintOnce(); } }, 1500));
+  zTimers.push(setTimeout(() => { proje.classList.add('zready'); if (STILL()) ['A', 'B', 'P', 'S', 'O'].forEach(k => sReady(zStill(k))); if (P9) { } else if (!TOUCH) { ORDER.forEach(zVid); zVid('O'); setTimeout(() => { tImgDec(TIM[0], tSrc(1)); gLoad(); }, 3000); } else { zVid('A'); if (PORT()) zHintOnce(); } }, 1500));
 }
 function zReset() {
   zTimers.splice(0).forEach(clearTimeout); zAct = null; document.body.classList.remove('zoned');
@@ -1166,7 +1163,7 @@ function zGo(id) {
   zEls('#dock button').forEach(b => b.classList.toggle('on', b.dataset.z === id));
   if (STILL()) { zAmb(id); return z9Dive(id, from); }
   zAmb(id); zFly(zVidView(id), from ? (PORT() ? 300 : 10) : 380, 0);
-  const v = zVid(id); if (from) { vOut(from); sOut(from); } v.classList.add('vis');
+  const v = zVid(id); if (from) setTimeout(() => { vOut(from); sOut(from); }, 450); v.classList.add('vis');
   vRun(v, from ? 320 : 400, null, () => bEnter(id, () => {
     zBusy = false; zMark(id); document.body.classList.add('vplay'); kShow(id); vFree([id]);
     zRunPend();
@@ -1423,7 +1420,7 @@ function zJump(id) {
   const d = zStill(id); if (!d.querySelector('img.dj')) d.insertAdjacentHTML('afterbegin', `<img class="dj" alt="" decoding="async" src="a/h/${id}.webp">`);
   d.classList.add('vis', 'on');   // blok görünümü anında (görsel), video arkada son kareye sarılır
   const v = zVid(id); v.classList.add('vis');
-  return new Promise(res => { sReady(d).then(() => fin(res)); const show = () => { v.classList.add('on'); fin(res); };
+  return new Promise(res => { sReady(d).then(() => fin(res)); const show = () => { v.classList.add('on'); fin(res); setTimeout(() => { d.classList.remove('on', 'vis'); d.querySelector('img.dj') && d.querySelector('img.dj').remove(); }, 400); };
     const seek = () => { try { v.pause(); v.currentTime = Math.max(0, (v.duration || 6) - .06); } catch (e) {} v.addEventListener('seeked', show, { once: true }); setTimeout(show, 2200); };
     if (v.readyState >= 1) seek(); else { v.addEventListener('loadedmetadata', seek, { once: true }); try { v.load(); } catch (e) {} setTimeout(show, 4000); } });
 }
@@ -1492,7 +1489,7 @@ function gBegin(dir) {
 }
 function gSet(t) { if (!gTr) return; gTr.t = Math.max(0, Math.min(1, t)); gDraw(tCur, gTr.to, gTr.t, gTr.dir); }
 function gFinish(commit, ms) {
-  if (!gTr) return; const t0 = gTr.t, t1 = commit ? 1 : 0, st = performance.now(), dur = ms || Math.max(260, Math.abs(t1 - t0) * 950);
+  if (!gTr) return; const t0 = gTr.t, t1 = commit ? 1 : 0, st = performance.now(), dur = ms || Math.max(160, Math.abs(t1 - t0) * 480);
   const step = now => { const k = Math.min(1, (now - st) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2; gSet(t0 + (t1 - t0) * e);
     if (k < 1) return requestAnimationFrame(step);
     const done = () => { TOUR.classList.remove('gl'); gTr = null; tBusy = false; tCellsOn(true); };
@@ -1501,7 +1498,7 @@ function gFinish(commit, ms) {
     else done(); };
   requestAnimationFrame(step);
 }
-function tGo(dir) { if (gBegin(dir)) gFinish(true, 1050); }
+function tGo(dir) { if (gBegin(dir)) gFinish(true, 620); }
 // arayüz
 const b360 = document.createElement('button'); b360.id = 'b360';
 b360.innerHTML = '<i><svg viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="23" stroke="rgba(255,255,255,.18)" stroke-width="2"/><path d="M26 3a23 23 0 0 1 21.6 15" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="47.6" cy="18" r="3" fill="#fff"/></svg><b>360°</b></i><span><b>360° Tur</b><small>Daireleri bina üzerinde görün</small></span>';
@@ -1516,13 +1513,14 @@ let tX0 = null, tY0 = 0, tDrag = false, tLx = 0, tLt = 0, tVx = 0;
 proje.addEventListener('pointerdown', e => { if (!document.body.classList.contains('orbit') || tBusy || e.target.closest('button,#tNav')) return; tX0 = e.clientX; tY0 = e.clientY; tDrag = false; tLx = e.clientX; tLt = performance.now(); tVx = 0; });
 addEventListener('pointermove', e => { if (tX0 === null) return; const dx = e.clientX - tX0, dy = e.clientY - tY0;
   if (!tDrag) { if (Math.abs(dx) < 10 || Math.abs(dx) < Math.abs(dy)) return; if (!gBegin(dx < 0 ? 1 : -1)) { tX0 = null; return; } tDrag = true; document.body.classList.add('odrag'); }
-  const W = TOUR.getBoundingClientRect().width || innerWidth; gSet(Math.max(0, -gTr.dir * dx) / (Math.min(W, innerWidth) * .6));
+  const W = TOUR.getBoundingClientRect().width || innerWidth; gSet(Math.max(0, -gTr.dir * dx) / (Math.min(W, innerWidth) * .38));
   const now = performance.now(); tVx = (e.clientX - tLx) / Math.max(8, now - tLt); tLx = e.clientX; tLt = now; }, { passive: true });
 const tUp = () => { if (tX0 === null) return; tX0 = null; document.body.classList.remove('odrag'); if (!tDrag) return; tDrag = false;
-  const fling = -gTr.dir * tVx > .35; gFinish(gTr.t > .3 || fling); };
+  const fling = -gTr.dir * tVx > .25; gFinish(gTr.t > .2 || fling); };
 addEventListener('pointerup', tUp); addEventListener('pointercancel', tUp);
 addEventListener('keydown', e => { if (!document.body.classList.contains('orbit') || document.querySelector('#fp.on')) return; if (e.key === 'ArrowRight') tGo(1); if (e.key === 'ArrowLeft') tGo(-1); });
-function tEnter() { tCur = 0; tCells(0); oRun = true; gLoad(); }
+const T0 = 1;   // drone inişi ARZ-7 karesinde biter (birebir aynı kare)
+function tEnter() { tCur = T0; tCells(T0); oRun = true; gLoad(); }
 function oOn() { document.body.classList.add('orbit'); requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('oin')));
   setTimeout(() => { tPs(); tCellsOn(true); }, 520); $('oHint').classList.add('on'); setTimeout(() => $('oHint').classList.remove('on'), 4200); zBusy = false; }
 function go360() {
@@ -1530,7 +1528,7 @@ function go360() {
   if (zBusy || busy || zAct || !proje.classList.contains('zready') || document.body.classList.contains('orbit')) return;
   if (night) { if (!P9) vUnlock('O', 'OR'); return dayFirst(go360); }   // tur gündüz çekimi
   zBusy = true; zHover(null); document.body.classList.add('vplay'); cancelAnimationFrame(zPanRaf);
-  const first = tImgDec(TIM[0], tSrc(0)).then(() => { TIM[0].classList.add('on'); tImg = 0; });
+  const first = tImgDec(TIM[0], tSrc(T0)).then(() => { TIM[0].classList.add('on'); TIM[1].classList.remove('on'); tImg = 0; });
   if (STILL()) { const im = zStill('O'); im.classList.add('vis');
     sReady(im).then(() => zFly(z9Peak([ZW / 2, ZH * .5]), 720, 0, () => { im.classList.add('on');
       setTimeout(() => zFly(zVidView('O'), 1050, 0, () => first.then(() => { tEnter(); oOn(); })), 330); }));
@@ -1543,7 +1541,7 @@ function go360() {
 async function goBird() {
   if (!document.body.classList.contains('orbit') || oTween || tBusy) return;
   oTween = true; tCellsOn(false); $('oHint').classList.remove('on'); $('oLoad').classList.remove('on');
-  if (tCur !== 0) { await tShow(0, 520); tCur = 0; }
+  if (tCur !== T0) { await tShow(T0, 420); tCur = T0; tCells(T0); }
   if (STILL()) { const im = zStill('O'); im.classList.add('vis', 'on'); document.body.classList.remove('oin');
     setTimeout(() => { oRun = false; document.body.classList.remove('orbit');
       zFly(z9Peak([ZW / 2, ZH * .5]), 700, 0, () => { im.classList.remove('on'); setTimeout(() => im.classList.remove('vis'), 420);
@@ -1562,14 +1560,14 @@ addEventListener('keydown', e => { if (document.body.classList.contains('orbit')
 /* --- A Blok: drone inişi → HD ön cephe, sol / sağ cephe --- */
 const BHD = { A: { H: [[1.375042720716068, -1.2189218552776721e-05, -331.03414126676785], [0.010218953107102743, 1.321687239224283, -31.44530596678885], [1.1648610715256631e-05, -1.4024382218092545e-07, 1.0]], S: [[1.3499187134913488, 0.005841142946237883, -323.26006275963374], [-0.005841142946237883, 1.3499187134913488, -30.447245971450997]] } };
 const bhd = document.createElement('div'); bhd.id = 'bhd';
-bhd.innerHTML = '<div class="w bv"><img alt=""></div><div class="w wf"><img class="hd hm" alt=""><img class="hd hf" alt=""></div><div class="w wl"><img alt=""></div><div class="w wr"><img alt=""></div>';
+bhd.innerHTML = '<div class="w wf"><img alt=""></div><div class="w wl"><img alt=""></div><div class="w wr"><img alt=""></div>';
 $('zvid').insertBefore(bhd, $('ksvg'));
 proje.insertAdjacentHTML('beforeend', `<nav id="bNav"><button data-k="L">Sol cephe</button><button data-k="F">Ön cephe</button><button data-k="R">Sağ cephe</button><i></i></nav>`);
 let bId = null, bCur = 'F', bBusy = false;
 const FA0 = { F: FLOORS.A, P: PILLX.A };
 const hp = (M, x, y) => { const w = M[2][0] * x + M[2][1] * y + M[2][2]; return [(M[0][0] * x + M[0][1] * y + M[0][2]) / w, (M[1][0] * x + M[1][1] * y + M[1][2]) / w]; };
 const FAH = { F: FLOORS.A.map(b => b.map(poly => poly.map(p => hp(BHD.A.H, p[0], p[1]).map(v => +v.toFixed(1))))), P: PILLX.A.map((x, w) => hp(BHD.A.H, x, 300)[0]) };
-const bOk = id => id === 'A' && !P9 && !night;
+const bOk = id => (id === 'A' || id === 'B') && !P9 && !night;
 const bImg = (el, src) => new Promise(r => { if (el.getAttribute('src') === src && el.complete) return r(); el.onload = () => (el.decode ? el.decode() : Promise.resolve()).catch(() => {}).then(r); el.onerror = r; el.src = src; });
 function bFloors(hd) { FLOORS.A = hd ? FAH.F : FA0.F; PILLX.A = hd ? FAH.P : FA0.P; }
 function bMat(S, inv) {   // benzerlik dönüşümü → CSS matrix (px), kutu 1920 tabanından ölçeklenir
@@ -1578,29 +1576,26 @@ function bMat(S, inv) {   // benzerlik dönüşümü → CSS matrix (px), kutu 1
 }
 function bNavSet() { const n = $('bNav'), b = n.querySelector(`[data-k="${bCur}"]`); n.querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
   const i = n.querySelector('i'); i.style.width = b.offsetWidth + 'px'; i.style.transform = `translateX(${b.offsetLeft}px)`; }
-async function bEnter(id, done) {
+async function bEnter(id, done) {   // ön cephe = drone karesi (aynen kalır), yalnız yan cepheler HD
   if (!bOk(id)) return done();
-  bId = id; bCur = 'F'; bBusy = true; const q = s => bhd.querySelector(s);
-  await Promise.all([bImg(q('.bv img'), `a/h/${id}.webp`), bImg(q('.hm'), `a/x/${id}f.webp?v=1`), bImg(q('.hf'), `a/x/${id}f.webp?v=1`)]);
-  bImg(q('.wl img'), `a/x/${id}l.webp?v=1`); bImg(q('.wr img'), `a/x/${id}r.webp?v=1`);
-  bhd.className = ''; bhd.querySelectorAll('.w').forEach(w => { w.style.transition = 'none'; w.style.transform = ''; w.style.opacity = ''; w.style.filter = ''; });
-  q('.wf').style.transform = bMat(BHD[id].S, true); bhd.classList.add('on'); bhd.getBoundingClientRect();
-  requestAnimationFrame(() => { bhd.querySelectorAll('.w').forEach(w => w.style.transition = ''); q('.bv').style.transform = bMat(BHD[id].S); bhd.classList.add('go'); q('.wf').style.transform = 'none'; });
-  setTimeout(() => bhd.classList.add('full'), 1250);
-  setTimeout(() => { bBusy = false; bFloors(true); document.body.classList.add('bhd'); bNavSet(); done(); }, 1500);
+  bId = id; bCur = 'F'; const q = k => bhd.querySelector(k);
+  bhd.className = ''; bhd.querySelectorAll('.w').forEach(w => { w.style.transition = 'none'; w.style.transform = ''; w.style.opacity = ''; w.style.filter = ''; w.style.zIndex = ''; });
+  bImg(q('.wf img'), `a/h/${id}.webp`); bImg(q('.wl img'), `a/x/${id}l.webp?v=2`); bImg(q('.wr img'), `a/x/${id}r.webp?v=2`);
+  bhd.classList.add('on'); document.body.classList.add('bhd'); bNavSet(); done();
 }
 function bLeave() { if (!bId) return; bId = null; bhd.className = ''; document.body.classList.remove('bhd', 'bside'); bFloors(false); }
 function bSide(to) {
   if (bBusy || !bId || to === bCur) return; bBusy = true; kHide();
   const order = { L: -1, F: 0, R: 1 }, dir = order[to] > order[bCur] ? -1 : 1;   // sola dönünce görüntü sağa kayar
   const el = k => bhd.querySelector(k === 'F' ? '.wf' : k === 'L' ? '.wl' : '.wr'), c = el(bCur), n = el(to);
+  if (bCur === 'F') { c.style.transition = 'none'; c.style.transform = 'none'; c.style.filter = 'none'; c.style.opacity = '1'; c.getBoundingClientRect(); }
   n.style.transition = 'none'; n.style.transform = `translateX(${-dir * 26}%) rotateY(${dir * 16}deg) scale(1.06)`; n.style.filter = 'blur(14px)'; n.style.opacity = '0'; n.style.zIndex = 3; c.style.zIndex = 2;
   n.getBoundingClientRect();
   requestAnimationFrame(() => { n.style.transition = ''; c.style.transition = '';
     c.style.transform = `translateX(${dir * 26}%) rotateY(${-dir * 16}deg) scale(1.06)`; c.style.filter = 'blur(14px)'; c.style.opacity = '0';
     n.style.transform = 'none'; n.style.filter = 'none'; n.style.opacity = '1'; });
   bCur = to; bNavSet(); document.body.classList.toggle('bside', to !== 'F');
-  setTimeout(() => { bBusy = false; if (to === 'F' && zAct) kShow(zAct); }, 1050);
+  setTimeout(() => { bBusy = false; if (to === 'F') { n.style.transition = 'opacity .25s'; n.style.opacity = '0'; if (zAct) kShow(zAct); } }, 720);
 }
 $('bNav').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; e.stopPropagation(); bSide(b.dataset.k); });
 new MutationObserver(() => { if (bId && document.body.classList.contains('night')) { bLeave(); if (zAct) kShow(zAct); } }).observe(document.body, { attributes: true, attributeFilter: ['class'] });

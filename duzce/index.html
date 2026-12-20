@@ -686,6 +686,8 @@ body.bside #kpills,body.bside .kf{opacity:0!important;pointer-events:none!import
 body.snap *,body.snap *::before,body.snap *::after{transition:none!important;animation-delay:0s!important}
 #bhd .wf{opacity:0}
 .stc u{text-decoration:none;color:#fff;font-weight:600;margin-left:4px;padding-left:9px;border-left:1px solid rgba(255,255,255,.25)}
+.dr .m2{font-size:.86em;font-weight:500;opacity:.75;margin-left:6px;padding-left:7px;border-left:1px solid currentColor}.dr .m2:empty{display:none}
+.fp-card ul li span{margin-left:6px;font-weight:600;color:#fff;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -1291,13 +1293,21 @@ $('dpX').onclick = fpUnsel; $('dpGo').onclick = () => igOpen(0);
 const fpHl = n => fpEl.querySelectorAll('.ap,.nu').forEach(b => b.classList.toggle('hl', n !== null && +b.dataset.n === n));
 // daire m² (kat planındaki odaların toplamı; B blokta balkon dahil) — kat başına sıra no → m²
 const M2S = { A: { Z: 16, '1': 45, '2': 74, '3': 103 }, B: { Z: 18, '1': 48, '2': 78, '3': 108 } };
-const M2X = { A: { 0: 33, 27: 31, 28: 31.5 }, B: { 0: 37, 1: 38.5, 2: 38, 3: 38, 4: 38.5, 5: 38, 12: 38, 13: 38, 14: 38.5, 15: 39.5, 16: 38.5, 17: 38, 24: 38, 25: 38.5, 26: 38, 27: 38, 28: 38.5, 29: 37 } };
-const dM2 = (b, k, n) => { const s0 = M2S[b] && M2S[b][k]; if (s0 === undefined || n < s0) return null; const i = n - s0; return (M2X[b][i] || 30); };
+// odalar: [salon+mutfak, yatak odası, banyo, balkon]
+const RS = [16, 9.5, 4.5, 0], RB8 = [16, 9.5, 4.5, 8], RB5 = [18, 11, 4.5, 5];
+const M2R = { A: { 0: [16, 12.5, 4.5, 0], 27: [16, 10.5, 4.5, 0], 28: [16.5, 10.5, 4.5, 0] },
+  B: { 0: [16, 11.5, 4.5, 5], 1: RB5, 2: RB8, 3: RB8, 4: RB5, 5: RB8, 12: RB8, 13: RB8, 14: RB5, 15: [16, 11, 4.5, 8], 16: RB5, 17: RB8, 24: RB8, 25: RB5, 26: RB8, 27: RB8, 28: RB5, 29: [16, 11.5, 4.5, 5] } };
+const dRooms = (b, k, n) => { const s0 = M2S[b] && M2S[b][k]; if (s0 === undefined || n < s0) return null; return M2R[b][n - s0] || RS; };
+const dM2 = (b, k, n) => { const r = dRooms(b, k, n); return r ? r.reduce((a, v) => a + v, 0) : null; };
+function roomsShow(b, k, n) { const r = dRooms(b, k, n);
+  dpEl.querySelectorAll('.dr').forEach(el => { const i = +el.dataset.r, v = r && r[i]; let m = el.querySelector('.m2'); if (!m) { m = document.createElement('small'); m.className = 'm2'; el.insertBefore(m, el.querySelector('svg')); } m.textContent = v ? m2f(v) : ''; });
+  const L = ['Salon + Mutfak', 'Yatak Odası', 'Banyo', 'Balkon'];
+  fpEl.querySelector('.fp-card ul').innerHTML = L.map((t, i) => r && !r[i] ? '' : `<li>${t}${r ? `<span>${m2f(r[i])}</span>` : ''}</li>`).join(''); }
 const m2f = v => (v % 1 ? v.toFixed(1).replace('.', ',') : v) + ' m²';
 const stChip = (el, t, m) => { el.dataset.s = t || ''; el.innerHTML = t ? `<i></i>${STN[t]}${m ? `<u>${m2f(m)}</u>` : ''}` : ''; };
 function fpPick(n) {
   fpSel = n; fpEl.querySelectorAll('.ap,.nu').forEach(b => b.classList.toggle('sel', +b.dataset.n === n));
-  $('fcF').textContent = `${fpB} BLOK · ${AFN[fpK].toLocaleUpperCase('tr')}`; $('fcN').innerHTML = n === 0 ? `<em>Kapıcı</em>Dairesi` : `<em>Daire</em>${n}`; stChip($('fcS'), dSt(fpB, n), dM2(fpB, fpK, n)); stChip($('dpSt'), dSt(fpB, n), dM2(fpB, fpK, n)); fpEl.classList.add('pick'); dpOpen(n);
+  $('fcF').textContent = `${fpB} BLOK · ${AFN[fpK].toLocaleUpperCase('tr')}`; $('fcN').innerHTML = n === 0 ? `<em>Kapıcı</em>Dairesi` : `<em>Daire</em>${n}`; stChip($('fcS'), dSt(fpB, n), dM2(fpB, fpK, n)); stChip($('dpSt'), dSt(fpB, n), dM2(fpB, fpK, n)); roomsShow(fpB, fpK, n); fpEl.classList.add('pick'); dpOpen(n);
 }
 function fpOpen(b, k) { if (!$('dpImg').getAttribute('src')) $('dpImg').src = DPIMG; fpB = b; fpEl.dataset.b = b; $('fpBk').textContent = `${b} BLOK`; const xs = $('fpX').querySelector('span'); if (xs) xs.textContent = `${b} Blok`; fpEl.classList.add('on'); fpEl.setAttribute('aria-hidden', 'false'); fpFloor(k, true); requestAnimationFrame(() => segMove($('fpSeg'), $('fpSeg').querySelector('.on'))); }
 function fpClose() { fpEl.classList.remove('on', 'ready', 'pick'); fpEl.setAttribute('aria-hidden', 'true'); kUnpick(); }

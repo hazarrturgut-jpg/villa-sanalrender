@@ -609,9 +609,13 @@ body.port .kav small{display:none}body.port .kav{padding-left:6px}
 #ocv .ts.on{opacity:1}
 #ocv .tv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:3;opacity:0;pointer-events:none;transition:opacity .22s ease}
 #ocv .tv.on{opacity:1;transition:none}#zvid #ocv video.tv{display:block}
+#tCel{position:absolute;left:50%;bottom:calc(clamp(24px,5vh,46px) + 74px);z-index:5;transform:translate(-50%,8px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:8px;height:38px;padding:0 16px 0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(20,22,26,.42);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);color:#fff;font:500 13px var(--sf,-apple-system,system-ui);letter-spacing:-.01em;cursor:pointer;transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1),background .3s,color .3s}
+body.orbit.oin #tCel{opacity:1;pointer-events:auto;transform:translate(-50%,0)}#tCel i{display:flex;gap:3px}#tCel i b{width:7px;height:7px;border-radius:50%;background:#32D74B}#tCel i b+b{background:#FF453A}
+body.tcon #tCel{background:rgba(255,255,255,.94);color:#111}
+@media (max-width:640px){#tCel{bottom:calc(env(safe-area-inset-bottom) + 146px)}}@media (max-height:500px) and (orientation:landscape){#tCel{bottom:66px;height:32px;font-size:12px}}
 #ocv .tc{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;overflow:visible}
 #ocv .tap{pointer-events:none;cursor:pointer;opacity:0;transition:opacity .5s ease}
-#ocv.con .tap{pointer-events:auto;opacity:1;transition:opacity .7s cubic-bezier(.16,1,.3,1) var(--d)}
+body.tcon #ocv.con .tap{pointer-events:auto;opacity:1;transition:opacity .7s cubic-bezier(.16,1,.3,1) var(--d)}
 #ocv .tap path{fill:var(--sc);fill-opacity:.13;stroke:var(--sc);stroke-opacity:.95;stroke-width:1.4px;vector-effect:non-scaling-stroke;stroke-linejoin:round;transition:fill-opacity .35s,stroke .35s,stroke-width .35s}
 #ocv .tap[data-s="s"] path{fill-opacity:.2}
 #ocv .tap .lb rect{fill:rgba(18,18,20,.62);stroke:rgba(255,255,255,.22);stroke-width:1px;vector-effect:non-scaling-stroke}
@@ -1584,6 +1588,8 @@ const CHL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 proje.insertAdjacentHTML('beforeend', `<div id="oHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg>Kaydırarak binanın etrafında dönün</div><div id="oLoad"><b></b></div>
 <div id="tLg"><div class="tlb" data-b="A"><em>A Blok</em><span><i class="m"></i>Müsait <b id="tLgAM">0</b></span><span><i class="s"></i>Satıldı <b id="tLgAS">0</b></span></div><div class="tlb" data-b="B"><em>B Blok</em><span><i class="m"></i>Müsait <b id="tLgBM">0</b></span><span><i class="s"></i>Satıldı <b id="tLgBS">0</b></span></div></div>
 <nav id="tNav"><button id="tPrev" aria-label="Önceki açı">${CHL}</button><div><small>AÇI</small><b id="tNo">1 / 8</b><span id="tDots">${'<i></i>'.repeat(TN)}</span></div><button id="tNext" aria-label="Sonraki açı" style="transform:scaleX(-1)">${CHL}</button></nav>`);
+proje.insertAdjacentHTML('beforeend', '<button id="tCel"><i><b></b><b></b></i><span>Daire durumunu göster</span></button>');
+$('tCel').onclick = e => { e.stopPropagation(); const on = !document.body.classList.contains('tcon'); document.body.classList.toggle('tcon', on); $('tCel').querySelector('span').textContent = on ? 'Daire durumunu gizle' : 'Daire durumunu göster'; };
 $('tPrev').onclick = e => { e.stopPropagation(); tGo(-1); }; $('tNext').onclick = e => { e.stopPropagation(); tGo(1); };
 let tX0 = null, tY0 = 0, tDragOn = false, tP0 = 0, tHist = [];
 proje.addEventListener('pointerdown', e => { if (!document.body.classList.contains('orbit') || !oRun || oTween || e.target.closest('button,#tNav,#trot')) return; tX0 = e.clientX; tY0 = e.clientY; tDragOn = false; tHist = [[performance.now(), e.clientX]]; });

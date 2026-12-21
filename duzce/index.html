@@ -618,12 +618,19 @@ body.port .kav small{display:none}body.port .kav{padding-left:6px}
 #ocv .tap .lb circle{fill:var(--sc)}
 #ocv .tap .lb text{fill:#fff;font:600 30px/1 -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",sans-serif;letter-spacing:-.01em;dominant-baseline:middle}
 @media (hover:hover){#ocv .tap:hover path{fill-opacity:.3;stroke:#fff;stroke-width:2px}#ocv .tap:hover .lb rect{fill:rgba(255,255,255,.94)}#ocv .tap:hover .lb text{fill:#111}}
+@media (max-height:500px) and (orientation:landscape){#tLg{top:10px!important;padding:5px 4px!important;font-size:11px}#tNav{bottom:8px!important}}
+#trot{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:rgba(8,9,11,.82);-webkit-backdrop-filter:blur(22px) saturate(1.4);backdrop-filter:blur(22px) saturate(1.4);color:#fff;text-align:center}
+body.rotneed #trot{display:grid;animation:trIn .5s cubic-bezier(.16,1,.3,1)}
+#trot div{display:grid;justify-items:center;gap:10px;padding:28px}#trot svg{width:74px;height:74px;margin-bottom:6px}#trot .ph{transform-origin:32px 26px;animation:trPh 2.4s cubic-bezier(.65,0,.35,1) infinite}
+#trot b{font-size:20px;font-weight:600;letter-spacing:-.02em}#trot span{font-size:14px;color:rgba(255,255,255,.6)}
+#trot button{margin-top:16px;height:40px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fff;font:500 14px var(--sf,system-ui)}
+@keyframes trPh{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(-90deg)}100%{transform:rotate(0)}}@keyframes trIn{from{opacity:0}to{opacity:1}}
 #tLg,#tNav{position:absolute;left:50%;z-index:5;opacity:0;pointer-events:none;transition:opacity .6s cubic-bezier(.16,1,.3,1),transform .8s cubic-bezier(.16,1,.3,1);
  background:rgba(22,22,24,.58);-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);border:1px solid rgba(255,255,255,.14);color:#fff;
  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",sans-serif;box-shadow:0 12px 40px rgba(0,0,0,.25)}
 body.orbit.oin #tLg,body.orbit.oin #tNav{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 #tLg{top:clamp(22px,4vh,40px);transform:translate(-50%,-8px);display:flex;gap:16px;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:-.01em}
-#tLg{gap:0!important;padding:8px 6px!important}#tLg .tlb{display:flex;align-items:center;gap:13px;padding:0 13px}#tLg .tlb+.tlb{border-left:1px solid rgba(255,255,255,.16)}#tLg em{font-style:normal;font-weight:600;font-size:12px;letter-spacing:.02em;color:#fff;opacity:.92}
+#tLg{gap:0!important;padding:8px 6px!important}#tLg .tlb{display:flex;align-items:center;gap:13px;padding:0 13px}#tLg .tlb+.tlb{border-left:1px solid rgba(255,255,255,.16)}#tLg em{white-space:nowrap;font-style:normal;font-weight:600;font-size:12px;letter-spacing:.02em;color:#fff;opacity:.92}
 @media (max-width:640px){#tLg{top:auto!important;bottom:calc(env(safe-area-inset-bottom) + 100px)}#tLg em{white-space:nowrap}#tLg{padding:6px 4px!important}#tLg .tlb{gap:9px;padding:0 10px}#tLg span{font-size:0;gap:5px!important}#tLg span b{font-size:12px}#tLg em{font-size:11.5px}}
 #tLg span{display:flex;align-items:center;gap:7px}#tLg b{font-weight:600;color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums}
 #tLg i{width:8px;height:8px;border-radius:50%;background:var(--sc);box-shadow:0 0 10px var(--sc)}#tLg i.m{--sc:#32D74B}#tLg i.s{--sc:#FF453A}
@@ -1495,72 +1502,79 @@ async function tToBlock(id, px, py) {
 TOUR.addEventListener('click', e => { const p = e.target.closest('.tpin'); if (!p || performance.now() - tDragT < 350) return; e.stopPropagation(); tToBlock(p.dataset.b, +p.dataset.x, +p.dataset.y); });
 TSV.addEventListener('click', e => { const g = e.target.closest('.tap'); if (!g || tBusy || !tSettled || performance.now() - tDragT < 350) return; const n = +g.dataset.n, b = g.dataset.b, f = g.dataset.f;
   fpOpen(b, f); setTimeout(() => fpPick(n), 650); });
-// geçiş: kullanıcının geçiş videoları (her kare anahtar kare) — tamamı önceden belleğe iner, sürüklerken parmağı kare kare takip eder
-const TVS = TOUCH ? 't/w' : 't/v', TVQ = '.mp4?v=6', TV = [], TVL = [];
-let tPos = 0, tVis = null, tAnim = 0, tSettled = true, tLoadQ = null;
-function tvMake(k) {
-  if (TV[k]) return TV[k];
+// geçiş: kullanıcının geçiş videoları — ok / bırakış: video gerçekten OYNAR (ileri: v, geri: ters video r); sürükleme: ileri video kare kare
+const TVS = TOUCH ? { v: 't/w', r: 't/q' } : { v: 't/v', r: 't/r' }, TVQ = '.mp4?v=7', TV = {}, TVL = {};
+let tPos = 0, tVis = null, tAnim = 0, tSettled = true, tLoadQ = null, tPlay = null, tQd = 0;
+function tvMake(key) {
+  if (TV[key]) return TV[key];
   const v = document.createElement('video'); v.className = 'tv'; v.muted = true; v.defaultMuted = true; v.playsInline = true; v.preload = 'auto';
   v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', ''); v.disablePictureInPicture = true;
-  v._ok = false; v._w = null; v._seg = k;
+  v._ok = false; v._w = null; v._seg = key;
   v.addEventListener('seeked', () => { const w = v._w; v._w = null; if (w != null && Math.abs(v.currentTime - w) > .004) { v.currentTime = w; return; } if (v._onSeek) v._onSeek(); });
-  TOUR.insertBefore(v, TSV); TV[k] = v; return v;
+  TOUR.insertBefore(v, TSV); TV[key] = v; return v;
 }
-function tvLoad(k) {   // blob olarak tamamını indir → ağ beklemesi sıfır
-  if (TVL[k]) return TVL[k]; const v = tvMake(k);
-  TVL[k] = fetch(TVS + k + TVQ).then(r => r.ok ? r.blob() : Promise.reject(r.status)).then(bl => new Promise(res => {
+function tvLoad(key) {   // blob olarak tamamını indir → oynarken ağ beklemesi yok
+  if (TVL[key]) return TVL[key]; const v = tvMake(key);
+  TVL[key] = fetch(TVS[key[0]] + key.slice(1) + TVQ).then(r => r.ok ? r.blob() : Promise.reject(r.status)).then(bl => new Promise(res => {
     v.addEventListener('loadeddata', () => { v._D = v.duration || 2; v._ok = true;
-      const pr = v.play(); if (pr && pr.then) pr.then(() => { v.pause(); v.currentTime = 0; }, () => {}); else v.pause();   // iOS: ilk kareyi hazırla
+      const pr = v.play(); if (pr && pr.then) pr.then(() => { v.pause(); v.currentTime = 0; }, () => {}); else v.pause();   // iOS: kod çözücüyü ısıt
       res(v); }, { once: true });
-    v.src = URL.createObjectURL(bl); try { v.load(); } catch (e) {} })).catch(() => { TVL[k] = null; return null; });
-  return TVL[k];
+    v.src = URL.createObjectURL(bl); try { v.load(); } catch (e) {} })).catch(() => { TVL[key] = null; return null; });
+  return TVL[key];
 }
-function tvDrop(k) {   // uzak videoyu bellekten at
-  const v = TV[k]; if (!v || tVis === v) return; const u = v.src; v.removeAttribute('src'); try { v.load(); } catch (e) {} if (u && u.startsWith('blob:')) URL.revokeObjectURL(u);
-  v.remove(); TV[k] = null; TVL[k] = null;
+function tvDrop(key) {
+  const v = TV[key]; if (!v || tVis === v || (tPlay && tPlay.v === v)) return; const u = v.src; v.removeAttribute('src'); try { v.load(); } catch (e) {} if (u && u.startsWith('blob:')) URL.revokeObjectURL(u);
+  v.remove(); delete TV[key]; delete TVL[key];
 }
-function gLoad() {   // yalnız yakındaki geçişler: önce iki yan, sonra birer adım ötesi (aynı anda tek indirme)
-  const c = tmod(Math.round(tPos)), R = TOUCH ? 2 : 3, want = [tmod(c), tmod(c - 1)];
-  for (let d = 1; d < R; d++) want.push(tmod(c + d), tmod(c - 1 - d));
-  const keep = new Set(want);
-  TV.forEach((v, k) => { if (v && !keep.has(k)) tvDrop(k); });
+function gLoad() {   // yakındakiler: ileri, geri (ters video), sürükleme için bir önceki ileri, bir adım ötesi
+  const c = tmod(Math.round(tPos)), want = ['v' + c, 'r' + tmod(c - 1), 'v' + tmod(c - 1), 'v' + tmod(c + 1), 'r' + tmod(c - 2)];
+  if (!TOUCH) want.push('r' + tmod(c + 0), 'v' + tmod(c + 2));
+  const keep = new Set(want); Object.keys(TV).forEach(k => { if (!keep.has(k)) tvDrop(k); });
   if (tLoadQ) { tLoadQ.list = want.slice(); return Promise.resolve(true); }
   tLoadQ = { list: want.slice() };
   const next = () => { if (!tLoadQ) return; while (tLoadQ.list.length && TVL[tLoadQ.list[0]]) tLoadQ.list.shift();
-    if (!tLoadQ.list.length) { tLoadQ = null; return; } const k = tLoadQ.list.shift(); tvLoad(k).then(() => setTimeout(next, 120)); };
+    if (!tLoadQ.list.length) { tLoadQ = null; return; } const k = tLoadQ.list.shift(); tvLoad(k).then(() => setTimeout(next, 80)); };
   next(); return Promise.resolve(true);
 }
 const tvT = (v, f) => Math.max(.001, Math.min(v._D - .02, f * (v._D - .034) + .017));
 function tvSeek(v, t) { if (v.seeking) { v._w = t; return; } if (Math.abs(v.currentTime - t) > .004) v.currentTime = t; else if (v._onSeek) v._onSeek(); }
 function tvShow(v) { if (tVis === v) return; if (v) v.classList.add('on'); const o = tVis; tVis = v; if (o) o.classList.remove('on'); }
 const tSeg = p => { const k = Math.floor(p + 1e-6); return { k: tmod(k), f: p - k }; };
-function tRender(p) {   // p: sürekli konum (durak + kesir)
-  tPos = p; const { k, f } = tSeg(p);
-  const no = tmod(Math.round(p)); $('tNo').textContent = `${no + 1} / ${TN}`; $('tDots').querySelectorAll('i').forEach((d, i) => d.classList.toggle('on', i === no));
-  if (f < .002) return;   // tam durak sınırı: görünen kare zaten bu durak
-  const v = TV[k]; if (!v || !v._ok) return;
-  v._onSeek = () => { if (tSeg(tPos).k === k) tvShow(v); };
+function tUI(p) { const no = tmod(Math.round(p)); $('tNo').textContent = `${no + 1} / ${TN}`; $('tDots').querySelectorAll('i').forEach((d, i) => d.classList.toggle('on', i === no)); }
+function tRender(p) {   // sürükleme: ileri videoda kare kare
+  tPos = p; tUI(p); const { k, f } = tSeg(p); if (f < .002) return;
+  const v = TV['v' + k]; if (!v || !v._ok) return;
+  v._onSeek = () => { if (!tPlay && tSeg(tPos).k === k) tvShow(v); };
   tvSeek(v, tvT(v, f));
 }
-const tReady = k => TV[k] && TV[k]._ok;
+const tReady = key => TV[key] && TV[key]._ok;
 function tMoveStart() { if (!tSettled) return; tSettled = false; tBusy = true; tCellsOn(false); $('oHint').classList.remove('on'); TOUR.classList.add('gl'); }
 function tSettle(stop) {   // durakta dur: 4K kare + daireler
-  tPos = stop; tCur = tmod(stop); tCells(tCur);
-  return tShow(tCur, 0).then(() => { if (tAnim || !TOUR.classList.contains('gl') || tmod(Math.round(tPos)) !== tCur || Math.abs(tPos - Math.round(tPos)) > .001) return;
-    const v = tVis; tVis = null; if (v) { v.classList.remove('on'); }
-    TOUR.classList.remove('gl'); tSettled = true; tBusy = false; tCellsOn(true); gLoad(); });
+  tPos = stop; tUI(stop); tCur = tmod(stop); tCells(tCur);
+  return tShow(tCur, 0).then(() => { if (tPlay || tDragOn || Math.abs(tPos - stop) > .001) return;
+    const v = tVis; tVis = null; if (v) v.classList.remove('on');
+    TOUR.classList.remove('gl'); tSettled = true; tBusy = false; tCellsOn(true); gLoad();
+    if (tQd) { const d = tQd; tQd = 0; tGo(d); } });
 }
-function tAnimTo(target, ms, ease) {
-  cancelAnimationFrame(tAnim); tAnim = 0; const p0 = tPos, st = performance.now(), d = target - p0;
-  if (Math.abs(d) < .001) { tSettle(Math.round(target)); return; }
-  const E = ease || (k => 1 - Math.pow(1 - k, 3));
-  const step = now => { const k = Math.min(1, (now - st) / ms); let p = p0 + d * E(k);
-    const lo = Math.floor(Math.min(p0, p) + 1e-6); if (!tReady(tSeg(p).k) && tSeg(p).f > .002) { p = d > 0 ? Math.floor(p) : Math.ceil(p); tRender(p); tAnim = 0; $('oLoad').classList.add('on'); tLoadWait(tSeg(p0 + d * .5).k, () => { $('oLoad').classList.remove('on'); tAnimTo(target, ms * .8, ease); }); return; }
-    tRender(p); if (k < 1) tAnim = requestAnimationFrame(step); else { tAnim = 0; tSettle(Math.round(target)); } };
-  tAnim = requestAnimationFrame(step);
+function tStopPlay() { if (!tPlay) return; const g = tPlay; tPlay = null; cancelAnimationFrame(g.raf); clearTimeout(g.to); g.v.pause(); g.v.playbackRate = 1; }
+function tPlayTo(dir, ms) {   // bir sonraki durağa VİDEO OYNATARAK git
+  const p = tPos, near = Math.abs(p - Math.round(p)) < .002;
+  const target = dir > 0 ? (near ? Math.round(p) + 1 : Math.floor(p + 1e-6) + 1) : (near ? Math.round(p) - 1 : Math.floor(p + 1e-6));
+  const segStart = dir > 0 ? target - 1 : target, k = tmod(segStart), f = Math.max(0, Math.min(1, p - segStart));
+  const key = (dir > 0 ? 'v' : 'r') + k, v = TV[key];
+  if (!v || !v._ok) { $('oLoad').classList.add('on'); gLoad(); tvLoad(key).then(x => { $('oLoad').classList.remove('on'); if (x && !tDragOn) tPlayTo(dir, ms); else if (!x) tSettle(Math.round(p)); }); return; }
+  const D = v._D, t0 = dir > 0 ? tvT(v, f) : tvT(v, 1 - f), rem = Math.max(.02, D - t0), want = (ms || 1350) / 1000 * (dir > 0 ? 1 - f : f || 1);
+  const g = tPlay = { v, raf: 0, to: 0 }; let fin = false;
+  const end = () => { if (fin || tPlay !== g) return; fin = true; tStopPlay(); tSettle(target); };
+  const tick = () => { if (tPlay !== g) return; const c = v.currentTime / D; tPos = segStart + (dir > 0 ? c : 1 - c); tUI(tPos);
+    if (v.ended || v.currentTime >= D - .03) return end(); g.raf = requestAnimationFrame(tick); };
+  const go = () => { if (tPlay !== g) return; tvShow(v); v.playbackRate = Math.max(.6, Math.min(4, rem / Math.max(.25, want)));
+    const pr = v.play(); if (pr && pr.catch) pr.catch(() => end());
+    g.raf = requestAnimationFrame(tick); g.to = setTimeout(end, Math.max(want, .3) * 1000 + 1600); };
+  v.onended = end;
+  if (Math.abs(v.currentTime - t0) > .02) { v._onSeek = null; v.addEventListener('seeked', go, { once: true }); v.currentTime = t0; } else go();
 }
-function tLoadWait(k, cb) { gLoad(); tvLoad(k).then(v => { if (v) cb(); }); }
-function tGo(dir) { if (!oRun || oTween || tDragOn) return; tMoveStart(); const base = tAnim ? Math.round(tPos + dir * .5) : Math.round(tPos); tAnimTo(base + dir, 1350, k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2); }
+function tGo(dir) { if (!oRun || oTween || tDragOn) return; if (tPlay || !tSettled) { tQd = dir; return; } tMoveStart(); tPlayTo(dir, 1350); }
 // arayüz
 const b360 = document.createElement('button'); b360.id = 'b360';
 b360.innerHTML = '<i><svg viewBox="0 0 52 52" fill="none"><circle cx="26" cy="26" r="23" stroke="rgba(255,255,255,.18)" stroke-width="2"/><path d="M26 3a23 23 0 0 1 21.6 15" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><circle cx="47.6" cy="18" r="3" fill="#fff"/></svg><b>360°</b></i><span><b>360° Tur</b><small>Daireleri bina üzerinde görün</small></span>';
@@ -1572,21 +1586,20 @@ proje.insertAdjacentHTML('beforeend', `<div id="oHint"><svg viewBox="0 0 24 24" 
 <nav id="tNav"><button id="tPrev" aria-label="Önceki açı">${CHL}</button><div><small>AÇI</small><b id="tNo">1 / 8</b><span id="tDots">${'<i></i>'.repeat(TN)}</span></div><button id="tNext" aria-label="Sonraki açı" style="transform:scaleX(-1)">${CHL}</button></nav>`);
 $('tPrev').onclick = e => { e.stopPropagation(); tGo(-1); }; $('tNext').onclick = e => { e.stopPropagation(); tGo(1); };
 let tX0 = null, tY0 = 0, tDragOn = false, tP0 = 0, tHist = [];
-proje.addEventListener('pointerdown', e => { if (!document.body.classList.contains('orbit') || !oRun || oTween || e.target.closest('button,#tNav')) return; tX0 = e.clientX; tY0 = e.clientY; tDragOn = false; tHist = [[performance.now(), e.clientX]]; });
+proje.addEventListener('pointerdown', e => { if (!document.body.classList.contains('orbit') || !oRun || oTween || e.target.closest('button,#tNav,#trot')) return; tX0 = e.clientX; tY0 = e.clientY; tDragOn = false; tHist = [[performance.now(), e.clientX]]; });
 addEventListener('pointermove', e => { if (tX0 === null) return; const dx = e.clientX - tX0, dy = e.clientY - tY0;
-  if (!tDragOn) { if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return; tDragOn = true; cancelAnimationFrame(tAnim); tAnim = 0; tMoveStart(); tP0 = tPos; tX0 = e.clientX; document.body.classList.add('odrag'); return; }
+  if (!tDragOn) { if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return; tDragOn = true; tQd = 0; tStopPlay(); tMoveStart(); tP0 = tPos; tX0 = e.clientX; document.body.classList.add('odrag'); return; }
   const W = Math.min(TOUR.getBoundingClientRect().width || innerWidth, innerWidth);
   let p = tP0 - dx / (W * .55);
-  // henüz inmemiş geçişe girme: o sınırda tut
-  const { k, f } = tSeg(p); if (f > .002 && !tReady(k)) { p = p > tPos ? Math.floor(p) : Math.ceil(p); $('oLoad').classList.add('on'); tvLoad(k).then(() => $('oLoad').classList.remove('on')); }
+  const { k, f } = tSeg(p); if (f > .002 && !tReady('v' + k)) { p = p > tPos ? Math.floor(p) : Math.ceil(p); $('oLoad').classList.add('on'); tvLoad('v' + k).then(() => $('oLoad').classList.remove('on')); }
   tRender(p); const now = performance.now(); tHist.push([now, e.clientX]); while (tHist.length > 2 && now - tHist[0][0] > 120) tHist.shift(); }, { passive: true });
 let tDragT = 0;
 const tUp = () => { if (tX0 === null) return; tX0 = null; document.body.classList.remove('odrag'); if (!tDragOn) return; tDragOn = false; tDragT = performance.now();
   const W = Math.min(TOUR.getBoundingClientRect().width || innerWidth, innerWidth), h0 = tHist[0], h1 = tHist[tHist.length - 1];
-  const v = h1 && h0 && h1[0] > h0[0] ? -(h1[1] - h0[1]) / (W * .55) / ((h1[0] - h0[0]) / 1000) : 0;   // durak/sn
-  let target = Math.abs(v) > .9 ? (v > 0 ? Math.ceil(tPos - 1e-6) : Math.floor(tPos + 1e-6)) : Math.round(tPos);
-  if (Math.abs(v) > 2.6) target += Math.sign(v);   // hızlı savurma: bir durak daha
-  tAnimTo(target, Math.max(260, Math.min(1300, Math.abs(target - tPos) * 1100))); };
+  const vel = h1 && h0 && h1[0] > h0[0] ? -(h1[1] - h0[1]) / (W * .55) / ((h1[0] - h0[0]) / 1000) : 0;   // durak/sn
+  const r = Math.round(tPos), dir = Math.abs(vel) > .9 ? Math.sign(vel) : Math.sign(r - tPos);
+  if (!dir || Math.abs(r - tPos) < .002 && Math.abs(vel) <= .9) return tSettle(r);
+  tPlayTo(dir, 1100); };
 addEventListener('pointerup', tUp); addEventListener('pointercancel', tUp);
 addEventListener('keydown', e => { if (!document.body.classList.contains('orbit') || document.querySelector('#fp.on')) return; if (e.key === 'ArrowRight') tGo(1); if (e.key === 'ArrowLeft') tGo(-1); });
 const T0 = 1;   // drone inişi ARZ-7 karesinde biter (birebir aynı kare)
@@ -1622,8 +1635,27 @@ async function goBird() {
     document.body.classList.remove('vplay'); oTween = false; if (PORT()) zFly(zOver(), 750);
     setTimeout(() => { v.classList.remove('on'); setTimeout(() => { v.classList.remove('vis'); v.pause(); vFree([]); }, 320); }, 30); });
 }
-window.__o = () => ({ cur: tCur, pos: +tPos.toFixed(3), busy: tBusy, run: oRun, ok: TV.map((v, i) => v && v._ok ? i : -1).filter(i => i >= 0), vis: tVis ? tVis._seg : null }); window.__tgo = d => tGo(d);
-b360.addEventListener('click', go360); oBack.addEventListener('click', e => { e.stopPropagation(); goBird(); });
+window.__o = () => ({ cur: tCur, pos: +tPos.toFixed(3), busy: tBusy, run: oRun, ok: Object.keys(TV).filter(k => TV[k]._ok), vis: tVis ? tVis._seg : null, play: !!tPlay }); window.__tgo = d => tGo(d);
+// telefonda 360: yatay ekran — dik tutuluyorsa "çevirin" ekranı, çevirince tur yatay düzende açılır
+document.body.insertAdjacentHTML('beforeend', `<div id="trot" aria-hidden="true"><div><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect class="ph" x="22" y="8" width="20" height="36" rx="4"/><path d="M48 40a16 16 0 0 1-16 16M48 40l-4 1M48 40l1 4" opacity=".7"/></svg><b>Telefonunuzu yan çevirin</b><span>360° tur yatay ekranda en iyi görünür</span><button id="trotX">Vazgeç</button></div></div>`);
+const LAND = () => matchMedia('(orientation: landscape)').matches;
+function rotNeed(on) { document.body.classList.toggle('rotneed', on); $('trot').setAttribute('aria-hidden', on ? 'false' : 'true'); }
+function go360Phone() {
+  if (TOUCH && P9) {   // sayfa dikey düzende kurulu: çevirince yatay düzende yeniden aç
+    rotNeed(true); try { screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {}); } catch (e) {}
+    const chk = () => { if (LAND()) { removeEventListener('resize', chk); location.replace(location.pathname + '?tur=1'); } };
+    addEventListener('resize', chk); setTimeout(chk, 300); return;
+  }
+  go360();
+}
+$('trotX').onclick = e => { e.stopPropagation(); rotNeed(false); if (document.body.classList.contains('orbit')) goBird(); };
+if (TOUCH) addEventListener('resize', () => { if (document.body.classList.contains('orbit')) rotNeed(!LAND()); });
+if (/[?&]tur=1/.test(location.search) && !P9) {   // çevrildikten sonra: turu kendiliğinden aç
+  history.replaceState(null, '', location.pathname);
+  const w = () => { if (proje.classList.contains('zready')) { setTimeout(go360, 200); return; } if (!proje.classList.contains('on') && $('go')) $('go').click(); setTimeout(w, 400); };
+  setTimeout(w, 600);
+}
+b360.addEventListener('click', go360Phone); oBack.addEventListener('click', e => { e.stopPropagation(); goBird(); });
 addEventListener('keydown', e => { if (document.body.classList.contains('orbit') && e.key === 'Escape' && !document.querySelector('#fp.on')) { goBird(); e.stopImmediatePropagation(); } }, true);
 
 

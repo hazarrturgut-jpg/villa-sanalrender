@@ -268,6 +268,9 @@ body.zoned .cap{opacity:0!important}
 .back:hover{border-color:var(--gold2)}
 
 #haze{position:fixed;inset:0;z-index:7;pointer-events:none;opacity:0;background:radial-gradient(70% 60% at 50% 50%,rgba(255,236,196,.95),rgba(246,214,150,.75) 45%,rgba(196,150,80,.35) 100%);mix-blend-mode:screen}
+#loader .ldw{display:grid;justify-items:center;gap:14px;animation:ldIn 1s cubic-bezier(.16,1,.3,1)}#loader img{height:38px;opacity:.95}#loader small{font:500 10.5px var(--sf,system-ui);letter-spacing:.32em;color:rgba(255,255,255,.55)}
+#loader .ldb{width:min(240px,60vw);height:2px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden;margin-top:14px}#loader .ldb b{display:block;height:100%;width:0;background:linear-gradient(90deg,rgba(255,255,255,.6),#fff);transition:width .35s ease}
+#loader span{font:400 12px var(--sf,system-ui);color:rgba(255,255,255,.5);font-variant-numeric:tabular-nums;letter-spacing:.02em}@keyframes ldIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}#loader>i{display:none!important}
 #loader{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .9s}
 #loader i{display:block;width:44px;height:44px;border-radius:50%;border:1px solid rgba(217,180,106,.25);border-top-color:var(--gold);animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -776,7 +779,7 @@ body.snap *,body.snap *::before,body.snap *::after{transition:none!important;ani
   <nav id="dock"></nav>
 </section>
 
-<div id="loader"><i></i></div>
+<div id="loader"><div class="ldw"><img src="a/arz.png" alt="ARZ GYD"><small>ARZ UNİPORT REZİDANS</small><div class="ldb"><b id="ldBar"></b></div><span id="ldTx">Proje hazırlanıyor · 0%</span></div></div>
 
 <script>
 (() => {
@@ -1770,7 +1773,17 @@ $('go').addEventListener('click', hArm);
 /* --- yükleme --- */
 const imgs = [$('bg'), $('pphoto')].map(im => im.complete && im.naturalWidth ? Promise.resolve() : new Promise(r => { im.onload = im.onerror = r; }));
 layout();
-Promise.all(imgs).then(() => Promise.all([$('bg').decode().catch(() => {}), $('pphoto').decode().catch(() => {})])).then(() => {
+// bekleme ekranı: ilk kullanılacak her şey önceden iner (drone videoları, 12 durak görseli, turun başlangıç videoları)
+const ldP = (() => { const jobs = []; let tot = 0, got = 0; const upd = () => { const k = tot ? Math.min(1, got / tot) : 0; $('ldBar').style.width = (k * 100).toFixed(1) + '%'; $('ldTx').textContent = `Proje hazırlanıyor · ${Math.round(k * 100)}%`; };
+  const pull = (url, est) => { tot += est; let mine = 0; jobs.push(fetch(url).then(r => { if (!r.ok || !r.body) throw 0; const len = +r.headers.get('content-length') || est; if (len !== est) { tot += len - est; } const rd = r.body.getReader();
+      const step = () => rd.read().then(({ done, value }) => { if (done) return; mine += value.length; got += value.length; upd(); return step(); }); return step(); }).catch(() => { got += Math.max(0, est - mine); upd(); })); };
+  const L = VLOW() ? '_m' : '';
+  Object.values(VSRC).forEach(n => pull(`v/${n}${L}.mp4?v=5`, L ? 7e5 : 2.6e6));
+  for (let k = 0; k < TN; k++) pull(tSrc(k), TOUCH ? 4e5 : 1.1e6);
+  ['v' + T0, 'r' + tmod(T0 - 1), 'v' + tmod(T0 - 1), 'v' + tmod(T0 + 1)].forEach(key => { tot += TOUCH ? 2.8e6 : 5e6; jobs.push(tvLoad(key).then(() => { got += TOUCH ? 2.8e6 : 5e6; upd(); })); });
+  return Promise.race([Promise.all(jobs), new Promise(r => setTimeout(r, 25000))]).then(() => { got = tot; upd(); });
+})();
+Promise.all([...imgs, ldP]).then(() => Promise.all([$('bg').decode().catch(() => {}), $('pphoto').decode().catch(() => {})])).then(() => {
   layout(); const ld = $('loader'); ld.style.opacity = 0; setTimeout(() => ld.remove(), 900);
   requestAnimationFrame(comet); setTimeout(intro, 150);
 });

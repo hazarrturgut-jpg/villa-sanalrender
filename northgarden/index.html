@@ -187,6 +187,28 @@ body.avail #leg{opacity:1;transform:translate(-50%,0)}
 #fc p{margin-top:14px;font-size:13px;line-height:1.6;color:rgba(255,255,255,.75)}
 #fc .go{margin-top:16px;width:100%;height:46px;border-radius:999px;background:#fff;color:#111;font-size:13px;font-weight:600}
 @media(max-width:600px){#fc{top:auto;bottom:calc(env(safe-area-inset-bottom) + 84px);left:16px;right:16px;width:auto;transform:translateY(16px)}#fc.on{transform:none}#ftitle{display:none}.pill{height:30px;font-size:11px;padding:0 10px 0 4px}.pill b{width:22px;height:22px;font-size:10px}.pill u{width:22px}.pill small{display:none}#fbar button span{display:none}}
+/* telefon: bina ekranı doldurur, parmakla gezilir; kat tuşları altta tek sıra */
+#fhint{display:none}
+body.ph #fac{touch-action:none}
+body.ph #ftitle{display:none}
+body.ph #pills{left:12px;right:12px;top:auto;bottom:calc(env(safe-area-inset-bottom) + 86px);display:flex;gap:2px;padding:4px;border-radius:20px;background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--gb);z-index:5;pointer-events:auto}
+body.ph .pill{position:static;transform:none;flex:1 1 0;min-width:0;height:46px;padding:0 4px;flex-direction:column;justify-content:center;gap:6px;border-radius:16px;font-size:12px;background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.ph.avail .pill{opacity:1!important;pointer-events:auto}
+body.ph .pill.sel{background:rgba(255,255,255,.26)}
+body.ph .pill b,body.ph .pill small,body.ph .pill em{display:none}
+body.ph .pill u{width:30px;height:3px}
+body.ph #fbar button span:not(.dots){display:inline}body.ph #fbar{width:max-content}body.ph #fbar button{padding:0 11px;font-size:12.5px;gap:7px}
+@media(max-width:374px){body.ph #fbar button{padding:0 8px;font-size:12px}}
+body.ph #fc{padding:18px;border-radius:24px;bottom:calc(env(safe-area-inset-bottom) + 152px)}
+body.ph #fc h3{font-size:30px}body.ph #fc p{margin-top:10px;font-size:12.5px;line-height:1.5}
+body.ph #fc .ul{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;margin-top:12px}
+body.ph #fc .ul button small{font-size:8px;letter-spacing:0}
+body.ph #fc .go{margin-top:12px;height:44px}
+body.ph #fhint{display:flex;align-items:center;gap:8px;position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 74px);transform:translateX(-50%);z-index:4;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:500;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .6s}
+body.ph #fhint svg{width:18px;height:18px}body.ph #fhint.on{opacity:1}body.ph.avail #fhint{opacity:0}
+body.ph.ls #pills{left:calc(env(safe-area-inset-left) + 14px);right:auto;width:min(330px,44vw);bottom:10px}
+body.ph.ls #fbar{left:auto;right:calc(env(safe-area-inset-right) + 14px);transform:none;bottom:10px}
+body.ph.ls #fc{left:auto;right:calc(env(safe-area-inset-right) + 14px);width:300px;top:66px;bottom:74px;overflow-y:auto;transform:translateX(16px)}body.ph.ls #fc.on{transform:none}
 </style>
 <section id="fac" class="view">
  <div class="bgb" style="background-image:url(a/fr_d_m.webp)"></div><div class="bgb n" style="background-image:url(a/fr_n_m.webp)"></div>
@@ -197,6 +219,7 @@ body.avail #leg{opacity:1;transform:translate(-50%,0)}
  </div>
  <div class="pills" id="pills"></div>
  <div id="leg" class="g"><span data-s="m"><i></i>Müsait <b id="lgM">0</b></span><span data-s="s"><i></i>Satıldı <b id="lgS">0</b></span></div>
+ <div id="fhint" class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg>Sürükleyerek binayı gezin</div>
  <div id="ftitle"><small>BİNA · ÖN CEPHE</small><h2>North Garden</h2></div>
  <div id="fc" class="g"></div>
  <nav id="fbar" class="g">
@@ -303,7 +326,7 @@ let aCam=null;   // yakınlaştırma
 function aLayout(){const k=night?1:0;aSt.forEach((st,i)=>{const a=AER[i];const f=fit(st,a.iw,a.ih,a.roi);st._f=f});aCam&&aZoomTo(aCam,true);zlPlace()}
 function zlPlace(){const k=night?1:0,st=aSt[k],s=+st.dataset.s,x=+st.dataset.x,y=+st.dataset.y,z=aCam?aCam.t:{s:1,tx:0,ty:0};
  $$('#zl button').forEach(b=>{const Z=ZONES.find(q=>q.id===b.dataset.z),c=ctr(Z.p[k]);const sx=AER[k].iw/1600*0+s*(AER[k].iw===1600?1:1);
-  const px=x+c[0]*s,py=y+c[1]*s;b.style.left=(z.tx+px*z.s)+'px';b.style.top=(z.ty+py*z.s)+'px'})}
+  const px=x+c[0]*s,py=y+c[1]*s;const hw=b.offsetWidth/2+10;b.style.left=(aCam?z.tx+px*z.s:Math.max(hw,Math.min(innerWidth-hw,px)))+'px';b.style.top=(z.ty+py*z.s)+'px'})}
 function aZoomTo(zn,instant){const k=night?1:0,Z=ZONES.find(q=>q.id===zn),roi=Z.roi[k],st=aSt[k],s=+st.dataset.s,x=+st.dataset.x,y=+st.dataset.y;
  const W=innerWidth,H=innerHeight,mob=W<700,rw=(roi[2]-roi[0])*s,rh=(roi[3]-roi[1])*s,zs=Math.min(W*(mob?.94:.62)/rw,H*(mob?.5:.8)/rh,4);
  const cx=x+(roi[0]+roi[2])/2*s,cy=y+(roi[1]+roi[3])/2*s,ax=mob?W/2:W*.36,ay=mob?H*.32:H/2;
@@ -344,14 +367,14 @@ $('#iGo').onclick=async()=>{
  setTimeout(()=>intro.remove(),2000);
  preload();
 };
-function preload(){[0,1,2,3,4,5,6].forEach(k=>{const i=new Image();i.src=tSrc(k)});['a/fr_d.webp','a/fr_n.webp','a/aer_n.webp'].forEach(p=>{const i=new Image();i.src=src(p)})}
+function preload(){[0,1,2,3,4,5,6].forEach(k=>{const i=new Image();i.src=tSrc(k)});['a/fr_d.webp','a/fr_n.webp',src('a/aer_n.webp')].forEach(p=>{const i=new Image();i.src=p})}
 
 /* ---------- GÜNDÜZ / GECE ---------- */
 const dn=$('#dn');
 function dnMove(){const b=dn.querySelector(`[data-v="${night?1:0}"]`),i=dn.querySelector('i');dn.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`}
 async function setNight(v){if(v===night)return;night=v;dnMove();document.body.classList.toggle('night',v);
  const im=aSt[1].querySelector('img');if(v&&!im.getAttribute('src'))await ld(im,src('a/aer_n.webp'));
- const fn=$('#fac .lay.n img');if(v&&!fn.getAttribute('src'))await ld(fn,src('a/fr_n.webp'));
+ const fn=$('#fac .lay.n img');if(v&&!fn.getAttribute('src'))await ld(fn,'a/fr_n.webp');
  aLays.forEach((l,k)=>l.classList.toggle('on',k===(v?1:0)));aLayout();
  if(view==='tour'&&v){setNight(false)}}
 dn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(view==='tour'&&b.dataset.v==='1')return;setNight(b.dataset.v==='1')});
@@ -369,31 +392,61 @@ $('#flr').innerHTML=FLR.map(f=>{const x1=f.b===6?1840:905,d=`M70,${f.y[0]}H${x1}
 $('#cells').innerHTML=FLR.map(f=>units(f).map(u=>{const x=u.b[0]+6,w=u.b[1]-u.b[0]-12,y=f.y[0]+6,h=f.y[1]-f.y[0]-12,lw=String(u.n).length*14+46;
  return `<g data-n="${u.n}" data-s="${st(u.n)}" data-f="${f.k}"><rect class="c" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><g class="lb" transform="translate(${x+w/2},${y+h/2})"><rect x="${-lw/2}" y="-19" width="${lw}" height="38" rx="19"/><circle cx="${-lw/2+19}" cy="0" r="6"/><text x="${-lw/2+32}" y="1">${u.n}</text></g></g>`}).join('')).join('');
 $('#pills').innerHTML=FLR.map((f,i)=>{const us=units(f),m=us.filter(u=>st(u.n)==='m').length;
- return `<button class="pill g" data-f="${f.k}" style="--d:${.3+i*.08}s"><b>${f.k}</b>${f.ad}<u>${us.map(u=>`<i style="flex:1;background:${st(u.n)==='m'?'var(--ok)':'var(--no)'}"></i>`).join('')}</u><small>${m} müsait</small></button>`}).join('');
-function fLayout(){const f=fit(fSt,1920,1440,FROI,innerWidth<700?1:.98);
+ return `<button class="pill g" data-f="${f.k}" style="--d:${.3+i*.08}s"><b>${f.k}</b><span>${f.k==='Z'?'Zemin<em style="font-style:normal">&nbsp;Kat</em>':f.ad}</span><u>${us.map(u=>`<i style="flex:1;background:${st(u.n)==='m'?'var(--ok)':'var(--no)'}"></i>`).join('')}</u><small>${m} müsait</small></button>`}).join('');
+/* telefonda bina: parmakla sürükle, iki parmakla yakınlaştır */
+const FW=1920,FH=1440,PH=()=>innerWidth<=600||(innerHeight<=500&&innerWidth<=1000);
+let fP=null,fBase=1;
+const fCover=()=>Math.max(innerWidth/FW,innerHeight/FH),fOpen=()=>$('#fc').classList.contains('on'),fLS=()=>innerWidth>innerHeight;
+function fClamp(){const W=innerWidth,H=innerHeight,w=FW*fP.s,h=FH*fP.s,c=fOpen(),ls=fLS(),ex=c&&ls?320:0,ey=c&&!ls?H-$('#fc').offsetTop:0;
+ fP.x=w>=W?Math.min(0,Math.max(W-w-ex,fP.x)):(W-w)/2;fP.y=h>=H?Math.min(0,Math.max(H-h-ey,fP.y)):(H-h)/2-(ey?ey*.4:0)}
+function fPut(ms){const k=fP.s/fBase,w=FW*fBase,h=FH*fBase;fSt.style.transition=ms?`transform ${ms}ms cubic-bezier(.16,1,.3,1)`:'none';
+ fSt.style.transformOrigin='50% 50%';fSt.style.transform=`translate3d(${fP.x-w/2*(1-k)}px,${fP.y-h/2*(1-k)}px,0) scale(${k})`}
+function fRaster(){fBase=fP.s;fSt.style.width=FW*fBase+'px';fSt.style.height=FH*fBase+'px'}
+function fNow(){const r=fSt.getBoundingClientRect();fP.x=r.left;fP.y=r.top;fP.s=r.width/FW}
+function fPhone(){const W=innerWidth,H=innerHeight;if(!fP||fP.W!==W||fP.H!==H){const s=fCover();fP={W,H,s,x:W/2-FW/2*s,y:fLS()?H*.46-790*s:H/2-FH/2*s}}
+ fClamp();fRaster();const t=fSt.style.transition;fPut(0);fSt.style.transition=t}
+function fFocus(x1,x2,y1,y2){if(!document.body.classList.contains('ph')||!fP)return;fP.s=Math.max(fP.s,fCover());const ls=fLS(),W=innerWidth-(ls?320:0),t=66,b=ls?innerHeight-70:$('#fc').offsetTop;
+ if(x1!=null)fP.x=W/2-(x1+x2)/2*fP.s;fP.y=(t+b)/2-(y1+y2)/2*fP.s;fClamp();fPut(900)}
+{const F=$('#fac'),P=new Map();let mv=false,sx=0,sy=0,vx=0,vy=0,lt=0,pd0=0;
+ const mid=()=>{const a=[...P.values()];return a.length<2?[a[0].x,a[0].y,0]:[(a[0].x+a[1].x)/2,(a[0].y+a[1].y)/2,Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)]};let L=null;
+ F.addEventListener('pointerdown',e=>{if(e.isPrimary){P.clear();mv=false}if(!document.body.classList.contains('ph')||!fP||P.size>1||e.target.closest('#fc,#fbar,#pills'))return;
+  P.set(e.pointerId,{x:e.clientX,y:e.clientY});if(P.size===1){sx=e.clientX;sy=e.clientY;vx=vy=0;lt=performance.now()}else if(!mv){mv=true;fNow()}L=mid()});
+ addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p)return;p.x=e.clientX;p.y=e.clientY;
+  if(!mv){if(Math.hypot(e.clientX-sx,e.clientY-sy)<8)return;mv=true;fNow();L=mid();$('#fhint').classList.remove('on');return}
+  const m=mid(),n=performance.now(),d=Math.max(8,n-lt);
+  if(P.size===2&&L[2]){const c=fCover(),s=Math.max(Math.min(innerWidth/FW,c),Math.min(c*1.7,fP.s*m[2]/L[2])),q=s/fP.s;fP.x=m[0]-(L[0]-fP.x)*q;fP.y=m[1]-(L[1]-fP.y)*q;fP.s=s;vx=vy=0}
+  else{fP.x+=m[0]-L[0];fP.y+=m[1]-L[1];vx=vx*.5+(m[0]-L[0])/d*.5;vy=vy*.5+(m[1]-L[1])/d*.5}
+  lt=n;L=m;fClamp();fPut(0)},{passive:true});
+ const up=e=>{if(!P.delete(e.pointerId))return;if(P.size){L=mid();vx=vy=0;return}if(!mv)return;
+  if(Math.abs(fP.s-fBase)>.001){fRaster();fPut(0)}else if(performance.now()-lt<80&&Math.hypot(vx,vy)>.1){fP.x+=vx*260;fP.y+=vy*260;fClamp();fPut(800)}};
+ addEventListener('pointerup',up);addEventListener('pointercancel',up);
+ F.addEventListener('click',e=>{if(mv&&!e.target.closest('#fc,#fbar,#pills')){e.stopPropagation();e.preventDefault()}},true)}
+function fLayout(){const ph=PH();document.body.classList.toggle('ph',ph);document.body.classList.toggle('ls',ph&&fLS());if(ph)return fPhone();fP=null;
+ const f=fit(fSt,1920,1440,FROI,innerWidth<700?1:.98);
  $$('.pill').forEach(p=>{const F=FLR.find(q=>q.k===p.dataset.f);const x=Math.max(14,f.x+30*f.s),y=f.y+(F.y[0]+F.y[1])/2*f.s;p.style.left=x+'px';p.style.top=y+'px'})}
 const all=FLR.flatMap(units);$('#lgM').textContent=all.filter(u=>st(u.n)==='m').length;$('#lgS').textContent=all.filter(u=>st(u.n)==='s').length;
 function fcFloor(k){const f=FLR.find(q=>q.k===k),us=units(f),m=us.filter(u=>st(u.n)==='m').length;selF(k);
  $('#fc').innerHTML=`<button class="x" data-x>✕</button><small>NORTH GARDEN · ÖN CEPHE</small><h3>${f.ad}</h3><p>Bu katta ön cepheye bakan ${us.length} daire var, ${m} tanesi müsait. Bir daireye dokunun.</p><div class="ul">${us.map(u=>`<button data-s="${st(u.n)}" data-n="${u.n}">${u.n}<small>${st(u.n)==='m'?'MÜSAİT':'SATILDI'}</small></button>`).join('')}</div><button class="go" data-g>İç mekânları gör</button>`;
- $('#fc').classList.add('on')}
+ $('#fc').classList.add('on');fFocus(f.b<6?BAYS[0][0]:null,BAYS[f.b-1][1],f.y[0],f.y[1])}
 function fcUnit(n){const u=all.find(q=>q.n===n),s=st(n);selF(u.f.k);selU(n);
  $('#fc').innerHTML=`<button class="x" data-x>✕</button><small>${u.f.ad.toLocaleUpperCase('tr')} · ÖN CEPHE</small><h3>Daire ${n}</h3><span class="st" data-s="${s}"><i></i>${s==='m'?'Müsait':'Satıldı'}</span><p>${s==='m'?'Bu daire satışta. Detaylı bilgi ve fiyat için satış ofisimizle iletişime geçin.':'Bu daire satılmıştır. Aynı kattaki müsait daireler için kat listesine dönün.'}</p><button class="go" data-g>İç mekânları gör</button>`;
- $('#fc').classList.add('on')}
+ $('#fc').classList.add('on');fFocus(u.b[0],u.b[1],u.f.y[0],u.f.y[1])}
 const selF=k=>{$$('#flr g,.pill').forEach(g=>g.classList.toggle('sel',g.dataset.f===k));$$('#cells>g').forEach(g=>g.classList.toggle('fh',k!=null&&g.dataset.f===k))},selU=n=>{$$('#cells>g').forEach(g=>g.classList.toggle('sel',+g.dataset.n===n))};
-function fcClose(){$('#fc').classList.remove('on');selF(null);selU(null)}
+function fcClose(){const o=fOpen();$('#fc').classList.remove('on');selF(null);selU(null);if(o&&fP){fClamp();fPut(700)}}
 $('#cells').addEventListener('mouseover',e=>{const g=e.target.closest('#cells>g');$$('#flr g').forEach(q=>q.classList.toggle('hv',!!g&&q.dataset.f===g.dataset.f))});$('#cells').addEventListener('mouseleave',()=>$$('#flr g').forEach(q=>q.classList.remove('hv')));
 $('#fac').addEventListener('click',e=>{const t=e.target;if(t.closest('[data-x]'))return fcClose();if(t.closest('[data-g]'))return galOpen(0);
  const u=t.closest('[data-n]');if(u)return fcUnit(+u.dataset.n);const f=t.closest('[data-f]');if(f)return fcFloor(f.dataset.f)});
 $('#bAv').onclick=()=>{const on=!document.body.classList.contains('avail');document.body.classList.toggle('avail',on);$('#bAv').classList.toggle('on',on);fcClose()};
 $('#b360f').onclick=()=>go360();$('#bIntF').onclick=()=>galOpen(0);
 async function goFacade(){
- const d=$('#fac .lay.d img');await ld(d,src('a/fr_d.webp'));if(night)await ld($('#fac .lay.n img'),src('a/fr_n.webp'));
+ fP=null;
+ const d=$('#fac .lay.d img');await ld(d,'a/fr_d.webp');if(night)await ld($('#fac .lay.n img'),'a/fr_n.webp');
  const k=night?1:0,Z=ZONES[0];$('#aer').classList.add('zoom');aZoomTo('B');
  const ls=aLays[k];ls.style.transition='opacity 1.1s ease,transform 1.4s cubic-bezier(.7,0,.25,1),filter 1.2s ease';ls.style.filter='blur(8px)';
  fSt.style.transformOrigin='50% 50%';fLayout();fSt.style.transition='none';fSt.style.transform+=' scale(1.18)';fSt.style.filter='blur(16px)';
  await wait(750);show('fac');fLayout();fSt.style.transform+=' scale(1.18)';
  requestAnimationFrame(()=>requestAnimationFrame(()=>{fSt.style.transition='transform 1.6s cubic-bezier(.16,1,.3,1),filter 1.2s ease';fLayout();fSt.style.filter=''}));
- setTimeout(()=>{$('#fac').classList.add('on2');aLays.forEach(l=>{l.style.filter=''});aReset()},1200);
+ setTimeout(()=>{$('#fac').classList.add('on2');$('#fhint').classList.add('on');setTimeout(()=>$('#fhint').classList.remove('on'),4500);aLays.forEach(l=>{l.style.filter=''});aReset()},1200);
  setBack('Kuşbakışı',backToAer);
 }
 function backToAer(){fcClose();document.body.classList.remove('avail');$('#bAv').classList.remove('on');

@@ -1515,12 +1515,19 @@ function tvLoad(k) {   // blob olarak tamamını indir → ağ beklemesi sıfır
     v.src = URL.createObjectURL(bl); try { v.load(); } catch (e) {} })).catch(() => { TVL[k] = null; return null; });
   return TVL[k];
 }
-function gLoad(all) {   // yakından uzağa sırayla indir (aynı anda en fazla 2)
-  const order = [tmod(tCur), tmod(tCur - 1)]; for (let d = 1; d < TN; d++) { order.push(tmod(tCur + d), tmod(tCur - 1 - d)); }
-  const list = [...new Set(order)].slice(0, all === false ? 2 : TN);
-  if (tLoadQ) { tLoadQ.list = list; return; }
-  tLoadQ = { list }; let run = 0;
-  const next = () => { while (run < 2 && tLoadQ.list.length) { const k = tLoadQ.list.shift(); if (TVL[k]) continue; run++; tvLoad(k).then(() => { run--; next(); }); } if (!run && !tLoadQ.list.length) tLoadQ = null; };
+function tvDrop(k) {   // uzak videoyu bellekten at
+  const v = TV[k]; if (!v || tVis === v) return; const u = v.src; v.removeAttribute('src'); try { v.load(); } catch (e) {} if (u && u.startsWith('blob:')) URL.revokeObjectURL(u);
+  v.remove(); TV[k] = null; TVL[k] = null;
+}
+function gLoad() {   // yalnız yakındaki geçişler: önce iki yan, sonra birer adım ötesi (aynı anda tek indirme)
+  const c = tmod(Math.round(tPos)), R = TOUCH ? 2 : 3, want = [tmod(c), tmod(c - 1)];
+  for (let d = 1; d < R; d++) want.push(tmod(c + d), tmod(c - 1 - d));
+  const keep = new Set(want);
+  TV.forEach((v, k) => { if (v && !keep.has(k)) tvDrop(k); });
+  if (tLoadQ) { tLoadQ.list = want.slice(); return Promise.resolve(true); }
+  tLoadQ = { list: want.slice() };
+  const next = () => { if (!tLoadQ) return; while (tLoadQ.list.length && TVL[tLoadQ.list[0]]) tLoadQ.list.shift();
+    if (!tLoadQ.list.length) { tLoadQ = null; return; } const k = tLoadQ.list.shift(); tvLoad(k).then(() => setTimeout(next, 120)); };
   next(); return Promise.resolve(true);
 }
 const tvT = (v, f) => Math.max(.001, Math.min(v._D - .02, f * (v._D - .034) + .017));

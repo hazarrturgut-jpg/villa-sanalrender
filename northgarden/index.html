@@ -16,7 +16,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 img{user-select:none;-webkit-user-drag:none}
 .g{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--gb);box-shadow:0 18px 50px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.14)}
 .view{position:fixed;inset:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .9s var(--e),visibility 0s .9s}
-.view.on{opacity:1;visibility:visible;transition:opacity .9s var(--e)}
+.view.on{opacity:1;visibility:visible;transition:opacity .9s var(--e)}.view:not(.on),.view:not(.on) *{pointer-events:none!important}
 .stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
 .stage img{position:absolute;inset:0;width:100%;height:100%;display:block}
 .stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -138,23 +138,26 @@ body.intro #top #dn,body.intro #top #back{opacity:0;pointer-events:none}
 <style>
 #fac{z-index:12}
 #fac .lay{position:absolute;inset:0;transition:opacity 1.1s ease}#fac .lay.n{opacity:0}body.night #fac .lay.n{opacity:1}
-#fac .flr path{fill:transparent;stroke:#fff;stroke-width:1.6;stroke-opacity:0;vector-effect:non-scaling-stroke;cursor:pointer;pointer-events:all;transition:stroke-opacity .5s,fill .4s}
+#fac .flr path{fill:transparent;stroke:#fff;stroke-width:1.6;stroke-opacity:0;vector-effect:non-scaling-stroke;pointer-events:none;transition:stroke-opacity .5s,fill .4s}
 #fac.on .flr path{stroke-opacity:.38}
-#fac .flr g:hover path,#fac .flr g.sel path{stroke-opacity:1;fill:rgba(255,255,255,.12);filter:drop-shadow(0 0 6px rgba(255,255,255,.7))}
+#fac .flr g.hv path,#fac .flr g.sel path{stroke-opacity:1;fill:rgba(255,255,255,.12);filter:drop-shadow(0 0 6px rgba(255,255,255,.7))}
 #fac .flr .glw{stroke:#fff;stroke-width:8;opacity:0;filter:url(#blur2);pointer-events:none;transition:opacity .5s}
-#fac .flr g:hover .glw,#fac .flr g.sel .glw{opacity:.35}
-#fac .cells{opacity:0;pointer-events:none;transition:opacity .6s}
-body.avail #fac .cells{opacity:1;pointer-events:auto}body.avail #fac .flr{opacity:0;pointer-events:none}
+#fac .flr g.hv .glw,#fac .flr g.sel .glw{opacity:.35}
+#fac .cells{opacity:0;transition:opacity .9s .5s}#fac.on2 .cells{opacity:1}
+body.avail #fac .flr{opacity:0}
 #fac .flr{transition:opacity .5s}
 .cells g{cursor:pointer}
-.cells rect.c{fill:var(--sc);fill-opacity:.16;stroke:var(--sc);stroke-width:1.5;vector-effect:non-scaling-stroke;transition:fill-opacity .3s}
-.cells g:hover rect.c,.cells g.sel rect.c{fill-opacity:.38;stroke:#fff}
+.cells rect.c{fill:#fff;fill-opacity:.05;stroke:#fff;stroke-opacity:.8;stroke-width:1.6;filter:drop-shadow(0 0 3px rgba(0,0,0,.45));vector-effect:non-scaling-stroke;transition:fill .35s,fill-opacity .35s,stroke .35s,stroke-opacity .35s;pointer-events:all}
+.cells .lb{opacity:0;transition:opacity .3s;pointer-events:none}
+.cells g.fh rect.c{fill-opacity:.2;stroke-opacity:1;filter:drop-shadow(0 0 6px rgba(255,255,255,.9))}.cells g.fh .lb{opacity:.9}
+body.avail .cells rect.c{fill:var(--sc);fill-opacity:.2;stroke:var(--sc);stroke-opacity:1}body.avail .cells .lb{opacity:1}
+.cells g:hover rect.c,.cells g.sel rect.c{fill-opacity:.32;stroke:#fff;stroke-opacity:1;filter:drop-shadow(0 0 8px rgba(255,255,255,.8))}.cells g:hover .lb,.cells g.sel .lb{opacity:1}
 .cells .lb rect{fill:rgba(16,16,18,.62);stroke:rgba(255,255,255,.25);stroke-width:1;vector-effect:non-scaling-stroke}
 .cells .lb circle{fill:var(--sc)}.cells .lb text{fill:#fff;font:600 22px var(--sf);dominant-baseline:middle}
 [data-s=m]{--sc:var(--ok)}[data-s=s]{--sc:var(--no)}
 .pills{position:absolute;left:0;top:0;z-index:3;pointer-events:none}
 .pill{position:absolute;transform:translate(0,-50%);display:flex;align-items:center;gap:10px;height:38px;padding:0 14px 0 6px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;pointer-events:auto;opacity:0;transition:opacity .7s var(--e) var(--d),background .3s}
-#fac.on .pill{opacity:1}body.avail .pill{opacity:0!important;pointer-events:none}
+#fac.on .pill{opacity:1}body.avail .pill{opacity:0!important;pointer-events:none}body.avail #ftitle{opacity:0}#ftitle{transition:opacity .5s}
 .pill b{width:28px;height:28px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:12px}
 .pill u{display:flex;gap:2px;width:34px;height:4px;border-radius:2px;overflow:hidden;text-decoration:none}.pill u i{display:block;height:100%}
 .pill small{font-size:11px;font-weight:600;color:var(--ok)}
@@ -373,13 +376,14 @@ const all=FLR.flatMap(units);$('#lgM').textContent=all.filter(u=>st(u.n)==='m').
 function fcFloor(k){const f=FLR.find(q=>q.k===k),us=units(f),m=us.filter(u=>st(u.n)==='m').length;selF(k);
  $('#fc').innerHTML=`<button class="x" data-x>✕</button><small>NORTH GARDEN · ÖN CEPHE</small><h3>${f.ad}</h3><p>Bu katta ön cepheye bakan ${us.length} daire var, ${m} tanesi müsait. Bir daireye dokunun.</p><div class="ul">${us.map(u=>`<button data-s="${st(u.n)}" data-n="${u.n}">${u.n}<small>${st(u.n)==='m'?'MÜSAİT':'SATILDI'}</small></button>`).join('')}</div><button class="go" data-g>İç mekânları gör</button>`;
  $('#fc').classList.add('on')}
-function fcUnit(n){const u=all.find(q=>q.n===n),s=st(n);selU(n);
+function fcUnit(n){const u=all.find(q=>q.n===n),s=st(n);selF(u.f.k);selU(n);
  $('#fc').innerHTML=`<button class="x" data-x>✕</button><small>${u.f.ad.toLocaleUpperCase('tr')} · ÖN CEPHE</small><h3>Daire ${n}</h3><span class="st" data-s="${s}"><i></i>${s==='m'?'Müsait':'Satıldı'}</span><p>${s==='m'?'Bu daire satışta. Detaylı bilgi ve fiyat için satış ofisimizle iletişime geçin.':'Bu daire satılmıştır. Aynı kattaki müsait daireler için kat listesine dönün.'}</p><button class="go" data-g>İç mekânları gör</button>`;
  $('#fc').classList.add('on')}
-const selF=k=>{$$('#flr g,.pill').forEach(g=>g.classList.toggle('sel',g.dataset.f===k))},selU=n=>{$$('#cells>g').forEach(g=>g.classList.toggle('sel',+g.dataset.n===n))};
+const selF=k=>{$$('#flr g,.pill').forEach(g=>g.classList.toggle('sel',g.dataset.f===k));$$('#cells>g').forEach(g=>g.classList.toggle('fh',k!=null&&g.dataset.f===k))},selU=n=>{$$('#cells>g').forEach(g=>g.classList.toggle('sel',+g.dataset.n===n))};
 function fcClose(){$('#fc').classList.remove('on');selF(null);selU(null)}
+$('#cells').addEventListener('mouseover',e=>{const g=e.target.closest('#cells>g');$$('#flr g').forEach(q=>q.classList.toggle('hv',!!g&&q.dataset.f===g.dataset.f))});$('#cells').addEventListener('mouseleave',()=>$$('#flr g').forEach(q=>q.classList.remove('hv')));
 $('#fac').addEventListener('click',e=>{const t=e.target;if(t.closest('[data-x]'))return fcClose();if(t.closest('[data-g]'))return galOpen(0);
- const u=t.closest('[data-n]');if(u)return fcUnit(+u.dataset.n);const f=t.closest('[data-f]');if(f&&!document.body.classList.contains('avail'))return fcFloor(f.dataset.f)});
+ const u=t.closest('[data-n]');if(u)return fcUnit(+u.dataset.n);const f=t.closest('[data-f]');if(f)return fcFloor(f.dataset.f)});
 $('#bAv').onclick=()=>{const on=!document.body.classList.contains('avail');document.body.classList.toggle('avail',on);$('#bAv').classList.toggle('on',on);fcClose()};
 $('#b360f').onclick=()=>go360();$('#bIntF').onclick=()=>galOpen(0);
 async function goFacade(){

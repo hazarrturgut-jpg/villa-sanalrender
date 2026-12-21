@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>North Garden Residence · TrueTime</title>
+<meta name="description" content="North Garden Residence — kuşbakışı proje, 360° tur, daire durumları ve iç mekânlar.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--sf:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,"Helvetica Neue",sans-serif;--serif:"Cormorant Garamond",Georgia,serif;--e:cubic-bezier(.16,1,.3,1);--gold:#f1d9a6;--ok:#32D74B;--no:#FF453A;
+ --glass:rgba(22,22,26,.46);--gb:rgba(255,255,255,.18);--blur:blur(24px) saturate(1.8)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#050506;color:#fff;font-family:var(--sf);overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{user-select:none;-webkit-user-drag:none}
+.g{background:var(--glass);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur);border:1px solid var(--gb);box-shadow:0 18px 50px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.14)}
+.view{position:fixed;inset:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .9s var(--e),visibility 0s .9s}
+.view.on{opacity:1;visibility:visible;transition:opacity .9s var(--e)}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+.stage img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.bgb{position:absolute;inset:-6%;background-size:cover;background-position:center;filter:blur(34px) brightness(.62) saturate(1.1);transform:scale(1.1);transition:opacity 1.1s}#fac .bgb.n{opacity:0}body.night #fac .bgb.n{opacity:1}#fac .stage{box-shadow:0 0 120px 40px rgba(0,0,0,.25)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ ÜST ÇUBUK ============ -->
+<style>
+#top{position:fixed;left:0;right:0;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top) + 18px) clamp(16px,3vw,34px) 0;pointer-events:none}
+#top>*{pointer-events:auto}
+#back{display:flex;align-items:center;gap:8px;height:40px;padding:0 16px 0 12px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.14em;opacity:0;transform:translateX(-8px);transition:.6s var(--e);pointer-events:none}
+#back.on{opacity:1;transform:none;pointer-events:auto}#back svg{width:16px;height:16px}
+#rt{display:flex;align-items:center;gap:10px;margin-left:auto}
+#brand{height:30px;opacity:.95}
+#dn{position:relative;display:flex;padding:4px;border-radius:999px}
+#dn button{position:relative;z-index:1;height:32px;padding:0 14px;border-radius:999px;font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px;color:rgba(255,255,255,.8);transition:color .35s}
+#dn button.on{color:#111}#dn button svg{width:14px;height:14px}
+#dn i{position:absolute;top:4px;left:0;height:32px;border-radius:999px;background:#fff;transition:transform .5s var(--e),width .5s var(--e)}
+body.intro #top #dn,body.intro #top #back{opacity:0;pointer-events:none}
+@media(max-width:600px){#brand{height:22px}#dn button span{display:none}#dn button{padding:0 11px}}
+</style>
+<div id="top">
+ <button id="back" class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span>KUŞBAKIŞI</span></button>
+ <div id="rt">
+  <div id="dn" class="g"><button data-v="0" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span>Gündüz</span></button><button data-v="1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg><span>Gece</span></button><i></i></div>
+  <img id="brand" src="a/logo.png" alt="TrueTime">
+ </div>
+</div>
+
+<!-- ============ AÇILIŞ ============ -->
+<style>
+#intro{z-index:30;background:#050506}
+#intro .ph{position:absolute;inset:0;background:url(a/fr_n_m.webp) center/cover;transform:scale(1.08);animation:kb 22s ease-in-out infinite alternate;filter:brightness(.62)}
+@keyframes kb{to{transform:scale(1.16) translate(-1.5%,-1%)}}
+#intro::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 50% 45%,transparent,rgba(0,0,0,.65)),linear-gradient(180deg,rgba(0,0,0,.45),transparent 30%,transparent 60%,rgba(0,0,0,.7))}
+#intro .in{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+#intro .lg{width:min(260px,58vw);opacity:0;transform:translateY(10px);animation:up 1.2s var(--e) .2s forwards}
+#intro .ey{margin-top:30px;font-size:11px;font-weight:600;letter-spacing:.42em;color:var(--gold);opacity:0;animation:up 1.2s var(--e) .45s forwards}
+#intro h1{margin-top:14px;font:500 clamp(44px,8vw,96px)/1 var(--serif);letter-spacing:-.01em;opacity:0;animation:up 1.3s var(--e) .6s forwards}
+#intro h1 em{display:block;font-style:italic;color:var(--gold)}
+#intro p{margin-top:18px;max-width:440px;font-size:15px;line-height:1.6;color:rgba(255,255,255,.72);opacity:0;animation:up 1.3s var(--e) .8s forwards}
+#iGo{margin-top:34px;display:flex;align-items:center;gap:14px;height:56px;padding:0 10px 0 28px;border-radius:999px;font-size:13px;font-weight:600;letter-spacing:.12em;opacity:0;animation:up 1.3s var(--e) 1s forwards;transition:background .3s}
+#iGo:hover{background:rgba(255,255,255,.2)}
+#iGo b{width:38px;height:38px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center}#iGo b svg{width:16px;height:16px}
+@keyframes up{to{opacity:1;transform:none}}
+#intro.out .ph{transition:transform 1.6s cubic-bezier(.6,0,.2,1),filter 1.6s;transform:scale(1.7);filter:blur(14px) brightness(.4)}
+#intro.out .in{transition:opacity .6s,transform 1.2s var(--e);opacity:0;transform:scale(.96)}
+</style>
+<section id="intro" class="view on">
+ <div class="ph"></div>
+ <div class="in">
+  <img class="lg" src="a/logo.png" alt="TrueTime">
+  <div class="ey">KONUT PROJESİ</div>
+  <h1>North Garden<em>Residence</em></h1>
+  <p>Yeşilin ortasında, şehrin içinde. Kuşbakışı keşfedin, binanın etrafında dönün, size uygun daireyi seçin.</p>
+  <button id="iGo" class="g">PROJEYİ GÖR <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></b></button>
+ </div>
+</section>
+
+<!-- ============ KUŞBAKIŞI ============ -->
+<style>
+#aer{z-index:10}
+#aer .lay{position:absolute;inset:0;opacity:0;transition:opacity 1.1s ease;pointer-events:none}#aer .lay.on{opacity:1;pointer-events:auto}
+#aer .stage{transition:none}
+.zn path{fill:none}
+.zn .hit{fill:rgba(241,217,166,.07);stroke:none;cursor:pointer;pointer-events:all;transition:fill .4s}
+.zn .gl{stroke:var(--gold);stroke-width:14;opacity:0;filter:url(#blur);transition:opacity 1.2s 1s}#aer.drawn .zn .gl{opacity:.45}
+.zn .ln{stroke:#fff6e0;stroke-width:3.4;stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s cubic-bezier(.65,0,.35,1) var(--d)}
+.zn .dash{stroke:#ffe6a8;stroke-width:4;stroke-dasharray:.012 .05;opacity:0;animation:fl 3s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-.124}}
+#aer.drawn .zn .ln{stroke-dashoffset:0}#aer.drawn .zn .dash{opacity:.9;transition:opacity 1s 1.6s}
+.zn:hover .hit,.zn.hov .hit{fill:rgba(241,217,166,.16)}
+#aer.drawn .zn:hover .gl,#aer.drawn .zn.hov .gl{opacity:.85}
+.zl{position:absolute;left:0;top:0;z-index:3;pointer-events:none}
+.zl button{position:absolute;transform:translate(-50%,-50%) translateY(10px);opacity:0;display:flex;align-items:center;gap:10px;padding:6px 16px 6px 6px;border-radius:999px;white-space:nowrap;pointer-events:none;transition:opacity .8s var(--e),transform .8s var(--e),background .3s}
+#aer.drawn .zl button{opacity:1;transform:translate(-50%,-50%);pointer-events:auto;transition-delay:calc(var(--d) + 1.2s),calc(var(--d) + 1.2s),0s}
+.zl button i{width:32px;height:32px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-style:normal}.zl button i svg{width:16px;height:16px}
+.zl button span{display:flex;flex-direction:column;align-items:flex-start;line-height:1.15}.zl button b{font-size:14px;font-weight:600;letter-spacing:-.01em}.zl button small{font-size:10.5px;color:rgba(255,255,255,.7)}
+.zl button:hover{background:rgba(255,255,255,.22)}
+#hint{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 74px);transform:translate(-50%,-6px);z-index:4;padding:9px 16px;border-radius:999px;font-size:12.5px;font-weight:500;opacity:0;transition:.8s var(--e);pointer-events:none;white-space:nowrap}
+#aer.drawn #hint{opacity:1;transform:translate(-50%,0);transition-delay:2.4s}
+#aer.zoom .zl,#aer.zoom #hint,#aer.zoom #dock{opacity:0!important;pointer-events:none!important}
+#dock{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translate(-50%,14px);z-index:5;display:flex;gap:4px;padding:6px;border-radius:999px;opacity:0;transition:opacity .8s var(--e),transform .8s var(--e);max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+#dock::-webkit-scrollbar{display:none}
+#aer.drawn #dock{opacity:1;transform:translate(-50%,0);transition-delay:1.6s}
+#dock button{flex:none;display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:600;color:rgba(255,255,255,.9);transition:background .3s}
+#dock button:hover{background:rgba(255,255,255,.14)}
+#dock button.pr{background:#fff;color:#111}
+#dock button svg{width:17px;height:17px}
+#dock .sep{width:1px;margin:8px 2px;background:rgba(255,255,255,.18);flex:none}
+/* zon kartı */
+#zc{position:absolute;right:clamp(16px,3vw,40px);bottom:calc(env(safe-area-inset-bottom) + 28px);z-index:6;width:min(340px,calc(100vw - 32px));border-radius:26px;padding:22px;opacity:0;transform:translateY(16px) scale(.98);pointer-events:none;transition:.7s var(--e)}
+#zc.on{opacity:1;transform:none;pointer-events:auto}
+#zc small{font-size:10.5px;font-weight:600;letter-spacing:.24em;color:var(--gold)}
+#zc h3{margin-top:6px;font:500 34px/1.05 var(--serif)}
+#zc p{margin-top:10px;font-size:13.5px;line-height:1.6;color:rgba(255,255,255,.78)}
+#zc .ph{margin-top:14px;height:150px;border-radius:16px;background-size:cover;background-position:center;cursor:zoom-in;position:relative;overflow:hidden}
+#zc .ph::after{content:"Fotoğrafı büyüt";position:absolute;right:10px;bottom:10px;font-size:11px;font-weight:600;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.5)}
+#zc .ph:empty:not([style*=url])::after{display:none}
+#zc .row{display:flex;gap:8px;margin-top:16px}
+#zc .row button{flex:1;height:44px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,255,255,.12);border:1px solid var(--gb)}
+#zc .row button.pr{background:#fff;color:#111;border-color:#fff}
+@media(max-width:600px){#zc{left:16px;right:16px;width:auto;bottom:calc(env(safe-area-inset-bottom) + 16px)}#zc .ph{height:120px}.zl button small{display:none}.zl button{padding:5px 12px 5px 5px}.zl button i{width:26px;height:26px}}
+</style>
+<section id="aer" class="view">
+ <svg width="0" height="0" style="position:absolute"><defs><filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter><filter id="blur2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter></defs></svg>
+ <div class="lay on" data-n="0"><div class="stage"><img src="a/aer_d.webp" alt="Kuşbakışı gündüz"><svg viewBox="0 0 1600 1600" preserveAspectRatio="none"></svg></div></div>
+ <div class="lay" data-n="1"><div class="stage"><img data-src="a/aer_n.webp" alt="Kuşbakışı gece"><svg viewBox="0 0 1600 1200" preserveAspectRatio="none"></svg></div></div>
+ <div class="zl" id="zl"></div>
+ <div id="hint" class="g">Bir alana dokunun</div>
+ <nav id="dock" class="g"></nav>
+ <div id="zc" class="g"><small id="zcK"></small><h3 id="zcT"></h3><p id="zcP"></p><div class="ph" id="zcPh"></div><div class="row" id="zcR"></div></div>
+</section>
+
+<!-- ============ BİNA CEPHESİ ============ -->
+<style>
+#fac{z-index:12}
+#fac .lay{position:absolute;inset:0;transition:opacity 1.1s ease}#fac .lay.n{opacity:0}body.night #fac .lay.n{opacity:1}
+#fac .flr path{fill:transparent;stroke:#fff;stroke-width:1.6;stroke-opacity:0;vector-effect:non-scaling-stroke;cursor:pointer;pointer-events:all;transition:stroke-opacity .5s,fill .4s}
+#fac.on .flr path{stroke-opacity:.38}
+#fac .flr g:hover path,#fac .flr g.sel path{stroke-opacity:1;fill:rgba(255,255,255,.12);filter:drop-shadow(0 0 6px rgba(255,255,255,.7))}
+#fac .flr .glw{stroke:#fff;stroke-width:8;opacity:0;filter:url(#blur2);pointer-events:none;transition:opacity .5s}
+#fac .flr g:hover .glw,#fac .flr g.sel .glw{opacity:.35}
+#fac .cells{opacity:0;pointer-events:none;transition:opacity .6s}
+body.avail #fac .cells{opacity:1;pointer-events:auto}body.avail #fac .flr{opacity:0;pointer-events:none}
+#fac .flr{transition:opacity .5s}
+.cells g{cursor:pointer}
+.cells rect.c{fill:var(--sc);fill-opacity:.16;stroke:var(--sc);stroke-width:1.5;vector-effect:non-scaling-stroke;transition:fill-opacity .3s}
+.cells g:hover rect.c,.cells g.sel rect.c{fill-opacity:.38;stroke:#fff}
+.cells .lb rect{fill:rgba(16,16,18,.62);stroke:rgba(255,255,255,.25);stroke-width:1;vector-effect:non-scaling-stroke}
+.cells .lb circle{fill:var(--sc)}.cells .lb text{fill:#fff;font:600 22px var(--sf);dominant-baseline:middle}
+[data-s=m]{--sc:var(--ok)}[data-s=s]{--sc:var(--no)}
+.pills{position:absolute;left:0;top:0;z-index:3;pointer-events:none}
+.pill{position:absolute;transform:translate(0,-50%);display:flex;align-items:center;gap:10px;height:38px;padding:0 14px 0 6px;border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap;pointer-events:auto;opacity:0;transition:opacity .7s var(--e) var(--d),background .3s}
+#fac.on .pill{opacity:1}body.avail .pill{opacity:0!important;pointer-events:none}
+.pill b{width:28px;height:28px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center;font-size:12px}
+.pill u{display:flex;gap:2px;width:34px;height:4px;border-radius:2px;overflow:hidden;text-decoration:none}.pill u i{display:block;height:100%}
+.pill small{font-size:11px;font-weight:600;color:var(--ok)}
+.pill:hover,.pill.sel{background:rgba(255,255,255,.24)}
+#fbar{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translateX(-50%);z-index:5;display:flex;gap:4px;padding:6px;border-radius:999px;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+#fbar::-webkit-scrollbar{display:none}
+#fbar button{flex:none;display:flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;font-size:13px;font-weight:600;transition:background .3s}
+#fbar button:hover{background:rgba(255,255,255,.14)}#fbar button svg{width:17px;height:17px}
+#fbar button.on{background:#fff;color:#111}
+#fbar .dots{display:flex;gap:4px}#fbar .dots i{width:8px;height:8px;border-radius:50%;background:var(--ok)}#fbar .dots i+i{background:var(--no)}
+#leg{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 74px);transform:translate(-50%,-8px);z-index:5;display:flex;gap:16px;padding:10px 18px;border-radius:999px;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:.6s var(--e)}
+body.avail #leg{opacity:1;transform:translate(-50%,0)}
+#leg span{display:flex;align-items:center;gap:7px}#leg i{width:9px;height:9px;border-radius:50%;background:var(--sc);box-shadow:0 0 10px var(--sc)}#leg b{color:rgba(255,255,255,.55);font-variant-numeric:tabular-nums}
+#ftitle{position:absolute;left:clamp(18px,4vw,56px);bottom:calc(env(safe-area-inset-bottom) + 90px);z-index:4;pointer-events:none}
+#ftitle small{font-size:10.5px;font-weight:600;letter-spacing:.3em;color:var(--gold)}#ftitle h2{font:500 clamp(36px,5vw,60px)/1 var(--serif);margin-top:6px;text-shadow:0 4px 30px rgba(0,0,0,.4)}
+/* kat / daire kartı */
+#fc{position:absolute;right:clamp(16px,3vw,40px);top:50%;z-index:6;width:min(340px,calc(100vw - 32px));border-radius:26px;padding:22px;opacity:0;transform:translate(16px,-50%);pointer-events:none;transition:.6s var(--e)}
+#fc.on{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+#fc .x{position:absolute;right:14px;top:14px;width:32px;height:32px;border-radius:50%;background:rgba(255,255,255,.12);font-size:13px}
+#fc small{font-size:10.5px;font-weight:600;letter-spacing:.24em;color:var(--gold)}
+#fc h3{margin-top:6px;font:500 36px/1 var(--serif)}
+#fc .st{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:6px 12px 6px 10px;border-radius:999px;font-size:12px;font-weight:600;color:var(--sc);background:color-mix(in srgb,var(--sc) 15%,transparent);border:1px solid color-mix(in srgb,var(--sc) 40%,transparent)}
+#fc .st i{width:7px;height:7px;border-radius:50%;background:var(--sc)}
+#fc .ul{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:16px}
+#fc .ul button{height:52px;border-radius:14px;border:1px solid color-mix(in srgb,var(--sc) 45%,transparent);background:color-mix(in srgb,var(--sc) 12%,transparent);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:15px;font-weight:600}
+#fc .ul button small{font-size:9px;letter-spacing:.12em;color:var(--sc)}
+#fc p{margin-top:14px;font-size:13px;line-height:1.6;color:rgba(255,255,255,.75)}
+#fc .go{margin-top:16px;width:100%;height:46px;border-radius:999px;background:#fff;color:#111;font-size:13px;font-weight:600}
+@media(max-width:600px){#fc{top:auto;bottom:calc(env(safe-area-inset-bottom) + 84px);left:16px;right:16px;width:auto;transform:translateY(16px)}#fc.on{transform:none}#ftitle{display:none}.pill{height:30px;font-size:11px;padding:0 10px 0 4px}.pill b{width:22px;height:22px;font-size:10px}.pill u{width:22px}.pill small{display:none}#fbar button span{display:none}}
+</style>
+<section id="fac" class="view">
+ <div class="bgb" style="background-image:url(a/fr_d_m.webp)"></div><div class="bgb n" style="background-image:url(a/fr_n_m.webp)"></div>
+ <div class="stage" id="fst">
+  <div class="lay d"><img src="" data-src="a/fr_d.webp" alt="North Garden ön cephe"></div>
+  <div class="lay n"><img data-src="a/fr_n.webp" alt="North Garden ön cephe gece"></div>
+  <svg viewBox="0 0 1920 1440" preserveAspectRatio="none"><g class="flr" id="flr"></g><g class="cells" id="cells"></g></svg>
+ </div>
+ <div class="pills" id="pills"></div>
+ <div id="leg" class="g"><span data-s="m"><i></i>Müsait <b id="lgM">0</b></span><span data-s="s"><i></i>Satıldı <b id="lgS">0</b></span></div>
+ <div id="ftitle"><small>BİNA · ÖN CEPHE</small><h2>North Garden</h2></div>
+ <div id="fc" class="g"></div>
+ <nav id="fbar" class="g">
+  <button id="bAv"><span class="dots"><i></i><i></i></span><span>Daire Durumu</span></button>
+  <button id="b360f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 4 0 1 0 18 0 9 4 0 1 0-18 0"/><path d="M12 3v2M12 19v2"/></svg><span>360° Tur</span></button>
+  <button id="bIntF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-7h6v7"/></svg><span>İç Mekân</span></button>
+ </nav>
+</section>
+
+<!-- ============ 360 TUR ============ -->
+<style>
+#tour{z-index:14;background:#050506}
+#tour .ts,#tour canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#tour .ts{opacity:0}#tour .ts.on{opacity:1}
+#tour canvas{z-index:2;opacity:0}#tour.gl canvas{opacity:1}
+#tnav{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translateX(-50%);z-index:5;display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px}
+#tnav button{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;transition:background .3s}#tnav button:hover{background:rgba(255,255,255,.26)}#tnav button svg{width:20px;height:20px}
+#tnav div{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:110px}
+#tnav small{font-size:9.5px;font-weight:600;letter-spacing:.22em;color:rgba(255,255,255,.55)}#tnav b{font-size:14px;font-weight:600}
+#tdots{display:flex;gap:4px}#tdots i{width:4px;height:4px;border-radius:2px;background:rgba(255,255,255,.3);transition:width .4s var(--e),background .4s}#tdots i.on{width:14px;background:#fff}
+#thint{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 74px);transform:translateX(-50%);z-index:5;padding:9px 16px;border-radius:999px;font-size:12.5px;display:flex;align-items:center;gap:8px;transition:opacity .8s}#thint svg{width:18px;height:18px}
+#thint.off{opacity:0}
+#tour{cursor:grab}#tour.drag{cursor:grabbing}
+</style>
+<section id="tour" class="view">
+ <img class="ts" alt=""><img class="ts" alt=""><canvas></canvas>
+ <div id="thint" class="g"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg>Sürükleyerek binanın etrafında dönün</div>
+ <div id="tnav" class="g"><button id="tP" aria-label="Önceki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button><div><small>360° TUR</small><b id="tNo">1 / 7</b><span id="tdots"></span></div><button id="tN" aria-label="Sonraki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></div>
+</section>
+
+<!-- ============ İÇ MEKÂN ============ -->
+<style>
+#gal{z-index:20;background:#050506}
+#gal .big{position:absolute;inset:0}
+#gal .big img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .9s ease,transform 6s ease}
+#gal .big img.on{opacity:1;transform:scale(1)}
+#gal::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),transparent 25%,transparent 55%,rgba(0,0,0,.7));pointer-events:none}
+#gcap{position:absolute;left:clamp(18px,4vw,56px);bottom:calc(env(safe-area-inset-bottom) + 150px);z-index:3}
+#gcap small{font-size:10.5px;font-weight:600;letter-spacing:.3em;color:var(--gold)}#gcap h2{font:500 clamp(34px,5vw,56px)/1 var(--serif);margin-top:6px}
+#gth{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 20px);z-index:3;display:flex;gap:8px;padding:0 clamp(18px,4vw,56px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+#gth::-webkit-scrollbar{display:none}
+#gth button{flex:none;width:128px;height:86px;border-radius:14px;overflow:hidden;opacity:.55;border:2px solid transparent;transition:.3s;scroll-snap-align:start}
+#gth button img{width:100%;height:100%;object-fit:cover}#gth button.on{opacity:1;border-color:#fff}
+#gal .ar{position:absolute;top:50%;z-index:3;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;transform:translateY(-50%)}#gal .ar svg{width:22px;height:22px}
+#gal .ar.l{left:clamp(12px,2vw,28px)}#gal .ar.r{right:clamp(12px,2vw,28px)}
+@media(max-width:600px){#gth button{width:96px;height:66px}#gal .ar{display:none}#gcap{bottom:calc(env(safe-area-inset-bottom) + 110px)}}
+</style>
+<section id="gal" class="view">
+ <div class="big"><img alt=""><img alt=""></div>
+ <div id="gcap"><small>İÇ MEKÂN</small><h2 id="gT"></h2></div>
+ <button class="ar l g" id="gP" aria-label="Önceki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+ <button class="ar r g" id="gN" aria-label="Sonraki"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>
+ <div id="gth"></div>
+</section>
+
+<!-- ============ FOTOĞRAF ============ -->
+<style>
+#lb{z-index:35;background:rgba(5,5,6,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:grid;place-items:center;cursor:zoom-out}
+#lb img{max-width:94vw;max-height:88vh;border-radius:14px;box-shadow:0 40px 90px #000;transform:scale(.96);transition:transform .7s var(--e)}#lb.on img{transform:none}
+#veil{position:fixed;inset:0;z-index:60;background:#050506;opacity:0;pointer-events:none;transition:opacity .45s ease}#veil.on{opacity:1}
+</style>
+<section id="lb" class="view"><img alt=""></section>
+<div id="veil"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],wait=ms=>new Promise(r=>setTimeout(r,ms));
+const MOB=Math.min(screen.width,screen.height)<700, TOUCH=matchMedia('(pointer:coarse)').matches;
+const src=p=>MOB?p.replace('.webp','_m.webp'):p;
+const ld=(im,s)=>new Promise(r=>{if(!s)return r();if(im.getAttribute('src')===s&&im.complete)return r();im.onload=()=>(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(r);im.onerror=r;im.src=s});
+const GO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>';
+let night=false,view='intro';
+
+/* ---------- yerleşim: görseli ekrana oturt (ilgi alanı görünür kalsın) ---------- */
+function fit(st,iw,ih,roi,pad){
+ const W=innerWidth,H=innerHeight,rw=roi[2]-roi[0],rh=roi[3]-roi[1];
+ let s=Math.max(W/iw,H/ih);if(rw*s>W*(pad||1))s=Math.max(W*(pad||1)/rw,Math.min(W/iw,H/ih));
+ const w=iw*s,h=ih*s;let x=W/2-(roi[0]+rw/2)*s,y=H/2-(roi[1]+rh/2)*s;
+ x=w>=W?Math.min(0,Math.max(W-w,x)):(W-w)/2;y=h>=H?Math.min(0,Math.max(H-h,y)):(H-h)/2;
+ st.style.width=w+'px';st.style.height=h+'px';st.dataset.s=s;st.dataset.x=x;st.dataset.y=y;st.style.transform=`translate3d(${x}px,${y}px,0)`;return{s,x,y};
+}
+
+/* ---------- KUŞBAKIŞI ---------- */
+const ZONES=[
+ {id:'B',ad:'Bina',alt:'North Garden Residence',ic:'<path d="M4 21V5l8-3 8 3v16"/><path d="M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/>',
+  p:[[[402,683],[1287,683],[1287,905],[1340,905],[1340,1120],[350,1120],[350,905],[402,905]],[[402,528],[1287,528],[1287,672],[1340,672],[1340,822],[350,822],[350,672],[402,672]]],roi:[[340,660,1350,1140],[340,510,1350,840]]},
+ {id:'O',ad:'Otopark',alt:'Site içi açık otopark',ic:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/>',
+  p:[[[250,270],[1050,270],[1100,330],[1100,585],[205,585],[205,320]],[[250,268],[1050,268],[1100,330],[1100,522],[205,522],[205,320]]],
+  txt:'Binanın arkasında, peyzajlı adalarla çevrili site içi açık otopark. Sokağa çıkmadan aracınıza ulaşın.',roi:[[180,240,1130,620],[180,240,1130,560]]},
+ {id:'C',ad:'Çocuk Parkı',alt:'Oyun alanı ve pergola',ic:'<path d="M5 21V9l7-5 7 5v12"/><path d="M9 21c0-4 6-4 6 0M12 4v4"/>',
+  p:[[[1100,272],[1380,272],[1380,545],[1265,545],[1265,405],[1100,405]],[[1100,272],[1380,272],[1380,540],[1265,540],[1265,405],[1100,405]]],
+  txt:'Güvenli zeminli çocuk oyun alanı ve gölgelikli pergola oturma alanı; çocuklar oynarken siz bahçede dinlenin.',roi:[[1060,240,1420,580],[1060,240,1420,570]],ph:'t/s3.webp'}
+];
+const AER=[{iw:1600,ih:1600,roi:[180,235,1420,1160]},{iw:1600,ih:1200,roi:[180,235,1420,880]}];
+const aLays=$$('#aer .lay'),aSt=aLays.map(l=>l.querySelector('.stage'));
+const pd=pts=>'M'+pts.map(p=>p.join(',')).join('L')+'Z';
+const ctr=pts=>{const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);return[(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2]};
+aLays.forEach((l,k)=>{l.querySelector('svg').innerHTML=ZONES.map((z,i)=>`<g class="zn" data-z="${z.id}" style="--d:${i*.35}s"><path class="hit" d="${pd(z.p[k])}"/><path class="gl" d="${pd(z.p[k])}"/><path class="ln" pathLength="1" d="${pd(z.p[k])}"/><path class="dash" pathLength="1" d="${pd(z.p[k])}"/></g>`).join('')});
+$('#zl').innerHTML=ZONES.map((z,i)=>`<button class="g" data-z="${z.id}" style="--d:${i*.35}s"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${z.ic}</svg></i><span><b>${z.ad}</b><small>${z.id==='B'?'Binaya gir':'Yakından gör'}</small></span></button>`).join('');
+const I360='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 4 0 1 0 18 0 9 4 0 1 0-18 0"/><path d="M12 3v2M12 19v2"/></svg>';
+$('#dock').innerHTML=ZONES.map(z=>`<button data-z="${z.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${z.ic}</svg>${z.ad}</button>`).join('')+
+ `<i class="sep"></i><button data-a="360" class="pr">${I360}360° Tur</button><button data-a="int"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-7h6v7"/></svg>İç Mekân</button>`;
+let aCam=null;   // yakınlaştırma
+function aLayout(){const k=night?1:0;aSt.forEach((st,i)=>{const a=AER[i];const f=fit(st,a.iw,a.ih,a.roi);st._f=f});aCam&&aZoomTo(aCam,true);zlPlace()}
+function zlPlace(){const k=night?1:0,st=aSt[k],s=+st.dataset.s,x=+st.dataset.x,y=+st.dataset.y,z=aCam?aCam.t:{s:1,tx:0,ty:0};
+ $$('#zl button').forEach(b=>{const Z=ZONES.find(q=>q.id===b.dataset.z),c=ctr(Z.p[k]);const sx=AER[k].iw/1600*0+s*(AER[k].iw===1600?1:1);
+  const px=x+c[0]*s,py=y+c[1]*s;b.style.left=(z.tx+px*z.s)+'px';b.style.top=(z.ty+py*z.s)+'px'})}
+function aZoomTo(zn,instant){const k=night?1:0,Z=ZONES.find(q=>q.id===zn),roi=Z.roi[k],st=aSt[k],s=+st.dataset.s,x=+st.dataset.x,y=+st.dataset.y;
+ const W=innerWidth,H=innerHeight,mob=W<700,rw=(roi[2]-roi[0])*s,rh=(roi[3]-roi[1])*s,zs=Math.min(W*(mob?.94:.62)/rw,H*(mob?.5:.8)/rh,4);
+ const cx=x+(roi[0]+roi[2])/2*s,cy=y+(roi[1]+roi[3])/2*s,ax=mob?W/2:W*.36,ay=mob?H*.32:H/2;
+ const t={s:zs,tx:ax-cx*zs,ty:ay-cy*zs};aCam={id:zn,t};
+ aLays.forEach(l=>{l.style.transition=instant?'opacity 1.1s ease':'opacity 1.1s ease,transform 1.5s cubic-bezier(.65,0,.25,1)';l.style.transformOrigin='0 0';l.style.transform=`translate(${t.tx}px,${t.ty}px) scale(${t.s})`});
+ $$('.zn').forEach(g=>g.classList.toggle('hov',g.dataset.z===zn))}
+function aReset(){aCam=null;aLays.forEach(l=>{l.style.transition='opacity 1.1s ease,transform 1.3s cubic-bezier(.65,0,.25,1)';l.style.transform=''});$$('.zn').forEach(g=>g.classList.remove('hov'));$('#aer').classList.remove('zoom');$('#zc').classList.remove('on')}
+function zoneOpen(id){
+ if(id==='B')return goFacade();
+ const Z=ZONES.find(q=>q.id===id);$('#aer').classList.add('zoom');aZoomTo(id);setBack('Kuşbakışı',aReset);
+ $('#zcK').textContent=Z.alt.toUpperCase();$('#zcT').textContent=Z.ad;$('#zcP').textContent=Z.txt;
+ const ph=$('#zcPh');ph.style.display=Z.ph?'block':'none';if(Z.ph)ph.style.backgroundImage=`url(${Z.ph})`;ph.onclick=()=>Z.ph&&lbOpen(Z.ph);
+ $('#zcR').innerHTML=`<button data-a="back">Kuşbakışı</button><button class="pr" data-a="360">${'360° Tur'}</button>`;
+ setTimeout(()=>$('#zc').classList.add('on'),700);
+}
+$('#zcR').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.a==='back'){aReset();setBack()}else{aReset();go360()}});
+$('#aer').addEventListener('click',e=>{const t=e.target.closest('[data-z]');if(t&&!aCam)zoneOpen(t.dataset.z);const a=e.target.closest('[data-a]');if(a&&a.closest('#dock')){a.dataset.a==='360'?go360():galOpen(0)}});
+$('#aer').addEventListener('pointerover',e=>{const t=e.target.closest('[data-z]');$$('.zn').forEach(g=>g.classList.toggle('hov',!!t&&g.dataset.z===t.dataset.z&&!aCam?true:aCam&&g.dataset.z===aCam.id))});
+
+/* ---------- geri tuşu ---------- */
+let backFn=null;
+function setBack(txt,fn){backFn=fn||null;$('#back span').textContent=(txt||'Kuşbakışı').toLocaleUpperCase('tr');$('#back').classList.toggle('on',!!fn)}
+$('#back').onclick=()=>{const f=backFn;setBack();f&&f()};
+addEventListener('keydown',e=>{if(e.key==='Escape'){if($('#lb').classList.contains('on'))return lbClose();backFn&&$('#back').click()}});
+
+/* ---------- görünüm geçişi ---------- */
+function show(id){$$('.view').forEach(v=>{if(v.id!=='lb')v.classList.toggle('on',v.id===id)});view=id}
+
+/* ---------- AÇILIŞ → KUŞBAKIŞI ---------- */
+document.body.classList.add('intro');
+$('#iGo').onclick=async()=>{
+ const intro=$('#intro');intro.classList.add('out');
+ await ld(aSt[0].querySelector('img'),src('a/aer_d.webp'));aLayout();
+ const a=$('#aer');aLays.forEach(l=>{l.style.transition='none';l.style.transform='scale(1.25)';l.style.transformOrigin='50% 50%';l.style.filter='blur(18px)'});
+ setTimeout(()=>{show('aer');document.body.classList.remove('intro');dnMove();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{aLays.forEach(l=>{l.style.transition='opacity 1.1s ease,transform 2.2s cubic-bezier(.16,1,.3,1),filter 1.6s ease';l.style.transform='';l.style.filter=''});
+   setTimeout(()=>{a.classList.add('drawn');aLays.forEach(l=>{l.style.transformOrigin='0 0'})},900)}))},500);
+ setTimeout(()=>intro.remove(),2000);
+ preload();
+};
+function preload(){[0,1,2,3,4,5,6].forEach(k=>{const i=new Image();i.src=tSrc(k)});['a/fr_d.webp','a/fr_n.webp','a/aer_n.webp'].forEach(p=>{const i=new Image();i.src=src(p)})}
+
+/* ---------- GÜNDÜZ / GECE ---------- */
+const dn=$('#dn');
+function dnMove(){const b=dn.querySelector(`[data-v="${night?1:0}"]`),i=dn.querySelector('i');dn.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`}
+async function setNight(v){if(v===night)return;night=v;dnMove();document.body.classList.toggle('night',v);
+ const im=aSt[1].querySelector('img');if(v&&!im.getAttribute('src'))await ld(im,src('a/aer_n.webp'));
+ const fn=$('#fac .lay.n img');if(v&&!fn.getAttribute('src'))await ld(fn,src('a/fr_n.webp'));
+ aLays.forEach((l,k)=>l.classList.toggle('on',k===(v?1:0)));aLayout();
+ if(view==='tour'&&v){setNight(false)}}
+dn.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(view==='tour'&&b.dataset.v==='1')return;setNight(b.dataset.v==='1')});
+
+/* ---------- BİNA CEPHESİ ---------- */
+const FROI=[0,360,1920,1300];
+const BAYS=[[85,345],[345,625],[625,900],[1005,1280],[1280,1555],[1555,1835]];
+const FLR=[{k:'4',ad:'4. Kat',y:[425,540],b:6,n0:22},{k:'3',ad:'3. Kat',y:[560,680],b:6,n0:16},{k:'2',ad:'2. Kat',y:[695,815],b:6,n0:10},{k:'1',ad:'1. Kat',y:[835,955],b:6,n0:4},{k:'Z',ad:'Zemin Kat',y:[975,1140],b:3,n0:1}];
+// satış durumu — burayı güncelleyin (örnek veri)
+const SOLD=new Set([2,5,9,12,17,20,24,27]);
+const st=n=>SOLD.has(n)?'s':'m';
+const units=f=>BAYS.slice(0,f.b).map((b,i)=>({n:f.n0+i,b,f}));
+const fSt=$('#fst');
+$('#flr').innerHTML=FLR.map(f=>{const x1=f.b===6?1840:905,d=`M70,${f.y[0]}H${x1}V${f.y[1]}H70Z`;return `<g data-f="${f.k}"><path class="glw" d="${d}"/><path d="${d}"/></g>`}).join('');
+$('#cells').innerHTML=FLR.map(f=>units(f).map(u=>{const x=u.b[0]+6,w=u.b[1]-u.b[0]-12,y=f.y[0]+6,h=f.y[1]-f.y[0]-12,lw=String(u.n).length*14+46;
+ return `<g data-n="${u.n}" data-s="${st(u.n)}" data-f="${f.k}"><rect class="c" x="${x}" y="${y}" width="${w}" height="${h}" rx="6"/><g class="lb" transform="translate(${x+w/2},${y+h/2})"><rect x="${-lw/2}" y="-19" width="${lw}" height="38" rx="19"/><circle cx="${-lw/2+19}" cy="0" r="6"/><text x="${-lw/2+32}" y="1">${u.n}</text></g></g>`}).join('')).join('');
+$('#pills').innerHTML=FLR.map((f,i)=>{const us=units(f),m=us.filter(u=>st(u.n)==='m').length;
+ return `<button class="pill g" data-f="${f.k}" style="--d:${.3+i*.08}s"><b>${f.k}</b>${f.ad}<u>${us.map(u=>`<i style="flex:1;background:${st(u.n)==='m'?'var(--ok)':'var(--no)'}"></i>`).join('')}</u><small>${m} müsait</small></button>`}).join('');
+function fLayout(){const f=fit(fSt,1920,1440,FROI,innerWidth<700?1:.98);
+ $$('.pill').forEach(p=>{const F=FLR.find(q=>q.k===p.dataset.f);const x=Math.max(14,f.x+30*f.s),y=f.y+(F.y[0]+F.y[1])/2*f.s;p.style.left=x+'px';p.style.top=y+'px'})}
+const all=FLR.flatMap(units);$('#lgM').textContent=all.filter(u=>st(u.n)==='m').length;$('#lgS').textContent=all.filter(u=>st(u.n)==='s').length;
+function fcFloor(k){const f=FLR.find(q=>q.k===k),us=units(f),m=us.filter(u=>st(u.n)==='m').length;selF(k);
+ $('#fc').innerHTML=`<button class="x" data-x>✕</button><small>NORTH GARDEN · ÖN CEPHE</small><h3>${f.ad}</h3><p>Bu katta ön cepheye bakan ${us.length} daire var, ${m} tanesi müsait. Bir daireye dokunun.</p><div class="ul">${us.map(u=>`<button data-s="${st(u.n)}" data-n="${u.n}">${u.n}<small>${st(u.n)==='m'?'MÜSAİT':'SATILDI'}</small></button>`).join('')}</div><button class="go" data-g>İç mekânları gör</button>`;
+ $('#fc').classList.add('on')}
+function fcUnit(n){const u=all.find(q=>q.n===n),s=st(n);selU(n);
+ $('#fc').innerHTML=`<button class="x" data-x>✕</button><small>${u.f.ad.toLocaleUpperCase('tr')} · ÖN CEPHE</small><h3>Daire ${n}</h3><span class="st" data-s="${s}"><i></i>${s==='m'?'Müsait':'Satıldı'}</span><p>${s==='m'?'Bu daire satışta. Detaylı bilgi ve fiyat için satış ofisimizle iletişime geçin.':'Bu daire satılmıştır. Aynı kattaki müsait daireler için kat listesine dönün.'}</p><button class="go" data-g>İç mekânları gör</button>`;
+ $('#fc').classList.add('on')}
+const selF=k=>{$$('#flr g,.pill').forEach(g=>g.classList.toggle('sel',g.dataset.f===k))},selU=n=>{$$('#cells>g').forEach(g=>g.classList.toggle('sel',+g.dataset.n===n))};
+function fcClose(){$('#fc').classList.remove('on');selF(null);selU(null)}
+$('#fac').addEventListener('click',e=>{const t=e.target;if(t.closest('[data-x]'))return fcClose();if(t.closest('[data-g]'))return galOpen(0);
+ const u=t.closest('[data-n]');if(u)return fcUnit(+u.dataset.n);const f=t.closest('[data-f]');if(f&&!document.body.classList.contains('avail'))return fcFloor(f.dataset.f)});
+$('#bAv').onclick=()=>{const on=!document.body.classList.contains('avail');document.body.classList.toggle('avail',on);$('#bAv').classList.toggle('on',on);fcClose()};
+$('#b360f').onclick=()=>go360();$('#bIntF').onclick=()=>galOpen(0);
+async function goFacade(){
+ const d=$('#fac .lay.d img');await ld(d,src('a/fr_d.webp'));if(night)await ld($('#fac .lay.n img'),src('a/fr_n.webp'));
+ const k=night?1:0,Z=ZONES[0];$('#aer').classList.add('zoom');aZoomTo('B');
+ const ls=aLays[k];ls.style.transition='opacity 1.1s ease,transform 1.4s cubic-bezier(.7,0,.25,1),filter 1.2s ease';ls.style.filter='blur(8px)';
+ fSt.style.transformOrigin='50% 50%';fLayout();fSt.style.transition='none';fSt.style.transform+=' scale(1.18)';fSt.style.filter='blur(16px)';
+ await wait(750);show('fac');fLayout();fSt.style.transform+=' scale(1.18)';
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{fSt.style.transition='transform 1.6s cubic-bezier(.16,1,.3,1),filter 1.2s ease';fLayout();fSt.style.filter=''}));
+ setTimeout(()=>{$('#fac').classList.add('on2');aLays.forEach(l=>{l.style.filter=''});aReset()},1200);
+ setBack('Kuşbakışı',backToAer);
+}
+function backToAer(){fcClose();document.body.classList.remove('avail');$('#bAv').classList.remove('on');
+ fSt.style.transition='transform 1s cubic-bezier(.7,0,.3,1),filter 1s';fSt.style.transform+=' scale(1.15)';fSt.style.filter='blur(14px)';
+ setTimeout(()=>{show('aer');aLays.forEach(l=>{l.style.transition='none';l.style.transform='scale(1.2)';l.style.transformOrigin='50% 50%'});
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{aLays.forEach(l=>{l.style.transition='opacity 1.1s ease,transform 1.4s cubic-bezier(.16,1,.3,1)';l.style.transform=''});setTimeout(()=>aLays.forEach(l=>l.style.transformOrigin='0 0'),1400)}));
+  fSt.style.filter=''},550)}
+
+/* ---------- 360 TUR (fotoğraftan fotoğrafa, WebGL) ---------- */
+const TN=7,TT=['Ön cephe','Ön · sağ','Sağ cephe','Arka · sağ köşe','Arka cephe','Sol cephe','Ön · sol'];
+const tSrc=k=>MOB?`t/m${k}.webp`:`t/s${k}.webp`;
+const tour=$('#tour'),TIM=$$('#tour .ts'),TG=$('#tour canvas');let tCur=0,tImg=0,tBusy=false,tRun=false;
+$('#tdots').innerHTML='<i></i>'.repeat(TN);
+function tLabel(){$('#tNo').textContent=`${tCur+1} / ${TN} · ${TT[tCur]}`;$$('#tdots i').forEach((d,i)=>d.classList.toggle('on',i===tCur))}
+const gl=TG.getContext('webgl',{alpha:false,antialias:false});let GP=null,GT=[],GD=[],gU={},gLoading=null;
+function gInit(){if(GP||!gl)return!!GP;const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o};
+ const vs=sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 v;void main(){v=p*.5+.5;v.y=1.-v.y;gl_Position=vec4(p,0.,1.);}');
+ const fs=sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 v;uniform sampler2D A,B,DA,DB;uniform float t,dir,ca,cb;
+  vec2 cov(vec2 uv,float r){return r>1.?vec2(uv.x,(uv.y-.5)/r+.5):vec2((uv.x-.5)*r+.5,uv.y);}
+  vec3 smp(sampler2D T,sampler2D D,vec2 uv,float sh,float bl){float d=texture2D(D,clamp(uv,0.,1.)).r;vec2 o=vec2(sh*(.045+.34*d),0.);vec3 c=vec3(0.);
+   for(int i=0;i<7;i++){float k=(float(i)/6.-.5)*bl*(.35+d);c+=texture2D(T,clamp(uv+o+vec2(k,0.),.001,.999)).rgb;}return c/7.;}
+  void main(){float e=t*t*(3.-2.*t);float s=sin(3.14159*t);vec2 uv=v;uv.y=(uv.y-.5)*(1.+dir*.07*s*(uv.x-.5)*2.)+.5;uv=(uv-.5)/(1.+.03*s)+.5;
+   uv=cov(uv,ca);float bl=.03*s*s;vec3 a=smp(A,DA,uv,dir*e,bl);vec3 b=smp(B,DB,uv,-dir*(1.-e),bl);
+   float m=smoothstep(.38,.62,t);vec3 c=mix(a,b,m);c*=1.-.06*s;gl_FragColor=vec4(c,1.);}`);
+ const pr=gl.createProgram();gl.attachShader(pr,vs);gl.attachShader(pr,fs);gl.linkProgram(pr);if(!gl.getProgramParameter(pr,gl.LINK_STATUS))return false;
+ gl.useProgram(pr);const bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+ const ap=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(ap);gl.vertexAttribPointer(ap,2,gl.FLOAT,false,0,0);
+ ['A','B','DA','DB','t','dir','ca'].forEach(n=>gU[n]=gl.getUniformLocation(pr,n));gl.uniform1i(gU.A,0);gl.uniform1i(gU.B,1);gl.uniform1i(gU.DA,2);gl.uniform1i(gU.DB,3);GP=pr;return true}
+function gTex(img){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER].forEach(p=>gl.texParameteri(gl.TEXTURE_2D,p,gl.LINEAR));
+ [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T].forEach(p=>gl.texParameteri(gl.TEXTURE_2D,p,gl.CLAMP_TO_EDGE));gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,img);return t}
+const limg=s=>new Promise(r=>{const i=new Image();i.decoding='async';i.onload=()=>(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>r(i));i.onerror=()=>r(null);i.src=s});
+function gLoad(){if(gLoading)return gLoading;if(!gInit())return gLoading=Promise.resolve(false);
+ const order=[0,1,6,2,5,3,4];gLoading=order.reduce((p,k)=>p.then(()=>Promise.all([limg(tSrc(k)),limg(`t/d${k}.png`)]).then(([a,d])=>new Promise(r=>requestAnimationFrame(()=>{if(a)GT[k]=gTex(a);if(d)GD[k]=gTex(d);r()})))),Promise.resolve()).then(()=>true);return gLoading}
+const gHas=k=>GT[k]&&GD[k];
+function gSize(){const dpr=Math.min(devicePixelRatio||1,2),w=Math.round(innerWidth*dpr*(MOB?.8:1)),h=Math.round(innerHeight*dpr*(MOB?.8:1));if(TG.width!==w||TG.height!==h){TG.width=w;TG.height=h}gl.viewport(0,0,w,h);gl.uniform1f(gU.ca,(innerWidth/innerHeight)/(16/9))}
+function gDraw(a,b,t,dir){[[0,GT[a]],[1,GT[b]],[2,GD[a]],[3,GD[b]]].forEach(([u,x])=>{gl.activeTexture(gl.TEXTURE0+u);gl.bindTexture(gl.TEXTURE_2D,x)});gl.uniform1f(gU.t,t);gl.uniform1f(gU.dir,dir);gl.drawArrays(gl.TRIANGLE_STRIP,0,4)}
+let gTr=null;const tmod=k=>(k+TN)%TN;
+function gBegin(dir){if(tBusy||!tRun)return false;const to=tmod(tCur+dir);if(!GP||!gHas(tCur)||!gHas(to)){gLoad();return false}
+ tBusy=true;gTr={to,dir,t:0};$('#thint').classList.add('off');gSize();gDraw(tCur,to,0,dir);tour.classList.add('gl');return true}
+function gSet(t){if(!gTr)return;gTr.t=Math.max(0,Math.min(1,t));gDraw(tCur,gTr.to,gTr.t,gTr.dir)}
+function gFinish(commit,ms){if(!gTr)return;const t0=gTr.t,t1=commit?1:0,s0=performance.now(),dur=ms||Math.max(140,Math.abs(t1-t0)*420);
+ const step=now=>{const k=Math.min(1,(now-s0)/dur),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;gSet(t0+(t1-t0)*e);if(k<1)return requestAnimationFrame(step);
+  const done=()=>{tour.classList.remove('gl');gTr=null;tBusy=false};
+  if(commit){const to=gTr.to,nx=TIM[1-tImg];ld(nx,tSrc(to)).then(()=>{nx.classList.add('on');TIM[tImg].classList.remove('on');tImg=1-tImg;tCur=to;tLabel();requestAnimationFrame(done)})}else done()};
+ requestAnimationFrame(step)}
+const tGo=dir=>{if(gBegin(dir))gFinish(true,560)};
+$('#tP').onclick=e=>{e.stopPropagation();tGo(-1)};$('#tN').onclick=e=>{e.stopPropagation();tGo(1)};
+let tX0=null,tY0=0,tDrag=false,tLx=0,tLt=0,tVx=0;
+tour.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;tX0=e.clientX;tY0=e.clientY;tDrag=false;tLx=e.clientX;tLt=performance.now();tVx=0});
+addEventListener('pointermove',e=>{if(tX0===null)return;const dx=e.clientX-tX0,dy=e.clientY-tY0;
+ if(!tDrag){if(Math.abs(dx)<8||Math.abs(dx)<Math.abs(dy))return;if(!gBegin(dx<0?1:-1)){tX0=null;return}tDrag=true;tour.classList.add('drag')}
+ gSet(Math.max(0,-gTr.dir*dx)/(innerWidth*.34));const n=performance.now();tVx=(e.clientX-tLx)/Math.max(8,n-tLt);tLx=e.clientX;tLt=n},{passive:true});
+const tUp=()=>{if(tX0===null)return;tX0=null;tour.classList.remove('drag');if(!tDrag)return;tDrag=false;gFinish(gTr.t>.18||-gTr.dir*tVx>.22)};
+addEventListener('pointerup',tUp);addEventListener('pointercancel',tUp);
+addEventListener('keydown',e=>{if(view!=='tour')return;if(e.key==='ArrowRight')tGo(1);if(e.key==='ArrowLeft')tGo(-1)});
+async function go360(){if(night)await setNight(false);const prev=view;$('#veil').classList.add('on');
+ await Promise.all([ld(TIM[0],tSrc(0)),wait(450)]);TIM[0].classList.add('on');TIM[1].classList.remove('on');tImg=0;tCur=0;tLabel();
+ show('tour');tRun=true;gLoad();$('#thint').classList.remove('off');setTimeout(()=>$('#thint').classList.add('off'),4500);
+ requestAnimationFrame(()=>$('#veil').classList.remove('on'));
+ setBack(prev==='fac'?'Bina':'Kuşbakışı',async()=>{$('#veil').classList.add('on');await wait(450);tRun=false;show(prev);prev==='fac'?(fLayout(),setBack('Kuşbakışı',backToAer)):aLayout();$('#veil').classList.remove('on')})}
+
+/* ---------- İÇ MEKÂN ---------- */
+const INT=[['01','Antre'],['04','Salon & Mutfak'],['06','Mutfak'],['07','Ebeveyn Yatak Odası'],['09','Yatak Odası'],['02','Genç Odası'],['03','Giriş Holü'],['05','Asansör Holü'],['08','Merdiven Holü'],['10','Kat Koridoru']];
+let gCur=0,gImg=0,gPrev=null;const GI=$$('#gal .big img');
+$('#gth').innerHTML=INT.map((x,i)=>`<button data-i="${i}"><img src="i/t${x[0]}.webp" alt="${x[1]}" loading="lazy"></button>`).join('');
+async function gShow(i){gCur=(i+INT.length)%INT.length;const nx=GI[1-gImg];await ld(nx,`i/${INT[gCur][0]}.webp`);nx.classList.add('on');GI[gImg].classList.remove('on');gImg=1-gImg;
+ $('#gT').textContent=INT[gCur][1];$$('#gth button').forEach((b,j)=>b.classList.toggle('on',j===gCur));$('#gth').children[gCur].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})}
+async function galOpen(i){if(view==='gal')return gShow(i);const prev=view,pb=backFn,pt=$('#back span').textContent;$('#veil').classList.add('on');await wait(450);show('gal');await gShow(i);$('#veil').classList.remove('on');
+ setBack(prev==='fac'?'Bina':prev==='tour'?'360° Tur':'Kuşbakışı',async()=>{$('#veil').classList.add('on');await wait(450);show(prev);if(prev==='fac')fLayout();else if(prev==='aer')aLayout();if(pb){backFn=pb;$('#back span').textContent=pt;$('#back').classList.add('on')}$('#veil').classList.remove('on')})}
+$('#gth').onclick=e=>{const b=e.target.closest('button');if(b)gShow(+b.dataset.i)};$('#gP').onclick=()=>gShow(gCur-1);$('#gN').onclick=()=>gShow(gCur+1);
+let gx=null;$('#gal').addEventListener('pointerdown',e=>{if(!e.target.closest('button'))gx=e.clientX});addEventListener('pointerup',e=>{if(gx===null)return;const d=e.clientX-gx;gx=null;if(Math.abs(d)>50)gShow(gCur+(d<0?1:-1))});
+addEventListener('keydown',e=>{if(view!=='gal')return;if(e.key==='ArrowRight')gShow(gCur+1);if(e.key==='ArrowLeft')gShow(gCur-1)});
+
+/* ---------- foto büyüt ---------- */
+function lbOpen(s){const im=$('#lb img');ld(im,s).then(()=>$('#lb').classList.add('on'))}
+function lbClose(){$('#lb').classList.remove('on')}$('#lb').onclick=lbClose;
+
+addEventListener('resize',()=>{if(view==='aer')aLayout();if(view==='fac')fLayout();dnMove()});
+window.__ng={go360,goFacade,zoneOpen,galOpen,setNight,tGo,state:()=>({view,tCur,tBusy,gl:!!GP,tex:GT.filter(Boolean).length})};
+}
+</script>
+</body>
+</html>

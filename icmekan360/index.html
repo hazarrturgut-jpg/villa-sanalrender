@@ -14,7 +14,7 @@
 :root{color-scheme:dark;--g:rgba(24,22,20,.58);--l:rgba(255,255,255,.16);--gold:#d9b88a}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;height:100%;background:#1a1714;color:#fff;overflow:hidden;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;-webkit-user-select:none;user-select:none}
-#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}#c.drag{cursor:grabbing}#c.hit{cursor:pointer}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}#c2{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#c.drag{cursor:grabbing}#c.hit{cursor:pointer}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .glass{background:var(--g);border:1px solid var(--l);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
@@ -105,8 +105,38 @@ function scene(k,yaw,pitch,fov,alpha){const t=T[k],bind=(i,x)=>{gl.activeTexture
  bind(0,t.base);bind(1,t.tvP);bind(2,t.tv);bind(3,t.kitP);bind(4,t.kit);bind(5,t.scr);
  gl.uniform4f(U.has,+!!t.tvP,+!!t.tv,+!!t.kitP,+!!t.kit);gl.uniform4fv(U.rT,CROP[k].tv);gl.uniform4fv(U.rK,CROP[k].kit);gl.uniform1f(U.phi,px(GLASS[k][0]));gl.uniform4fv(U.rS,GLASS[k].slice(1));
  gl.uniform3f(U.cam,yaw,pitch,fov);gl.uniform1f(U.alpha,alpha);gl.drawArrays(gl.TRIANGLES,0,3)}
+/* ---------- fallback without WebGL: the same view, drawn on the processor ---------- */
+let soft=null;
+function softInit(){const el=document.createElement('canvas');el.id='c2';cv.after(el);const ctx=el.getContext('2d',{alpha:false}),bm={},pano={};let out=null,o32=null,sharp=0;
+ const bitmap=async n=>bm[n]||(bm[n]=await createImageBitmap(blobs[n]));
+ const read=(im,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);return new Uint32Array(x.getImageData(0,0,w,h).data.buffer)};
+ async function load(k){const im=await createImageBitmap(blobs[k]);pano[k]={base:read(im,W,H)};im.close();pano[k].now=pano[k].base.slice()}
+ async function region(k,set){const[x0,y0,w,h]=CROP[k][set],P=pano[k],id=S.sel[set];let src=null;
+  if(id!=='orijinal'){const im=await createImageBitmap(blobs[`${k}_${set}_${id}`]);src=read(im,w,h);im.close()}
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y0+y)*W+((x0+x+W)%W);P.now[i]=src?src[y*w+x]:P.base[i]}
+  if(set==='tv'&&S.tvOn)screen(k)}
+ let scr=null,sw_=0,sh_=0;
+ function screen(k){const[phi,u0,v0,u1,v1]=GLASS[k],P=pano[k],a=Math.floor(phi+Math.atan(u0)/TAU*W),b=Math.ceil(phi+Math.atan(u1)/TAU*W);
+  for(let x=a;x<=b;x++){const l=(x+.5-phi)/W*TAU,u=Math.tan(l),c=Math.cos(l);if(u<u0||u>u1)continue;const X=Math.min(sw_-1,(u-u0)/(u1-u0)*sw_|0);
+   const ya=Math.ceil((.5-Math.atan(v1*c)/Math.PI)*H-.5),yb=Math.floor((.5-Math.atan(v0*c)/Math.PI)*H-.5);
+   for(let y=ya;y<=yb;y++){const v=Math.tan((.5-(y+.5)/H)*Math.PI)/c;P.now[y*W+((x+W)%W)]=scr[Math.max(0,Math.min(sh_-1,(v1-v)/(v1-v0)*sh_|0))*sw_+X]}}}
+ return{el,async start(){await load('a');await load('b');const im=await createImageBitmap(blobs.screen);sw_=860;sh_=500;scr=read(im,sw_,sh_);im.close()},
+  async set(set){for(const k of['a','b'])await region(k,set);dirty=true},
+  draw(){clearTimeout(sharp);this.paint(420000,false);if(!window.__film)sharp=setTimeout(()=>this.paint(1500000,true),140)},
+  paint(max,fine){const dw=innerWidth*Math.min(2,devicePixelRatio||1),dh=innerHeight*Math.min(2,devicePixelRatio||1),q=Math.min(1,Math.sqrt(max/(dw*dh))),w=Math.max(16,dw*q|0),h=Math.max(16,dh*q|0);
+   if(el.width!==w||el.height!==h||!out){el.width=w;el.height=h;out=ctx.createImageData(w,h);o32=new Uint32Array(out.data.buffer)}
+   const src=pano[S.scene].now,t=Math.tan(vfov(S.fov)/2),cp=Math.cos(S.pitch),sp=Math.sin(S.pitch),B=8,gw=Math.ceil(w/B)+1,gh=Math.ceil(h/B)+1,gx=new Float32Array(gw*gh),gy=new Float32Array(gw*gh);
+   for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const sx=(i*B*2-w)/h*t,sy=(1-j*B*2/h)*t,y=sy*cp+sp,z=cp-sy*sp;gx[j*gw+i]=(Math.atan2(sx,z)+S.yaw)/TAU*W-.5;gy[j*gw+i]=(.5-Math.atan2(y,Math.hypot(sx,z))/Math.PI)*H-.5}
+   for(let j=0;j<gh-1;j++)for(let i=0;i<gw-1;i++){const n=j*gw+i,x00=gx[n];const un=v=>v-x00>2048?v-W:v-x00<-2048?v+W:v;const x10=un(gx[n+1]),x01=un(gx[n+gw]),x11=un(gx[n+gw+1]),y00=gy[n],y10=gy[n+1],y01=gy[n+gw],y11=gy[n+gw+1];
+    const ye=Math.min(B,h-j*B),xe=Math.min(B,w-i*B);
+    for(let b=0;b<ye;b++){const f=b/B;let x=x00+(x01-x00)*f,y=y00+(y01-y00)*f;const dx=(x10+(x11-x10)*f-x)/B,dy=(y10+(y11-y10)*f-y)/B;let o=(j*B+b)*w+i*B;
+     for(let a=0;a<xe;a++,x+=dx,y+=dy,o++){
+      if(!fine){const Y=y<0?0:y>2047?2047:(y+.5)|0;o32[o]=src[Y*W+(Math.floor(x+.5)&4095)];continue}
+      const X=Math.floor(x),Y=y<0?0:y>2046?2046:y|0,p=x-X,r=y<0?0:Math.min(1,y-Y),A=src[Y*W+(X&4095)],C=src[Y*W+(X+1&4095)],D=src[Y*W+W+(X&4095)],E=src[Y*W+W+(X+1&4095)],wa=(1-p)*(1-r),wb=p*(1-r),wc=(1-p)*r,wd=p*r;
+      o32[o]=-16777216|((A>>>16&255)*wa+(C>>>16&255)*wb+(D>>>16&255)*wc+(E>>>16&255)*wd)<<16|((A>>>8&255)*wa+(C>>>8&255)*wb+(D>>>8&255)*wc+(E>>>8&255)*wd)<<8|((A&255)*wa+(C&255)*wb+(D&255)*wc+(E&255)*wd)}}}
+   ctx.putImageData(out,0,0)}}}
 /* ---------- view ---------- */
-const vfov=f=>{const a=cv.width/cv.height;return a<1.25?Math.min(rad(96),2*Math.atan(Math.tan(f/2)*Math.min(1.35,1.25/a))):f};
+const vfov=f=>{const a=innerWidth/innerHeight;return a<1.25?Math.min(rad(96),2*Math.atan(Math.tan(f/2)*Math.min(1.35,1.25/a))):f};
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,near=(a,b)=>a+Math.round((b-a)/TAU)*TAU;
 function project(k,yaw,pitch){const f=1/Math.tan(vfov(S.fov)/2),dl=yaw-S.yaw,cp=Math.cos(pitch);
  const x=Math.sin(dl)*cp,y=Math.sin(pitch),z=Math.cos(dl)*cp,c=Math.cos(S.pitch),s=Math.sin(S.pitch),Y=y*c-z*s,Z=z*c+y*s;
@@ -114,13 +144,13 @@ function project(k,yaw,pitch){const f=1/Math.tan(vfov(S.fov)/2),dl=yaw-S.yaw,cp=
 function pick(X,Y){const t=Math.tan(vfov(S.fov)/2),sx=(X*2-innerWidth)/innerHeight*t,sy=-(Y*2/innerHeight-1)*t,c=Math.cos(S.pitch),s=Math.sin(S.pitch);
  const y=sy*c+s,z=c-sy*s,lon=Math.atan2(sx,z)+S.yaw,tl=y/Math.hypot(sx,z);
  for(const[n,phi,u0,v0,u1,v1]of HIT[S.scene]){const a=lon-px(phi),ca=Math.cos(a);if(ca<.05)continue;const u=Math.tan(a),v=tl/ca;if(u>u0&&u<u1&&v>v0&&v<v1)return n}return null}
-function draw(){const d=Math.min(devicePixelRatio||1,2),w=Math.round(innerWidth*d),h=Math.round(innerHeight*d);
+function draw(){if(soft){soft.draw();pinsAt();label();return}const d=Math.min(devicePixelRatio||1,2),w=Math.round(innerWidth*d),h=Math.round(innerHeight*d);
  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);gl.uniform2f(U.res,w,h);
  gl.uniform1f(U.tvT,S.tvT);gl.uniform1f(U.wt,wipe.tv);gl.uniform1f(U.wk,wipe.kit);
  if(sw){const e=ease(sw.t);scene(sw.from,sw.yaw,sw.pitch,vfov(sw.fov)*(1-.22*e),1);scene(S.scene,S.yaw,S.pitch,vfov(S.fov)*(1.14-.14*e),e)}else scene(S.scene,S.yaw,S.pitch,vfov(S.fov),1);
- for(const p of pins){const q=!sw&&p.k===S.scene?project(p.k,px(p.x),rad(p.y)):null,on=q&&q[0]>-90&&q[0]<innerWidth+90&&q[1]>90&&q[1]<innerHeight-(S.panel?265:110)&&!(S.panel&&p.i);
-  p.el.style.display=on?'':'none';if(on)p.el.style.transform=`translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-50%)`}
- label()}
+ pinsAt();label()}
+function pinsAt(){for(const p of pins){const q=!sw&&p.k===S.scene?project(p.k,px(p.x),rad(p.y)):null,on=q&&q[0]>-90&&q[0]<innerWidth+90&&q[1]>90&&q[1]<innerHeight-(S.panel?265:110)&&!(S.panel&&p.i);
+  p.el.style.display=on?'':'none';if(on)p.el.style.transform=`translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-50%)`}}
 function label(){let b=null,m=9;for(const p of PLACES)if(p[1]===S.scene){const d=Math.abs(Math.atan2(Math.sin(px(p[2])-S.yaw),Math.cos(px(p[2])-S.yaw)));if(d<m){m=d;b=p}}
  if($('rn').textContent!==b[0])$('rn').textContent=b[0];navB.forEach((e,i)=>{const o=PLACES[i]===b;if(e.classList.contains('on')!==o){e.classList.toggle('on',o)}})}
 function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
@@ -137,12 +167,12 @@ const loop=()=>{if(!window.__film)tick(clock());requestAnimationFrame(loop)};
 function go(i){const[n,k,x,p,f,pn]=PLACES[i];if(k!==S.scene)change(k,near(px(x),S.yaw+px(k==='b'?607-2790:2790-607)),rad(p),rad(f));
  else{const y=near(px(x),S.yaw);fly={t:0,d:Math.max(.9,Math.min(2,Math.abs(y-S.yaw)*.8)),y0:S.yaw,y1:y,p0:S.pitch,p1:rad(p),f0:S.fov,f1:rad(f)}}
  S.vy=S.vp=0;pn&&S.panel?open_(pn):open_(null);dirty=true}
-function change(k,y,p,f){if(sw)return;sw={t:0,from:S.scene,yaw:S.yaw,pitch:S.pitch,fov:S.fov};S.scene=k;S.yaw=y;S.pitch=p;S.fov=f;S.vy=S.vp=0;fly=null;dirty=true}
+function change(k,y,p,f){if(sw)return;sw=soft?null:{t:0,from:S.scene,yaw:S.yaw,pitch:S.pitch,fov:S.fov};S.scene=k;S.yaw=y;S.pitch=p;S.fov=f;S.vy=S.vp=0;fly=null;dirty=true}
 function walk(k){change(k,S.yaw+px(k==='b'?607-2790:2790-607),S.pitch*.5,S.fov);open_(null)}
-function toggleTV(){S.tvOn=S.tvOn?0:1;dirty=true}
+function toggleTV(){S.tvOn=S.tvOn?0:1;dirty=true;if(soft){S.tvT=S.tvOn;soft.set('tv')}}
 let job=Promise.resolve();
 function choose(set,id){if(S.sel[set]===id)return;S.sel[set]=id;if(S.panel===set)paint();
- job=job.then(async()=>{if(S.sel[set]!==id)return;const nt=id==='orijinal'?[null,null]:await Promise.all(['a','b'].map(k=>tex(`${k}_${set}_${id}`)));
+ job=job.then(async()=>{if(S.sel[set]!==id)return;if(soft)return soft.set(set);const nt=id==='orijinal'?[null,null]:await Promise.all(['a','b'].map(k=>tex(`${k}_${set}_${id}`)));
   ['a','b'].forEach((k,i)=>{const t=T[k];if(t[set+'P'])gl.deleteTexture(t[set+'P']);t[set+'P']=t[set];t[set]=nt[i]});wipe[set]=0;dirty=true;
   if(!window.__film)await new Promise(r=>setTimeout(r,250))}).catch(console.error)}
 function paint(){const[t,l]=SETS[S.panel];$('pt').textContent=t;$('sw').innerHTML=l.map(([i,n])=>`<button data-i="${i}" aria-pressed="${S.sel[S.panel]===i}" class="${S.sel[S.panel]===i?'on':''}"><img alt="" src="img/th_${S.panel}_${i}.jpg">${n}</button>`).join('')}
@@ -169,14 +199,15 @@ cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(Math.max(-60,Ma
 for(const b of $('pad').children){const d=b.dataset.d.split(',').map(Number);b.onpointerdown=()=>{fly=null;held=d};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>held=null;b.onclick=e=>{if(!e.detail){S.vy=d[0];S.vp=d[1]*.7}}}
 const K={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]};
 addEventListener('keydown',e=>{if(e.key==='Escape')open_(null);if(K[e.key]&&!e.target.closest('#nav,#panel')){fly=null;held=K[e.key];e.preventDefault()}});addEventListener('keyup',e=>{if(K[e.key])held=null});addEventListener('blur',()=>held=null);
-addEventListener('resize',()=>dirty=true);cv.addEventListener('webglcontextlost',e=>{e.preventDefault();location.reload()});
+addEventListener('resize',()=>dirty=true);cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!soft&&window.__ready){soft=softInit();soft.start().then(async()=>{await soft.set('tv');await soft.set('kit');dirty=true})}});
 /* ---------- load everything first, then open ---------- */
-(async()=>{try{if(!gl)throw Error('webgl');init();
+(async()=>{try{let hw=!!gl&&!/[?&]soft/.test(location.search);if(hw)try{init()}catch(e){console.warn(e);hw=false}
  const names=['a','b','screen'];for(const s in SETS)for(const[i]of SETS[s][1])if(i!=='orijinal')names.push(`a_${s}_${i}`,`b_${s}_${i}`);
  let got=0;const total=7.2e6;
  await Promise.all(names.map(async n=>{const r=await fetch(`img/${n}.jpg`);if(!r.ok)throw Error(n);const rd=r.body.getReader(),ch=[];for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('bar').style.width=Math.min(100,got/total*100)+'%'}blobs[n]=new Blob(ch,{type:'image/jpeg'})}));
  for(const s in SETS)for(const[i]of SETS[s][1])new Image().src=`img/th_${s}_${i}.jpg`;
- for(const k of['a','b']){T[k].base=await tex(k,true);T[k].scr=await tex('screen')}
+ if(hw)try{for(const k of['a','b']){T[k].base=await tex(k,true);T[k].scr=await tex('screen')}if(gl.getError()||gl.isContextLost())throw Error('gl')}catch(e){console.warn(e);hw=false}
+ if(!hw){soft=softInit();await soft.start()}
  last=clock();draw();$('load').classList.add('off');loop();window.__ready=true;
 }catch(e){console.error(e);$('msg').textContent='Görünüm açılamadı. Lütfen sayfayı yenileyin veya güncel bir tarayıcı kullanın.'}})();
 window.__tour={S,go,walk,choose,open_,toggleTV,tick:t=>{dirty=true;tick(t)},done:()=>job,setClock:f=>clock=f,setLast:t=>last=t};

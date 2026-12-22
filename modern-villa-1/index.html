@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modern Villa No. 1 · SanalRender</title>
+<meta name="description" content="Salonu ve mutfağı 360° gezin, TV duvarı ve dolap malzemelerini tek dokunuşla değiştirin.">
+<meta name="theme-color" content="#1a1714">
+<meta property="og:title" content="Modern Villa No. 1 · SanalRender">
+<meta property="og:description" content="Salonu ve mutfağı 360° gezin, TV duvarı ve dolap malzemelerini tek dokunuşla değiştirin.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://villa-sanalrender.vercel.app/modern-villa-1/onizleme.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="claude:search" content="Interactive 360 degree interior tour of a living room and kitchen in Turkish. The viewer drags to look around, moves between two viewpoints, turns the television on or off, and swaps the TV wall between light thermo-wood slats, white and black marble, natural oak, walnut and smoked oak, and the kitchen cabinets between six finishes. Full-screen render with glass controls.">
+<style>
+:root{color-scheme:dark;--g:rgba(24,22,20,.58);--l:rgba(255,255,255,.16);--gold:#d9b88a}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#1a1714;color:#fff;overflow:hidden;font:15px/1.4 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;-webkit-user-select:none;user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}#c2{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}#c.drag{cursor:grabbing}#c.hit{cursor:pointer}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.glass{background:var(--g);border:1px solid var(--l);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
+#room{position:fixed;left:24px;top:22px;font-size:26px;font-weight:600;letter-spacing:-.02em;text-shadow:0 1px 14px rgba(0,0,0,.55);pointer-events:none}
+#room em{display:block;font-size:14px;font-weight:600;font-style:normal;letter-spacing:.01em;margin-bottom:2px}#room small{display:block;font-size:14px;font-weight:400;letter-spacing:0;opacity:.9;margin-top:2px}
+#nav{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:2px;padding:5px;border-radius:30px;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
+#nav::-webkit-scrollbar{display:none}
+#nav button{flex:none;height:44px;padding:0 18px;border-radius:22px;white-space:nowrap;transition:background .25s}
+#nav button:hover{background:rgba(255,255,255,.1)}#nav button.on{background:#fff;color:#1a1714}
+#nav .act{color:var(--gold)}#nav i{flex:none;width:1px;margin:9px 5px;background:var(--l)}
+#panel{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);width:min(830px,calc(100vw - 24px));padding:14px 16px 14px;border-radius:24px;transition:opacity .3s,transform .4s cubic-bezier(.2,.8,.2,1),visibility .3s}
+#panel.off{opacity:0;visibility:hidden;transform:translate(-50%,16px)}
+#panel header{display:flex;align-items:center;justify-content:space-between;margin:0 0 8px 4px;font-weight:600;font-size:16px}
+#panel header button{width:44px;height:32px;font-size:20px;line-height:1;opacity:.75;margin:-6px -8px -4px 0}
+#sw{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+#sw button{padding:0;display:block;align-self:start;text-align:center;font-size:13px;line-height:1.25}
+#sw img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;margin-bottom:6px;box-shadow:0 0 0 1px var(--l);transition:box-shadow .2s}
+#sw .on img{box-shadow:0 0 0 2px #1a1714,0 0 0 4px var(--gold)}#sw .on{color:var(--gold)}
+.pin{position:fixed;left:0;top:0;height:44px;display:flex;align-items:center;gap:8px;padding:0 16px 0 12px;border-radius:22px;font-size:14px;font-weight:500;white-space:nowrap;will-change:transform}
+.pin::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(217,184,138,.28)}
+#pad{position:fixed;right:20px;bottom:20px;display:grid;grid-template-columns:repeat(3,44px);gap:5px}
+#pad button{height:44px;border-radius:14px;font-size:17px}#pad :first-child{grid-column:2}#pad :nth-child(2){grid-column:1}
+#load{position:fixed;inset:0;background:#1a1714;display:grid;place-content:center;justify-items:center;gap:22px;transition:opacity .7s,visibility .7s}
+#load.off{opacity:0;visibility:hidden}#load small{margin-top:-16px;font-size:15px;opacity:.7}#load b{font-size:34px;font-weight:300;letter-spacing:.02em}
+#load span{width:200px;height:2px;background:rgba(255,255,255,.15)}#load span i{display:block;height:100%;width:0;background:var(--gold)}
+#load p{margin:0;max-width:300px;text-align:center}
+@media(max-width:1600px){#pad{display:none}}
+@media(max-width:700px){#sw{display:flex;overflow-x:auto;scrollbar-width:none;padding:4px 4px 0;margin:-4px -4px 0}#sw button{flex:0 0 92px}#room{left:16px;top:14px;font-size:22px}#nav button{padding:0 15px}#nav{bottom:12px}#panel{bottom:76px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="360 derece iç mekân görünümü"></canvas>
+<div id="room"><em>Modern Villa No. 1</em><span id="rn">TV duvarı</span><small>Sürükleyerek 360° dönün. TV’ye, duvara veya dolaplara dokunun.</small></div>
+<div id="pins"></div>
+<section id="panel" class="glass off" aria-label="Malzeme seçimi"><header><span id="pt"></span><button id="px" aria-label="Kapat">×</button></header><div id="sw"></div></section>
+<nav id="nav" class="glass"></nav>
+<div id="pad"><button class="glass" data-d="0,1" aria-label="Yukarı">↑</button><button class="glass" data-d="-1,0" aria-label="Sola">←</button><button class="glass" data-d="0,-1" aria-label="Aşağı">↓</button><button class="glass" data-d="1,0" aria-label="Sağa">→</button></div>
+<div id="load"><b>Modern Villa No. 1</b><small>sanalrender</small><span><i id="bar"></i></span><p id="msg">Yükleniyor</p></div>
+<script>
+{
+const $=i=>document.getElementById(i),W=4096,H=2048,TAU=Math.PI*2,rad=d=>d*Math.PI/180;
+const px=x=>x/W*TAU;                                   // panorama pixel -> yaw
+// where each replaceable crop sits in its panorama: x, y, w, h
+const CROP={a:{tv:[2080,590,548,590],kit:[-235,290,1545,1440]},b:{tv:[-190,330,1352,1010],kit:[1870,720,450,560]}};
+// TV glass: wall direction (px) and rectangle in tangent units
+const GLASS={a:[2790,-1.163,-.0425,-.512,.342],b:[607,-.968,-.259,.603,.657]};
+// clickable planes: wall direction (px) and rectangle in tangent units
+const HIT={a:[['scr',2790,-1.17,-.05,-.505,.35],['tv',2790,-1.83,-.115,-.30,.774],['kit',741.5,-2.69,.63,.77,1.95],['kit',741.5,-4.2,-1.69,1.21,-.03]],
+           b:[['scr',607,-.97,-.26,.61,.66],['tv',607,-2.54,-.44,1.11,1.69],['kit',2656,-1.70,.19,-.6,.545],['kit',2656,-1.93,-.49,-.59,-.09]]};
+const PLACES=[['TV duvarı','b',607,5,90,'tv'],['Mutfak','b',2150,-6,66,'kit'],['Tezgâh','a',660,7,96,'kit'],['Oturma alanı','b',2960,-3,66],['Pencere','b',3500,3,64],['Yemek alanı','a',2900,-4,64],['Merdiven','a',3330,4,64]];
+if(innerWidth<innerHeight)PLACES[0]=['TV duvarı','a',2360,2,62,'tv'];   // phones: the wider view of the same wall
+const PINS={a:[['Salona geç',2150,-13,()=>go(0)],['Dolap malzemesi',1010,12,()=>open_('kit')],['Duvar malzemesi',2540,14,()=>open_('tv')]],
+            b:[['Mutfağa geç',2030,-19,()=>go(2)],['Duvar malzemesi',607,45,()=>open_('tv')],['Dolap malzemesi',2150,20,()=>open_('kit')]]};
+const SETS={tv:['TV duvarı',[['orijinal','Orijinal'],['termo','Açık termo ahşap'],['calacatta','Calacatta'],['siyah','Siyah mermer'],['mese','Doğal meşe'],['ceviz','Ceviz'],['fume','Füme meşe']]],
+            kit:['Mutfak dolapları',[['orijinal','Orijinal'],['mese','Meşe, beyaz'],['kasmir','Ceviz, kaşmir'],['adacayi','Meşe, adaçayı'],['tammese','Tam meşe'],['lake','Krem lake'],['fume','Füme, antrasit']]]};
+const S={scene:PLACES[0][1],yaw:px(PLACES[0][2]),pitch:rad(PLACES[0][3]),fov:rad(PLACES[0][4]),vy:0,vp:0,sel:{tv:'orijinal',kit:'orijinal'},tvOn:0,tvT:0,panel:null};
+let clock=()=>performance.now(),last=0,dirty=true,fly=null,sw=null,held=null;
+/* ---------- WebGL ---------- */
+const cv=$('c'),gl=cv.getContext('webgl2',{antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
+const FS=`#version 300 es
+precision highp float;out vec4 o;uniform vec2 res;uniform vec3 cam;uniform float alpha,tvT,wt,wk;
+uniform sampler2D base,tvP,tvN,kP,kN,scr;uniform vec4 rT,rK,rS;uniform float phi;uniform vec4 has;
+const float PI=3.14159265358979;const vec2 SZ=vec2(4096.,2048.);vec2 gx,gy,P;
+bool loc(vec4 r,out vec2 q){q=vec2(mod(P.x-r.x,SZ.x),P.y-r.y)/r.zw;return q.x<1.&&q.y>0.&&q.y<1.;}
+vec3 tap(sampler2D t,vec2 q,vec4 r){return textureGrad(t,q,gx/r.zw,gy/r.zw).rgb;}
+void main(){vec2 s=(gl_FragCoord.xy*2.-res)/res.y*tan(cam.z*.5);
+ vec3 d=normalize(vec3(s.x,s.y*cos(cam.y)+sin(cam.y),cos(cam.y)-s.y*sin(cam.y)));
+ float lon=atan(d.x,d.z)+cam.x,lat=asin(clamp(d.y,-1.,1.));vec2 uv=vec2(lon/(2.*PI),.5-lat/PI);
+ vec2 a=dFdx(uv),b=dFdy(uv);a.x-=round(a.x);b.x-=round(b.x);gx=a*SZ;gy=b*SZ;P=uv*SZ;
+ vec3 c=textureGrad(base,uv,a,b).rgb;vec2 q;
+ if(loc(rT,q)){vec3 p=has.x>.5?tap(tvP,q,rT):c,n=has.y>.5?tap(tvN,q,rT):c;c=mix(p,n,smoothstep(0.,.22,wt*1.22-q.x));}
+ if(loc(rK,q)){vec3 p=has.z>.5?tap(kP,q,rK):c,n=has.w>.5?tap(kN,q,rK):c;c=mix(p,n,smoothstep(0.,.22,wk*1.22-q.x));}
+ if(tvT>0.){float k=lon-phi,ck=cos(k);vec2 g=vec2(tan(k),tan(lat)/ck);vec2 w=max(fwidth(g),1e-6);
+  q=(g-rS.xy)/(rS.zw-rS.xy);q.y=1.-q.y;vec2 e=clamp(min(g-rS.xy,rS.zw-g)/w+.5,0.,1.);
+  if(ck>.05)c=mix(c,textureGrad(scr,q,dFdx(g)/(rS.zw-rS.xy),dFdy(g)/(rS.zw-rS.xy)).rgb*.95+c*.05,e.x*e.y*tvT);}
+ o=vec4(c,1.)*alpha;}`;
+const sh=(t,s)=>{const x=gl.createShader(t);gl.shaderSource(x,s);gl.compileShader(x);if(!gl.getShaderParameter(x,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(x));return x};
+const U={},blobs={},T={a:{},b:{}},wipe={tv:1,kit:1};
+function init(){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(p*2.-1.,0,1);}'));
+ gl.attachShader(p,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(p);gl.useProgram(p);
+ for(const n of['res','cam','alpha','tvT','wt','wk','base','tvP','tvN','kP','kN','scr','rT','rK','rS','has','phi'])U[n]=gl.getUniformLocation(p,n);
+ ['base','tvP','tvN','kP','kN','scr'].forEach((n,i)=>gl.uniform1i(U[n],i));gl.bindVertexArray(gl.createVertexArray());
+ gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.enable(gl.BLEND)}
+async function tex(name,wrap){const im=await createImageBitmap(blobs[name],{colorSpaceConversion:'none'}),t=gl.createTexture();
+ gl.activeTexture(gl.TEXTURE7);gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA8,gl.RGBA,gl.UNSIGNED_BYTE,im);gl.generateMipmap(gl.TEXTURE_2D);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wrap?gl.REPEAT:gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+ const e=gl.getExtension('EXT_texture_filter_anisotropic');if(e)gl.texParameterf(gl.TEXTURE_2D,e.TEXTURE_MAX_ANISOTROPY_EXT,4);im.close();return t}
+function scene(k,yaw,pitch,fov,alpha){const t=T[k],bind=(i,x)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,x||t.base)};
+ bind(0,t.base);bind(1,t.tvP);bind(2,t.tv);bind(3,t.kitP);bind(4,t.kit);bind(5,t.scr);
+ gl.uniform4f(U.has,+!!t.tvP,+!!t.tv,+!!t.kitP,+!!t.kit);gl.uniform4fv(U.rT,CROP[k].tv);gl.uniform4fv(U.rK,CROP[k].kit);gl.uniform1f(U.phi,px(GLASS[k][0]));gl.uniform4fv(U.rS,GLASS[k].slice(1));
+ gl.uniform3f(U.cam,yaw,pitch,fov);gl.uniform1f(U.alpha,alpha);gl.drawArrays(gl.TRIANGLES,0,3)}
+/* ---------- fallback without WebGL: the same view, drawn on the processor ---------- */
+let soft=null;
+function softInit(){const el=document.createElement('canvas');el.id='c2';cv.after(el);const ctx=el.getContext('2d',{alpha:false}),bm={},pano={};let out=null,o32=null,sharp=0;
+ const bitmap=async n=>bm[n]||(bm[n]=await createImageBitmap(blobs[n]));
+ const read=(im,w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});x.drawImage(im,0,0,w,h);return new Uint32Array(x.getImageData(0,0,w,h).data.buffer)};
+ async function load(k){const im=await createImageBitmap(blobs[k]);pano[k]={base:read(im,W,H)};im.close();pano[k].now=pano[k].base.slice()}
+ async function region(k,set){const[x0,y0,w,h]=CROP[k][set],P=pano[k],id=S.sel[set];let src=null;
+  if(id!=='orijinal'){const im=await createImageBitmap(blobs[`${k}_${set}_${id}`]);src=read(im,w,h);im.close()}
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y0+y)*W+((x0+x+W)%W);P.now[i]=src?src[y*w+x]:P.base[i]}
+  if(set==='tv'&&S.tvOn)screen(k)}
+ const SC={a:[260,151],b:[1000,581]};
+ function screen(k){const[sw_,sh_]=SC[k],scr=SC[k][2];const[phi,u0,v0,u1,v1]=GLASS[k],P=pano[k],a=Math.floor(phi+Math.atan(u0)/TAU*W),b=Math.ceil(phi+Math.atan(u1)/TAU*W);
+  for(let x=a;x<=b;x++){const l=(x+.5-phi)/W*TAU,u=Math.tan(l),c=Math.cos(l);if(u<u0||u>u1)continue;const X=Math.min(sw_-1,(u-u0)/(u1-u0)*sw_|0);
+   const ya=Math.ceil((.5-Math.atan(v1*c)/Math.PI)*H-.5),yb=Math.floor((.5-Math.atan(v0*c)/Math.PI)*H-.5);
+   for(let y=ya;y<=yb;y++){const v=Math.tan((.5-(y+.5)/H)*Math.PI)/c;P.now[y*W+((x+W)%W)]=scr[Math.max(0,Math.min(sh_-1,(v1-v)/(v1-v0)*sh_|0))*sw_+X]}}}
+ return{el,async start(){await load('a');await load('b');const im=await createImageBitmap(blobs.screen);for(const k of['a','b']){const v=SC[k],t=await createImageBitmap(im,{resizeWidth:v[0],resizeHeight:v[1],resizeQuality:'high'}).catch(()=>im);v[2]=read(t,v[0],v[1])}im.close()},
+  async set(set){for(const k of['a','b'])await region(k,set);dirty=true},
+  draw(){clearTimeout(sharp);this.paint(420000,false);if(!window.__film)sharp=setTimeout(()=>this.paint(1500000,true),140)},
+  paint(max,fine){const dw=innerWidth*Math.min(2,devicePixelRatio||1),dh=innerHeight*Math.min(2,devicePixelRatio||1),q=Math.min(1,Math.sqrt(max/(dw*dh))),w=Math.max(16,dw*q|0),h=Math.max(16,dh*q|0);
+   if(el.width!==w||el.height!==h||!out){el.width=w;el.height=h;out=ctx.createImageData(w,h);o32=new Uint32Array(out.data.buffer)}
+   const src=pano[S.scene].now,t=Math.tan(vfov(S.fov)/2),cp=Math.cos(S.pitch),sp=Math.sin(S.pitch),B=8,gw=Math.ceil(w/B)+1,gh=Math.ceil(h/B)+1,gx=new Float32Array(gw*gh),gy=new Float32Array(gw*gh);
+   for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const sx=(i*B*2-w)/h*t,sy=(1-j*B*2/h)*t,y=sy*cp+sp,z=cp-sy*sp;gx[j*gw+i]=(Math.atan2(sx,z)+S.yaw)/TAU*W-.5;gy[j*gw+i]=(.5-Math.atan2(y,Math.hypot(sx,z))/Math.PI)*H-.5}
+   for(let j=0;j<gh-1;j++)for(let i=0;i<gw-1;i++){const n=j*gw+i,x00=gx[n];const un=v=>v-x00>2048?v-W:v-x00<-2048?v+W:v;const x10=un(gx[n+1]),x01=un(gx[n+gw]),x11=un(gx[n+gw+1]),y00=gy[n],y10=gy[n+1],y01=gy[n+gw],y11=gy[n+gw+1];
+    const ye=Math.min(B,h-j*B),xe=Math.min(B,w-i*B);
+    for(let b=0;b<ye;b++){const f=b/B;let x=x00+(x01-x00)*f,y=y00+(y01-y00)*f;const dx=(x10+(x11-x10)*f-x)/B,dy=(y10+(y11-y10)*f-y)/B;let o=(j*B+b)*w+i*B;
+     for(let a=0;a<xe;a++,x+=dx,y+=dy,o++){
+      if(!fine){const Y=y<0?0:y>2047?2047:(y+.5)|0;o32[o]=src[Y*W+(Math.floor(x+.5)&4095)];continue}
+      const X=Math.floor(x),Y=y<0?0:y>2046?2046:y|0,p=x-X,r=y<0?0:Math.min(1,y-Y),A=src[Y*W+(X&4095)],C=src[Y*W+(X+1&4095)],D=src[Y*W+W+(X&4095)],E=src[Y*W+W+(X+1&4095)],wa=(1-p)*(1-r),wb=p*(1-r),wc=(1-p)*r,wd=p*r;
+      o32[o]=-16777216|((A>>>16&255)*wa+(C>>>16&255)*wb+(D>>>16&255)*wc+(E>>>16&255)*wd)<<16|((A>>>8&255)*wa+(C>>>8&255)*wb+(D>>>8&255)*wc+(E>>>8&255)*wd)<<8|((A&255)*wa+(C&255)*wb+(D&255)*wc+(E&255)*wd)}}}
+   ctx.putImageData(out,0,0)}}}
+/* ---------- view ---------- */
+const vfov=f=>{const a=innerWidth/innerHeight;return a<1.25?Math.min(rad(96),2*Math.atan(Math.tan(f/2)*Math.min(1.35,1.25/a))):f};
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,near=(a,b)=>a+Math.round((b-a)/TAU)*TAU;
+function project(k,yaw,pitch){const f=1/Math.tan(vfov(S.fov)/2),dl=yaw-S.yaw,cp=Math.cos(pitch);
+ const x=Math.sin(dl)*cp,y=Math.sin(pitch),z=Math.cos(dl)*cp,c=Math.cos(S.pitch),s=Math.sin(S.pitch),Y=y*c-z*s,Z=z*c+y*s;
+ return Z<.15?null:[innerWidth/2+x/Z*f*innerHeight/2,innerHeight/2-Y/Z*f*innerHeight/2]}
+function pick(X,Y){const t=Math.tan(vfov(S.fov)/2),sx=(X*2-innerWidth)/innerHeight*t,sy=-(Y*2/innerHeight-1)*t,c=Math.cos(S.pitch),s=Math.sin(S.pitch);
+ const y=sy*c+s,z=c-sy*s,lon=Math.atan2(sx,z)+S.yaw,tl=y/Math.hypot(sx,z);
+ for(const[n,phi,u0,v0,u1,v1]of HIT[S.scene]){const a=lon-px(phi),ca=Math.cos(a);if(ca<.05)continue;const u=Math.tan(a),v=tl/ca;if(u>u0&&u<u1&&v>v0&&v<v1)return n}return null}
+function draw(){if(soft){soft.draw();pinsAt();label();return}const d=Math.min(devicePixelRatio||1,2),w=Math.round(innerWidth*d),h=Math.round(innerHeight*d);
+ if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}gl.viewport(0,0,w,h);gl.uniform2f(U.res,w,h);
+ gl.uniform1f(U.tvT,S.tvT);gl.uniform1f(U.wt,wipe.tv);gl.uniform1f(U.wk,wipe.kit);
+ if(sw){const e=ease(sw.t);scene(sw.from,sw.yaw,sw.pitch,vfov(sw.fov)*(1-.22*e),1);scene(S.scene,S.yaw,S.pitch,vfov(S.fov)*(1.14-.14*e),e)}else scene(S.scene,S.yaw,S.pitch,vfov(S.fov),1);
+ pinsAt();label()}
+function pinsAt(){for(const p of pins){const q=!sw&&p.k===S.scene?project(p.k,px(p.x),rad(p.y)):null,on=q&&q[0]>-90&&q[0]<innerWidth+90&&q[1]>90&&q[1]<innerHeight-(S.panel?265:110)&&!(S.panel&&p.i);
+  p.el.style.display=on?'':'none';if(on)p.el.style.transform=`translate(${q[0].toFixed(1)}px,${q[1].toFixed(1)}px) translate(-50%,-50%)`}}
+function label(){let b=null,m=9;for(const p of PLACES)if(p[1]===S.scene){const d=Math.abs(Math.atan2(Math.sin(px(p[2])-S.yaw),Math.cos(px(p[2])-S.yaw)));if(d<m){m=d;b=p}}
+ if($('rn').textContent!==b[0])$('rn').textContent=b[0];navB.forEach((e,i)=>{const o=PLACES[i]===b;if(e.classList.contains('on')!==o){e.classList.toggle('on',o)}})}
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(fly){fly.t=Math.min(1,fly.t+dt/fly.d);const e=ease(fly.t);S.yaw=fly.y0+(fly.y1-fly.y0)*e;S.pitch=fly.p0+(fly.p1-fly.p0)*e;S.fov=fly.f0+(fly.f1-fly.f0)*e;dirty=true;if(fly.t===1)fly=null}
+ else{if(held){S.vy+=(held[0]*.9-S.vy)*Math.min(1,dt*7);S.vp+=(held[1]*.6-S.vp)*Math.min(1,dt*7)}
+  if(!ptr.size&&(Math.abs(S.vy)>.002||Math.abs(S.vp)>.002)){S.yaw+=S.vy*dt;S.pitch+=S.vp*dt;const k=held?1:Math.exp(-dt*3.6);S.vy*=k;S.vp*=k;dirty=true}}
+ S.pitch=Math.max(rad(-80),Math.min(rad(80),S.pitch));
+ if(sw){sw.t=Math.min(1,sw.t+dt/1.1);dirty=true;if(sw.t===1){sw=null}}
+ if(S.tvT!==S.tvOn){S.tvT=S.tvOn?Math.min(1,S.tvT+dt/.5):Math.max(0,S.tvT-dt/.35);dirty=true}
+ for(const k of['tv','kit'])if(wipe[k]<1){wipe[k]=Math.min(1,wipe[k]+dt/.9);dirty=true}
+ if(dirty){dirty=false;draw();if(sw||fly)dirty=true}}
+const loop=()=>{if(!window.__film)tick(clock());requestAnimationFrame(loop)};
+/* ---------- actions ---------- */
+function go(i){const[n,k,x,p,f,pn]=PLACES[i];if(k!==S.scene)change(k,near(px(x),S.yaw+px(k==='b'?607-2790:2790-607)),rad(p),rad(f));
+ else{const y=near(px(x),S.yaw);fly={t:0,d:Math.max(.9,Math.min(2,Math.abs(y-S.yaw)*.8)),y0:S.yaw,y1:y,p0:S.pitch,p1:rad(p),f0:S.fov,f1:rad(f)}}
+ S.vy=S.vp=0;pn&&S.panel?open_(pn):open_(null);dirty=true}
+function change(k,y,p,f){if(sw)return;sw=soft?null:{t:0,from:S.scene,yaw:S.yaw,pitch:S.pitch,fov:S.fov};S.scene=k;S.yaw=y;S.pitch=p;S.fov=f;S.vy=S.vp=0;fly=null;dirty=true}
+function walk(k){change(k,S.yaw+px(k==='b'?607-2790:2790-607),S.pitch*.5,S.fov);open_(null)}
+function toggleTV(){S.tvOn=S.tvOn?0:1;dirty=true;if(soft){S.tvT=S.tvOn;soft.set('tv')}}
+let job=Promise.resolve();
+function choose(set,id){if(S.sel[set]===id)return;S.sel[set]=id;if(S.panel===set)paint();
+ job=job.then(async()=>{if(S.sel[set]!==id)return;if(soft)return soft.set(set);const nt=id==='orijinal'?[null,null]:await Promise.all(['a','b'].map(k=>tex(`${k}_${set}_${id}`)));
+  ['a','b'].forEach((k,i)=>{const t=T[k];if(t[set+'P'])gl.deleteTexture(t[set+'P']);t[set+'P']=t[set];t[set]=nt[i]});wipe[set]=0;dirty=true;
+  if(!window.__film)await new Promise(r=>setTimeout(r,250))}).catch(console.error)}
+function paint(){const[t,l]=SETS[S.panel];$('pt').textContent=t;$('sw').innerHTML=l.map(([i,n])=>`<button data-i="${i}" aria-pressed="${S.sel[S.panel]===i}" class="${S.sel[S.panel]===i?'on':''}"><img alt="" src="img/th_${S.panel}_${i}.jpg">${n}</button>`).join('')}
+function open_(k){if(k&&k!==S.panel){S.panel=k;paint()}S.panel=k;$('panel').classList.toggle('off',!k);dirty=true}
+/* ---------- controls ---------- */
+$('nav').innerHTML=PLACES.map((p,i)=>`<button data-p="${i}">${p[0]}</button>`).join('')+'<i></i><button class="act" data-a="tv">TV aç / kapat</button><button class="act" data-a="w">Duvar malzemesi</button><button class="act" data-a="k">Dolap malzemesi</button>';
+const navB=[...document.querySelectorAll('#nav [data-p]')];
+const see=(set)=>{const ok=pins.length&&HIT[S.scene].some(h=>h[0]===set&&(()=>{const u=(h[2]+h[4])/2,q=project(S.scene,px(h[1])+Math.atan(Math.max(-1.2,Math.min(1.2,u))),0);return q&&q[0]>0&&q[0]<innerWidth})());if(!ok)go(set==='tv'?0:1);open_(set)};
+$('nav').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.p)go(+b.dataset.p);else if(b.dataset.a==='tv'){if(!HIT[S.scene].some(h=>h[0]==='scr'&&(()=>{const q=project(S.scene,px(h[1])+Math.atan((h[2]+h[4])/2),.1);return q&&q[0]>0&&q[0]<innerWidth})()))go(0);toggleTV()}else see(b.dataset.a==='w'?'tv':'kit')};
+$('sw').onclick=e=>{const b=e.target.closest('button');if(b)choose(S.panel,b.dataset.i)};$('px').onclick=()=>open_(null);
+const pins=[];for(const k in PINS)PINS[k].forEach(([n,x,y,f],i)=>{const el=document.createElement('button');el.className='pin glass';el.textContent=n;el.onclick=f;el.style.display='none';$('pins').append(el);pins.push({k,x,y,i,el})});
+const ptr=new Map();let moved=0,pinch=0,lt=0;
+cv.onpointerdown=e=>{try{cv.setPointerCapture(e.pointerId)}catch{}ptr.set(e.pointerId,[e.clientX,e.clientY]);moved=0;fly=null;S.vy=S.vp=0;pinch=0;lt=clock();cv.classList.add('drag')};
+cv.onpointermove=e=>{const o=ptr.get(e.pointerId);if(!o){cv.classList.toggle('hit',!!pick(e.clientX,e.clientY));return}
+ const dx=e.clientX-o[0],dy=e.clientY-o[1];ptr.set(e.pointerId,[e.clientX,e.clientY]);
+ if(ptr.size===2){const[a,b]=[...ptr.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(pinch/d);pinch=d;moved=99;return}
+ moved+=Math.abs(dx)+Math.abs(dy);const k=2*Math.tan(vfov(S.fov)/2)/innerHeight,t=clock(),dt=Math.max(.008,(t-lt)/1000);lt=t;
+ S.yaw-=dx*k;S.pitch+=dy*k;S.vy=S.vy*.6+(-dx*k/dt)*.4;S.vp=S.vp*.6+(dy*k/dt)*.4;dirty=true};
+const up=e=>{if(!ptr.delete(e.pointerId))return;cv.classList.remove('drag');pinch=0;if(clock()-lt>90)S.vy=S.vp=0;S.vy=Math.max(-3,Math.min(3,S.vy));S.vp=Math.max(-2,Math.min(2,S.vp));
+ if(e.type==='pointerup'&&moved<7&&!ptr.size){const h=pick(e.clientX,e.clientY);if(h==='scr')toggleTV();else if(h)open_(h);else open_(null)}};
+cv.onpointerup=cv.onpointercancel=up;
+function zoom(f){fly=null;S.fov=Math.max(rad(34),Math.min(rad(98),S.fov*f));dirty=true}
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(Math.max(-60,Math.min(60,e.deltaY))*.0014))},{passive:false});
+for(const b of $('pad').children){const d=b.dataset.d.split(',').map(Number);b.onpointerdown=()=>{fly=null;held=d};b.onpointerup=b.onpointerleave=b.onpointercancel=()=>held=null;b.onclick=e=>{if(!e.detail){S.vy=d[0];S.vp=d[1]*.7}}}
+const K={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]};
+addEventListener('keydown',e=>{if(e.key==='Escape')open_(null);if(K[e.key]&&!e.target.closest('#nav,#panel')){fly=null;held=K[e.key];e.preventDefault()}});addEventListener('keyup',e=>{if(K[e.key])held=null});addEventListener('blur',()=>held=null);
+addEventListener('resize',()=>dirty=true);cv.addEventListener('webglcontextlost',e=>{e.preventDefault();if(!soft&&window.__ready){soft=softInit();soft.start().then(async()=>{await soft.set('tv');await soft.set('kit');dirty=true})}});
+/* ---------- load everything first, then open ---------- */
+(async()=>{try{let hw=!!gl&&!/[?&]soft/.test(location.search);if(hw)try{init()}catch(e){console.warn(e);hw=false}
+ const names=['a','b','screen'];for(const s in SETS)for(const[i]of SETS[s][1])if(i!=='orijinal')names.push(`a_${s}_${i}`,`b_${s}_${i}`);
+ let got=0;const total=7.2e6;
+ await Promise.all(names.map(async n=>{const r=await fetch(`img/${n}.jpg`);if(!r.ok)throw Error(n);const rd=r.body.getReader(),ch=[];for(;;){const{done,value}=await rd.read();if(done)break;ch.push(value);got+=value.length;$('bar').style.width=Math.min(100,got/total*100)+'%'}blobs[n]=new Blob(ch,{type:'image/jpeg'})}));
+ for(const s in SETS)for(const[i]of SETS[s][1])new Image().src=`img/th_${s}_${i}.jpg`;
+ if(hw)try{for(const k of['a','b']){T[k].base=await tex(k,true);T[k].scr=await tex('screen')}if(gl.getError()||gl.isContextLost())throw Error('gl')}catch(e){console.warn(e);hw=false}
+ if(!hw){soft=softInit();await soft.start()}
+ last=clock();draw();$('load').classList.add('off');loop();window.__ready=true;
+}catch(e){console.error(e);$('msg').textContent='Görünüm açılamadı. Lütfen sayfayı yenileyin veya güncel bir tarayıcı kullanın.'}})();
+window.__tour={S,go,walk,choose,open_,toggleTV,tick:t=>{dirty=true;tick(t)},done:()=>job,setClock:f=>clock=f,setLast:t=>last=t};
+}
+</script></body></html>

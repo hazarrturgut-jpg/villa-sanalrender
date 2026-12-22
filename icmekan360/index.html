@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>360° İç Mekân · SanalRender</title>
+<title>Modern Villa No. 1 · SanalRender</title>
 <meta name="description" content="Salonu ve mutfağı 360° gezin, TV duvarı ve dolap malzemelerini tek dokunuşla değiştirin.">
 <meta name="theme-color" content="#1a1714">
-<meta property="og:title" content="360° İç Mekân · SanalRender">
+<meta property="og:title" content="Modern Villa No. 1 · SanalRender">
 <meta property="og:description" content="Salonu ve mutfağı 360° gezin, TV duvarı ve dolap malzemelerini tek dokunuşla değiştirin.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://villa-sanalrender.vercel.app/icmekan360/onizleme.jpg">
@@ -19,7 +19,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .glass{background:var(--g);border:1px solid var(--l);-webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3)}
 #room{position:fixed;left:24px;top:22px;font-size:26px;font-weight:600;letter-spacing:-.02em;text-shadow:0 1px 14px rgba(0,0,0,.55);pointer-events:none}
-#room small{display:block;font-size:14px;font-weight:400;letter-spacing:0;opacity:.9;margin-top:2px}
+#room em{display:block;font-size:14px;font-weight:600;font-style:normal;letter-spacing:.01em;margin-bottom:2px}#room small{display:block;font-size:14px;font-weight:400;letter-spacing:0;opacity:.9;margin-top:2px}
 #nav{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);display:flex;gap:2px;padding:5px;border-radius:30px;max-width:calc(100vw - 24px);overflow-x:auto;scrollbar-width:none}
 #nav::-webkit-scrollbar{display:none}
 #nav button{flex:none;height:44px;padding:0 18px;border-radius:22px;white-space:nowrap;transition:background .25s}
@@ -38,7 +38,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 #pad{position:fixed;right:20px;bottom:20px;display:grid;grid-template-columns:repeat(3,44px);gap:5px}
 #pad button{height:44px;border-radius:14px;font-size:17px}#pad :first-child{grid-column:2}#pad :nth-child(2){grid-column:1}
 #load{position:fixed;inset:0;background:#1a1714;display:grid;place-content:center;justify-items:center;gap:22px;transition:opacity .7s,visibility .7s}
-#load.off{opacity:0;visibility:hidden}#load b{font-size:34px;font-weight:300;letter-spacing:.02em}
+#load.off{opacity:0;visibility:hidden}#load small{margin-top:-16px;font-size:15px;opacity:.7}#load b{font-size:34px;font-weight:300;letter-spacing:.02em}
 #load span{width:200px;height:2px;background:rgba(255,255,255,.15)}#load span i{display:block;height:100%;width:0;background:var(--gold)}
 #load p{margin:0;max-width:300px;text-align:center}
 @media(max-width:1600px){#pad{display:none}}
@@ -46,12 +46,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webki
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <canvas id="c" tabindex="0" aria-label="360 derece iç mekân görünümü"></canvas>
-<div id="room"><span id="rn">TV duvarı</span><small>Sürükleyerek 360° dönün. TV’ye, duvara veya dolaplara dokunun.</small></div>
+<div id="room"><em>Modern Villa No. 1</em><span id="rn">TV duvarı</span><small>Sürükleyerek 360° dönün. TV’ye, duvara veya dolaplara dokunun.</small></div>
 <div id="pins"></div>
 <section id="panel" class="glass off" aria-label="Malzeme seçimi"><header><span id="pt"></span><button id="px" aria-label="Kapat">×</button></header><div id="sw"></div></section>
 <nav id="nav" class="glass"></nav>
 <div id="pad"><button class="glass" data-d="0,1" aria-label="Yukarı">↑</button><button class="glass" data-d="-1,0" aria-label="Sola">←</button><button class="glass" data-d="0,-1" aria-label="Aşağı">↓</button><button class="glass" data-d="1,0" aria-label="Sağa">→</button></div>
-<div id="load"><b>sanalrender</b><span><i id="bar"></i></span><p id="msg">Yükleniyor</p></div>
+<div id="load"><b>Modern Villa No. 1</b><small>sanalrender</small><span><i id="bar"></i></span><p id="msg">Yükleniyor</p></div>
 <script>
 {
 const $=i=>document.getElementById(i),W=4096,H=2048,TAU=Math.PI*2,rad=d=>d*Math.PI/180;
@@ -115,12 +115,12 @@ function softInit(){const el=document.createElement('canvas');el.id='c2';cv.afte
   if(id!=='orijinal'){const im=await createImageBitmap(blobs[`${k}_${set}_${id}`]);src=read(im,w,h);im.close()}
   for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y0+y)*W+((x0+x+W)%W);P.now[i]=src?src[y*w+x]:P.base[i]}
   if(set==='tv'&&S.tvOn)screen(k)}
- let scr=null,sw_=0,sh_=0;
- function screen(k){const[phi,u0,v0,u1,v1]=GLASS[k],P=pano[k],a=Math.floor(phi+Math.atan(u0)/TAU*W),b=Math.ceil(phi+Math.atan(u1)/TAU*W);
+ const SC={a:[260,151],b:[1000,581]};
+ function screen(k){const[sw_,sh_]=SC[k],scr=SC[k][2];const[phi,u0,v0,u1,v1]=GLASS[k],P=pano[k],a=Math.floor(phi+Math.atan(u0)/TAU*W),b=Math.ceil(phi+Math.atan(u1)/TAU*W);
   for(let x=a;x<=b;x++){const l=(x+.5-phi)/W*TAU,u=Math.tan(l),c=Math.cos(l);if(u<u0||u>u1)continue;const X=Math.min(sw_-1,(u-u0)/(u1-u0)*sw_|0);
    const ya=Math.ceil((.5-Math.atan(v1*c)/Math.PI)*H-.5),yb=Math.floor((.5-Math.atan(v0*c)/Math.PI)*H-.5);
    for(let y=ya;y<=yb;y++){const v=Math.tan((.5-(y+.5)/H)*Math.PI)/c;P.now[y*W+((x+W)%W)]=scr[Math.max(0,Math.min(sh_-1,(v1-v)/(v1-v0)*sh_|0))*sw_+X]}}}
- return{el,async start(){await load('a');await load('b');const im=await createImageBitmap(blobs.screen);sw_=860;sh_=500;scr=read(im,sw_,sh_);im.close()},
+ return{el,async start(){await load('a');await load('b');const im=await createImageBitmap(blobs.screen);for(const k of['a','b']){const v=SC[k],t=await createImageBitmap(im,{resizeWidth:v[0],resizeHeight:v[1],resizeQuality:'high'}).catch(()=>im);v[2]=read(t,v[0],v[1])}im.close()},
   async set(set){for(const k of['a','b'])await region(k,set);dirty=true},
   draw(){clearTimeout(sharp);this.paint(420000,false);if(!window.__film)sharp=setTimeout(()=>this.paint(1500000,true),140)},
   paint(max,fine){const dw=innerWidth*Math.min(2,devicePixelRatio||1),dh=innerHeight*Math.min(2,devicePixelRatio||1),q=Math.min(1,Math.sqrt(max/(dw*dh))),w=Math.max(16,dw*q|0),h=Math.max(16,dh*q|0);

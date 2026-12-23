@@ -101,8 +101,8 @@ function bolumTemizle(b, g) {
   b = b && typeof b === 'object' ? b : {}; const o = {}, O = k => b[k] && typeof b[k] === 'object' ? b[k] : b[k] ? {} : null;
   const d = Array.isArray(b.dil) ? [...new Set(b.dil.map(x => metin(x, 24)).filter(Boolean))].slice(0, 5) : []; if (d.length) o.dil = d;
   if (O('muzik')) o.muzik = { ad: metin(b.muzik.ad, 160), link: metin(b.muzik.link, 300), bas: metin(b.muzik.bas, 12) };
-  if (g !== 'dugun') { if (O('domain')) o.domain = { ad: metin(b.domain.ad, 80).toLowerCase() }; }
-  else {
+  if (O('domain')) o.domain = { ad: metin(b.domain.ad, 80).toLowerCase() };
+  if (g === 'dugun') {
     if (O('sayac')) o.sayac = { y: metin(b.sayac.y, 120) };
     if (O('acilis')) o.acilis = {};
     if (O('hikaye')) o.hikaye = { m: metin(b.hikaye.m, 1500) };

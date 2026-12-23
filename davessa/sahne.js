@@ -38,6 +38,8 @@ function drawTree(){
  grow({x:tt.x,y:HH*.32},mob?-0.7:-0.15,200*S*big,12*S,2);
  grow({x:tt.x+HW*.002,y:HH*.5},-0.35,170*S*big,12*S,2);
  grow({x:NEST.x*.2,y:NEST.y+HH*.11},0.25,120*S*big,7*S,3);
+ // telefonda ve dik tablette çiftin oturduğu dal
+ if(mob){const y=HH*.158;curve({x:HW*.045,y:y+HH*.05},{x:HW*.3,y:y+HH*.004},{x:HW*.74,y:y+HH*.004},13*S,3.4*S,2);curve({x:HW*.6,y:y+HH*.005},{x:HW*.7,y:y-HH*.004},{x:HW*.82,y:y-HH*.022},4*S,1.4*S,3);curve({x:HW*.68,y:y+HH*.004},{x:HW*.78,y:y+HH*.01},{x:HW*.88,y:y+HH*.006},3.4*S,1.2*S,3);curve({x:HW*.36,y:y+HH*.012},{x:HW*.39,y:y-HH*.012},{x:HW*.45,y:y-HH*.034},3.6*S,1.2*S,3)}
  // çiz
  const pt=(b,t)=>{const u=1-t;return{x:u*u*b.p0.x+2*u*t*b.p1.x+t*t*b.p2.x,y:u*u*b.p0.y+2*u*t*b.p1.y+t*t*b.p2.y}};
  let bark='',edge='',snow='';
@@ -63,7 +65,21 @@ function drawTree(){
  nest.innerHTML=`<g id="nestBack">${back}</g>`;svg.appendChild(nest);
  nestFront=document.createElementNS(NS,'g');nestFront.setAttribute('transform',`translate(${NEST.x} ${NEST.y})`);nestFront.innerHTML=front;
  svg._front=nestFront;
+ konuklar(branches,pt,S,mob);
 }
+
+/* ================= DALLARDA OTURAN KUŞLAR: bir çift ve iki tek. Uçmazlar; bakınır, kuyruk oynatır, dokununca zıplarlar ================= */
+const KONUK=`<svg viewBox="0 0 150 128" aria-hidden="true"><g stroke-linecap="round" stroke-linejoin="round" stroke="#5e1224" fill="#f7eee5"><g class="kk"><path stroke-width="2.2" d="M92 78 C108 86 128 98 146 116 C131 113 121 110 113 106 C119 112 124 118 127 125 C110 117 96 104 84 88Z"/><g fill="none" stroke-width="1.1"><path d="M97 86 C111 93 126 103 138 112"/><path d="M94 90 C104 99 113 108 122 119"/><path d="M100 82 C113 88 124 95 134 104"/></g></g><g class="kb"><path stroke-width="2.3" d="M33 45 C26 58 27 75 40 87 C53 99 76 99 92 90 C103 84 101 72 92 62 C82 50 68 44 58 32 C52 40 40 44 33 45Z"/><g fill="none" stroke-width="1.05" stroke="#8a4a58"><path d="M32 60 q3 2 6 1"/><path d="M31 67 q3 2 6 1"/><path d="M33 74 q3 2 6 1"/><path d="M38 81 q3 1.5 6 0"/><path d="M41 66 q3 2 6 1"/><path d="M43 74 q3 2 6 1"/><path d="M46 83 q3 1.5 6 0"/><path d="M55 88 q3 1.5 6 0"/><path d="M65 91 q3 1 6 -.5"/><path d="M75 90 q3 0 6 -2"/><path d="M53 79 q3 2 6 1"/><path d="M39 57 q3 2 6 1"/></g><path class="kn" stroke-width="2.2" d="M54 45 C48 58 52 72 66 80 C80 88 98 90 118 97 C108 82 98 66 82 54 C72 46 62 42 54 45Z"/><g fill="none" stroke-width="1.15"><path d="M57 55 C64 62 74 65 84 64"/><path d="M57 62 C66 70 78 74 92 74"/><path d="M60 69 C70 78 86 82 103 85"/><path d="M66 76 C78 83 94 87 110 91"/><path d="M59 50 q5 4 11 4"/><path d="M66 48 q5 5 11 6"/><path d="M63 57 q3 3 7 3"/><path d="M73 60 q3 3 7 2"/><path d="M69 67 q4 3 8 2"/><path d="M81 69 q3 2 7 1"/></g></g><g class="kf"><path stroke-width="2.3" d="M31 47 C22 40 21 25 31 17 C41 9 57 12 61 24 C64 34 57 43 48 47 C42 50 36 50 31 47Z"/><path stroke-width="1.9" d="M25 27 L10.5 31.5 L25 36 C27 33 27 30 25 27Z"/><path fill="none" stroke-width="1.2" d="M11.5 31.5 L25.5 31.5"/><g fill="none" stroke-width="1.1"><path d="M28 39 q4 5 11 7"/><path d="M32 38 q4 5 11 6"/><path d="M37 37.5 q4 4 10 4"/></g><g fill="none" stroke-width="1.05" stroke="#8a4a58"><path d="M43 16 q4 1 7 4"/><path d="M49 22 q4 2 6 5"/><path d="M46 29 q4 2 7 5"/><path d="M37 15 q2 0 4 1"/><path d="M50 33 q3 1 4 4"/></g><circle class="kg" cx="35.5" cy="27" r="3.3" fill="#5e1224" stroke="none"/><circle cx="34.5" cy="25.9" r="1" stroke="none"/></g><g fill="none" stroke-width="2.3" stroke="#c9a37a"><path d="M58 95 L57 105 M51 105.5 q6 -1.5 13 .5"/><path d="M70 96 L70 105 M64 105.5 q6 -1.5 13 .5"/></g></g></svg>`,KLB='<svg viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.3 3.5 9.3A4.5 4.5 0 0 1 12 7.2a4.5 4.5 0 0 1 8.5 2.1c0 6-8.5 11.2-8.5 11.2Z"/></svg>';
+function konuklar(D,pt,S,mob){
+ const K=$('#kuslar');if(!K)return;
+ // istenen yere en yakın, yatık ve kuşu taşıyacak kalınlıkta dal noktası
+ const bul=(x,y,en)=>{let b=null;for(const d of D.slice(1))for(let t=.12;t<.93;t+=.03){const w=d.w0+(d.w1-d.w0)*t;if(w<en*S)continue;const p=pt(d,t),q=pt(d,Math.min(1,t+.02)),e=Math.atan2(q.y-p.y,q.x-p.x);let a=e;if(Math.abs(a)>1.57)a-=Math.sign(a)*Math.PI;if(Math.abs(a)>.62)continue;const m=Math.hypot(p.x-x*HW,(p.y-y*HH)*1.3);if(!b||m<b.m)b={m,x:p.x,y:p.y-w/2*Math.cos(a),a}}return b};
+ const B=mob?Math.max(34,HW*.1):Math.max(46,Math.min(74,HW*.048)),L=mob?[[.56,.163,3,1,1],[.1,.3,4,.86,0],[.19,.352,9,.86,2]]:[[.215,.283,3,1,1],[.145,.665,6,1.05,0],[.335,.6,1.6,.8,2]];let h='';
+ L.forEach(([x,y,en,k,tur],i)=>{const p=bul(x,y,en);if(!p)return;const b=B*k,a=(p.a*57.3*.55).toFixed(1);
+  h+=`<div class="kns" style="left:${p.x.toFixed(1)}px;top:${p.y.toFixed(1)}px;--b:${b.toFixed(1)}px;--a:${a}deg;--g:${i*1.7}s">${tur===1?`<span class="r">${KONUK}</span><span>${KONUK}</span><i>${KLB}</i>`:`<span${tur===2?'':' class="r"'}>${KONUK}</span>`}</div>`});
+ K.innerHTML=h;
+}
+$('#hero').addEventListener('pointermove',e=>{for(const k of document.querySelectorAll('.kns')){const r=k.getBoundingClientRect(),d=Math.hypot(e.clientX-r.left,e.clientY-r.top+20);if(d<70&&!k._z){k._z=1;k.classList.add('zip');setTimeout(()=>{k.classList.remove('zip');k._z=0},760)}}},{passive:true});
 
 /* ================= KUŞ ================= */
 const bird=$('#bird'),wu=$('#bwu'),wf=$('#bwf'),env=$('#env'),envHit=$('#envHit'),envTip=$('#envTip');
@@ -90,7 +106,7 @@ function frame(now){
   const fl=k<.82?1:Math.max(0,1-(k-.82)/.18*.5);const ph=t*(k>.6?13:10);
   wu.style.transform=`rotate(${(Math.sin(ph)*20*fl-2)}deg)`;wf.style.transform=`rotate(${(-Math.sin(ph)*17*fl+2)}deg)`;
   const eo=envOff();placeEnv(p.x+eo.x,p.y+bob+eo.y,tilt*(1-k*.6),1);
-  if(k>=1){stage='drop';envT=t}
+  if(k>=1){stage='drop';envT=t;hero.classList.add('kondu')}
  }else{
   // konmuş
   const dt=t-envT;const settle=Math.min(1,dt/.6);
@@ -145,5 +161,5 @@ function snow(now){const dt=Math.min(2,(now-last)/16.7);last=now;cx.setTransform
  }
  if(gor)requestAnimationFrame(snow);else kdur=1}
 requestAnimationFrame(snow);
-new IntersectionObserver(e=>{gor=e[e.length-1].isIntersecting&&!document.hidden;if(gor){if(dur){dur=0;requestAnimationFrame(frame)}if(kdur){kdur=0;last=performance.now();requestAnimationFrame(snow)}}}).observe(hero);
+new IntersectionObserver(e=>{gor=e[e.length-1].isIntersecting&&!document.hidden;hero.classList.toggle('uyku',!gor);if(gor){if(dur){dur=0;requestAnimationFrame(frame)}if(kdur){kdur=0;last=performance.now();requestAnimationFrame(snow)}}}).observe(hero);
 })();

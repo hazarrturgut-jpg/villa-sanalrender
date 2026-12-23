@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#fbf7f2">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../img/ikon.png">
-<link rel="stylesheet" href="../stil.css?v=4"><script src="../dil.js?v=1"></script>
+<link rel="stylesheet" href="../stil.css?v=5"><script src="../dil.js?v=2"></script>
 </head>
 <body>
 <canvas id="kalp" aria-hidden="true"></canvas>
@@ -23,13 +23,14 @@
 .ml{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 14px 14px 18px;border-radius:18px;background:var(--sand);margin:4px 0 8px}.ml b{display:block;font-weight:600;color:var(--wine)}.ml small{font-size:13px;color:var(--mute)}.ml .btn{min-height:44px;padding:0 20px;font-size:13.5px}
 @media(max-width:640px){.ml{flex-direction:column;align-items:stretch}.sf{grid-template-columns:1fr}.kd{padding:22px 20px}}
 .say .dar{position:relative;z-index:2}
+.yst{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;margin-top:22px;padding:20px 22px;border-radius:22px;background:var(--sand)}.yst>div{flex:1 1 260px}.yst b{font:italic 500 20px/1.3 var(--serif);color:var(--wine)}.yst p{margin-top:4px;font-size:14px;line-height:1.55;color:#5c3a43}
 </style>
 <main class="say"><div class="dar"><h1 class="t">Sipariş takibi</h1><p class="lead" style="margin-top:12px">Sipariş numaranızı ve siparişte verdiğiniz telefonu yazın.</p>
 <form class="sf" id="sf"><label class="al1"><span>Sipariş numarası</span><input id="no" placeholder="DV······" maxlength="8" autocapitalize="characters" autocomplete="off" required style="text-transform:uppercase"></label><label class="al1"><span>Telefon</span><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required></label><button class="btn w">Göster</button></form>
 <div id="snc" aria-live="polite"></div></div></main>
 <footer class="alt"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:6px 26px;justify-content:space-between"><span>© <span data-yil>2026</span> The Davéssa</span><span style="display:flex;flex-wrap:wrap;gap:0 22px"><a href="../siparis/">Sipariş takibi</a><a href="../yasal/#on-bilgi">Ön bilgilendirme</a><a href="../yasal/#sozlesme">Satış sözleşmesi</a><a href="../yasal/#iade">İptal ve iade</a><a href="../yasal/#kvkk">KVKK</a><a href="../telif/">Telif hakkı</a></span></div></footer>
 <div id="to" role="status"></div>
-<script src="../veri.js?v=4"></script><script src="../kalp.js?v=1"></script>
+<script src="../veri.js?v=5"></script><script src="../kalp.js?v=2"></script>
 <script>
 (()=>{const $=s=>document.querySelector(s),{kacis:K,istek,bul,para}=window.DV;let wa='';const ce=s=>window.DVD?DVD.c(s):s;window.DVKALP.sayfa($('#kalp'),'.say','h1,h3,p,label,.btn,.kd,b,small');
 if(/^#DV[A-Z0-9]{6}$/i.test(location.hash))$('#no').value=location.hash.slice(1).toUpperCase();
@@ -42,7 +43,7 @@ $('#sf').addEventListener('submit',async e=>{e.preventDefault();const b=e.target
   ${s.urunler.map(u=>{const d=bul(u.t)||{};return `<div class="uu"><img src="../img/${u.t?'k/'+(+u.t)+'a.webp':'bird_full.webp'}" alt=""><div><h3>${K(d.n||u.ad)}</h3><small>${u.g==='std'?'Save the Date · ':''}${K(u.isim)}</small></div></div>${u.lk?`<div class="ml"><div><b>Misafir listeniz hazır</b><small>Şifrenizi size mesajla gönderdik.</small></div><a class="btn w" target="_blank" rel="noopener" href="../misafir/#${K(u.lk)}">Listeyi aç</a></div>`:''}`}).join('')}
   ${s.durum==='iptal'?'<p class="bilgi" style="margin-top:20px">Bu sipariş iptal edildi.</p>':`<ol class="yl">${A.map((a,k)=>`<li class="${k<=i?'v':''}"><b>${a[1]}</b><small>${k<=i?z(a[0]):''}</small></li>`).join('')}</ol>`}
   ${s.havale?`<div class="hv"><div><span><small>Tutar</small><b>${para(s.toplam)}</b></span></div><div><span><small>Alıcı</small><b>${K(s.havale.ad)}</b></span></div><div><span><small>IBAN</small><b>${K(s.havale.iban)}</b></span></div><div><span><small>Açıklama</small><b>${K(s.no)}</b></span></div></div>`:''}
-  <div class="bt" style="margin-top:22px">${s.url?`<a class="btn w" href="${K(s.url)}">Ödemeyi tamamla</a>`:''}${s.link?`<a class="btn w" target="_blank" rel="noopener" href="${K(s.link)}">${s.durum==='teslim'?'Davetiyenizi açın':'Taslağı görün'}</a>`:''}${wa?`<a class="btn l" target="_blank" rel="noopener" href="https://wa.me/${K(wa)}?text=${encodeURIComponent(ce(`Merhaba, ${s.no} numaralı siparişim hakkında yazıyorum.`))}">WhatsApp’tan yazın</a>`:''}</div></div>`;
+  <div class="bt" style="margin-top:22px">${s.url?`<a class="btn w" href="${K(s.url)}">Ödemeyi tamamla</a>`:''}${s.link?`<a class="btn w" target="_blank" rel="noopener" href="${K(s.link)}">${s.durum==='teslim'?'Davetiyenizi açın':'Taslağı görün'}</a>`:''}${wa?`<a class="btn l" target="_blank" rel="noopener" href="https://wa.me/${K(wa)}?text=${encodeURIComponent(ce(`Merhaba, ${s.no} numaralı siparişim hakkında yazıyorum.`))}">WhatsApp’tan yazın</a>`:''}</div>${s.durum==='teslim'?`<div class="yst"><div><b>Davetiyeniz nasıl oldu?</b><p>Birkaç cümleniz, davetiyesini seçmeye çalışan çiftlere ve ailelere yardımcı olur.</p></div><a class="btn l" href="../#yorum-${s.no}">Yorum yazın</a></div>`:''}</div>`;
  }catch(h){$('#snc').innerHTML=`<p class="hta" style="margin-top:24px" role="alert">${K(h.message)}</p>`}b.disabled=false});
 })();
 </script>

@@ -11,61 +11,68 @@
 <meta property="og:url" content="https://villa-sanalrender.vercel.app/davessa/"><meta property="og:image" content="https://villa-sanalrender.vercel.app/davessa/img/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/ikon.png"><link rel="apple-touch-icon" href="img/ikon.png">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="f/playfair-display-latin-wght-italic.woff2"><link rel="preload" as="font" type="font/woff2" crossorigin href="f/montserrat-latin-wght-normal.woff2">
-<link rel="stylesheet" href="stil.css?v=4"><script src="dil.js?v=1"></script>
+<link rel="preload" as="image" href="img/kus.webp">
+<link rel="stylesheet" href="stil.css?v=5"><script src="dil.js?v=2"></script>
 </head>
 <body>
 <div id="sayfa">
 <canvas id="kalp" aria-hidden="true"></canvas>
 <header id="ust"><div class="wrap hd">
- <a href="#" class="logo" aria-label="The Davéssa ana sayfa"><img class="kus" src="img/bird_full.webp" alt="" width="46" height="37"><img class="yz c" src="img/wordmark_cream.webp" alt="The Davéssa"><img class="yz w" src="img/wordmark.webp" alt=""></a>
- <nav aria-label="Ana menü"><button id="mgAc" aria-expanded="false" aria-controls="mg">Davetiyeler<svg class="ok" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg></button><a href="#nasil">Nasıl çalışır</a><a href="#sss">Sorular ve yorumlar</a><a href="siparis/">Sipariş takibi</a></nav>
+ <a href="#" class="logo" aria-label="The Davéssa ana sayfa"><img class="kus" src="img/kus.webp" alt="" width="46" height="37"><img class="yz c" src="img/wordmark_cream.webp" alt="The Davéssa"><img class="yz w" src="img/wordmark.webp" alt=""></a>
+ <nav aria-label="Ana menü"><button id="mgAc" class="mgb" aria-expanded="false" aria-controls="mg">Davetiyeler<svg class="ok" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg></button><a href="#nasil">Nasıl çalışır</a><button id="mg2Ac" class="mgb" aria-expanded="false" aria-controls="mg2">Sorular ve Yorumlar<svg class="ok" viewBox="0 0 24 24"><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/></svg></button><a href="siparis/">Sipariş takibi</a></nav>
  <div class="sag"><div class="dl" role="group" aria-label="Dil / Language"><button type="button" data-dl="tr" lang="tr" aria-label="Türkçe">TR</button><button type="button" data-dl="en" lang="en" aria-label="English">EN</button></div><button class="ik" id="sepAc" aria-label="Sepet"><svg viewBox="0 0 24 24"><path d="M5 7.5h14l-1.1 11.7a2 2 0 0 1-2 1.8H8.1a2 2 0 0 1-2-1.8L5 7.5Z"/><path d="M8.8 7.5V6a3.2 3.2 0 0 1 6.4 0v1.5"/></svg><span id="sepN" hidden>0</span></button>
  <button class="ik brg" id="mnAc" aria-label="Menü"><svg viewBox="0 0 24 24"><path d="M4 8.5h16M4 15.5h16"/></svg></button></div>
 </div>
-<div id="mg" hidden><div class="wrap mgi">
+<div id="mg" class="mgp" hidden><div class="wrap mgi">
  <div><p>Düğününüz için</p><a href="#koleksiyon" data-kat="dugun">Düğün davetiyeleri</a><a href="#koleksiyon" data-kat="std">Save the Date</a></div>
  <div class="cok"><p>Diğer kutlamalar</p><a href="#koleksiyon" data-kat="nisan">Nişan</a><a href="#koleksiyon" data-kat="kina">Kına</a><a href="#koleksiyon" data-kat="cinsiyet">Cinsiyet partisi</a><a href="#koleksiyon" data-kat="baby">Baby shower</a><a href="#koleksiyon" data-kat="dogum">Doğum günleri</a><a href="#koleksiyon" data-kat="sunnet">Sünnet</a></div>
-</div></div></header>
+</div></div>
+<div id="mg2" class="mgp" hidden><div class="wrap mgi iki2"><a href="#sss"><b>Sorular</b><small>Sipariş, teslim, paylaşım ve merak edilen her şey</small></a><a href="#yorumlar"><b>Yorumlar</b><small>Davetiyesini bizden alanlar ne hissetti, siz ne hissettiniz?</small></a></div></div></header>
 
 <main>
 <section class="hero" id="hero">
  <svg id="tree" aria-hidden="true"></svg>
+ <div id="kuslar" aria-hidden="true"></div>
  <div id="env"><img src="img/b_env.webp" alt=""></div>
  <div id="bird"><img id="bwu" src="img/b_wu.webp" alt=""><img id="bbody" src="img/b_body.webp" alt=""><img id="bwf" src="img/b_wf.webp" alt=""></div>
  <button id="envHit" aria-label="Mektubu aç"></button><div id="envTip">Mektubunuz var, açın</div>
  <canvas id="snow" aria-hidden="true"></canvas>
- <div class="hcopy">
+ <div class="gc gcA"><div class="hcopy">
   <h1>Davetiyeniz, <em>bir mektup</em> gibi ulaşsın.</h1>
   <p>Misafiriniz linke dokunur; mühür açılır, perde aralanır, isimleriniz belirir. Her davetiye size özel hazırlanır, tek linkle WhatsApp’tan paylaşılır.</p>
   <div class="bt"><a href="#koleksiyon" class="btn c">Tasarımları gör</a><a href="#nasil" class="btn lc">Nasıl çalışır</a></div>
- </div>
+ </div></div>
 </section>
+
+<div class="kon" aria-hidden="true"><div class="gc gcB"><div class="gct">Davetiyeniz, <em>bir mektup</em> gibi ulaşsın.</div></div></div>
 
 <section class="kol" id="koleksiyon"><div class="wrap">
  <div class="bas rv"><h2 class="t">Hepsi dokununca açılıyor.</h2><p class="lead">Birini seçin, telefonunuza gelmiş gibi açıp izleyin. Kendi isimlerinizi yazıp davetiyenizi hemen görebilirsiniz.</p></div>
  <div id="flt" role="group" aria-label="Kategori seçin"></div>
- <p id="stdN" class="bilgi" hidden>Save the Date, düğün davetiyenizden aylar önce isimlerinizi ve tarihinizi duyurur. Misafirleriniz o günü şimdiden size ayırır.</p>
+ <div id="stdN" hidden><div><h3>Save the Date nedir?</h3><p>“O günü bize ayırın” demenin zarif yoludur. Düğün davetiyenizden aylar önce gönderirsiniz; misafirleriniz tarihi şimdiden öğrenir, iznini ve yolculuğunu ona göre planlar.</p></div>
+  <ul><li><h4>İçinde ne var?</h4><p>Bir kapak ve bir iç sayfa. Misafiriniz dokunur, kapak açılır; iç sayfada isimleriniz, tarihiniz ve mekânınız görünür. Tarihi tek dokunuşla takvimine ekler.</p></li><li><h4>Düğün davetiyesinden farkı ne?</h4><p>Yalnızca günü duyurur. Program, katılım formu, dress code ve hediye hesabı gibi bölümler düğün davetiyesinde yer alır.</p></li><li><h4>Hangisi önce gider?</h4><p>Önce Save the Date, düğün yaklaşınca asıl davetiyeniz. İkisi de tek linktir, WhatsApp’tan gönderirsiniz.</p></li></ul></div>
  <div id="grid"></div>
 </div></section>
 
 <section class="lcs" id="lcv"><div class="wrap">
  <div class="lcy rv"><h2 class="t">Kim geliyor, anında bilin.</h2><p class="lead">Düğün davetiyenizde LCV’yi açtığınızda yanıtlar size mektup gibi ulaşır. Kimin geleceğini, kimin gelemeyeceğini ve kimin henüz yanıt vermediğini kendi listenizde görürsünüz.</p>
-  <ul><li><b>Davetiyenin içinde</b><span>Misafiriniz sayfadan ayrılmadan adını yazar, kaç kişi geleceğini seçer.</span></li><li><b>Kalp kalp dolan liste</b><span>Davet ettiğiniz herkes bir kalptir, evet dedikçe bordoya boyanır.</span></li><li><b>Nazik bir hatırlatma</b><span>Yanıt vermeyene WhatsApp’tan yazacağınız mesaj hazırdır, göndermek size kalır.</span></li></ul></div>
+  <ul><li><b>Davetiyenin içinde</b><span>Misafiriniz sayfadan ayrılmadan adını yazar, kaç kişi geleceğini seçer.</span></li><li><b>Kalp kalp dolan liste</b><span>Davet ettiğiniz herkes bir kalptir. Gelecekler yeşil, gelemeyecekler kırmızı, yanıt vermeyenler turuncu görünür.</span></li><li><b>Nazik bir hatırlatma</b><span>Yanıt vermeyene WhatsApp’tan yazacağınız mesaj hazırdır, göndermek size kalır.</span></li></ul></div>
  <div class="lcm rv" id="lcm" aria-hidden="true">
-  <div class="lap"><div class="ekn"><div class="lbs"><small>AYŞE &amp; MEHMET</small><h3>Misafir listeniz</h3></div>
+  <div class="lap"><div class="ekn"><div class="lbs"><small>LARA &amp; HAZAR</small><h3>Misafir listeniz</h3></div>
    <div class="lbo"><div class="lsy"><b id="lcN">86</b><span>kişi geliyor</span><small>120 davetli</small></div><div class="lkl" id="lcK"></div></div>
+   <div class="lgs" id="lcL"><span class="d"><i></i>Gelecek<b>86</b></span><span class="n"><i></i>Yanıt yok<b>24</b></span><span class="h"><i></i>Gelemeyecek<b>10</b></span></div>
    <div class="lzl" id="lcZ"></div></div><i class="alt1"></i></div>
-  <div class="tlf"><div class="tle"><small>Katılım durumunuz</small><h4>Bizimle misiniz?</h4><u id="lcA"></u><b class="ev" id="lcE">Memnuniyetle katılacağım</b><b>Üzülerek katılamıyorum</b><div class="tn" id="lcS"><span>1</span><span>2</span><span>3</span><span>4</span></div><b class="gn" id="lcG">Gönder</b></div></div>
+  <div class="tlf"><div class="tle"><small>Katılım durumunuz</small><h4>Bizimle misiniz?</h4><u id="lcA"></u><b class="ev" id="lcE">Memnuniyetle katılacağım</b><b id="lcH">Üzülerek katılamıyorum</b><div class="tn" id="lcS"><span>1</span><span>2</span><span>3</span><span>4</span></div><b class="gn" id="lcG">Gönder</b></div></div>
   <img class="uct" id="lcU" src="img/mektup.webp" alt="">
  </div>
 </div></section>
 
 <section class="pys" id="paylas"><div class="wrap">
- <div class="bas rv"><h2 class="t">Halanıza da ulaşır, en yakın arkadaşınıza da.</h2></div>
- <div class="p3 rv" aria-hidden="true">
-  <div class="tlf w"><div class="tle"><div class="wh"><i data-h="H" data-e="A"></i><span><b>Halam</b><small>çevrimiçi</small></span></div><div class="ws"><div class="bl o"><img src="img/k/4b.webp" alt="" loading="lazy"><b>Lara &amp; Hazar evleniyor</b><p>Halacığım, en güzel günümüzde seni yanımızda istiyoruz.</p><em>14.02</em></div><div class="bl"><p>Daha açarken duygulandım. Tabii ki geliyorum.</p><em>14.05</em></div></div></div></div>
-  <div class="tlf w b"><div class="tle"><div class="wh"><i data-h="M" data-e="M"></i><span><b>Merve</b><small>çevrimiçi</small></span></div><div class="ws"><div class="bl"><img src="img/k/25b.webp" alt="" loading="lazy"><b>Mina 1 yaşında</b><p>Kızımızın ilk doğum gününe davetlisiniz.</p><em>10.18</em></div><div class="bl o"><p>Zarftan balonlar çıktı, bizimki defalarca açtırdı. Geliyoruz.</p><em>10.21</em></div></div></div></div>
-  <div class="tlf w"><div class="tle"><div class="wh"><i data-h="E" data-e="B"></i><span><b>En yakın arkadaşım</b><small>çevrimiçi</small></span></div><div class="ws"><div class="bl o"><img src="img/k/26b.webp" alt="" loading="lazy"><b>Lara’nın doğum günü</b><p>Bu gece sensiz olmaz.</p><em>21.40</em></div><div class="bl"><p>Ne giyiyoruz?</p><em>21.40</em></div></div></div></div>
+ <div class="bas rv"><h2 class="t">Herkese bir tıkla ulaşır.</h2><p class="lead">Telefonlardaki davetiyelere dokunun, misafirinizin gördüğünü siz de görün.</p></div>
+ <div class="p3 rv">
+  <div class="tlw"><div class="tlf w"><div class="tle"><div class="wh"><i data-h="H" data-e="A"></i><span><b>Halam</b><small>çevrimiçi</small></span></div><div class="ws"><a class="bl dav o" data-dav="4" href="/davetiye4/" target="_blank" rel="noopener"><span class="gr1 fil"><img src="img/k/4b.webp" alt="" loading="lazy"><u>Dokunun ve görün</u></span><b>Lara &amp; Hazar evleniyor</b><p>Halacığım, en güzel günümüzde seni yanımızda istiyoruz.</p><em>14.02</em></a><div class="bl"><p>Daha açarken duygulandım. Tabii ki geliyorum.</p><em>14.05</em></div></div></div></div><button type="button" class="dvg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>Sohbete dön</button></div>
+  <div class="tlw b"><div class="tlf w b"><div class="tle"><div class="wh"><i data-h="M" data-e="M"></i><span><b>Merve</b><small>çevrimiçi</small></span></div><div class="ws"><a class="bl dav" data-dav="25" href="/davetiye25/" target="_blank" rel="noopener"><span class="gr1 fil"><img src="img/k/25b.webp" alt="" loading="lazy"><u>Dokunun ve görün</u></span><b>Mina 1 yaşında</b><p>Kızımızın ilk doğum gününe davetlisiniz.</p><em>10.18</em></a><div class="bl o"><p>Zarftan balonlar çıktı, bizimki defalarca açtırdı. Geliyoruz.</p><em>10.21</em></div></div></div></div><button type="button" class="dvg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>Sohbete dön</button></div>
+  <div class="tlw"><div class="tlf w"><div class="tle"><div class="wh"><i data-h="E" data-e="B"></i><span><b>En yakın arkadaşım</b><small>çevrimiçi</small></span></div><div class="ws"><a class="bl dav o" data-dav="26" href="/davetiye26/" target="_blank" rel="noopener"><span class="gr1 fil"><img src="img/k/26b.webp" alt="" loading="lazy"><u>Dokunun ve görün</u></span><b>Lara’nın doğum günü</b><p>Bu gece sensiz olmaz.</p><em>21.40</em></a><div class="bl"><p>Ne giyiyoruz?</p><em>21.40</em></div></div></div></div><button type="button" class="dvg"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>Sohbete dön</button></div>
  </div>
  <div class="p2 rv"><div><h3>Tek link, bütün düğün</h3><p>Davetiyeniz tek bir linktir. Bir bilgi değişirse link aynı kalır, içi güncellenir.</p></div><div><h3>WhatsApp ve e-postayla</h3><p>İstediğiniz kadar kişiye gönderin. Misafirinizin uygulama indirmesi gerekmez, dokunması yeter.</p></div></div>
 </div></section>
@@ -80,7 +87,7 @@
 </div></section>
 
 <section class="icd"><div class="wrap iki">
- <div class="uc rv" aria-hidden="true"><img src="img/k/2b.webp" alt="" loading="lazy"><img src="img/k/22b.webp" alt="" loading="lazy"><img src="img/k/19b.webp" alt="" loading="lazy"></div>
+ <div class="uc rv" aria-hidden="true"><span class="fil"><img src="img/k/2b.webp" alt="" loading="lazy"></span><span class="fil"><img src="img/k/22b.webp" alt="" loading="lazy"></span><span class="fil"><img src="img/k/19b.webp" alt="" loading="lazy"></span></div>
  <div class="rv"><h2 class="t">Kâğıdın yapamadıkları.</h2>
   <div class="icl">
    <div><h3>Canlı açılış</h3><p>Zarf, kurdele, perde veya kitap; her tasarımın kendi açılışı var.</p></div>
@@ -93,7 +100,7 @@
 </div></section>
 
 <section class="sss" id="sss"><div class="wrap iki">
- <div class="rv"><h2 class="t">Sorular ve yorumlar</h2><p class="lead" style="margin-top:14px">Aradığınız burada yoksa <button type="button" class="baglan" data-wa>WhatsApp’tan yazın</button>.</p></div>
+ <div class="rv"><h2 class="t">Sorular ve Yorumlar</h2><p class="lead" style="margin-top:14px">Aradığınız burada yoksa <button type="button" class="baglan" data-wa>WhatsApp’tan yazın</button>.</p></div>
  <div class="rv" id="qas">
   <details class="qa"><summary>Davetiyeyi misafirlerime nasıl gönderirim?</summary><p>Davetiyeniz hazır olunca size özel bir link veririz. Bu linki WhatsApp, Instagram, SMS veya e-postayla istediğiniz kadar kişiye gönderirsiniz. Misafirinizin uygulama indirmesi gerekmez.</p></details>
   <details class="qa"><summary>Ne zaman teslim edilir?</summary><p id="qTes">Teslim süresi seçtiğiniz bölümlere ve yoğunluğa göre değişir. Siparişiniz bize ulaştığında size tarih veririz; hazırlanan davetiye önce onayınıza sunulur.</p></details>
@@ -117,7 +124,7 @@
 <footer class="alt"><div class="wrap"><div class="g4">
  <div><img src="img/wordmark_cream.webp" alt="The Davéssa" loading="lazy"><p>Her özel gün için, size özel dijital davetiyeler.</p></div>
  <div><h4>Davetiyeler</h4><div id="altK"></div></div>
- <div><h4>Yardım</h4><a href="#nasil">Nasıl çalışır</a><a href="#sss">Sorular ve yorumlar</a><a href="siparis/">Sipariş takibi</a><span id="altI"></span></div>
+ <div><h4>Yardım</h4><a href="#nasil">Nasıl çalışır</a><a href="#sss">Sorular</a><a href="#yorumlar">Yorumlar</a><a href="siparis/">Sipariş takibi</a><span id="altI"></span></div>
  <div><h4>Yasal</h4><a href="yasal/#on-bilgi">Ön bilgilendirme</a><a href="yasal/#sozlesme">Mesafeli satış sözleşmesi</a><a href="yasal/#iade">İptal ve iade</a><a href="yasal/#kvkk">Gizlilik ve KVKK</a><a href="telif/">Telif hakkı</a></div>
 </div><p class="cp2">© <span data-yil>2026</span> The Davéssa</p></div></footer>
 <button type="button" id="wa" aria-haspopup="dialog" aria-label="WhatsApp’tan yazın"><span class="wy" aria-hidden="true"><i class="on">Şimdi alın</i><i>İletişime geçin</i><i>Soru sorun</i></span><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2A9.7 9.7 0 0 0 3.7 17l-1.4 4.9 5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7c-1.5 0-2.9-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.2-2.8c-.2-.4.2-.4.6-1.2.1-.1 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.6-.4h-.5c-.2 0-.4.1-.7.3-.8.8-1 1.8-.6 3 .8 2 2.3 3.5 4.3 4.4 1.8.8 2.5.7 3.4.5.6-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.3-.2Z"/></svg></span></button>
@@ -126,7 +133,7 @@
 <div id="mn" role="dialog" aria-modal="true" aria-label="Menü"><button class="ik" data-mk aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
  <p>Düğününüz için</p><a href="#koleksiyon" data-kat="dugun">Düğün davetiyeleri</a><a href="#koleksiyon" data-kat="std">Save the Date</a>
  <p>Diğer kutlamalar</p><a href="#koleksiyon" data-kat="nisan">Nişan</a><a href="#koleksiyon" data-kat="kina">Kına</a><a href="#koleksiyon" data-kat="cinsiyet">Cinsiyet partisi</a><a href="#koleksiyon" data-kat="baby">Baby shower</a><a href="#koleksiyon" data-kat="dogum">Doğum günleri</a><a href="#koleksiyon" data-kat="sunnet">Sünnet</a>
- <div class="kt"><a class="b" href="#nasil">Nasıl çalışır</a><a class="b" href="#sss">Sorular ve yorumlar</a><a class="b" href="siparis/">Sipariş takibi</a></div></div>
+ <div class="kt"><a class="b" href="#nasil">Nasıl çalışır</a><a class="b" href="#sss">Sorular</a><a class="b" href="#yorumlar">Yorumlar</a><a class="b" href="siparis/">Sipariş takibi</a></div></div>
 
 <div id="on" class="kat" role="dialog" aria-modal="true" aria-labelledby="oAd">
  <div class="mbas"><b id="oAdM"></b><button class="kpt" data-ok aria-label="Önizlemeyi kapat"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
@@ -174,6 +181,6 @@
 
 <div id="yr" class="kat" role="dialog" aria-modal="true" aria-labelledby="yrA"><div class="mko" data-kap></div><div class="wpk yrk"><button class="kpt" data-kap aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div id="yrI"></div></div></div>
 <div id="to" role="status"></div>
-<script src="veri.js?v=4"></script><script src="kisi.js?v=4"></script><script src="app.js?v=4"></script><script src="kalp.js?v=1"></script><script src="ana.js?v=1"></script><script src="sahne.js?v=4" defer></script>
+<script src="veri.js?v=5"></script><script src="kisi.js?v=5"></script><script src="app.js?v=5"></script><script src="kalp.js?v=2"></script><script src="ana.js?v=2"></script><script src="sahne.js?v=5" defer></script>
 </body>
 </html>

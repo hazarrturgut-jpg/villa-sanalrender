@@ -7,9 +7,23 @@ window.DVS = (() => {
   $$('[data-kap]').forEach(b => b.addEventListener('click', () => A.katKapat()));
 
   /* ---------- kalpler ve mektup yağmuru ---------- */
-  window.DVKALP.sayfa($('#kalp'), '.kol,.pys,.nas,.icd,.sss,.son', 'h2,h3,p,li b,summary,.btn,.cp,.tkp a,.bilgi');
-  const yag = window.DVKALP.mektup($('#yag'), $('#sp .pn'), '.sb h2,.sb .kpt,.tm h3,.tm p,.no,.tm .btn,.tm>img,.hv span,.kop');
-  addEventListener('dv-siparis', () => setTimeout(() => yag.ac(true), 60)); addEventListener('dv-kapandi', e => { if (e.detail === 'sp') yag.ac(false); });
+  /* kırmızıdan beyaza geçen başlık: yazı yerinde durur, beyaz sayfa altından geçerken aynı yazı orada bordoya döner */
+  const hero = $('#hero'), hc = $('.hcopy'), kon = $('.kon'), gct = $('.gct');
+  function baslik() {
+    if (!CSS.supports('overflow', 'clip')) return; html.classList.remove('gec'); const h1 = hc.querySelector('h1'), q = h1.getBoundingClientRect(), c = hc.getBoundingClientRect(), a = hero.getBoundingClientRect(), S = html.style, cs = getComputedStyle(h1);
+    const y0 = c.top - a.top + h1.offsetTop, x0 = c.left, P = Math.max(84, Math.min(150, innerHeight * .15)); gct.style.width = c.width + 'px'; gct.style.fontSize = cs.fontSize; const r = document.createRange(); r.selectNodeContents(gct); html.classList.add('gec'); const zr = [...r.getClientRects()], en = Math.max(10, Math.max(...zr.map(z => z.right)) - Math.min(...zr.map(z => z.left)));
+    S.setProperty('--gy', y0 + 'px'); S.setProperty('--gl', x0 + 'px'); S.setProperty('--gw', c.width + 'px'); S.setProperty('--gh', h1.offsetHeight + 'px'); S.setProperty('--gc', hc.offsetHeight + 'px'); S.setProperty('--gp', P + 'px'); S.setProperty('--hh', hero.offsetHeight + 'px');
+    baslik.d = (innerWidth - en) / 2 - x0; baslik.s = hero.offsetHeight + P - y0; baslik.b = hero.offsetHeight - y0 - h1.offsetHeight; kaydi();
+  }
+  function kaydi() { if (baslik.s == null) return; const k = Math.min(1, Math.max(0, (scrollY - baslik.b * .7) / Math.max(1, baslik.s - baslik.b * .7))), e = k * k * (3 - 2 * k); const v = (baslik.d * e).toFixed(1) + 'px'; if (v !== kaydi.v) { kaydi.v = v; html.style.setProperty('--gx', v); } }
+  baslik(); addEventListener('scroll', kaydi, { passive: true }); let bT, bW = innerWidth; addEventListener('resize', () => { if (innerWidth === bW && dok) return; bW = innerWidth; clearTimeout(bT); bT = setTimeout(baslik, 160); }); document.fonts.ready.then(() => setTimeout(baslik, 30));
+  const basYer = k => { if (!html.classList.contains('gec')) return []; const r = document.createRange(); r.selectNodeContents(gct); return [...r.getClientRects()].filter(q => q.bottom > 0 && q.top < innerHeight).map(q => [q.left, q.top, q.right, q.bottom, 1]); };
+  window.DVKALP.sayfa($('#kalp'), '.kon,.kol,.pys,.nas,.icd,.sss,.son', 'h2,h3,h4,p,li b,summary,.btn,.cp,.tkp a,.bilgi', basYer);
+  /* sepette ve sipariş onayında mektup yağar */
+  const yag = window.DVKALP.mektup($('#yag'), $('#sp .pn'), $('#gv'), 'h3,h4,h5,p,small,.no,.btn,.kop,.tm>img,.bs>img,.hv span,.al1 span,.ez,.ur .rs,.bk,.al1 input,.al1 textarea,.ony span,.od label', '.sb h2,.sb .kpt,.adm li,.byo .ekr,.byo p,.byo button');
+  addEventListener('dv-sepet', () => setTimeout(() => yag.ac(true), 80)); addEventListener('dv-siparis', () => setTimeout(() => yag.taze(), 60)); addEventListener('dv-kapandi', e => { if (e.detail === 'sp') yag.ac(false); });
+  /* sepete ekleyince mektuplar fırlar */
+  addEventListener('dv-eklendi', e => { const { el, sepete } = e.detail, b = $('#sepAc'); if (!el) return; const q = el.getBoundingClientRect(), z = b.getBoundingClientRect(); window.DVKALP.patlat(q, sepete ? { x: z.left + z.width / 2, y: z.top + z.height / 2 } : null, () => { if (!sepete) return; b.classList.remove('vur'); void b.offsetWidth; b.classList.add('vur'); }); });
 
   /* ---------- mektup: zarf yuvadan gelir, açılır, içinden mektup çıkar ---------- */
   const mk = $('#mk'), zf = $('#zf'), mt = $('#mt1'); let mkT = 0, canli = [];
@@ -72,24 +86,35 @@ window.DVS = (() => {
   }
   $('#wa').addEventListener('click', wpAc); document.addEventListener('click', e => { if (e.target.closest('[data-wa]')) wpAc(); });
 
-  /* ---------- LCV: misafir telefondan yanıtlar, mektup listeye uçar, kalp dolar ---------- */
-  const lm = $('#lcm'), LZ = [['Elif Aydın', 2], ['Murat Şen', 1], ['Zeynep Koç', 3], ['Can Demir', 2]], KL = '<svg viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.3 3.5 9.3A4.5 4.5 0 0 1 12 7.2a4.5 4.5 0 0 1 8.5 2.1c0 6-8.5 11.2-8.5 11.2Z"/></svg>', KS = 40;
-  let lg = false, ld = false; const lSifirla = () => { $('#lcN').textContent = 86; $('#lcK').innerHTML = Array.from({ length: KS }, (_, i) => `<i class="${i < 27 ? 'd' : i >= KS - 4 ? 'h' : ''}">${KL}</i>`).join(''); $('#lcZ').innerHTML = LZ.map(([a, n]) => `<div><i>${KL}</i><b>${a}</b><small>${n} kişi</small><em>Yanıt yok</em></div>`).join(''); };
+  /* ---------- LCV: misafir telefondan yanıtlar, mektup listeye uçar; gelecek, yanıt yok ve gelemeyecek sayıları değişir ---------- */
+  const lm = $('#lcm'), LZ = [['Elif Aydın', 2, 1], ['Murat Şen', 2, 0], ['Zeynep Koç', 3, 1], ['Can Demir', 1, 1]], KL = '<svg viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.3 3.5 9.3A4.5 4.5 0 0 1 12 7.2a4.5 4.5 0 0 1 8.5 2.1c0 6-8.5 11.2-8.5 11.2Z"/></svg>', KS = 120;
+  let lg = false, ld = false, lh = [];
+  const lKalp = () => { const e = $('#lcK').children; lh.forEach((d, i) => { if (e[i].className.split(' ')[0] !== d) e[i].className = d + ' y'; }); }, lSay = n => { $('#lcN').textContent = n[0]; $$('#lcL b').forEach((b, i) => b.textContent = n[i]); };
+  const lSifirla = () => { lh = Array.from({ length: KS }, (_, i) => i < 86 ? 'd' : i < 110 ? 'n' : 'h'); lSay([86, 24, 10]); $('#lcK').innerHTML = lh.map(d => `<i class="${d}"></i>`).join(''); $('#lcZ').innerHTML = LZ.map(([a, n]) => `<div><i>${KL}</i><b>${a}</b><small>${n} kişi</small><em>Yanıt yok</em></div>`).join(''); };
   async function lDon() {
     if (ld) return; ld = true; const g = async ms => { await bekle(ms); while (!lg || document.hidden) await bekle(300); };
     for (;;) {
-      lSifirla(); let n = 86, k = 27; await g(900);
+      lSifirla(); const n = [86, 24, 10]; await g(900);
       for (let i = 0; i < LZ.length; i++) {
-        const [ad, ks] = LZ[i], u = $('#lcA'), sat = $('#lcZ').children[i]; $('#lcE').classList.remove('on'); $('#lcG').classList.remove('on'); $$('#lcS span').forEach(e => e.classList.remove('on')); u.textContent = '';
-        await g(500); for (const h of ad) { u.textContent += h; await bekle(55); } await g(350); $('#lcE').classList.add('on'); await g(450); $('#lcS').children[ks - 1].classList.add('on'); await g(550); $('#lcG').classList.add('on'); await g(200);
+        const [ad, ks, ev] = LZ[i], u = $('#lcA'), sat = $('#lcZ').children[i]; $$('#lcE,#lcH,#lcG,#lcS span').forEach(e => e.classList.remove('on')); $('#lcS').classList.remove('gz2'); u.textContent = '';
+        await g(500); for (const h of ad) { u.textContent += h; await bekle(55); } await g(350); $(ev ? '#lcE' : '#lcH').classList.add('on'); if (ev) { await g(450); $('#lcS').children[ks - 1].classList.add('on'); } else $('#lcS').classList.add('gz2'); await g(550); $('#lcG').classList.add('on'); await g(200);
         const z = $('#lcU'), a = $('#lcG').getBoundingClientRect(), b = sat.firstChild.getBoundingClientRect(), o = lm.getBoundingClientRect(), x0 = a.left + a.width / 2 - o.left, y0 = a.top + a.height / 2 - o.top, x1 = b.left + b.width / 2 - o.left, y1 = b.top + b.height / 2 - o.top;
         if (!az) await z.animate(Array.from({ length: 13 }, (_, q) => { const t = q / 12, e = t * t * (3 - 2 * t), y = y0 + (y1 - y0) * e - Math.sin(Math.PI * t) * 110; return { transform: `translate(${x0 + (x1 - x0) * e}px,${y}px) translate(-50%,-50%) rotate(${Math.sin(t * 6) * 14}deg) scale(${.45 + Math.sin(Math.PI * t) * .55})`, opacity: t < .02 || t > .98 ? 0 : 1 }; }), { duration: 1150, easing: 'linear' }).finished.catch(() => {});
-        sat.classList.add('g'); sat.lastChild.textContent = 'Gelecek'; n += ks; $('#lcN').textContent = n; for (let q = 0; q < ks; q++) { const e = $('#lcK').children[k++]; if (e) e.className = 'd y'; } await g(1300);
+        sat.classList.add(ev ? 'g' : 'x'); sat.lastChild.textContent = ev ? 'Gelecek' : 'Gelemeyecek'; n[ev ? 0 : 2] += ks; n[1] -= ks; lSay(n); for (let q = 0; q < ks; q++) { const p = ev ? lh.indexOf('n') : lh.lastIndexOf('n'); if (p >= 0) lh[p] = ev ? 'd' : 'h'; } lKalp(); await g(1300);
       }
       await g(2600);
     }
   }
   lSifirla(); new IntersectionObserver(e => { lg = e[e.length - 1].isIntersecting; if (lg) lDon(); }, { threshold: .25 }).observe(lm);
+
+  /* ---------- sohbetteki davetiyeye dokununca gerçek davetiye o telefonun içinde açılır ---------- */
+  const p3 = $('.p3'); function sohbet(t) { p3.querySelectorAll('.dvf').forEach(f => { if (f.parentNode !== t) { f.closest('.tlw').classList.remove('ak'); f.classList.remove('on'); setTimeout(() => f.remove(), 400); } }); }
+  p3.addEventListener('click', e => {
+    if (e.target.closest('.dvg')) { sohbet(null); return; } const a = e.target.closest('[data-dav]'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault(); const t = a.closest('.tle'), d = bul(a.dataset.dav); if (!d || t.querySelector('.dvf')) return; sohbet(t);
+    const w = document.createElement('div'), k = t.clientWidth / 390; w.className = 'dvf'; w.innerHTML = `<div class="dn"><i></i></div><iframe title="${ce(d.n)}" allow="autoplay" src="${window.DV.yol(d.u)}" style="width:390px;height:${Math.ceil(t.clientHeight / k)}px;transform:scale(${k})"></iframe><div class="fl" style="background-size:${(320 * k).toFixed(1)}px auto"></div>`; t.append(w); t.closest('.tlw').classList.add('ak'); const f = t.getBoundingClientRect().bottom + 90 - innerHeight; if (f > 0) scrollBy({ top: f, behavior: az ? 'auto' : 'smooth' });
+    w.querySelector('iframe').addEventListener('load', q => { w.classList.add('hz'); if (D.en) try { const l = q.target.contentDocument.querySelector('[data-l="en"]'); if (l) l.click(); } catch (x) {} }); requestAnimationFrame(() => requestAnimationFrame(() => w.classList.add('on')));
+  });
+  new IntersectionObserver(e => { if (!e[e.length - 1].isIntersecting) sohbet(null); }).observe(p3);
 
   /* ---------- yorumlar: yalnızca gerçek, onaylanmış yorumlar ---------- */
   const YLD = 'm12 3.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z', yl = n => `<span class="yld" role="img" aria-label="${n} / 5">${Array.from({ length: 5 }, (_, i) => `<svg viewBox="0 0 24 24" class="${i < n ? 'd' : ''}"><path d="${YLD}"/></svg>`).join('')}</span>`;
@@ -113,6 +138,6 @@ window.DVS = (() => {
   /* ---------- sosyal medya: kullanıcı adları panelden gelir ---------- */
   $$('[data-sos]').forEach(a => a.addEventListener('click', e => { if (!a.dataset.var) { e.preventDefault(); A.toast('Hesabımız çok yakında açılıyor'); } }));
   addEventListener('dv-ayar', () => { const a = A.ayar(); yorumCiz(); $$('[data-sos]').forEach(e => { const u = a[e.dataset.sos]; if (!u) return; e.dataset.var = 1; e.target = '_blank'; e.rel = 'noopener'; e.href = e.dataset.sos === 'insta' ? `https://www.instagram.com/${u}/` : `https://www.tiktok.com/@${u}`; }); });
-  if (location.hash === '#yorum') setTimeout(yorumAc, 300);
+  const yh = /^#yorum(?:-(DV[A-Z0-9]{6}))?$/i.exec(location.hash); if (yh) setTimeout(() => { yorumAc(); if (yh[1]) $('#yrF [name=no]').value = yh[1].toUpperCase(); }, 300);
   return { mektup, sira };
 })();

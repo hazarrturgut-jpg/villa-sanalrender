@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const { KAT, BOLUM, OZ, T, MUZIK, AY, bul, kat, grup, sade, bolumler, ucretli, hesap, yol, para, kacis, istek } = window.DV;
+const { KAT, BOLUM, OZ, T, MUZIK, parca, ORNEK, AY, bul, kat, grup, sade, bolumler, ucretli, hesap, yol, para, kacis, istek } = window.DV;
 const D = window.DVD || { en: false, c: s => s }, ce = s => D.c(s);
 const R = 'img/k/', html = document.documentElement;
 const oku = (d, k, y) => { try { return JSON.parse(d.getItem(k)) ?? y; } catch (e) { return y; } };
@@ -61,9 +61,9 @@ function suzgec(k, git) {
 const gz = u => { const d = bul(u); return !!d && d.c === 'std' && !(d.c2 && suz === d.c2); };
 $('#flt').addEventListener('click', e => { const b = e.target.closest('.cp'); if (b) suzgec(b.dataset.k); });
 document.addEventListener('click', e => {
-  const a = e.target.closest('[data-kat]'); if (a) { e.preventDefault(); mgK(false); $('#mn').classList.remove('on'); $('#sayfa').inert = false; html.style.overflow = ''; suzgec(a.dataset.kat); $('#koleksiyon').scrollIntoView(); return; }
+  const a = e.target.closest('[data-kat]'); if (a) { e.preventDefault(); mgK(null); $('#mn').classList.remove('on'); $('#sayfa').inert = false; html.style.overflow = ''; suzgec(a.dataset.kat); $('#koleksiyon').scrollIntoView(); return; }
   const o = e.target.closest('[data-on]'); if (o) return onAc(+o.dataset.on);
-  const k = e.target.closest('[data-ek]'); if (k) return ekle(+k.dataset.ek, gz(+k.dataset.ek));
+  const k = e.target.closest('[data-ek]'); if (k) return ekle(+k.dataset.ek, gz(+k.dataset.ek), false, k);
 });
 /* kart ekrana girince davetiyenin açılışı kendi içinde oynar ve açık hâlinde kalır; ekrandan çıkınca bırakılır */
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches && !(navigator.connection || {}).saveData) {
@@ -93,7 +93,7 @@ async function oynat(e = ek, u = sim, bilgi = KISI, hazir) {
   e.innerHTML = `${ben ? '' : `<img class="pos" src="${R}${d.u}a.webp" alt="">`}<div class="dn"><i></i></div><div class="fl"></div>`; e.style.background = ben ? (window.DVZ || {})[d.u] : '';
   let h = null; if (ben) { try { h = await DVK.hazirla(d, bilgi); } catch (x) { h = null; } if (no !== e.sira || !acik) return; }
   const f = document.createElement('iframe'); f.title = d.n + ' canlı önizleme'; f.allow = 'autoplay'; if (h) f.srcdoc = h; else f.src = yol(d.u);
-  e.insertBefore(f, e.querySelector('.dn')); const hz = () => { if (f.isConnected) { e.classList.add('hz'); if (hazir) hazir(f); } };
+  e.insertBefore(f, e.querySelector('.dn')); const mz = muzikSec({ u: d.u, s: e === bek ? 0 : gz(d.u) ? 1 : 0 }), hz = () => { if (f.isConnected) { try { f.contentWindow.DVM.sec(mz); } catch (q) {} e.classList.add('hz'); if (hazir) hazir(f); } };
   f.addEventListener('load', () => { setTimeout(hz, 350); if (h) try { f.contentDocument.fonts.ready.then(() => DVK.sigdir(f.contentDocument, d.u, bilgi)); } catch (q) {}
     try { const b = f.contentDocument; b.addEventListener('click', q => { const l = q.target.closest && q.target.closest('a[href]'); if (l && !/^#/.test(l.getAttribute('href'))) { l.target = '_blank'; l.rel = 'noopener'; } }, true); // dış linkler önizlemeyi bozmasın
       b.addEventListener('keydown', q => { if (q.key === 'Escape') kapat(); }); if (D.en) { const l = b.querySelector('[data-l="en"]'); if (l) l.click(); } } catch (q) {} });
@@ -113,15 +113,15 @@ function oDugme() {
   const x = simX(), v = varMi(sim, x.s), f = tutar(x).toplam;
   $('#oE').textContent = v ? 'Sepette, devam et' : ce('Sepete ekle') + (f ? ` · ${para(f)}` : ''); $('#kE').textContent = $('#oE').textContent; $('#oEM').textContent = v ? 'Sepette' : 'Sepete ekle';
 }
-[$('#oE'), $('#oEM'), $('#kE')].forEach(b => b.onclick = () => { const x = simX(); ksAc(false); if (!varMi(sim, x.s)) ekle(sim, x.s, true); siradan = false; spAc(); });
+[$('#oE'), $('#oEM'), $('#kE')].forEach(b => b.onclick = () => { const x = simX(); const y = !varMi(sim, x.s); if (y) ekle(sim, x.s, true, b); ksAc(false); siradan = false; if (y) { b.disabled = true; setTimeout(() => { b.disabled = false; if (acik && acik.id === 'on') spAc(); }, 650); } else spAc(); });
 $('#oB').onclick = () => oynat(); $('#og').onclick = $('#ogM').onclick = () => gez(-1); $('#il').onclick = $('#ilM').onclick = () => gez(1);
-$$('[data-ok]').forEach(b => b.onclick = kapat); addEventListener('resize', () => { if (acik && acik.id === 'on') olcek(); else if (acik) byBoy(); });
+$$('[data-ok]').forEach(b => b.onclick = kapat); addEventListener('resize', () => { if (acik && acik.id === 'on') olcek(); else if (acik) byBoy(); olay('dv-duzen'); });
 $('#on').addEventListener('click', e => { if (e.target.id === 'on' || e.target.classList.contains('sah')) kapat(); });
 
 /* ---------- kendi isimleriyle görme ---------- */
 function formlar() {
   const d = bul(sim); if (!d) return; const A = DVK.alanlar(d), v = DVK.doluMu(d, KISI), x = simX();
-  const E = { a: ['Gelin', 'Ayşe', 24], b: ['Damat', 'Mehmet', 24], isim: [d.c === 'baby' ? 'Bebeğin adı' : 'İsim', 'Defne', 24], yas: ['Yaş', '3', 3], tarih: ['Tarih', '', 10], saat: ['Saat', '', 5], yer: ['Mekân, şehir', 'Sait Halim Paşa Yalısı, İstanbul', 60] };
+  const E = { a: ['Gelin', 'Lara', 24], b: ['Damat', 'Hazar', 24], isim: [d.c === 'baby' ? 'Bebeğin adı' : 'İsim', (ORNEK[d.u] || ['Lara'])[0], 24], yas: ['Yaş', '3', 3], tarih: ['Tarih', '', 10], saat: ['Saat', '', 5], yer: ['Mekân, şehir', 'Sait Halim Paşa Yalısı, İstanbul', 60] };
   const h = `<h3>Kendi ${A.includes('a') ? 'isimlerinizle' : A.includes('isim') ? 'isminizle' : 'bilgilerinizle'} görün</h3><div class="ksy">${A.map(k => `<label class="al1 k-${k}"><span>${E[k][0]}</span><input name="${k}" value="${kacis(KISI[k] || '')}" placeholder="${E[k][1]}" maxlength="${E[k][2]}" ${k === 'tarih' ? 'type="date"' : k === 'saat' ? 'type="time"' : k === 'yas' ? 'inputmode="numeric"' : ''}></label>`).join('')}</div><div class="bt"><button class="btn c">Davetiyede göster</button>${v ? '<button type="button" class="btn lc" data-kst>Örneğe dön</button>' : ''}</div>${sade(sim) ? (v ? '<p class="nt">Mühür ve fiyonktaki harfler siparişinizde sizinkiyle değişir.</p>' : '') : '<p class="nt">Mühürdeki harfler, kapak süsleri ve alt sayfalardaki örnek bilgiler siparişinizde sizinkiyle değişir.</p>'}`;
   $('#oF').innerHTML = h; $('#kF').innerHTML = h; $('#oNM').textContent = sade(sim) ? 'Kişiselleştir' : v ? 'İsmi değiştir' : 'İsminizi yazın';
   for (const q of ['#oX', '#kX']) { const e = $(q); e.hidden = !sade(sim); e.dataset.x = kod(x.u, x.s); e.innerHTML = sade(sim) ? bolumler(sim).map(b => bKart(b, x)).join('') : ''; }
@@ -137,15 +137,15 @@ addEventListener('message', e => { if (e.origin === location.origin && e.data ==
 /* ---------- sepet ---------- */
 let SEP = oku(localStorage, 'dv_sepet', []); SEP = (Array.isArray(SEP) ? SEP : []).filter(x => x && bul(x.u)).map(x => { const d = bul(x.u); return { u: d.u, s: d.c === 'std' && (x.s || !d.c2) ? 1 : 0 }; }).filter((x, i, a) => a.findIndex(y => y.u === x.u && y.s === x.s) === i).slice(0, 10);
 let BIL = oku(sessionStorage, 'dv_bilgi', null) || {}, adim = 1, sr = 0, siparis = null, yol1 = '', bekle = false; BIL.m = BIL.m || {}; BIL.u = BIL.u || {};
-{ const S = oku(localStorage, 'dv_sec', {}) || {}; for (const k in S) { const v = BIL.u[k] = BIL.u[k] || {}; v.b = { ...S[k], ...(v.b || {}) }; } }
+{ const S = oku(localStorage, 'dv_sec', {}) || {}; for (const k in S) { const v = BIL.u[k] = BIL.u[k] || {}; v.b = { ...S[k], ...(v.b || {}) }; } for (const k in BIL.u) { const m = (BIL.u[k].b || {}).muzik; if (m && !MUZIK.some(q => q.id === m.id)) delete BIL.u[k].b.muzik; } }
 const DG = () => SEP.filter(x => !sade(x.u)); // bölümleri olan (düğün) davetiyeler
 function rozet() { const n = $('#sepN'); n.hidden = !SEP.length; n.textContent = SEP.length; $('#sepAc').setAttribute('aria-label', SEP.length ? `Sepet, ${SEP.length} davetiye` : 'Sepet'); isaret(); }
 function kaydet() { yaz(localStorage, 'dv_sepet', SEP); rozet(); }
 function isaret() { $$('[data-ek]').forEach(b => { const u = +b.dataset.ek, v = varMi(u, gz(u)); b.classList.toggle('v', v); b.textContent = v ? 'Sepette' : 'Sepete ekle'; }); }
-function ekle(u, s, sessiz) {
+function ekle(u, s, sessiz, el) {
   s = s ? 1 : 0; if (varMi(u, s)) { if (!sessiz) spAc(1); return; }
   if (SEP.length >= 10) return toast('Sepete en fazla 10 davetiye eklenebilir');
-  SEP.push({ u, s }); kaydet(); if (!sessiz) toast(`${ce(bul(u).n)} ${ce('sepete eklendi')}`);
+  SEP.push({ u, s }); kaydet(); olay('dv-eklendi', { el, sepete: !sessiz }); if (!sessiz) toast(`${ce(bul(u).n)} ${ce('sepete eklendi')}`);
 }
 /* seçilen bölümler: kapatılanın yazdıkları saklanır ama siparişe gitmez */
 const bilgi = x => BIL.u[kod(x.u, x.s)] = { ...onYaz(x), ...(BIL.u[kod(x.u, x.s)] || {}) };
@@ -158,8 +158,8 @@ function yontemler() {
   if (AYAR.odeme.havale) L.push(['havale', 'Havale / EFT', 'Hesap bilgileri ve sipariş numaranız bir sonraki ekranda çıkar.']);
   return L;
 }
-function spAc(a) { if (a) adim = a; if (adim !== 5 && !SEP.length) adim = 1; if (adim === 3 && !DG().length) adim = 2; sr = Math.min(sr, Math.max(0, DG().length - 1)); katAc($('#sp'), '#sepet'); ciz(); setTimeout(() => $('#sp .sb .kpt').focus({ preventScroll: true }), 60); }
-const isimEt = x => ({ dugun: ['Gelin ve damadın isimleri', 'Örn. Ayşe ve Mehmet'], nisan: ['Çiftin isimleri', 'Örn. Ayşe ve Mehmet'], std: ['Gelin ve damadın isimleri', 'Örn. Ayşe ve Mehmet'], kina: ['Gelinin adı', 'Örn. Ayşe'], dogum: ['İsim ve yaş', 'Örn. Defne, 3 yaşında'], baby: ['Bebeğin veya annenin adı', 'Örn. Bebek Defne'], cinsiyet: ['Anne ve babanın isimleri', 'Örn. Ayşe ve Mehmet'], sunnet: ['Çocuğun adı', 'Örn. Kerem'] }[kat(bul(x.u), x.s)]);
+function spAc(a) { if (a) adim = a; if (adim !== 5 && !SEP.length) adim = 1; if (adim === 3 && !DG().length) adim = 2; sr = Math.min(sr, Math.max(0, DG().length - 1)); katAc($('#sp'), '#sepet'); ciz(); olay('dv-sepet'); setTimeout(() => $('#sp .sb .kpt').focus({ preventScroll: true }), 60); }
+const isimEt = x => ({ dugun: ['Gelin ve damadın isimleri', 'Örn. Lara ve Hazar'], nisan: ['Çiftin isimleri', 'Örn. Lara ve Hazar'], std: ['Gelin ve damadın isimleri', 'Örn. Lara ve Hazar'], kina: ['Gelinin adı', 'Örn. Lara'], dogum: ['İsim ve yaş', 'Örn. Mira, 3 yaşında'], baby: ['Bebeğin veya annenin adı', 'Örn. Bebek Dora'], cinsiyet: ['Anne ve babanın isimleri', 'Örn. Lara ve Hazar'], sunnet: ['Çocuğun adı', 'Örn. Doruk'] }[kat(bul(x.u), x.s)]);
 const alan = (ad, et, v, o = {}) => `<label class="al1"><span>${et}${o.ist ? ' <b>(isteğe bağlı)</b>' : ''}</span>${o.uzun ? `<textarea name="${ad}" maxlength="${o.max || 1000}" placeholder="${o.ph || ''}">${kacis(v)}</textarea>` : `<input name="${ad}" type="${o.tip || 'text'}" value="${kacis(v)}" placeholder="${o.ph || ''}" maxlength="${o.max || 120}" ${o.ek || ''}>`}<em>${o.h || 'Bu alanı doldurun.'}</em></label>`;
 /* önizlemede yazılan bilgiler forma hazır gelir */
 function onYaz(x) { const c = kat(bul(x.u), x.s), k = DVK.temiz(KISI), o = {}; if (['dugun', 'nisan', 'std'].includes(c)) { if (k.a && k.b) o.isim = `${k.a} ${D.en ? 'and' : 've'} ${k.b}`; } else if (c === 'kina') { if (k.a) o.isim = k.a; } else if (k.isim) o.isim = c === 'dogum' && k.yas ? `${k.isim}, ${k.yas}${D.en ? '' : ' yaşında'}` : k.isim; if (k.tarih) o.tarih = k.tarih; if (k.saat) o.saat = k.saat; if (k.yer) o.mekan = k.yer; return o; }
@@ -216,13 +216,22 @@ function bKaydet() { yaz(sessionStorage, 'dv_bilgi', BIL); const S = {}; for (co
 let ackB = '';
 /* ilk girişte temel bölümler açık gelir; ücretli olan kendiliğinden açılmaz */
 function bIlk(x) { const v = bilgi(x); if (v.ilk) return; v.ilk = 1; for (const k of ['acilis', 'sayac', 'harita']) if (!ucretli(AYAR, 'dugun', k)) bv(x, k).on = 1; bKaydet(); }
-const ong = (x, k) => { const d = bv(x, k); if (k === 'program' && !d.l) d.l = PROG.map(([s, m]) => ({ s, m: ce(m) })); if (k === 'lcv') { if (d.kisi === undefined) d.kisi = true; const t = bilgi(x).tarih; if (d.son === undefined) { d.son = ''; if (t) { const q = new Date(t + 'T12:00:00'); q.setDate(q.getDate() - 14); if (q > new Date()) d.son = q.toISOString().slice(0, 10); } } } return d; };
+const ong = (x, k) => { const d = bv(x, k); if (k === 'muzik' && !d.id) { d.id = parca(x.u); d.ad = (MUZIK.find(m => m.id === d.id) || {}).ad; delete d.link; } if (k === 'program' && !d.l) d.l = PROG.map(([s, m]) => ({ s, m: ce(m) })); if (k === 'lcv') { if (d.kisi === undefined) d.kisi = true; const t = bilgi(x).tarih; if (d.son === undefined) { d.son = ''; if (t) { const q = new Date(t + 'T12:00:00'); q.setDate(q.getDate() - 14); if (q > new Date()) d.son = q.toISOString().slice(0, 10); } } } return d; };
 const rozetF = (g, k) => { if (!ucretli(AYAR, g, k)) return '<i class="uz">Ücretsiz</i>'; const f = +(AYAR.ek[k] || {}).f || 0; return f ? `<i class="uz p">+${para(f)}${k === 'dil' ? ` / ${ce('dil')}` : ''}</i>` : '<i class="uz p">Ücretli</i>'; };
 const ba = (ad, et, v, o) => alan('b.' + ad, et, v, o);
 const harfle = s => String(s || '').toLocaleLowerCase('tr-TR').replace(/[çğıöşüâîû]/g, c => 'cgiosuaiu'['çğıöşüâîû'.indexOf(c)]).normalize('NFD').replace(/[^a-z0-9]/g, '');
-const alanOrn = x => { const p = String(bilgi(x).isim || '').split(/,|\s+(?:ve|and|&|\+)\s+/i).map(harfle).filter(Boolean); return (p.length > 1 && !/\d/.test(p[1]) ? p[0] + (D.en ? 'and' : 've') + p[1] : p[0] || (D.en ? 'emmaandjames' : 'aysevemehmet')) + '.com'; };
+/* alan adı önerisi: kutlamaya ve yazılan isme göre. Lara ve Hazar, Doruk’un sünneti, Mina 1 yaşında, kız mı erkek mi */
+const alanOrn = x => {
+  const d = bul(x.u), c = kat(d, x.s), t = String(bilgi(x).isim || ''), p = t.split(/,|\s+(?:ve|and|&|\+)\s+/i).map(q => q.trim()).filter(Boolean), [oi, oy] = ORNEK[x.u] || ['Lara', ''], ad = (p[0] || oi).replace(/^(bebek|baby)\s+/i, ''), yas = t ? (/(\d{1,3})/.exec(p.slice(1).join(' ')) || [])[1] || '' : oy, h = harfle, en = D.en;
+  if (['dugun', 'std', 'nisan'].includes(c)) return `${h(p[0] || 'Lara')}${en ? 'and' : 've'}${h(p[1] || 'Hazar')}.com`;
+  if (c === 'sunnet') return en ? `${h(ad)}scelebration.com` : `${h(ad + DVK.in_(ad))}sunneti.com`;
+  if (c === 'kina') return en ? `${h(ad)}shennanight.com` : `${h(ad + DVK.in_(ad))}kinasi.com`;
+  if (c === 'cinsiyet') return en ? 'boyorgirl.com' : 'kizmierkekmi.com';
+  if (c === 'baby') return en ? `welcomebaby${h(ad)}.com` : `hosgeldin${h(ad)}.com`;
+  return yas ? (en ? `${h(ad)}turns${yas}.com` : `${h(ad)}${yas}yasinda.com`) : en ? `${h(ad)}sbirthday.com` : `${h(ad + DVK.in_(ad))}dogumgunu.com`;
+};
 function bAlan(k, d, x) {
-  if (k === 'muzik') return (MUZIK.length ? `<div class="mzl" role="radiogroup" aria-label="Müziklerimiz">${MUZIK.map(m => `<div class="${d.id === m.id ? 'on' : ''}"><button type="button" class="cal" data-cal="${m.dosya}" aria-label="${m.ad} parçasını dinle"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg></button><button type="button" class="sec" role="radio" aria-checked="${d.id === m.id}" data-muz="${m.id}">${m.ad}</button></div>`).join('')}</div>` : '') + `${ba('muzik.ad', MUZIK.length ? 'Kendi parçanız' : 'Hangi parça çalsın?', d.id ? '' : d.ad, { ist: 1, ph: 'Sanatçı ve şarkı', max: 160 })}${ba('muzik.link', 'Parçanın linki', d.link, { ist: 1, max: 300, ph: 'YouTube veya Spotify linki' })}<p class="acl">Henüz karar vermediyseniz boş bırakın, siparişten sonra birlikte seçeriz.</p>`;
+  if (k === 'muzik') { const S = d.id || parca(x.u); return `<div class="mzb">Parçalarımız</div><div class="mzl" role="radiogroup" aria-label="Parçalarımız">${MUZIK.map(m => `<div class="${S === m.id ? 'on' : ''}"><button type="button" class="cal ${sesId === m.id ? 'on' : ''}" data-cal="${m.id}" aria-label="${m.ad} parçasını dinle"><svg class="a" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="b" viewBox="0 0 24 24"><path d="M7 5.5h3.4v13H7zM13.6 5.5H17v13h-3.4z"/></svg></button><button type="button" class="sec" role="radio" aria-checked="${S === m.id}" data-muz="${m.id}"><b>${m.ad}</b><small>${m.k}</small></button><i></i></div>`).join('')}</div>`; }
   if (k === 'domain') return `${ba('domain.ad', 'İstediğiniz adres', d.ad, { ist: 1, max: 80, ph: alanOrn(x), ek: 'autocapitalize="none" autocomplete="off" spellcheck="false" inputmode="url"' })}<p class="acl">Adresin boş olup olmadığına bakıp size haber veririz.</p>`;
   if (k === 'dil') { const L = d.l || [], b = L.find(y => !DIL.includes(y)) || ''; return `<div class="chp">${DIL.map(y => `<button type="button" class="cp ${L.includes(y) ? 'on' : ''}" aria-pressed="${L.includes(y)}" data-dil="${y}">${y}</button>`).join('')}</div>${ba('dil.b', 'Başka bir dil', b, { ist: 1, max: 24, ph: 'Örn. İspanyolca' })}`; }
   if (k === 'hikaye') return ba('hikaye.m', 'Hikâyenizi anlatın', d.m, { uzun: 1, max: 1500, ph: 'Nasıl tanıştınız, evlenmeye nasıl karar verdiniz?' }) + '<p class="acl">Kısa notlar da yeterli, metni davetiyenize göre düzenleriz.</p>';
@@ -235,13 +244,13 @@ function bAlan(k, d, x) {
   return '';
 }
 function bOzet(k, d, x) {
-  d = d || {}; if (k === 'dil') return (d.l || []).map(ce).join(', '); if (k === 'muzik') return d.ad || d.link || ''; if (k === 'domain') return d.ad || '';
+  d = d || {}; if (k === 'dil') return (d.l || []).map(ce).join(', '); if (k === 'muzik') return ce((MUZIK.find(m => m.id === (d.id || parca(x.u))) || {}).ad || ''); if (k === 'domain') return d.ad || '';
   if (k === 'lcv') return d.son ? `${ce('Son yanıt')} ${tarihYaz(d.son)}` : ''; if (k === 'program') return (d.l || []).filter(q => q.m).map(q => (q.s ? q.s + ' ' : '') + q.m).join(', ');
   if (k === 'hikaye') return d.m || ''; if (k === 'dress') return [d.s && ce(d.s), d.n].filter(Boolean).join(', '); if (k === 'iban') return d.iban || ''; if (k === 'harita') return d.adres || bilgi(x).mekan || ''; return d.y || '';
 }
-const SOR = { muzik: ['Müzik ister misiniz?', 'Davetiyeniz açılınca seçtiğiniz parça çalar.'], domain: ['Domain ister misiniz?', 'Domain, davetiyenizin internetteki adresidir. Davetiyeniz aysevemehmet.com gibi yalnızca size ait bir adreste açılır.'], dil: ['Ek dil ister misiniz?', 'Yabancı misafirleriniz davetiyeyi kendi dilinde de okur.'] };
+const SOR = { muzik: ['Müzik ister misiniz?', 'Önizlemede duyduğunuz gibi, davetiyeniz açılırken seçtiğiniz parça çalar.'], domain: ['Domain ister misiniz?'], dil: ['Ek dil ister misiniz?', 'Yabancı misafirleriniz davetiyeyi kendi dilinde de okur.'] };
 function bKart(q, x) {
-  const g = grup(bul(x.u), x.s), d = (bilgi(x).b || {})[q.k] || {}, S = sade(x.u), on = !!d.on, form = q.k !== 'acilis', ac = on && form && (S || ackB === kod(x.u, x.s) + q.k), oz = bOzet(q.k, d, x), [ad, a] = S ? SOR[q.k] : [q.ad, q.a];
+  const g = grup(bul(x.u), x.s), d = (bilgi(x).b || {})[q.k] || {}, S = sade(x.u), on = !!d.on, form = q.k !== 'acilis', ac = on && form && (S || ackB === kod(x.u, x.s) + q.k), oz = bOzet(q.k, d, x), [ad, a0] = S ? SOR[q.k] : [q.ad, q.a], a = q.k === 'domain' ? `Domain, davetiyenizin internetteki adresidir. Davetiyeniz ${alanOrn(x)} gibi yalnızca size ait bir adreste açılır.` : a0;
   return `<div class="bk ${on ? 'on' : ''} ${ac ? 'ac' : ''}" data-bk="${q.k}"><div class="bh"><span class="im">${q.i}</span><div><h4>${ad}${rozetF(g, q.k)}</h4><p>${on && oz && !ac && !S ? kacis(oz) : a}</p></div><button type="button" class="sv" role="switch" aria-checked="${on}" aria-label="${ad}" data-bs></button></div>${ac ? `<div class="bf">${bAlan(q.k, d, x)}${S ? '' : '<button type="button" class="kop" data-bd>Tamam</button>'}</div>` : on && form ? '<button type="button" class="kop dz" data-bd>Düzenle</button>' : ''}</div>`;
 }
 function bolumCiz() {
@@ -265,23 +274,26 @@ function bEksik(x) {
   git('iban', 'Hediye hesabını tamamlayın ya da boş bırakın'); $$('#gv [data-bk="iban"] .al1').forEach(l => { const i = l.querySelector('input'); l.classList.toggle('er', i.name === 'b.iban.ad' ? !i.value.trim() : i.name === 'b.iban.iban' && !ibanOk(i.value)); }); return true;
 }
 const kapX = c => { const k = c.closest('[data-x]'); if (!k) return null; const v = k.dataset.x; return { u: parseInt(v, 10), s: v.endsWith('s') ? 1 : 0 }; };
-let ses = null; const sesDur = () => { if (ses) { ses.pause(); ses = null; } $$('.cal.on').forEach(b => b.classList.remove('on')); };
+let ses = null, sesId = ''; const sesDur = () => { sesId = ''; if (ses) { ses.pause(); ses = null; } $$('.cal.on').forEach(b => b.classList.remove('on')); };
+/* açık önizlemedeki davetiyenin müziği */
+const dvm = f => { for (const e of [ek, bek]) try { const w = e.querySelector('iframe'); if (w && w.contentWindow.DVM) f(w.contentWindow.DVM); } catch (q) {} };
+const muzikSec = x => { const y = (bilgi(x).b || {}).muzik; return y && y.on && y.id ? y.id : parca(x.u); };
 document.addEventListener('click', e => {
   const t = e.target; if (!t.closest) return; if (t.closest('[data-by="a"]')) { $('#byo').classList.add('mob'); byBoy(); return; }
   const c = t.closest('[data-bk]'), x = c && kapX(c); if (!x) return; const k = c.dataset.bk, id = kod(x.u, x.s) + k;
-  if (t.closest('[data-bs]')) { const d = ong(x, k); d.on = d.on ? 0 : 1; if (k === 'muzik') sesDur(); ackB = d.on ? id : ackB === id ? '' : ackB; return bYenile(x, k, d.on); }
+  if (t.closest('[data-bs]')) { const d = ong(x, k); d.on = d.on ? 0 : 1; if (k === 'muzik') { sesDur(); dvm(q => q.sec(muzikSec(x))); } ackB = d.on ? id : ackB === id ? '' : ackB; return bYenile(x, k, d.on); }
   if (t.closest('[data-bd]')) { ong(x, k); ackB = ackB === id ? '' : id; return bYenile(x, k, ackB === id); }
   const l = t.closest('[data-dil]'); if (l) { const d = bv(x, 'dil'), y = l.dataset.dil; d.l = (d.l || []).includes(y) ? d.l.filter(q => q !== y) : [...(d.l || []), y].slice(0, 5); return bYenile(x, 'dil'); }
   const g = t.closest('[data-giy]'); if (g) { const d = bv(x, 'dress'); d.s = d.s === g.dataset.giy ? '' : g.dataset.giy; return bYenile(x, 'dress'); }
-  const m = t.closest('[data-muz]'); if (m) { const d = bv(x, 'muzik'), y = MUZIK.find(q => q.id === m.dataset.muz); d.id = y.id; d.ad = y.ad; d.link = ''; return bYenile(x, 'muzik'); }
-  const n = t.closest('[data-cal]'); if (n) { const a = n.classList.contains('on'); sesDur(); if (!a) { ses = new Audio('muzik/' + n.dataset.cal); ses.onended = sesDur; ses.play().catch(sesDur); n.classList.add('on'); } return; }
+  const m = t.closest('[data-muz]'); if (m) { const d = bv(x, 'muzik'), y = MUZIK.find(q => q.id === m.dataset.muz); d.id = y.id; d.ad = y.ad; if (sesId && sesId !== y.id) sesDur(); dvm(q => q.sec(y.id)); return bYenile(x, 'muzik'); }
+  const n = t.closest('[data-cal]'); if (n) { const a = n.dataset.cal, c0 = sesId === a; sesDur(); if (!c0) { dvm(q => q.dur()); ses = new Audio(`muzik/${a}.m4a`); sesId = a; ses.onended = sesDur; ses.play().catch(sesDur); $$(`[data-cal="${a}"]`).forEach(b => b.classList.add('on')); } return; }
   const s = t.closest('[data-stc]'); if (s) { bv(x, 'program').l.splice(+s.dataset.stc, 1); return bYenile(x, 'program'); }
   if (t.closest('[data-ste]')) { bv(x, 'program').l.push({ s: '', m: '' }); return bYenile(x, 'program'); }
 });
 document.addEventListener('input', e => {
   const i = e.target; if (!i.name || !i.name.startsWith('b.')) return; const x = kapX(i); if (!x) return; const p = i.name.split('.'), d = bv(x, p[1]);
   if (p[1] === 'dil') d.l = [...(d.l || []).filter(y => DIL.includes(y)), i.value.trim()].filter(Boolean).slice(0, 5);
-  else if (p[2] === 'l') d.l[+p[3]][p[4]] = i.value; else { d[p[2]] = i.type === 'checkbox' ? i.checked : i.value; if (p[1] === 'muzik' && p[2] === 'ad') delete d.id; }
+  else if (p[2] === 'l') d.l[+p[3]][p[4]] = i.value; else d[p[2]] = i.type === 'checkbox' ? i.checked : i.value;
   $$(`[data-x="${kod(x.u, x.s)}"] [name="${i.name}"]`).forEach(y => { if (y !== i && y.type !== 'checkbox') y.value = i.value; });
   bKaydet(); const l = i.closest('.al1'); if (l) l.classList.remove('er');
 });
@@ -354,9 +366,12 @@ setTimeout(() => { ayarKur({}); istek().then(ayarKur).catch(() => ayarKur({ yoru
 
 /* ---------- üst çubuk, menü, beliriş ---------- */
 const ust = $('#ust'), ustS = () => { ust.classList.toggle('dolu', scrollY > innerHeight * .72 || ust.classList.contains('mgo')); html.classList.toggle('ustte', scrollY < innerHeight * .6); }; addEventListener('scroll', ustS, { passive: true }); ustS();
-/* Davetiyeler menüsü */
-const mg = $('#mg'), mgB = $('#mgAc'); function mgK(a) { if (a) mg.hidden = false; mgB.setAttribute('aria-expanded', a); requestAnimationFrame(() => { ust.classList.toggle('mgo', a); ustS(); }); if (!a) setTimeout(() => { if (mgB.getAttribute('aria-expanded') === 'false') mg.hidden = true; }, 380); }
-mgB.onclick = () => mgK(mgB.getAttribute('aria-expanded') !== 'true'); document.addEventListener('pointerdown', e => { if (mgB.getAttribute('aria-expanded') === 'true' && !ust.contains(e.target)) mgK(false); }); addEventListener('keydown', e => { if (e.key === 'Escape' && !mg.hidden) { mgK(false); mgB.focus(); } }); addEventListener('scroll', () => { if (mgB.getAttribute('aria-expanded') === 'true') mgK(false); }, { passive: true });
+/* açılan menüler: Davetiyeler, Sorular ve Yorumlar */
+const MG = [['#mgAc', '#mg'], ['#mg2Ac', '#mg2']].map(q => q.map(k => $(k)));
+function mgK(a) { for (const [b, p] of MG) { const y = a === b; if (y) p.hidden = false; b.setAttribute('aria-expanded', y); requestAnimationFrame(() => p.classList.toggle('on', y)); if (!y) setTimeout(() => { if (b.getAttribute('aria-expanded') === 'false') p.hidden = true; }, 380); } requestAnimationFrame(() => { ust.classList.toggle('mgo', !!a); ustS(); }); }
+const mgA = () => MG.find(q => q[0].getAttribute('aria-expanded') === 'true');
+MG.forEach(([b, p]) => { b.onclick = () => mgK(b.getAttribute('aria-expanded') === 'true' ? null : b); p.addEventListener('click', e => { if (e.target.closest('a:not([data-kat])')) mgK(null); }); });
+document.addEventListener('pointerdown', e => { if (mgA() && !ust.contains(e.target)) mgK(null); }); addEventListener('keydown', e => { const a = mgA(); if (e.key === 'Escape' && a) { mgK(null); a[0].focus(); } }); addEventListener('scroll', () => { if (mgA()) mgK(null); }, { passive: true });
 const mn = $('#mn'), mnK = a => { mn.classList.toggle('on', a); $('#sayfa').inert = a; html.style.overflow = a ? 'hidden' : ''; };
 $('#mnAc').onclick = () => { mnK(true); mn.querySelector('.ik').focus(); }; mn.addEventListener('click', e => { if (e.target.closest('[data-mk],a.b')) mnK(false); }); addEventListener('keydown', e => { if (e.key === 'Escape' && mn.classList.contains('on')) mnK(false); });
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .08 }); $$('.rv').forEach(e => io.observe(e));

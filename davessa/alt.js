@@ -1,7 +1,8 @@
 /* The Davéssa davetiyelerinin ortak alt şeridi: telif bildirimi ve (LCV seçildiyse) katılım formu.
    Kullanım: <script src="/davessa/alt.js" data-d="21" data-lcv="KOD" defer></script>
    data-d  : tasarım numarası (alttaki yazılar şeride değmesin diye)
-   data-lcv: çiftin misafir listesi kodu. Linke ?l=KOD yazmak da aynı işi görür. */
+   data-lcv: çiftin misafir listesi kodu. Linke ?l=KOD yazmak da aynı işi görür.
+   data-m  : açılışta çalacak parça (davessa/muzik/<ad>.m4a). Yazılmazsa tasarımın kendi parçası, "yok" yazılırsa sessiz. Linke ?m=ad da yazılabilir. */
 (() => {
   'use strict';
   const sc = document.currentScript; if (!sc || window.DVL) return;
@@ -39,12 +40,13 @@
 .d{display:grid;gap:8px}.d button{min-height:52px;border-radius:16px;border:1px solid #5e12242e;background:#fffdfb;font-size:15px;font-weight:600;transition:.25s}.d .on{background:#5e1224;border-color:#5e1224;color:#fbf3ea}
 .n{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:500}.n div{display:flex;align-items:center;gap:6px}.n button{width:44px;height:44px;border-radius:50%;border:1px solid #5e122433;font-size:20px;color:#5e1224;line-height:1}.n b{width:34px;text-align:center;font-size:18px;font-variant-numeric:tabular-nums}
 .g{min-height:54px;border-radius:99px;background:#5e1224;color:#fbf3ea;font-size:15px;font-weight:600;margin-top:4px}.g[disabled]{opacity:.55}.e{color:#a8231d;font-size:13.5px;line-height:1.5}.x{position:absolute;right:16px;top:18px;width:44px;height:44px;border-radius:50%;background:#5e12240d;color:#5e1224;display:grid;place-items:center}.x svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.m{position:absolute;right:max(8px,env(safe-area-inset-right));bottom:calc(1px + env(safe-area-inset-bottom));width:44px;height:38px;display:grid;place-items:center;color:#fff;pointer-events:auto}.m svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}.m .y{display:none}.m.k0 .y{display:block}.m.k0 .d1{display:none}
 .t{text-align:center;padding:14px 0 6px;display:grid;gap:10px;justify-items:center}.t img{width:104px}.t h2{padding:0}.t p{font-size:15px;line-height:1.6;color:#7d5a63}
 @media(prefers-reduced-motion:reduce){*{transition-duration:.01ms!important}}
 </style>
 <button class="s" aria-expanded="false"><img src="${kok}img/bird_full.webp" alt=""><span><b>© The Davéssa</b><span>ÖZGÜN TASARIM · TELİF HAKKI SAKLIDIR</span></span></button>
 <div class="k" role="dialog" aria-label="Telif hakkı bildirimi"><h2>© ${yil} The Davéssa</h2><p>Bu davetiye The Davéssa atölyesinde tasarlandı. Kurgusu, görsel düzeni, animasyonu ve yazılımı 5846 sayılı Fikir ve Sanat Eserleri Kanunu kapsamındadır. Yazılı iznimiz olmadan çoğaltılamaz, benzeri üretilemez, başka bir hizmette kullanılamaz ve yapay zekâ araçlarına örnek olarak verilemez. Aksi hâlde yasal haklarımızı kullanırız.</p><a href="${kok}telif/" target="_blank" rel="noopener">Telif koşulları</a></div>
-<button class="l">Katılım durumunuzu bildirin</button><div class="o" role="dialog" aria-modal="true" aria-label="Katılım formu"></div>`;
+<button class="m k0" aria-label="Müziği aç veya kapat" hidden><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="d1" d="M15.5 9.2a4 4 0 0 1 0 5.6M18.2 6.7a7.5 7.5 0 0 1 0 10.6"/><path class="y" d="m16 9.5 5 5M21 9.5l-5 5"/></svg></button><button class="l">Katılım durumunuzu bildirin</button><div class="o" role="dialog" aria-modal="true" aria-label="Katılım formu"></div>`;
   const $ = s => g.querySelector(s), S = $('.s'), KT = $('.k');
   const telif = a => { KT.classList.toggle('on', a); S.setAttribute('aria-expanded', a); };
   // davetiyenin "dokunun" hareketleri şeride basınca çalışmasın
@@ -68,5 +70,23 @@
       try { await istek({ islem: 'lcv-yanit', kod, ad, durum, kisi, mesaj: f.msj.value }); O.innerHTML = `<div class="f"><button type="button" class="x" aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="t"><img src="${kok}img/bird_full.webp" alt=""><h2>Teşekkür ederiz</h2><p>${durum === 'evet' ? 'Sizi aramızda görmek için sabırsızlanıyoruz.' : 'Yanıtınız ulaştı. Sizi özleyeceğiz.'}</p></div></div>`; $('.l').classList.remove('on'); } catch (x) { y(x.message); b.disabled = false; } });
   }
   document.documentElement.append(ev);
+
+  /* müzik: davetiye ilk dokunuşla açılırken başlar, düğmeyle susar, "başa dön" ile kapanır, sayfa arka plana gidince durur */
+  const KENDI = { 2: 'inci-valsi', 4: 'akdeniz-aksami', 7: 'kadife', 11: 'kadife', 13: 'kanon', 14: 'gymnopedie', 19: 'inci-valsi', 21: 'kanon', 22: 'akdeniz-aksami', 24: 'gymnopedie' };
+  const dogru = p => /^[a-z0-9-]{2,40}$/.test(p || '') && p !== 'yok' ? p : ''; const M = $('.m'), eskiD = [...document.querySelectorAll('#snd,#snd0')];
+  let parca = sc.dataset.m || new URLSearchParams(location.search).get('m') || KENDI[d] || '', au = null, calan = '', istendi = false, basladi = false, tz; parca = dogru(parca);
+  const goster = () => { const c = !!au && !au.paused; if (parca) { M.hidden = !basladi || eskiD.length > 0; M.classList.toggle('k0', !c); eskiD.forEach(b => b.classList.toggle('mute', !c)); } };
+  const kis = (h, ms, son) => { clearInterval(tz); if (!au) return son && son(); const a = au, b = a.volume, t0 = performance.now(); tz = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); try { a.volume = b + (h - b) * k; } catch (e) {} if (k === 1) { clearInterval(tz); son && son(); } }, 40); };
+  const kur = () => { if (au && calan === parca) return; if (au) { au.pause(); au.removeAttribute('src'); } au = new Audio(`${kok}muzik/${parca}.m4a`); au.loop = true; au.preload = 'auto'; calan = parca; au.addEventListener('play', goster); au.addEventListener('pause', goster); };
+  const cal = () => { if (!parca) return; istendi = true; kur(); au.volume = 0; const p = au.play(); if (p) p.catch(() => { goster(); }); kis(.8, 1400); };
+  const dur = () => { istendi = false; if (au && !au.paused) kis(0, 420, () => { if (!istendi) au.pause(); }); };
+  window.DVM = { sec(p) { p = dogru(p); if (p === parca) return; const c = istendi; if (au) { au.pause(); au = null; calan = ''; } parca = p; if (c && parca) cal(); goster(); }, cal, dur, get parca() { return parca; }, get acik() { return !!au && !au.paused; } };
+  M.onclick = () => istendi ? dur() : cal();
+  const bak = e => { const t = e.target; if (!parca || !t || !t.closest || e.composedPath().includes(ev)) return;
+    if (t.closest('#snd,#snd0')) { if (e.type === 'click') { e.stopImmediatePropagation(); e.preventDefault(); basladi = true; istendi ? dur() : cal(); } return; }
+    if (t.closest('#re,#basa,#rst')) { if (e.type === 'click') { dur(); basladi = false; setTimeout(goster, 500); } return; }
+    if (basladi || t.closest('a[href],#lang,[data-l],input,textarea,select')) return; basladi = true; cal(); goster(); };
+  for (const o of ['click', 'touchend']) document.addEventListener(o, bak, { capture: true, passive: false });
+  document.addEventListener('visibilitychange', () => { if (!au) return; if (document.hidden) au.pause(); else if (istendi) au.play().catch(() => {}); });
   st.textContent += (YUK['*'] || '') + (YUK[d] || '');
 })();

@@ -315,6 +315,6 @@ const imgs=[...document.images].map(im=>im.decode?im.decode().catch(()=>{}):Prom
 Promise.race([Promise.all([...imgs,document.fonts?document.fonts.ready:Promise.resolve()]),new Promise(r=>setTimeout(r,3500))]).then(()=>{fitAll();B.classList.add('ready');wB.start()});
 if(document.fonts)document.fonts.ready.then(fitAll);
 </script>
-<script src="/davessa/alt.js?v=1" data-d="5" defer></script>
+<script src="/davessa/alt.js?v=2" data-d="5" defer></script>
 </body>
 </html>

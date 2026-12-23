@@ -190,6 +190,6 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fr=t=>{cx.clearRect(0,0,w,h);for(const p of P){p.y-=p.v;p.x+=Math.sin(t/1800+p.s)*.25;if(p.y<-10)Object.assign(p,mk());const a=p.o*(.55+.45*Math.sin(t/700+p.s*3)),g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,`rgba(255,230,170,${a})`);g.addColorStop(1,'rgba(255,210,140,0)');cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*4,0,6.29);cx.fill()}if(!still)requestAnimationFrame(fr)};requestAnimationFrame(fr);
 }
 </script>
-<script src="/davessa/alt.js?v=1" data-d="2" defer></script>
+<script src="/davessa/alt.js?v=2" data-d="2" defer></script>
 </body>
 </html>

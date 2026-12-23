@@ -8,8 +8,8 @@ const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKE
 const KURULUM = '7097c64943bdb4def77c544b80d591b2fd1fe9eb4973105f560dc44e82c457d7';
 const URUN = { dugun: 'Düğün ve nişan davetiyesi', diger: 'Diğer kutlama davetiyesi', std: 'Save the Date' };
 const EK = { muzik: 'Müzik', harita: 'Konum ve harita butonu', dil: 'Ek dil', lcv: 'LCV formu ve misafir listesi', dilek: 'Dilek ve temenniler', sayac: 'Geri sayım', program: 'Program', menu: 'Yemek menüsü', iban: 'Hediye hesabı', acilis: 'Açılış animasyonu' };
-const DUGUN = new Set([1, 2, 3, 4, 7, 8, 11, 13, 14, 19, 21, 22, 24]); // düğün ve nişan tasarımları
-const TASARIM = new Set([...Array(26)].map((_, i) => i + 1));
+const DUGUN = new Set([1, 2, 3, 4, 7, 8, 11, 13, 14, 19, 21, 22, 24, 27, 28]); // düğün ve nişan tasarımları
+const TASARIM = new Set([...Array(28)].map((_, i) => i + 1));
 const DURUM = new Set(['yeni', 'odendi', 'hazirlaniyor', 'onayda', 'teslim', 'iptal']);
 const GUN = 86400;
 

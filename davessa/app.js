@@ -59,10 +59,23 @@ document.addEventListener('click', e => {
   const o = e.target.closest('[data-on]'); if (o) return onAc(+o.dataset.on);
   const k = e.target.closest('[data-ek]'); if (k) return ekle(+k.dataset.ek, std());
 });
-/* dokunmatik ekranda ortadaki kart kendiliğinden içini gösterir */
-if (matchMedia('(hover:none)').matches && 'IntersectionObserver' in window) {
-  const io = new IntersectionObserver(es => es.forEach(x => { clearTimeout(x.target._z); if (x.isIntersecting) x.target._z = setTimeout(() => x.target.classList.add('ac'), 900); else x.target.classList.remove('ac'); }), { rootMargin: '-28% 0px -28% 0px', threshold: .6 });
-  $$('.kt1').forEach(c => io.observe(c));
+/* kart ekrana girince davetiyenin açılışı kendi içinde oynar ve açık hâlinde kalır; ekrandan çıkınca bırakılır */
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches && !(navigator.connection || {}).saveData) {
+  html.classList.add('kvd'); const dok = matchMedia('(hover:none)').matches;
+  const oyna = c => {
+    let v = c._v;
+    if (!v) {
+      v = c._v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.preload = 'auto'; v.disablePictureInPicture = true; v.tabIndex = -1; v.setAttribute('aria-hidden', 'true');
+      v.addEventListener('timeupdate', () => { if (v.currentTime > .05) c.classList.add('oy'); }); v.onerror = () => birak(c, 1); v.src = `${R}${c.dataset.u}.mp4?v=1`; c.querySelector('.tel').append(v);
+    }
+    const p = v.play(); if (p) p.catch(() => { if (c._v === v && v.paused && c._g) birak(c, 1); }); // iPhone düşük güç modunda oynatmaz: açık hâli resim olarak gelir
+  };
+  const birak = (c, ac) => { const v = c._v; c._v = null; c.classList.remove('oy'); c.classList.toggle('ac', !!ac); if (v) { v.onerror = null; v.pause(); v.removeAttribute('src'); v.load(); v.remove(); } };
+  const io = new IntersectionObserver(es => es.forEach(x => {
+    const c = x.target.closest('.kt1'); clearTimeout(c._z); c._g = x.isIntersecting && x.intersectionRatio > .5;
+    if (c._g) c._z = setTimeout(() => { if (!acik) oyna(c); }, 350 + (dok ? 0 : [...c.parentNode.children].filter(k => !k.hidden).indexOf(c) % 4 * 160)); else if (!x.isIntersecting) birak(c); else if (c._v && !c._v.ended) c._v.pause();
+  }), { rootMargin: dok ? '-8% 0px -8% 0px' : '0px', threshold: [0, .5, .6] });
+  $$('.kt1').forEach(c => { io.observe(c.querySelector('.tel')); if (!dok) c.querySelector('.kr').addEventListener('mouseenter', () => { if (c._v && c._v.ended) { c._v.currentTime = 0; c._v.play().catch(() => {}); } }); });
 }
 
 /* ---------- önizleme ---------- */

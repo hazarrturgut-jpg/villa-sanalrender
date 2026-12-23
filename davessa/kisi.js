@@ -15,6 +15,8 @@ window.DVK = (() => {
     11: { a: 'İlayda', b: 'Arınç', d: '2027-04-02', m: ['Çırağan Sarayı'] },
     13: { a: 'Mira', b: 'Mert', d: '2027-06-15', m: ['İzmir Marriott Otel', 'İzmir Marriott Hotel'] },
     14: { a: 'Aslı', b: 'Arda', d: '2027-05-12', m: ['Çırağan Palace Kempinski'], s: ['Istanbul'] },
+    27: { a: 'Lara', b: 'Hazar', d: '2027-06-19', m: ['Yalı Bahçesi'], s: ['İstanbul'] },
+    28: { a: 'Elif', b: 'Kerem', d: '2027-06-12', m: ['Beyaz Teras'], s: ['İstanbul'] },
     24: { d: '2028-05-27' }
   };
   const AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];

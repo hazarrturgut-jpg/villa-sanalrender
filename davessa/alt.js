@@ -15,7 +15,7 @@
 
   /* alt kenardaki yazı ve düğmeler şeridin üstünde kalsın */
   const yk = '{translate:0 calc(-1*var(--dvs))}', sah = '#sahne{top:calc(50% - var(--dvs)/2)!important;width:max(100vw,calc((100dvh - var(--dvs))*.5625))!important}@media(min-aspect-ratio:2/3){#sahne{width:auto!important;height:calc(100dvh - var(--dvs))!important}}#basa{top:calc(max(0px,(100% - 100dvh + var(--dvs))/2) + 12px)!important}';
-  const YUK = { '*': '#rst,#snd,#snd0' + yk, 1: '.hint' + yk + 'body{padding-bottom:var(--dvs)}', 2: '.hint' + yk + 'body{padding-bottom:var(--dvs)}', 3: 'body{padding-bottom:var(--dvs)}', 4: '#nxt' + yk + 'body{padding-bottom:var(--dvs)}', 7: '#main{padding-bottom:var(--dvs)}', 8: '#main{padding-bottom:var(--dvs)}', 18: sah, 19: sah, 20: sah, 22: sah, 25: sah };
+  const YUK = { '*': '#rst,#snd,#snd0' + yk, 1: '.hint' + yk + 'body{padding-bottom:var(--dvs)}', 2: '.hint' + yk + 'body{padding-bottom:var(--dvs)}', 3: 'body{padding-bottom:var(--dvs)}', 4: '#nxt' + yk + 'body{padding-bottom:var(--dvs)}', 7: '#main{padding-bottom:var(--dvs)}', 8: '#main{padding-bottom:var(--dvs)}', 18: sah, 19: sah, 20: sah, 22: sah, 25: sah, 27: '#hint' + yk + 'body{padding-bottom:var(--dvs)}', 28: '.ph,#cover{height:calc(100dvh - var(--dvs))!important}' };
   const st = document.createElement('style'); st.textContent = `:root{--dvs:calc(40px + env(safe-area-inset-bottom))}`; document.head.append(st);
 
   for (const [n, u] of [['ital', 'U+0000-00FF,U+0131,U+2000-206F'], ['ext', 'U+0100-02BA,U+1E00-1EFF']]) { const f = new FontFace('DV Playfair', `url(${kok}f/playfair-display-latin-${n === 'ext' ? 'ext-' : ''}wght-italic.woff2)`, { style: 'italic', weight: '400 700', unicodeRange: u }); document.fonts.add(f); }

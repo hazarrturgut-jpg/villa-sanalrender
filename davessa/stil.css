@@ -86,12 +86,12 @@ h1,h2,h3,h4{font-family:var(--serif);font-weight:500;text-wrap:balance}
 .kr{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:4/5.5;border-radius:26px;overflow:hidden;background:var(--z)}
 .tel{position:relative;width:53%;aspect-ratio:390/844;border-radius:9%/4.2%;overflow:hidden;background:#fff2;box-shadow:0 0 0 1px #ffffff40,0 26px 44px -14px #2b081173,0 8px 16px #2b08111f;transition:transform .8s var(--e)}
 .tel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.tel .b{opacity:0;transition:opacity .9s}
-.kt1.ac .tel .b{opacity:1}
+.kt1.ac .tel .b{opacity:1}.tel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s}.kt1.oy .tel video{opacity:1}
 .yn{display:inline-block;margin-left:9px;padding:3px 9px;border-radius:99px;background:#c9a36a33;color:#7a4d16;font:600 11.5px/1.4 var(--sans);vertical-align:4px}
 .kt1 h3{font-size:22px;font-style:italic;color:var(--wine);margin-top:18px;line-height:1.2}
 .kt1 p{font-size:13.5px;line-height:1.55;color:var(--mute);margin:6px 0 16px;text-wrap:pretty}
 .kt1 .al{display:flex;gap:8px;margin-top:auto}.kt1 .btn{min-height:42px;padding:0 18px;font-size:13px;flex:1}
-@media(hover:hover){.kt1:hover .tel{transform:translateY(-8px)}.kt1:hover .tel .b{opacity:1}}
+@media(hover:hover){.kt1:hover .tel{transform:translateY(-8px)}html:not(.kvd) .kt1:hover .tel .b{opacity:1}}
 
 /* bölümler */
 .nas{background:var(--sand);padding:clamp(84px,10vw,140px) 0}

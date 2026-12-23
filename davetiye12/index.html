@@ -107,5 +107,5 @@ const startMusic=()=>{if(!AC){AC=new (window.AudioContext||window.webkitAudioCon
  AC.resume();nextT=AC.currentTime+.05;clearInterval(timer);timer=setInterval(sched,150);playing=true;$('snd').classList.remove('mute')};
 const stopMusic=()=>{clearInterval(timer);playing=false;$('snd').classList.add('mute')};
 $('snd').addEventListener('click',e=>{e.stopPropagation();playing?stopMusic():startMusic()});
-</script><script src="/davessa/alt.js?v=1" data-d="12" defer></script>
+</script><script src="/davessa/alt.js?v=2" data-d="12" defer></script>
 </body></html>

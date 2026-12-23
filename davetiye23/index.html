@@ -23,6 +23,10 @@ html,body{margin:0;height:100%;background:#4e0004;overflow:hidden;-webkit-tap-hi
 @keyframes don{to{transform:rotate(1turn)}}#bekle.goster{opacity:1}
 #ac{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;cursor:pointer;touch-action:manipulation}
 #ac:focus-visible{outline:3px solid #f3cf86;outline-offset:-8px}.basildi #ac{display:none}
+#in{position:absolute;left:50%;bottom:3.2vh;bottom:calc(3.2dvh + env(safe-area-inset-bottom));transform:translateX(-50%);width:calc(var(--V)*.29);padding:10px 0;border:0;background:none;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility .7s;touch-action:pan-y}
+#in img{display:block;width:100%}#in svg{display:block;width:26px;height:26px;margin:-2px auto 0;animation:in 1.8s ease-in-out infinite}
+@keyframes in{0%,100%{transform:translateY(-2px);opacity:.55}50%{transform:translateY(6px);opacity:1}}
+#in.goster{opacity:1;visibility:visible}#in:focus-visible{outline:3px solid #f3cf86;outline-offset:2px;border-radius:12px}
 /* Kapıdan sonraki tek uzun sayfa: üstte Kına Gecesi, altında dikişsiz son sayfa */
 #kay{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s;scrollbar-width:none;overscroll-behavior:none}
 #kay::-webkit-scrollbar{display:none}
@@ -41,7 +45,7 @@ html,body{margin:0;height:100%;background:#4e0004;overflow:hidden;-webkit-tap-hi
 #basa{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top));display:flex;align-items:center;gap:6px;min-height:36px;padding:0 13px 0 10px;border:1px solid #f3cf8680;border-radius:99px;background:#3a0004d9;color:#f3cf86;font:500 14px/1 Georgia,'Times New Roman',serif;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}
 #basa::after{content:"";position:absolute;inset:-6px}#basa.goster{opacity:1;visibility:visible}
 #buton:focus-visible,#basa:focus-visible{outline:3px solid #f3cf86;outline-offset:3px}
-@media(prefers-reduced-motion:reduce){.yan .lm,#dokun{animation:none}}
+@media(prefers-reduced-motion:reduce){.yan .lm,#dokun,#in svg{animation:none}}
 </style></head><body>
 <div class="bg"></div>
 <main id="vw">
@@ -62,6 +66,7 @@ html,body{margin:0;height:100%;background:#4e0004;overflow:hidden;-webkit-tap-hi
 <p class="yz" data-p=".84" style="margin:0;left:25.926%;top:76.893%;width:48.426%"><img src="yer.webp" alt="Hilton İstanbul"></p>
 <a class="yz" id="buton" data-p=".97" style="left:28.241%;top:84.520%;width:43.148%" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Hande%27nin%20K%C4%B1na%20Gecesi&amp;dates=20270901/20270902&amp;location=Hilton%20%C4%B0stanbul"><img src="buton.webp" alt="Takvime Ekle"></a>
 </div></div></div>
+<button id="in" aria-label="Kaydırın"><img src="kaydir.webp" alt=""><svg viewBox="0 0 24 24" fill="none" stroke="#f3cf86" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
 <button id="ac" aria-label="Görmek için dokununuz"></button>
 <button id="basa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5"/><path d="M4 3.5v5h5"/></svg>Başa dön</button>
 </main>
@@ -76,22 +81,27 @@ addEventListener('resize',olc);olc();
 let iptal=new AbortController(),kaynak=false;
 const bagla=u=>{if(!kaynak){kaynak=true;v.src=u;v.load()}};
 fetch('acilis.mp4',{signal:iptal.signal}).then(r=>r.ok?r.blob():Promise.reject()).then(b=>bagla(URL.createObjectURL(new Blob([b],{type:'video/mp4'})))).catch(()=>bagla('acilis.mp4'));
-let tur=0,calisiyor=false,oynadi=false,bitti=false,durdur=null;
+let tur=0,calisiyor=false,oynadi=false,bitti=false;
 const sonra=(ms,n,is)=>setTimeout(()=>{if(n===tur)is()},ms);
 const basladi=()=>{if(!oynadi){oynadi=true;$('bekle').classList.remove('goster');kok.classList.add('acildi')}};
 const takip=n=>{if(n!==tur||bitti)return;if(v.currentTime>.02)basladi();if(v.duration&&v.currentTime>v.duration-.06)return sayfa(n);requestAnimationFrame(()=>takip(n))};
 // Kapıdan girildi: uzun sayfa videonun son karesiyle aynı yerde belirir
 const sayfa=n=>{if(n!==tur||bitti)return;bitti=true;basladi();kay.scrollTop=0;kay.classList.add('var');
- sonra(150,n,()=>$('ad').classList.add('goster'));sonra(900,n,()=>kok.classList.add('yan'));sonra(4000,n,()=>suzul(n))};
-// Sayfa kendiliğinden yavaşça aşağı süzülür
-const suzul=n=>{const son=kay.scrollHeight-kay.clientHeight,t0=performance.now(),S=5200;let dur=false;
- const bitir=y=>{uzun.style.transform='';kay.classList.add('serbest');kay.scrollTop=y;durdur=null;$('basa').classList.add('goster')};
- durdur=()=>{dur=true};
- const kare=t=>{if(n!==tur)return;const p=Math.min(1,Math.max(0,(t-t0)/S)),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,y=son*e;
-  yz.forEach(x=>{if(e>=+x.dataset.p*.96)x.classList.add('goster')});
-  if(p>=1||dur){yz.forEach((x,i)=>sonra(dur?i*180:0,n,()=>x.classList.add('goster')));return bitir(Math.round(y))}
-  uzun.style.transform=`translate3d(0,${-y}px,0)`;requestAnimationFrame(kare)};requestAnimationFrame(kare)};
-['touchstart','wheel'].forEach(o=>kay.addEventListener(o,()=>durdur&&durdur(),{passive:true}));
+ sonra(150,n,()=>$('ad').classList.add('goster'));sonra(900,n,()=>kok.classList.add('yan'));sonra(700,n,()=>{kay.classList.add('serbest');acik=true});sonra(1900,n,()=>{ipucu=true;bak()})};
+// Kaydırdıkça yazılar sırayla belirir; "Kaydırın" yalnız en üstte görünür
+let acik=false,ipucu=false;
+const bak=()=>{if(!acik)return;const y=kay.scrollTop,h=kay.clientHeight,ust=kay.getBoundingClientRect().top,alt=y>=kay.scrollHeight-h-4;
+ $('in').classList.toggle('goster',ipucu&&y<h*.06);$('basa').classList.toggle('goster',y>h*.55);
+ yz.forEach(x=>{if(alt||(y>8&&x.getBoundingClientRect().top-ust<h*.86))x.classList.add('goster')})};
+kay.addEventListener('scroll',bak,{passive:true});
+// Yazıya dokunan için sayfa yavaşça kendisi iner
+let kayis=0;const birak=()=>{cancelAnimationFrame(kayis);kayis=0};
+$('in').onclick=()=>{birak();const son=kay.scrollHeight-kay.clientHeight,y0=kay.scrollTop,t0=performance.now();
+ const kare=t=>{const p=Math.min(1,Math.max(0,(t-t0)/3200)),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;kay.scrollTop=y0+(son-y0)*e;if(p<1)kayis=requestAnimationFrame(kare)};kayis=requestAnimationFrame(kare)};
+['touchstart','wheel'].forEach(o=>addEventListener(o,e=>{if(kayis&&!e.target.closest?.('#in'))birak()},{passive:true}));
+$('in').addEventListener('wheel',e=>{kay.scrollTop+=e.deltaY},{passive:true});
+let ty=null;$('in').addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
+$('in').addEventListener('touchmove',e=>{const y=e.touches[0].clientY;kay.scrollTop+=ty-y;ty=y},{passive:true});
 const ac=()=>{if(calisiyor)return;calisiyor=true;const n=++tur;kok.classList.add('basildi');
  if(!kaynak){bagla('acilis.mp4');iptal.abort()}
  sonra(450,n,()=>{if(!oynadi)$('bekle').classList.add('goster')});
@@ -99,7 +109,7 @@ const ac=()=>{if(calisiyor)return;calisiyor=true;const n=++tur;kok.classList.add
 $('ac').onclick=ac;$('ac').addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault();ac()},{passive:false});
 v.onended=()=>{if(calisiyor)sayfa(tur)};v.onerror=()=>{if(calisiyor)sayfa(tur)};
 // Başa dön: yelpazeli kapak yumuşakça geri gelir
-$('basa').onclick=()=>{const n=++tur;v.pause();$('basa').classList.remove('goster');kok.classList.remove('acildi');kay.classList.remove('var','serbest');
+$('basa').onclick=()=>{const n=++tur;v.pause();birak();acik=ipucu=false;$('basa').classList.remove('goster');$('in').classList.remove('goster');kok.classList.remove('acildi');kay.classList.remove('var','serbest');
  sonra(850,n,()=>{kok.classList.remove('yan','basildi');document.querySelectorAll('.yz').forEach(x=>x.classList.remove('goster'));kay.scrollTop=0;uzun.style.transform='';v.currentTime=0;calisiyor=oynadi=bitti=false;$('ac').focus({preventScroll:true})})};
 }
 </script></body></html>

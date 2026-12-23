@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#fbf7f2">
 <meta name="robots" content="noindex">
 <link rel="icon" href="../img/ikon.png">
-<link rel="stylesheet" href="../stil.css?v=6"><script src="../dil.js?v=3"></script>
+<link rel="stylesheet" href="../stil.css?v=6"><script src="../dil.js?v=4"></script>
 </head>
 <body>
 <canvas id="kalp" aria-hidden="true"></canvas>
@@ -43,7 +43,7 @@ $('#sf').addEventListener('submit',async e=>{e.preventDefault();const b=e.target
   ${s.urunler.map(u=>{const d=bul(u.t)||{};return `<div class="uu"><img src="../img/${u.t?'k/'+(+u.t)+'a.webp':'bird_full.webp'}" alt=""><div><h3>${K(d.n||u.ad)}</h3><small>${u.g==='std'?'Save the Date · ':''}${K(u.isim)}</small></div></div>${u.lk?`<div class="ml"><div><b>Misafir listeniz hazır</b><small>Şifrenizi size mesajla gönderdik.</small></div><a class="btn w" target="_blank" rel="noopener" href="../misafir/#${K(u.lk)}">Listeyi aç</a></div>`:''}`}).join('')}
   ${s.durum==='iptal'?'<p class="bilgi" style="margin-top:20px">Bu sipariş iptal edildi.</p>':`<ol class="yl">${A.map((a,k)=>`<li class="${k<=i?'v':''}"><b>${a[1]}</b><small>${k<=i?z(a[0]):''}</small></li>`).join('')}</ol>`}
   ${s.havale?`<div class="hv"><div><span><small>Tutar</small><b>${para(s.toplam)}</b></span></div><div><span><small>Alıcı</small><b>${K(s.havale.ad)}</b></span></div><div><span><small>IBAN</small><b>${K(s.havale.iban)}</b></span></div><div><span><small>Açıklama</small><b>${K(s.no)}</b></span></div></div>`:''}
-  <div class="bt" style="margin-top:22px">${s.url?`<a class="btn w" href="${K(s.url)}">Ödemeyi tamamla</a>`:''}${s.link?`<a class="btn w" target="_blank" rel="noopener" href="${K(s.link)}">${s.durum==='teslim'?'Davetiyenizi açın':'Taslağı görün'}</a>`:''}${wa?`<a class="btn l" target="_blank" rel="noopener" href="https://wa.me/${K(wa)}?text=${encodeURIComponent(ce(`Merhaba, ${s.no} numaralı siparişim hakkında yazıyorum.`))}">WhatsApp’tan yazın</a>`:''}</div>${s.durum==='teslim'?`<div class="yst"><div><b>Davetiyeniz nasıl oldu?</b><p>Birkaç cümleniz, davetiyesini seçmeye çalışan çiftlere ve ailelere yardımcı olur.</p></div><a class="btn l" href="../#yorum-${s.no}">Yorum yazın</a></div>`:''}</div>`;
+  <div class="bt" style="margin-top:22px">${s.url?`<a class="btn w" href="${K(s.url)}">Ödemeyi tamamla</a>`:''}${s.link?`<a class="btn w" target="_blank" rel="noopener" href="${K(s.link)}">${s.durum==='teslim'?'Davetiyenizi açın':'Taslağı görün'}</a>`:''}${wa?`<a class="btn l" target="_blank" rel="noopener" href="https://wa.me/${K(wa)}?text=${encodeURIComponent(ce(`Merhaba, ${s.no} numaralı siparişim hakkında yazıyorum.`))}">WhatsApp’tan yazın</a>`:''}</div>${s.durum==='teslim'?`<div class="yst"><div><b>Davetiyeniz nasıl oldu?</b><p>Birkaç cümleniz, davetiyesini seçmeye çalışan çiftlere ve ailelere yardımcı olur.</p></div><a class="btn l" href="../yorumlar/#yaz-${s.no}">Yorum yazın</a></div>`:''}</div>`;
  }catch(h){$('#snc').innerHTML=`<p class="hta" style="margin-top:24px" role="alert">${K(h.message)}</p>`}b.disabled=false});
 })();
 </script>

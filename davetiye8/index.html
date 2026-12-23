@@ -151,8 +151,9 @@ cd();setInterval(cd,1000);
 $('bankbt').addEventListener('click',()=>$('bank').classList.toggle('on'));
 // ---------- rsvp
 let att=null;document.querySelectorAll('.ck').forEach(b=>b.addEventListener('click',()=>{att=b.dataset.v;$('t1').classList.toggle('on',att==='1');$('t0').classList.toggle('on',att==='0');$('err').textContent=''}));
+const dvl=(o,ok,er)=>window.DVL?DVL.yolla(o,ok,er):ok();
 $('send').addEventListener('click',()=>{const ad=$('ad').value.trim();if(att===null){$('err').textContent='Lütfen katılım durumunuzu seçin.';return}if(!ad){$('err').textContent='Lütfen adınızı ve soyadınızı yazın.';$('ad').focus();return}
- $('err').textContent='';$('thxp').textContent=att==='1'?`Sevgili ${ad}, 15 Temmuz'da sizi aramızda görmek için sabırsızlanıyoruz.`:`Sevgili ${ad}, yanıtınız için teşekkür ederiz. Sizi özleyeceğiz.`;$('thx').classList.add('on')});
+ $('err').textContent='';$('thxp').textContent=att==='1'?`Sevgili ${ad}, 15 Temmuz'da sizi aramızda görmek için sabırsızlanıyoruz.`:`Sevgili ${ad}, yanıtınız için teşekkür ederiz. Sizi özleyeceğiz.`;dvl({ad,durum:att==='1'?'evet':'hayir',mesaj:$('msg').value},()=>$('thx').classList.add('on'),m=>$('err').textContent=m)});
 $('thx').addEventListener('click',()=>$('thx').classList.remove('on'));
 $('rst').addEventListener('click',()=>location.reload());
 // ---------- music box
@@ -165,4 +166,5 @@ const startMusic=()=>{if(!AC){AC=new (window.AudioContext||window.webkitAudioCon
  AC.resume();nextT=AC.currentTime+.05;clearInterval(timer);timer=setInterval(sched,150);playing=true;$('snd').classList.remove('mute')};
 const stopMusic=()=>{clearInterval(timer);playing=false;$('snd').classList.add('mute')};
 $('snd').addEventListener('click',e=>{e.stopPropagation();playing?stopMusic():startMusic()});
-</script></body></html>
+</script><script src="/davessa/alt.js?v=1" data-d="8" defer></script>
+</body></html>

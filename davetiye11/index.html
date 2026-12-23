@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8">
+<html lang="tr"><head><style>:root{--dvs:calc(40px + env(safe-area-inset-bottom))}</style><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>İlayda ve Arınç · 02.04.2027</title><meta name="theme-color" content="#5a0b14">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -8,7 +8,7 @@
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#4a0910;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 *{box-sizing:border-box}
-#vw{position:fixed;top:0;bottom:0;left:50%;width:var(--W);transform:translateX(-50%);overflow:hidden;background:#5a0d16}
+#vw{position:fixed;top:0;bottom:var(--dvs,0px);left:50%;width:var(--W);transform:translateX(-50%);overflow:hidden;background:#5a0d16}
 #stg{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}
 #stg>*{position:absolute;left:0;top:0;width:1080px;height:1920px}
 #card img,#vid,#cov{display:block;width:1080px;height:1920px;object-fit:cover}
@@ -67,7 +67,7 @@ body.done #rst{opacity:1;pointer-events:auto}
 <button class="ui" id="rst"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Başa dön</button>
 <script>
 const $=id=>document.getElementById(id),B=document.body,V=$('vid');let W,VH;
-function layout(){const VW=innerWidth;VH=innerHeight;W=Math.min(VW,480);document.documentElement.style.setProperty('--W',W+'px');
+function layout(){const VW=innerWidth;VH=document.getElementById('vw').clientHeight;W=Math.min(VW,480);document.documentElement.style.setProperty('--W',W+'px');
  const s=Math.max(W/1080,VH/1920);$('stg').style.transform=`translate(${(W-1080*s)/2}px,${(VH-1920*s)/2}px) scale(${s})`}
 addEventListener('resize',layout);layout();
 // ---------- açılış videosu (üst kapak + alt cep senkron)
@@ -113,4 +113,5 @@ const startMusic=()=>{if(!AC){AC=new (window.AudioContext||window.webkitAudioCon
  AC.resume();nextT=AC.currentTime+.05;clearInterval(timer);timer=setInterval(sched,150);playing=true;$('snd').classList.remove('mute')};
 const stopMusic=()=>{clearInterval(timer);playing=false;$('snd').classList.add('mute')};
 $('snd').addEventListener('click',e=>{e.stopPropagation();playing?stopMusic():startMusic()});
-</script></body></html>
+</script><script src="/davessa/alt.js?v=1" data-d="11" defer></script>
+</body></html>

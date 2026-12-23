@@ -1,12 +1,15 @@
-// The Davéssa: sipariş kaydı, sipariş takibi, yönetim paneli ve mağaza ayarları.
-// Ziyaretçi yalnızca sipariş verebilir ve kendi siparişini (no + telefon) görebilir; geri kalanı panel oturumu ister.
+// The Davéssa: sipariş kaydı, sipariş takibi, yönetim paneli, mağaza ayarları ve çiftlerin misafir listesi (LCV).
+// Ziyaretçi sipariş verebilir, kendi siparişini (no + telefon) görebilir ve LCV yanıtı bırakabilir.
+// Misafir listesini yalnızca şifresini bilen çift, siparişleri yalnızca panel oturumu görür.
 const crypto = require('crypto');
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 // Tek kullanımlık kurulum anahtarının özeti (anahtarın kendisi kodda yoktur)
 const KURULUM = '7097c64943bdb4def77c544b80d591b2fd1fe9eb4973105f560dc44e82c457d7';
-const PAKET = { zarif: 'Zarif', premium: 'Premium', atolye: 'Atölye' };
-const TASARIM = new Set([...Array(26)].map((_, i) => i + 1).concat(0)); // 0 = sıfırdan özel tasarım
+const URUN = { dugun: 'Düğün ve nişan davetiyesi', diger: 'Diğer kutlama davetiyesi', std: 'Save the Date' };
+const EK = { muzik: 'Müzik', harita: 'Konum ve harita butonu', dil: 'Ek dil', lcv: 'LCV formu ve misafir listesi', dilek: 'Dilek ve temenniler', sayac: 'Geri sayım', program: 'Program', menu: 'Yemek menüsü', iban: 'Hediye hesabı', acilis: 'Açılış animasyonu' };
+const DUGUN = new Set([1, 2, 3, 4, 7, 8, 11, 13, 14, 19, 21, 22, 24]); // düğün ve nişan tasarımları
+const TASARIM = new Set([...Array(26)].map((_, i) => i + 1));
 const DURUM = new Set(['yeni', 'odendi', 'hazirlaniyor', 'onayda', 'teslim', 'iptal']);
 const GUN = 86400;
 
@@ -43,10 +46,16 @@ async function oturumSart(req) {
 }
 
 /* ---------- ayarlar ---------- */
-const BOS = { fiyat: { zarif: 0, premium: 0, atolye: 0 }, kart: { zarif: '', premium: '', atolye: '' }, wa: '', mail: '', havale: { ad: '', banka: '', iban: '' }, satici: { unvan: '', adres: '', vergi: '', mersis: '', tel: '' }, teslim: '' };
+// ek ücret kapsamı k: yok = ücretsiz, diger = düğün ve nişan dışındaki kutlamalarda ücretli, hep = her davetiyede ücretli
+const EKB = Object.fromEntries(Object.keys(EK).map(k => [k, { k: k === 'dil' ? 'hep' : k === 'muzik' || k === 'harita' ? 'diger' : 'yok', f: 0 }]));
+const KARTB = Object.fromEntries([...Object.keys(URUN), ...Object.keys(EK)].map(k => [k, '']));
+const BOS = { fiyat: { dugun: 0, diger: 0, std: 0 }, ek: EKB, kart: KARTB, wa: '', mail: '', havale: { ad: '', banka: '', iban: '' }, satici: { unvan: '', adres: '', vergi: '', mersis: '', tel: '' }, teslim: '' };
 async function ayarOku() {
   const a = json(await redis(['GET', 'dv:ayar'])) || {}, o = {};
-  for (const k in BOS) o[k] = typeof BOS[k] === 'object' ? { ...BOS[k], ...(a[k] || {}) } : (a[k] || BOS[k]);
+  for (const k in BOS) {
+    if (typeof BOS[k] !== 'object') { o[k] = a[k] || BOS[k]; continue; }
+    o[k] = {}; for (const q in BOS[k]) o[k][q] = (a[k] || {})[q] ?? BOS[k][q]; // eski paket alanları okunmaz
+  }
   return o;
 }
 // Shopify "Create checkout link" bağlantısı: https://magaza.com/cart/123456:1
@@ -55,10 +64,9 @@ function kartCoz(u) {
   const m = /^(?:\/[a-z]{2}(?:-[a-z]{2})?)?\/cart\/(\d{5,20})(?::\d+)?\/?$/i.exec(x.pathname);
   return x.protocol === 'https:' && m ? { host: x.host, id: m[1] } : null;
 }
-const kartAcik = a => { const c = Object.keys(PAKET).map(p => a.fiyat[p] > 0 ? kartCoz(a.kart[p]) : null); return c.some(Boolean); };
 const acikAyar = a => ({
-  fiyat: a.fiyat, wa: a.wa, mail: a.mail, teslim: a.teslim, satici: a.satici,
-  odeme: { kart: Object.keys(PAKET).filter(p => a.fiyat[p] > 0 && kartCoz(a.kart[p])), havale: !!(a.havale.iban && a.havale.ad) }
+  fiyat: a.fiyat, ek: a.ek, wa: a.wa, mail: a.mail, teslim: a.teslim, satici: a.satici,
+  odeme: { kart: Object.keys(a.kart).filter(k => kartCoz(a.kart[k])), havale: !!(a.havale.iban && a.havale.ad) }
 });
 function ibanTamam(s) {
   s = s.replace(/\s/g, '').toUpperCase(); if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(s)) return false;
@@ -67,10 +75,10 @@ function ibanTamam(s) {
 }
 function ayarTemizle(b) {
   const o = JSON.parse(JSON.stringify(BOS));
-  for (const p in PAKET) {
-    const f = Math.round(Number((b.fiyat || {})[p]) || 0); if (f < 0 || f > 1e6) throw hata(400, `${PAKET[p]} fiyatı geçersiz.`); o.fiyat[p] = f;
-    const k = metin((b.kart || {})[p], 400); if (k && !kartCoz(k)) throw hata(400, `${PAKET[p]} için ödeme linki tanınmadı. Shopify'da ürünü açıp "Create checkout link" ile kopyaladığınız linki yapıştırın.`); o.kart[p] = k;
-  }
+  const tl = (v, ad) => { const f = Math.round(Number(v) || 0); if (f < 0 || f > 1e6) throw hata(400, `${ad} fiyatı geçersiz.`); return f; };
+  for (const p in URUN) o.fiyat[p] = tl((b.fiyat || {})[p], URUN[p]);
+  for (const e in EK) { const x = (b.ek || {})[e] || {}; o.ek[e] = { k: ['yok', 'diger', 'hep'].includes(x.k) ? x.k : EKB[e].k, f: tl(x.f, EK[e]) }; }
+  for (const p in KARTB) { const k = metin((b.kart || {})[p], 400); if (k && !kartCoz(k)) throw hata(400, `${URUN[p] || EK[p]} için ödeme linki tanınmadı. Shopify'da ürünü açıp "Create checkout link" ile kopyaladığınız linki yapıştırın.`); o.kart[p] = k; }
   const hostlar = new Set(Object.values(o.kart).filter(Boolean).map(k => kartCoz(k).host)); if (hostlar.size > 1) throw hata(400, 'Ödeme linkleri aynı mağazadan olmalı.');
   let w = rakam(b.wa); if (w) { if (w.startsWith('00')) w = w.slice(2); if (w.length === 11 && w[0] === '0') w = '9' + w; if (w.length === 10 && w[0] === '5') w = '90' + w; if (w.length < 10 || w.length > 15) throw hata(400, 'WhatsApp numarası geçersiz.'); } o.wa = w;
   o.mail = metin(b.mail, 120); if (o.mail && !/^\S+@\S+\.\S+$/.test(o.mail)) throw hata(400, 'E-posta adresi geçersiz.');
@@ -83,9 +91,31 @@ function ayarTemizle(b) {
 /* ---------- sipariş ---------- */
 const HARF = 'ABCDEFGHJKLMNPRSTUVYZ23456789';
 const yeniNo = () => 'DV' + Array.from({ length: 6 }, () => HARF[crypto.randomInt(HARF.length)]).join('');
+const ucretli = (a, g, k) => a.ek[k].k === 'hep' || (a.ek[k].k === 'diger' && g === 'diger');
+// Davetiyenin seçilen bölümleri: yalnızca bilinen alanlar, sınırlı uzunlukta
+const TARIH = v => /^\d{4}-\d\d-\d\d$/.test(v) ? v : '';
+function bolumTemizle(b, g) {
+  b = b && typeof b === 'object' ? b : {}; const o = {}, O = k => b[k] && typeof b[k] === 'object' ? b[k] : b[k] ? {} : null;
+  const m = metin(b.mesaj, 700); if (m) o.mesaj = m;
+  const d = Array.isArray(b.dil) ? [...new Set(b.dil.map(x => metin(x, 24)).filter(Boolean))].slice(0, 5) : []; if (d.length) o.dil = d;
+  const ai = O('aile'); if (ai) { const x = { a: metin(ai.a, 120), b: metin(ai.b, 120) }; if (x.a || x.b) o.aile = x; }
+  if (O('sayac')) o.sayac = { y: metin(b.sayac.y, 120) };
+  if (O('acilis')) o.acilis = {};
+  if (O('muzik')) o.muzik = { ad: metin(b.muzik.ad, 160), link: metin(b.muzik.link, 300), bas: metin(b.muzik.bas, 12) };
+  if (g !== 'std') {
+    if (O('lcv')) o.lcv = { son: TARIH(b.lcv.son), kisi: b.lcv.kisi !== false };
+    if (O('dilek')) o.dilek = { y: metin(b.dilek.y, 200) };
+    if (O('harita')) o.harita = { adres: metin(b.harita.adres, 300) };
+    if (O('program')) o.program = { l: (Array.isArray(b.program.l) ? b.program.l : []).slice(0, 12).map(x => ({ s: /^\d\d:\d\d$/.test((x || {}).s) ? x.s : '', m: metin((x || {}).m, 80) })).filter(x => x.m) };
+    if (O('menu')) o.menu = { l: (Array.isArray(b.menu.l) ? b.menu.l : []).slice(0, 12).map(x => metin(x, 90)).filter(Boolean) };
+    if (O('iban')) { const x = { ad: metin(b.iban.ad, 120), banka: metin(b.iban.banka, 80), iban: metin(b.iban.iban, 50).toUpperCase() }; if (!x.ad || !ibanTamam(x.iban)) throw hata(400, 'Hediye hesabındaki IBAN veya ad hatalı görünüyor.'); o.iban = x; }
+  }
+  return o;
+}
+const eklerOf = (a, g, b) => Object.keys(EK).filter(k => b[k] && ucretli(a, g, k)).map(k => ({ k, n: k === 'dil' ? b.dil.length : 1, f: a.ek[k].f }));
 function kartUrl(a, s) {
-  const say = {}; let host = '';
-  for (const u of s.urunler) { const k = kartCoz(a.kart[u.p]); if (!k || !(a.fiyat[u.p] > 0)) return null; host = k.host; say[k.id] = (say[k.id] || 0) + 1; }
+  const say = {}; let host = ''; const ekle = (p, n) => { const k = kartCoz(a.kart[p] || ''); if (!k) return false; host = k.host; say[k.id] = (say[k.id] || 0) + n; return true; };
+  for (const u of s.urunler) { if (!u.g || !ekle(u.g, 1)) return null; for (const e of u.ek || []) if (!ekle(e.k, e.n)) return null; }
   const q = new URLSearchParams(); q.set('checkout[email]', s.musteri.mail); q.set('note', 'The Davéssa sipariş no: ' + s.no); q.set('attributes[siparis_no]', s.no);
   return `https://${host}/cart/${Object.entries(say).map(([i, n]) => `${i}:${n}`).join(',')}?${q}`;
 }
@@ -100,8 +130,10 @@ async function siparisAl(b, ip) {
   const L = Array.isArray(b.urunler) ? b.urunler.slice(0, 10) : []; if (!L.length) throw hata(400, 'Sepet boş.');
   const a = await ayarOku();
   const urunler = L.map(u => {
-    const t = Number(u.t), p = String(u.p); if (!TASARIM.has(t) || !PAKET[p] || (t === 0 && p !== 'atolye')) throw hata(400, 'Sepette tanınmayan bir ürün var.');
-    return { t, ad: metin(u.ad, 60), p, fiyat: a.fiyat[p], isim: metin(u.isim, 120), tarih: /^\d{4}-\d\d-\d\d$/.test(u.tarih) ? u.tarih : '', saat: /^\d\d:\d\d$/.test(u.saat) ? u.saat : '', mekan: metin(u.mekan, 200), not: metin(u.not, 1000) };
+    const t = Number(u.t); if (!TASARIM.has(t) || (u.std && !DUGUN.has(t))) throw hata(400, 'Sepette tanınmayan bir ürün var.');
+    const g = u.std ? 'std' : DUGUN.has(t) ? 'dugun' : 'diger', bl = bolumTemizle(u.b, g), ek = eklerOf(a, g, bl);
+    const fiyatli = a.fiyat[g] > 0 && ek.every(e => e.f > 0), fiyat = fiyatli ? a.fiyat[g] + ek.reduce((x, e) => x + e.f * e.n, 0) : 0;
+    return { t, ad: metin(u.ad, 60), g, fiyat, isim: metin(u.isim, 120), tarih: TARIH(u.tarih), saat: /^\d\d:\d\d$/.test(u.saat) ? u.saat : '', mekan: metin(u.mekan, 200), not: metin(u.not, 1000), b: bl, ek };
   });
   if (urunler.some(u => !u.isim)) throw hata(400, 'Davetiyede yazacak isim eksik.');
   const fiyatli = urunler.every(u => u.fiyat > 0), toplam = fiyatli ? urunler.reduce((x, u) => x + u.fiyat, 0) : 0;
@@ -122,8 +154,46 @@ async function takip(b, ip) {
   const s = /^DV[A-Z0-9]{6}$/.test(no) && son.length === 4 ? json(await redis(['GET', `dv:s:${no}`])) : null;
   if (!s || rakam(s.musteri.tel).slice(-4) !== son) throw hata(404, 'Bu bilgilerle bir sipariş bulamadık. Sipariş numaranızı ve telefonunuzu kontrol edin.');
   const a = await ayarOku(), bekliyor = s.durum === 'yeni' && s.toplam > 0;
-  return { no: s.no, t: s.t, durum: s.durum, toplam: s.toplam, odeme: s.odeme, link: s.link, urunler: s.urunler.map(u => ({ t: u.t, ad: u.ad, p: u.p, isim: u.isim })), gecmis: s.gecmis,
+  return { no: s.no, t: s.t, durum: s.durum, toplam: s.toplam, odeme: s.odeme, link: s.link, urunler: s.urunler.map(u => ({ t: u.t, ad: u.ad, g: u.g, isim: u.isim, lk: s.durum === 'iptal' ? '' : u.lk || '' })), gecmis: s.gecmis,
     url: bekliyor && s.odeme === 'kart' ? kartUrl(a, s) : null, havale: bekliyor && s.odeme === 'havale' && a.havale.iban ? a.havale : null };
+}
+
+/* ---------- misafir listesi (LCV) ---------- */
+const kodTamam = k => /^[A-Z0-9]{10}$/.test(k);
+const SOZ = 'inci lale gonca kadife saten altin gumus mavi beyaz bahar yildiz deniz ada orkide papatya zambak defne nergis yasemin kumru serce bulut melodi vals keman fener mercan safir opal amber'.split(' ');
+const sifreUret = () => { const a = SOZ[crypto.randomInt(SOZ.length)]; let b; do b = SOZ[crypto.randomInt(SOZ.length)]; while (b === a); return `${a}-${b}-${crypto.randomInt(1000, 10000)}`; };
+const sade = s => String(s).toLocaleLowerCase('tr-TR').replace(/[^\p{L}\p{N} ]/gu, '').replace(/\s+/g, ' ').trim();
+const bugun = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 10); // Türkiye saati
+const omur = t => t ? Math.max(Math.round((Date.parse(t + 'T00:00:00Z') - Date.now()) / 1000) + 180 * GUN, 30 * GUN) : 365 * GUN; // etkinlikten 6 ay sonra kendiliğinden silinir
+const listeOku = async kod => json(await redis(['GET', 'dv:l:' + kod]));
+async function listeYaz(l) { await redis(['SET', 'dv:l:' + l.kod, JSON.stringify(l), 'EX', omur(l.tarih)]); if (await redis(['EXISTS', 'dv:lm:' + l.kod])) await redis(['EXPIRE', 'dv:lm:' + l.kod, omur(l.tarih)]); }
+async function misafirler(kod) { const h = await redis(['HGETALL', 'dv:lm:' + kod]) || []; const L = []; if (Array.isArray(h)) for (let i = 1; i < h.length; i += 2) L.push(json(h[i])); else for (const k in h) L.push(json(h[k])); return L.filter(Boolean); }
+const misafirYaz = async (l, L) => { for (let i = 0; i < L.length; i += 100) await redis(['HSET', 'dv:lm:' + l.kod, ...L.slice(i, i + 100).flatMap(m => [m.id, JSON.stringify(m)])]); await redis(['EXPIRE', 'dv:lm:' + l.kod, omur(l.tarih)]); };
+const kisiSay = v => Math.min(Math.max(Math.round(Number(v) || 1), 1), 20);
+// Siparişteki davetiye için liste açar; her çağrıda yeni şifre üretir ve şifreyi yalnızca bu yanıtta verir
+async function listeAc(s, i) {
+  const u = s.urunler[i]; if (!u || !u.b || !u.b.lcv) throw hata(400, 'Bu davetiyede LCV seçilmemiş.');
+  let l = u.lk ? await listeOku(u.lk) : null; const sifre = sifreUret(), tuz = crypto.randomBytes(12).toString('hex');
+  if (!l) { const kod = Array.from({ length: 10 }, () => HARF[crypto.randomInt(HARF.length)]).join(''); l = { kod, no: s.no, son: u.b.lcv.son || '', t: Date.now(), v: 0 }; u.lk = kod; }
+  Object.assign(l, { ad: u.isim, tur: DUGUN.has(u.t) ? 'cift' : 'tek', tarih: u.tarih, saat: u.saat, mekan: u.mekan, kisi: u.b.lcv.kisi !== false, sifre: tuz + ':' + scrypt(sifre, tuz), v: l.v + 1 });
+  await listeYaz(l); return { i, kod: l.kod, sifre };
+}
+async function ciftOturum(req) {
+  const t = String(req.headers['x-misafir'] || ''), v = t ? await redis(['GET', 'dv:lo:' + ozet(t)]) : null, [kod, n] = String(v || '').split(':');
+  const l = kod ? await listeOku(kod) : null; if (!l || String(l.v) !== n) throw hata(401, 'Oturum kapalı. Şifrenizle tekrar girin.'); return l;
+}
+async function ciftOturumAc(l) { const t = crypto.randomBytes(32).toString('base64url'); await redis(['SET', 'dv:lo:' + ozet(t), l.kod + ':' + l.v, 'EX', 30 * GUN]); return t; }
+const acikListe = l => ({ kod: l.kod, ad: l.ad, tur: l.tur, tarih: l.tarih, saat: l.saat, mekan: l.mekan, son: l.son, kisi: l.kisi });
+async function lcvYanit(b, ip) {
+  if (b.web) return { ok: true };
+  await sinir('lcv', ip, 150, 3600);
+  const kod = metin(b.kod, 12).toUpperCase(), l = kodTamam(kod) ? await listeOku(kod) : null; if (!l) throw hata(404, 'Bu davetiyenin katılım formu bulunamadı.');
+  if (l.son && bugun() > l.son) throw hata(410, 'Yanıt süresi doldu. Katılım durumunuzu davet sahiplerine doğrudan bildirin.');
+  const ad = metin(b.ad, 80).replace(/\s+/g, ' '); if (ad.length < 2) throw hata(400, 'Adınızı ve soyadınızı yazın.');
+  if (!['evet', 'hayir'].includes(b.durum)) throw hata(400, 'Katılıp katılmayacağınızı seçin.');
+  const L = await misafirler(kod), n = sade(ad), v = L.find(m => sade(m.ad) === n); if (!v && L.length >= 2000) throw hata(400, 'Liste dolu.');
+  const m = { ...(v || { id: crypto.randomBytes(6).toString('hex'), ad, tel: '', taraf: '', t: Date.now(), y: 1 }), d: b.durum, k: b.durum === 'evet' ? (l.kisi && b.kisi ? kisiSay(b.kisi) : v ? v.k : 1) : v ? v.k : 1, on: Date.now(), msj: metin(b.mesaj, 600) || (v && v.msj) || '' };
+  await misafirYaz(l, [m]); return { ok: true };
 }
 
 module.exports = async (req, res) => {
@@ -137,6 +207,34 @@ module.exports = async (req, res) => {
     switch (b.islem) {
       case 'siparis': return res.status(200).json(await siparisAl(b, ip));
       case 'takip': return res.status(200).json(await takip(b, ip));
+      case 'lcv-bilgi': { await sinir('lcvb', ip, 300, 3600); const k = metin(b.kod, 12).toUpperCase(), l = kodTamam(k) ? await listeOku(k) : null; if (!l) throw hata(404, 'Bu davetiyenin katılım formu bulunamadı.'); return res.status(200).json({ ...acikListe(l), kapali: !!(l.son && bugun() > l.son) }); }
+      case 'lcv-yanit': return res.status(200).json(await lcvYanit(b, ip));
+      case 'misafir-giris': {
+        await sinir('mgiris', ip, 12, 900); const k = metin(b.kod, 12).toUpperCase(), l = kodTamam(k) ? await listeOku(k) : null;
+        if (l) await sinir('mkod', l.kod, 60, 3600);
+        const [tuz, h] = l ? l.sifre.split(':') : ['x', ''], g = scrypt(metin(b.sifre, 80), tuz); if (!l || !esit(g, h)) throw hata(401, 'Şifre yanlış. Size gönderdiğimiz mesajdaki şifreyi yazın.');
+        return res.status(200).json({ oturum: await ciftOturumAc(l) });
+      }
+      case 'misafir': { const l = await ciftOturum(req); return res.status(200).json({ bilgi: acikListe(l), liste: await misafirler(l.kod) }); }
+      case 'misafir-ekle': {
+        const l = await ciftOturum(req), V = await misafirler(l.kod), ad = new Set(V.map(m => sade(m.ad))), Y = [];
+        for (const x of (Array.isArray(b.liste) ? b.liste : []).slice(0, 1000)) { const a = metin((x || {}).ad, 80).replace(/\s+/g, ' '), n = sade(a); if (n.length < 2 || ad.has(n)) continue; ad.add(n); Y.push({ id: crypto.randomBytes(6).toString('hex'), ad: a, tel: metin(x.tel, 24), k: kisiSay(x.k), d: 'yok', taraf: ['a', 'b'].includes(x.taraf) ? x.taraf : '', t: Date.now(), msj: '' }); }
+        if (V.length + Y.length > 2000) throw hata(400, 'Listeye en fazla 2000 davetli eklenebilir.');
+        if (Y.length) await misafirYaz(l, Y); return res.status(200).json({ eklenen: Y.length, liste: await misafirler(l.kod) });
+      }
+      case 'misafir-duzen': {
+        const l = await ciftOturum(req), id = metin(b.id, 16), m = json(await redis(['HGET', 'dv:lm:' + l.kod, id])); if (!m) throw hata(404, 'Bu davetli listede yok.');
+        if (b.ad !== undefined) { const a = metin(b.ad, 80); if (a.length < 2) throw hata(400, 'İsim boş olamaz.'); m.ad = a; } if (b.tel !== undefined) m.tel = metin(b.tel, 24); if (b.k !== undefined) m.k = kisiSay(b.k);
+        if (b.taraf !== undefined) m.taraf = ['a', 'b'].includes(b.taraf) ? b.taraf : ''; if (['evet', 'yok', 'hayir'].includes(b.d) && b.d !== m.d) { m.d = b.d; m.on = 0; m.el = Date.now(); } if (b.y === 0) delete m.y;
+        await misafirYaz(l, [m]); return res.status(200).json({ misafir: m });
+      }
+      case 'misafir-sil': { const l = await ciftOturum(req); await redis(['HDEL', 'dv:lm:' + l.kod, metin(b.id, 16)]); return res.status(200).json({ ok: true }); }
+      case 'misafir-ayar': {
+        const l = await ciftOturum(req); let t; if (b.son !== undefined) l.son = TARIH(b.son);
+        if (b.yeni !== undefined) { const [tz, h] = l.sifre.split(':'); if (!esit(scrypt(metin(b.eski, 80), tz), h)) throw hata(400, 'Şu anki şifreniz yanlış.'); const y = metin(b.yeni, 80); if (y.length < 8) throw hata(400, 'Yeni şifre en az 8 karakter olmalı.'); const q = crypto.randomBytes(12).toString('hex'); l.sifre = q + ':' + scrypt(y, q); l.v++; t = await ciftOturumAc(l); }
+        await listeYaz(l); return res.status(200).json({ bilgi: acikListe(l), ...(t ? { oturum: t } : {}) });
+      }
+      case 'misafir-cikis': { await redis(['DEL', 'dv:lo:' + ozet(String(req.headers['x-misafir'] || ''))]); return res.status(200).json({ ok: true }); }
       case 'giris': {
         await sinir('giris', ip, 10, 900);
         if (!(await sifreDogru(b.sifre))) throw hata(401, 'Şifre yanlış.');
@@ -163,9 +261,15 @@ module.exports = async (req, res) => {
         if (b.durum !== undefined) { if (!DURUM.has(b.durum)) throw hata(400, 'Geçersiz durum.'); if (b.durum !== s.durum) { s.durum = b.durum; s.gecmis.push({ d: b.durum, t: Date.now() }); s.gecmis = s.gecmis.slice(-30); } }
         if (b.link !== undefined) { const l = metin(b.link, 300); if (l && !/^https:\/\/[^\s"'<>]+$/.test(l)) throw hata(400, 'Davetiye linki https:// ile başlamalı.'); s.link = l; }
         if (b.notum !== undefined) s.notum = metin(b.notum, 2000);
-        await redis(['SET', `dv:s:${no}`, JSON.stringify(s), 'XX']); return res.status(200).json({ siparis: s });
+        // ödeme alındı olarak işaretlenince misafir listesi kendiliğinden açılır
+        const sifreler = []; if (['odendi', 'hazirlaniyor', 'onayda', 'teslim'].includes(s.durum)) for (let i = 0; i < s.urunler.length; i++) if (s.urunler[i].b && s.urunler[i].b.lcv && !s.urunler[i].lk) sifreler.push(await listeAc(s, i));
+        await redis(['SET', `dv:s:${no}`, JSON.stringify(s), 'XX']); return res.status(200).json({ siparis: s, sifreler });
       }
-      case 'sil': { await oturumSart(req); const no = metin(b.no, 12); await redis(['DEL', `dv:s:${no}`]); await redis(['ZREM', 'dv:liste', no]); return res.status(200).json({ ok: true }); }
+      case 'misafir-ac': {
+        await oturumSart(req); const no = metin(b.no, 12), s = json(await redis(['GET', `dv:s:${no}`])); if (!s) throw hata(404, 'Sipariş bulunamadı.');
+        const x = await listeAc(s, Number(b.i) || 0); await redis(['SET', `dv:s:${no}`, JSON.stringify(s), 'XX']); return res.status(200).json({ siparis: s, sifreler: [x] });
+      }
+      case 'sil': { await oturumSart(req); const no = metin(b.no, 12), e = json(await redis(['GET', `dv:s:${no}`])); for (const u of (e && e.urunler) || []) if (u.lk) { await redis(['DEL', 'dv:l:' + u.lk]); await redis(['DEL', 'dv:lm:' + u.lk]); } await redis(['DEL', `dv:s:${no}`]); await redis(['ZREM', 'dv:liste', no]); return res.status(200).json({ ok: true }); }
       case 'ayar': { await oturumSart(req); const a = ayarTemizle(b.ayar || {}); await redis(['SET', 'dv:ayar', JSON.stringify(a)]); return res.status(200).json({ ayar: a }); }
       default: throw hata(400, 'Geçersiz istek.');
     }

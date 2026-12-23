@@ -253,10 +253,11 @@ const IBAN='TRXX XXXX XXXX XXXX XXXX XXXX XX';
 const copy=()=>{(navigator.clipboard?navigator.clipboard.writeText(IBAN):Promise.reject()).catch(()=>{const t=document.createElement('textarea');t.value=IBAN;document.body.appendChild(t);t.select();document.execCommand('copy');t.remove()}).finally(()=>{$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),1800)})};
 $('iban').addEventListener('click',copy);$('cp').addEventListener('click',copy);
 // LCV
+const dvl=(o,ok,er)=>window.DVL?DVL.yolla(o,ok,er):ok();
 $('f').addEventListener('submit',e=>{e.preventDefault();const ad=$('ad').value.trim(),ev=$('evet').checked,ha=$('hayir').checked;
  if(!ad){$('err').textContent='Lütfen adınızı ve soyadınızı yazın.';$('ad').focus();return}
  if(!ev&&!ha){$('err').textContent='Lütfen katılım durumunuzu seçin.';return}
- $('err').textContent='';$('okt').textContent=ev?`Sevgili ${ad}, sizi aramızda görmek için sabırsızlanıyoruz.`:`Sevgili ${ad}, yanıtınız için teşekkür ederiz. Sizi özleyeceğiz.`;$('ok').classList.add('on')});
+ $('err').textContent='';$('okt').textContent=ev?`Sevgili ${ad}, sizi aramızda görmek için sabırsızlanıyoruz.`:`Sevgili ${ad}, yanıtınız için teşekkür ederiz. Sizi özleyeceğiz.`;dvl({ad,durum:ev?'evet':'hayir',mesaj:$('ms').value},()=>$('ok').classList.add('on'),m=>$('err').textContent=m)});
 $('ok').addEventListener('click',()=>{$('ok').classList.remove('on');$('f').reset()});
 // altın toz
 const cv=$('dust'),cx=cv.getContext('2d');let D=[],w=0,h=0,dpr=Math.min(2,devicePixelRatio||1);
@@ -266,5 +267,6 @@ for(let i=0;i<34;i++){const p=mk();p.y=Math.random()*h;D.push(p)}
 const fr=t=>{cx.clearRect(0,0,w,h);for(const p of D){p.y-=p.v;p.x+=Math.sin(t/1800+p.s)*.25;if(p.y<-10)Object.assign(p,mk());const a=p.o*(.55+.45*Math.sin(t/700+p.s*3)),g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,`rgba(255,230,170,${a})`);g.addColorStop(1,'rgba(255,210,140,0)');cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*4,0,6.29);cx.fill()}requestAnimationFrame(fr)};requestAnimationFrame(fr);
 }
 </script>
+<script src="/davessa/alt.js?v=1" data-d="3" defer></script>
 </body>
 </html>

@@ -175,10 +175,11 @@ const apple=/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
 if(apple){$('cal').href='davet.ics';$('cal').removeAttribute('target')}else $('cal').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'Gülçin & Volkan Düğünü',dates:'20271003T121500Z/20271003T200000Z',location:'Swissôtel The Bosphorus, İstanbul',details:'Dress code: Formal · Black Tie'});
 
 $('kisi').addEventListener('change',e=>e.target.classList.toggle('on',!!e.target.value));
+const dvl=(o,ok,er)=>window.DVL?DVL.yolla(o,ok,er):ok();
 $('f').addEventListener('submit',e=>{e.preventDefault();const ad=$('ad').value.trim(),gel=$('evet').checked,k=$('kisi').value;
   if(!ad){$('err').textContent='Lütfen adınızı ve soyadınızı yazın.';$('ad').focus();return}
   if(gel&&!k){$('err').textContent='Lütfen katılacak kişi sayısını seçin.';$('kisi').focus();return}
-  $('err').textContent='';$('okt').textContent=gel?`Sevgili ${ad}, ${k} kişi olarak sizi aramızda görmekten mutluluk duyacağız.`:`Sevgili ${ad}, yanıtınız için teşekkürler.`;$('ok').classList.add('on')});
+  $('err').textContent='';$('okt').textContent=gel?`Sevgili ${ad}, ${k} kişi olarak sizi aramızda görmekten mutluluk duyacağız.`:`Sevgili ${ad}, yanıtınız için teşekkürler.`;dvl({ad,durum:gel?'evet':'hayir',kisi:k,mesaj:$('not').value},()=>$('ok').classList.add('on'),m=>$('err').textContent=m)});
 $('ok').addEventListener('click',()=>{$('ok').classList.remove('on');$('f').reset();$('kisi').classList.remove('on')});
 
 const cv=$('dust'),cx=cv.getContext('2d');let P=[],w=0,h=0,dpr=Math.min(2,devicePixelRatio||1);
@@ -189,5 +190,6 @@ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const fr=t=>{cx.clearRect(0,0,w,h);for(const p of P){p.y-=p.v;p.x+=Math.sin(t/1800+p.s)*.25;if(p.y<-10)Object.assign(p,mk());const a=p.o*(.55+.45*Math.sin(t/700+p.s*3)),g=cx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*4);g.addColorStop(0,`rgba(255,230,170,${a})`);g.addColorStop(1,'rgba(255,210,140,0)');cx.fillStyle=g;cx.beginPath();cx.arc(p.x,p.y,p.r*4,0,6.29);cx.fill()}if(!still)requestAnimationFrame(fr)};requestAnimationFrame(fr);
 }
 </script>
+<script src="/davessa/alt.js?v=1" data-d="2" defer></script>
 </body>
 </html>

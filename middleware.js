@@ -4,7 +4,7 @@ const HOSTS = { 'msk-insaat.vercel.app': '/msk', 'arz-duzce.vercel.app': '/duzce
 export default function middleware(request) {
   const url = new URL(request.url);
   const base = HOSTS[url.hostname];
-  if (!base || url.pathname.startsWith(base + '/') || url.pathname.startsWith('/api/')) return;
+  if (!base || url.pathname.startsWith(base + '/') || url.pathname.startsWith('/api/') || /^\/davessa\/(alt\.js|f\/|img\/)/.test(url.pathname)) return;
   url.pathname = base + (url.pathname === '/' ? '/' : url.pathname);
   return new Response(null, { headers: { 'x-middleware-rewrite': url.toString() } });
 }

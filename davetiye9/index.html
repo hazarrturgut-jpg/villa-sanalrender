@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8">
+<html lang="tr"><head><style>:root{--dvs:calc(40px + env(safe-area-inset-bottom))}</style><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Oh Baby! · Baby Shower · 22.05.2027</title><meta name="theme-color" content="#e9dfd3">
 <link rel="preload" as="image" href="i/zarf.jpg"><link rel="preload" as="image" href="i/bg.jpg"><link rel="preload" as="image" href="i/la.webp"><link rel="preload" as="image" href="i/lb.webp">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#ebe2d6;-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-family:Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}
-#vw{position:fixed;top:0;bottom:0;left:50%;width:var(--W);transform:translateX(-50%);overflow:hidden;background:#efe4d4}
+#vw{position:fixed;top:0;bottom:var(--dvs,0px);left:50%;width:var(--W);transform:translateX(-50%);overflow:hidden;background:#efe4d4}
 #stg{position:absolute;left:0;top:0;width:941px;height:1672px;transform-origin:0 0}
 #card{position:absolute;inset:0;perspective:1700px;perspective-origin:50% 40%}
 #card>*{position:absolute}
@@ -74,7 +74,7 @@ vec2 u=(p+o)/S;gl_FragColor=texture2D(T,clamp(u,.5/S,1.-.5/S));}`));
  let ok=null;return{start(){if(ok===null)ok=init();if(!ok||on)return;on=true;raf=requestAnimationFrame(draw)},stop(){on=false;cancelAnimationFrame(raf);raf=0}}}
 // dancers in dans.jpg (845x430): body sways, dresses swirl, raised arms wave
 
-function layout(){const VW=innerWidth;VH=innerHeight;W=Math.min(VW,480);document.documentElement.style.setProperty('--W',W+'px');
+function layout(){const VW=innerWidth;VH=document.getElementById('vw').clientHeight;W=Math.min(VW,480);document.documentElement.style.setProperty('--W',W+'px');
  const s=Math.max(W/941,VH/1672);$('stg').style.transform=`translate(${(W-941*s)/2}px,${(VH-1672*s)/2}px) scale(${s})`}
 addEventListener('resize',layout);layout();
 const im=$('la').querySelector('img');const wa=Warp(im,$('la').querySelector('canvas'),[[726, 478, 95, 85, 733, 593, 3.5, 0, 0, 0, 0.4, 0], [208, 318, 105, 125, 208, 525, 0.8, 0, 0, 0, 0.3, 0.5], [705, 322, 105, 125, 705, 525, 0.8, 0, 0, 0, 0.32, 1.6], [470, 240, 95, 75, 470, 330, 1.2, 0, 0, 0, 0.27, 0.8], [183, 90, 155, 85, 183, 260, 0.9, 0, 0, 0, 0.24, 2.1], [862, 300, 60, 150, 862, 455, 1.0, 0, 0, 0, 0.26, 2.9]],true,30);
@@ -92,4 +92,5 @@ const startMusic=()=>{if(!AC){AC=new (window.AudioContext||window.webkitAudioCon
  AC.resume();nextT=AC.currentTime+.05;clearInterval(timer);timer=setInterval(sched,150);playing=true;$('snd').classList.remove('mute')};
 const stopMusic=()=>{clearInterval(timer);playing=false;$('snd').classList.add('mute')};
 $('snd').addEventListener('click',e=>{e.stopPropagation();playing?stopMusic():startMusic()});
-</script></body></html>
+</script><script src="/davessa/alt.js?v=1" data-d="9" defer></script>
+</body></html>

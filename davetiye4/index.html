@@ -259,10 +259,11 @@ Q('.ac').forEach(a=>a.addEventListener('click',()=>{const v=a.dataset.iban;(navi
 // LCV
 let cnt=1;Q('.seg button').forEach(b=>b.addEventListener('click',()=>{cnt=+b.dataset.n;Q('.seg button').forEach(x=>x.classList.toggle('on',x===b))}));
 Q('input[name=g]').forEach(r=>r.addEventListener('change',()=>$('cnt').classList.toggle('off',$('hayir').checked)));
+const dvl=(o,ok,er)=>window.DVL?DVL.yolla(o,ok,er):ok();
 $('f').addEventListener('submit',e=>{e.preventDefault();const ad=$('ad').value.trim(),ev=$('evet').checked,ha=$('hayir').checked,en=lang==='en';
  if(!ev&&!ha){$('err').textContent=en?'Please choose whether you will attend.':'Lütfen katılım durumunuzu seçin.';return}
  if(!ad){$('err').textContent=en?'Please enter your full name.':'Lütfen adınızı ve soyadınızı yazın.';$('ad').focus();return}
- $('err').textContent='';$('okt').textContent=ev?(en?`Dear ${ad}, we can't wait to celebrate with you${cnt>1?' and your guests':''}.`:`Sevgili ${ad}, ${cnt} kişi olarak sizi aramızda görmek için sabırsızlanıyoruz.`):(en?`Dear ${ad}, thank you for letting us know. You will be missed.`:`Sevgili ${ad}, yanıtınız için teşekkür ederiz. Sizi özleyeceğiz.`);$('ok').classList.add('on')});
+ $('err').textContent='';$('okt').textContent=ev?(en?`Dear ${ad}, we can't wait to celebrate with you${cnt>1?' and your guests':''}.`:`Sevgili ${ad}, ${cnt} kişi olarak sizi aramızda görmek için sabırsızlanıyoruz.`):(en?`Dear ${ad}, thank you for letting us know. You will be missed.`:`Sevgili ${ad}, yanıtınız için teşekkür ederiz. Sizi özleyeceğiz.`);dvl({ad,durum:ev?'evet':'hayir',kisi:cnt,mesaj:$('ms').value},()=>$('ok').classList.add('on'),m=>$('err').textContent=m)});
 $('ok').addEventListener('click',()=>{$('ok').classList.remove('on');$('f').reset();$('cnt').classList.remove('off')});
 // müzik (yumuşak müzik kutusu)
 let AC=null,mg=null,playing=false,nextT=0,step=0,timer=null;
@@ -317,5 +318,6 @@ const fr=t=>{cx.clearRect(0,0,w,h);if(B.contains('ready'))for(const p of Pp){p.y
  requestAnimationFrame(fr)};requestAnimationFrame(fr);
 }
 </script>
+<script src="/davessa/alt.js?v=1" data-d="4" defer></script>
 </body>
 </html>

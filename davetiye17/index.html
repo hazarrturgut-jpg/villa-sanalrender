@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="tr"><head><meta charset="utf-8">
+<html lang="tr"><head><style>:root{--dvs:calc(40px + env(safe-area-inset-bottom))}</style><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Doruk · Sünnet Töreni · 12 Haziran 2027</title><meta name="theme-color" content="#b7cbe0">
 <meta name="description" content="Bu özel günümüzde sizleri de aramızda görmek isteriz.">
@@ -8,7 +8,7 @@
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#b7cbe0;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 *{box-sizing:border-box}
-#vw{position:fixed;top:0;bottom:0;left:50%;width:var(--W);transform:translateX(-50%);overflow:hidden;background:#b7cbe0;opacity:0;transition:opacity .5s;box-shadow:0 0 70px rgba(60,85,115,.28)}
+#vw{position:fixed;top:0;bottom:var(--dvs,0px);left:50%;width:var(--W);transform:translateX(-50%);overflow:hidden;background:#b7cbe0;opacity:0;transition:opacity .5s;box-shadow:0 0 70px rgba(60,85,115,.28)}
 body.rdy #vw{opacity:1}
 /* sahne --w genişliğinde: kabartmalar sol/sağ kenara, yazı-taç-mühür ortaya sabit; yalnız düz kağıt genişler */
 #stg{position:absolute;left:0;top:0;width:var(--w);height:1846px;transform-origin:0 0}
@@ -55,7 +55,7 @@ body.on #rst{opacity:1;pointer-events:auto}
 <script>
 const $=id=>document.getElementById(id),B=document.body;
 let w=852;
-function layout(){const VW=innerWidth,VH=innerHeight,W=VW/VH>.66?Math.round(VH*852/1846):VW; // telefon: tam ekran; bilgisayar: tasarımın kendi oranı
+function layout(){const VW=innerWidth,VH=document.getElementById('vw').clientHeight,W=VW/VH>.66?Math.round(VH*852/1846):VW; // telefon: tam ekran; bilgisayar: tasarımın kendi oranı
  const s=Math.max(VH/1846,W/1230);w=Math.max(815,W/s);const k=W/w;$('stg').style.transform=`translate(0,${(VH-1846*s)/2}px) scale(${k},${s})`;
  const d=document.documentElement.style;d.setProperty('--W',W+'px');d.setProperty('--w',w+'px');$('fx').width=Math.round(w)}
 addEventListener('resize',layout);layout();
@@ -93,4 +93,5 @@ const startMusic=()=>{if(!AC){AC=new (window.AudioContext||window.webkitAudioCon
  AC.resume();nextT=AC.currentTime+.05;clearInterval(timer);timer=setInterval(sched,150);playing=true;$('snd').classList.remove('mute')};
 const stopMusic=()=>{clearInterval(timer);playing=false;$('snd').classList.add('mute')};
 $('snd').addEventListener('click',e=>{e.stopPropagation();playing?stopMusic():startMusic()});
-</script></body></html>
+</script><script src="/davessa/alt.js?v=1" data-d="17" defer></script>
+</body></html>

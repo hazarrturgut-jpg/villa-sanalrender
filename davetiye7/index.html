@@ -426,9 +426,10 @@ function setLang(en){EN=en;document.documentElement.lang=en?'en':'tr';document.q
 document.querySelectorAll('#lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l==='en')));
 // ---------- form
 let att=null;document.querySelectorAll('.ch').forEach(b=>b.addEventListener('click',()=>{att=b.dataset.v;document.querySelectorAll('.ch').forEach(x=>x.classList.toggle('sel',x===b));$('err').textContent=''}));
+const dvl=(o,ok,er)=>window.DVL?DVL.yolla(o,ok,er):ok();
 $('ok').addEventListener('click',()=>{const ad=$('ad').value.trim();if(!ad){$('err').textContent=EN?'Please enter your full name.':'Lütfen adınızı ve soyadınızı yazın.';$('ad').focus();return}
  if(att===null){$('err').textContent=EN?'Please choose whether you will attend.':'Lütfen katılım durumunuzu seçin.';return}$('err').textContent='';
- $('thxp').textContent=att==='1'?(EN?`Dear ${ad}, we can't wait to celebrate with you.`:`Sevgili ${ad}, sizi aramızda görmek için sabırsızlanıyoruz.`):(EN?`Dear ${ad}, thank you for letting us know. You will be missed.`:`Sevgili ${ad}, yanıtınız için teşekkür ederiz. Sizi özleyeceğiz.`);$('thx').classList.add('on')});
+ $('thxp').textContent=att==='1'?(EN?`Dear ${ad}, we can't wait to celebrate with you.`:`Sevgili ${ad}, sizi aramızda görmek için sabırsızlanıyoruz.`):(EN?`Dear ${ad}, thank you for letting us know. You will be missed.`:`Sevgili ${ad}, yanıtınız için teşekkür ederiz. Sizi özleyeceğiz.`);dvl({ad,durum:att==='1'?'evet':'hayir',mesaj:$('msg').value},()=>$('thx').classList.add('on'),m=>$('err').textContent=m)});
 $('thx').addEventListener('click',()=>$('thx').classList.remove('on'));
 $('cp').addEventListener('click',()=>{const t=$('iban').textContent.replace(/\s/g,'');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).catch(()=>{const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}ta.remove()}).finally(()=>{$('cpy').classList.add('on');setTimeout(()=>$('cpy').classList.remove('on'),1600)})});
 $('rst').addEventListener('click',()=>location.reload());
@@ -457,5 +458,6 @@ layout();fitAll();requestAnimationFrame(loop);
 if(document.fonts)document.fonts.ready.then(()=>{fitAll();measureRV();updRV()});
 addEventListener('load',()=>{measureRV();updRV()});
 </script>
+<script src="/davessa/alt.js?v=1" data-d="7" defer></script>
 </body>
 </html>

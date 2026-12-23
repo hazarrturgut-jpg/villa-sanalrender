@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hande’nin Kına Gecesi</title>
+<meta name="theme-color" content="#4e0004">
+<meta name="description" content="Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız.">
+<meta property="og:title" content="Hande’nin Kına Gecesi"><meta property="og:description" content="1 Eylül 2027 · Hilton İstanbul"><meta property="og:image" content="https://villa-sanalrender.vercel.app/davetiye23/og.jpg">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#4e0004;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.bg{position:fixed;inset:-40px;background:url(kapak.jpg) center/cover;filter:blur(30px) brightness(.55)}
+/* --W: 9:16 sahnenin genişliği; telefonda ekranı doldurur, geniş ekranda ortada durur */
+#vw{position:fixed;left:50%;top:0;height:100%;width:var(--V);transform:translateX(-50%);overflow:hidden;background:#4e0004}
+#sahne{position:absolute;left:50%;top:50%;width:var(--W);height:calc(var(--W)*16/9);transform:translate(-50%,-50%)}
+#sahne>*{position:absolute}
+.tam{inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#kapak{transition:opacity .8s ease}.acildi #kapak{opacity:0;transition:opacity .2s linear}
+#alt{left:0;right:0;bottom:0;height:30%;background:linear-gradient(#1c000200,#1c0002b8 62%,#1c0002d9);transition:opacity .6s}
+#dokun{left:50%;bottom:calc((var(--W)*16/9 - 100vh)/2 + 7.2vh);bottom:calc((var(--W)*16/9 - 100dvh)/2 + 7.2dvh);width:calc(var(--V)*.66);transform:translateX(-50%);animation:nefes 2.6s ease-in-out infinite;transition:opacity .3s}
+@keyframes nefes{50%{opacity:.55}}
+.basildi #dokun{opacity:0;animation:none}.basildi #alt{opacity:0}
+#bekle{left:50%;top:86%;width:30px;height:30px;margin:-15px;border-radius:50%;border:2px solid #f3cf8633;border-top-color:#f3cf86;opacity:0;transition:opacity .3s;animation:don .9s linear infinite}
+@keyframes don{to{transform:rotate(1turn)}}#bekle.goster{opacity:1}
+#ac{position:absolute;inset:0;width:100%;height:100%;border:0;background:none;cursor:pointer;touch-action:manipulation}
+#ac:focus-visible{outline:3px solid #f3cf86;outline-offset:-8px}.basildi #ac{display:none}
+/* Kapıdan sonraki tek uzun sayfa: üstte Kına Gecesi, altında dikişsiz son sayfa */
+#kay{position:absolute;inset:0;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s;scrollbar-width:none;overscroll-behavior:none}
+#kay::-webkit-scrollbar{display:none}
+#kay.var{opacity:1;visibility:visible;transition:opacity .7s ease}
+#kay.serbest{overflow-y:auto;-webkit-overflow-scrolling:touch}
+#uzun{position:relative;left:50%;width:var(--W);margin-left:calc(var(--W)/-2);aspect-ratio:1080/3540;margin-top:calc((100vh - var(--W)*16/9)/2);margin-top:calc((100dvh - var(--W)*16/9)/2);will-change:transform}
+#uzun>*{position:absolute}#uzun>.tam{height:100%}
+.lm{height:auto;opacity:0;pointer-events:none}
+.yan .lm{animation:lamba var(--s) ease-in-out var(--d) infinite}
+@keyframes lamba{0%,22%,100%{opacity:0}58%,66%{opacity:.9}}
+.olcek{inset:0;transform:scaleX(var(--k));transform-origin:50% 0;pointer-events:none}
+.yz{position:absolute;opacity:0;transition:opacity 1.3s ease,transform 1.5s cubic-bezier(.2,.7,.2,1);transform:translateY(12px) scaleY(var(--k))}
+.yz img{display:block;width:100%;height:auto}
+.yz.goster{opacity:1;transform:translateY(0) scaleY(var(--k))}
+#buton{visibility:hidden;border-radius:99px;pointer-events:auto}#buton.goster{visibility:visible}#buton::after{content:"";position:absolute;inset:-9px}
+#basa{position:absolute;left:12px;top:calc(12px + env(safe-area-inset-top));display:flex;align-items:center;gap:6px;min-height:36px;padding:0 13px 0 10px;border:1px solid #f3cf8680;border-radius:99px;background:#3a0004d9;color:#f3cf86;font:500 14px/1 Georgia,'Times New Roman',serif;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s}
+#basa::after{content:"";position:absolute;inset:-6px}#basa.goster{opacity:1;visibility:visible}
+#buton:focus-visible,#basa:focus-visible{outline:3px solid #f3cf86;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.yan .lm,#dokun{animation:none}}
+</style></head><body>
+<div class="bg"></div>
+<main id="vw">
+<div id="sahne">
+<video id="video" class="tam" preload="auto" playsinline disablepictureinpicture></video>
+<img id="kapak" class="tam" src="kapak.jpg" alt="">
+<div id="alt"></div><img id="dokun" src="dokun.webp" alt=""><i id="bekle"></i>
+</div>
+<div id="kay"><div id="uzun">
+<img class="tam" src="sayfa.jpg" alt="">
+<img class="lm" src="l1.webp" alt="" style="left:0.000%;top:0.000%;width:52.593%;--d:0s;--s:4.4s"><img class="lm" src="l2.webp" alt="" style="left:47.315%;top:0.000%;width:52.685%;--d:0s;--s:4.4s"><img class="lm" src="l3.webp" alt="" style="left:0.000%;top:31.102%;width:45.093%;--d:1.7s;--s:4.4s"><img class="lm" src="l4.webp" alt="" style="left:54.815%;top:31.102%;width:45.185%;--d:1.7s;--s:4.4s"><img class="lm" src="l5.webp" alt="" style="left:0.000%;top:29.153%;width:17.315%;--d:0.9s;--s:4.4s"><img class="lm" src="l6.webp" alt="" style="left:82.593%;top:29.153%;width:17.407%;--d:0.9s;--s:4.4s"><img class="lm" src="m1.webp" alt="" style="left:0.000%;top:78.164%;width:38.241%;--d:2.2s;--s:5s"><img class="lm" src="m2.webp" alt="" style="left:61.667%;top:78.164%;width:38.333%;--d:1.1s;--s:5s"><img class="lm" src="m3.webp" alt="" style="left:1.481%;top:72.542%;width:13.148%;--d:0s;--s:3.2s"><img class="lm" src="m4.webp" alt="" style="left:1.574%;top:75.028%;width:17.407%;--d:0.35s;--s:3.2s"><img class="lm" src="m5.webp" alt="" style="left:4.167%;top:78.616%;width:17.500%;--d:0.7s;--s:3.2s"><img class="lm" src="m6.webp" alt="" style="left:85.000%;top:72.655%;width:13.148%;--d:0s;--s:3.2s"><img class="lm" src="m7.webp" alt="" style="left:81.574%;top:75.113%;width:17.407%;--d:0.35s;--s:3.2s"><img class="lm" src="m8.webp" alt="" style="left:79.722%;top:78.616%;width:17.500%;--d:0.7s;--s:3.2s"><img class="lm" src="m9.webp" alt="" style="left:26.019%;top:92.514%;width:16.944%;--d:1.05s;--s:3.2s"><img class="lm" src="m10.webp" alt="" style="left:39.259%;top:93.475%;width:21.296%;--d:1.4s;--s:3.2s"><img class="lm" src="m11.webp" alt="" style="left:56.481%;top:93.531%;width:15.278%;--d:1.75s;--s:3.2s">
+<div class="olcek">
+<h1 class="yz" id="ad" style="margin:0;left:18.241%;top:20.254%;width:62.500%"><img src="ad.webp" alt="Hande’nin Kına Gecesi"></h1>
+<p class="yz" data-p=".34" style="margin:0;left:31.852%;top:54.435%;width:37.222%"><img src="tarih.webp" alt="1 Eylül 2027"></p>
+<h2 class="yz" data-p=".5" style="margin:0;left:6.296%;top:59.944%;width:89.259%"><img src="cift.webp" alt="Hande ve Hakan"></h2>
+<div class="yz" data-p=".62" style="left:25.648%;top:65.791%;width:48.889%"><img src="cizgi.webp" alt=""></div>
+<p class="yz" data-p=".7" style="margin:0;left:8.426%;top:69.350%;width:83.426%"><img src="davet.webp" alt="Bu özel günümüzde sizleri de aramızda görmekten mutluluk duyarız."></p>
+<p class="yz" data-p=".84" style="margin:0;left:25.926%;top:76.893%;width:48.426%"><img src="yer.webp" alt="Hilton İstanbul"></p>
+<a class="yz" id="buton" data-p=".97" style="left:28.241%;top:84.520%;width:43.148%" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Hande%27nin%20K%C4%B1na%20Gecesi&amp;dates=20270901/20270902&amp;location=Hilton%20%C4%B0stanbul"><img src="buton.webp" alt="Takvime Ekle"></a>
+</div></div></div>
+<button id="ac" aria-label="Görmek için dokununuz"></button>
+<button id="basa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5"/><path d="M4 3.5v5h5"/></svg>Başa dön</button>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i),v=$('video'),kok=$('vw'),kay=$('kay'),uzun=$('uzun');
+const yz=[...document.querySelectorAll('.yz[data-p]')];
+function olc(){const VW=innerWidth,VH=innerHeight,W=Math.max(VW,VH*9/16),V=VW/VH>2/3?VH*9/16:VW,G=VW/VH>2/3?V:W,s=document.documentElement.style;
+ s.setProperty('--W',G+'px');s.setProperty('--V',V+'px');s.setProperty('--k',Math.min(1,V/G*.95/.89).toFixed(4))} // yazılar dar ekranda kesilmez
+addEventListener('resize',olc);olc();
+// Video kapak ekrandayken önceden iner; dokununca beklemeden, tek dokunuşta oynar
+let iptal=new AbortController(),kaynak=false;
+const bagla=u=>{if(!kaynak){kaynak=true;v.src=u;v.load()}};
+fetch('acilis.mp4',{signal:iptal.signal}).then(r=>r.ok?r.blob():Promise.reject()).then(b=>bagla(URL.createObjectURL(new Blob([b],{type:'video/mp4'})))).catch(()=>bagla('acilis.mp4'));
+let tur=0,calisiyor=false,oynadi=false,bitti=false,durdur=null;
+const sonra=(ms,n,is)=>setTimeout(()=>{if(n===tur)is()},ms);
+const basladi=()=>{if(!oynadi){oynadi=true;$('bekle').classList.remove('goster');kok.classList.add('acildi')}};
+const takip=n=>{if(n!==tur||bitti)return;if(v.currentTime>.02)basladi();if(v.duration&&v.currentTime>v.duration-.06)return sayfa(n);requestAnimationFrame(()=>takip(n))};
+// Kapıdan girildi: uzun sayfa videonun son karesiyle aynı yerde belirir
+const sayfa=n=>{if(n!==tur||bitti)return;bitti=true;basladi();kay.scrollTop=0;kay.classList.add('var');
+ sonra(150,n,()=>$('ad').classList.add('goster'));sonra(900,n,()=>kok.classList.add('yan'));sonra(4000,n,()=>suzul(n))};
+// Sayfa kendiliğinden yavaşça aşağı süzülür
+const suzul=n=>{const son=kay.scrollHeight-kay.clientHeight,t0=performance.now(),S=5200;let dur=false;
+ const bitir=y=>{uzun.style.transform='';kay.classList.add('serbest');kay.scrollTop=y;durdur=null;$('basa').classList.add('goster')};
+ durdur=()=>{dur=true};
+ const kare=t=>{if(n!==tur)return;const p=Math.min(1,Math.max(0,(t-t0)/S)),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,y=son*e;
+  yz.forEach(x=>{if(e>=+x.dataset.p*.96)x.classList.add('goster')});
+  if(p>=1||dur){yz.forEach((x,i)=>sonra(dur?i*180:0,n,()=>x.classList.add('goster')));return bitir(Math.round(y))}
+  uzun.style.transform=`translate3d(0,${-y}px,0)`;requestAnimationFrame(kare)};requestAnimationFrame(kare)};
+['touchstart','wheel'].forEach(o=>kay.addEventListener(o,()=>durdur&&durdur(),{passive:true}));
+const ac=()=>{if(calisiyor)return;calisiyor=true;const n=++tur;kok.classList.add('basildi');
+ if(!kaynak){bagla('acilis.mp4');iptal.abort()}
+ sonra(450,n,()=>{if(!oynadi)$('bekle').classList.add('goster')});
+ v.play().then(()=>takip(n)).catch(()=>sayfa(n));sonra(25000,n,()=>{if(!oynadi){v.pause();sayfa(n)}})};
+$('ac').onclick=ac;$('ac').addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault();ac()},{passive:false});
+v.onended=()=>{if(calisiyor)sayfa(tur)};v.onerror=()=>{if(calisiyor)sayfa(tur)};
+// Başa dön: yelpazeli kapak yumuşakça geri gelir
+$('basa').onclick=()=>{const n=++tur;v.pause();$('basa').classList.remove('goster');kok.classList.remove('acildi');kay.classList.remove('var','serbest');
+ sonra(850,n,()=>{kok.classList.remove('yan','basildi');document.querySelectorAll('.yz').forEach(x=>x.classList.remove('goster'));kay.scrollTop=0;uzun.style.transform='';v.currentTime=0;calisiyor=oynadi=bitti=false;$('ac').focus({preventScroll:true})})};
+}
+</script></body></html>

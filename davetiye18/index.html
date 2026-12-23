@@ -33,11 +33,15 @@ html,body{margin:0;height:100%;background:#f9dcdf;overflow:hidden}
 #basa.goster{opacity:1;visibility:visible}
 #basa:focus-visible{outline:3px solid #a3123f;outline-offset:2px}
 .acildi #ac{display:none}
+#ac{touch-action:manipulation}
+#bekle{left:50%;top:85%;width:30px;height:30px;margin:-15px;border-radius:50%;border:2px solid #a3123f33;border-top-color:#a3123f;opacity:0;pointer-events:none;transition:opacity .3s;animation:don .9s linear infinite}
+@keyframes don{to{transform:rotate(1turn)}}
+#bekle.goster{opacity:1;transform:none}.acildi #bekle{opacity:0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head><body>
 <div class="bg"></div>
 <main id="sahne">
-<video id="video" class="tam" src="acilis.mp4" preload="auto" playsinline disablepictureinpicture></video>
+<video id="video" class="tam" preload="auto" playsinline disablepictureinpicture></video>
 <img id="kapak" class="tam" src="kapak.jpg" alt="">
 <img id="son" class="tam" src="sayfa.jpg" alt="">
 <img id="dokun" src="dokun.webp" alt="">
@@ -45,6 +49,7 @@ html,body{margin:0;height:100%;background:#f9dcdf;overflow:hidden}
 <p class="yazi" data-sn="3.7" style="left:14.346%;top:68.182%;width:71.201%"><img src="baslik.webp" alt="Mira’nın Masalsı Doğum Günü Partisi"></p>
 <p class="yazi" data-sn="4.05" style="left:27.63%;top:78.469%;width:45.696%"><img src="yer.webp" alt="Bahçeşehir, İstanbul, 12 Haziran 2027"></p>
 <a id="buton" class="yazi" data-sn="4.4" style="left:30.287%;top:86.005%;width:39.426%" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mira%27n%C4%B1n%20Masals%C4%B1%20Do%C4%9Fum%20G%C3%BCn%C3%BC%20Partisi&amp;dates=20270612/20270613&amp;location=Bah%C3%A7e%C5%9Fehir%2C%20%C4%B0stanbul"><img src="buton.webp" alt="Takvime Ekle"></a>
+<i id="bekle"></i>
 <button id="ac" aria-label="Açmak için dokununuz"></button>
 <button id="basa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5"/><path d="M4 3.5v5h5"/></svg>Başa dön</button>
 </main>
@@ -52,20 +57,28 @@ html,body{margin:0;height:100%;background:#f9dcdf;overflow:hidden}
 {
 const $=i=>document.getElementById(i), v=$('video'), sahne=$('sahne');
 const yazilar=[...document.querySelectorAll('.yazi')];
+// Video kapak ekrandayken önceden iner; dokununca beklemeden, tek dokunuşta oynar
+let iptal=new AbortController(), kaynak=false;
+const bagla=u=>{if(!kaynak){kaynak=true;v.src=u;v.load()}};
+fetch('acilis.mp4',{signal:iptal.signal}).then(r=>r.ok?r.blob():Promise.reject()).then(b=>bagla(URL.createObjectURL(new Blob([b],{type:'video/mp4'})))).catch(()=>bagla('acilis.mp4'));
 let hazir=false, bitti=false, calisiyor=false, tur=0;
 const goster=t=>yazilar.forEach(y=>{if(t>=+y.dataset.sn)y.classList.add('goster')});
 const son=()=>$('basa').classList.add('goster');
 // Kapak, videonun ilk karesi ekrana gelmeden kalkmaz: geçiş yeri görünmez
-const basladi=()=>{if(!hazir){hazir=true;sahne.classList.add('acildi')}};
+const basladi=()=>{if(!hazir){hazir=true;$('bekle').classList.remove('goster');sahne.classList.add('acildi')}};
 const takip=n=>{if(n!==tur||bitti)return;if(v.currentTime>.02)basladi();goster(v.currentTime);if(!v.ended)requestAnimationFrame(()=>takip(n))};
 // Video oynatılamazsa davetiye yine açılır
-const yedek=n=>{if(n!==tur||bitti)return;bitti=true;basladi();$('son').style.opacity=1;yazilar.forEach((y,i)=>setTimeout(()=>{if(n===tur)y.classList.add('goster')},500+i*350));setTimeout(()=>{if(n===tur)son()},2200)};
-$('ac').onclick=()=>{
+const yedek=n=>{if(n!==tur||bitti)return;bitti=true;v.pause();basladi();$('son').style.opacity=1;yazilar.forEach((y,i)=>setTimeout(()=>{if(n===tur)y.classList.add('goster')},500+i*350));setTimeout(()=>{if(n===tur)son()},2200)};
+const ac=()=>{
   if(calisiyor)return;calisiyor=true;const n=++tur;
   $('dokun').style.animation='none';$('dokun').style.opacity=0;
+  if(!kaynak){bagla('acilis.mp4');iptal.abort()} // henüz inmediyse akışla başlar
+  setTimeout(()=>{if(!hazir&&n===tur)$('bekle').classList.add('goster')},450);
   v.play().then(()=>takip(n)).catch(()=>yedek(n));
-  setTimeout(()=>{if(!hazir)yedek(n)},8000);
+  setTimeout(()=>{if(!hazir)yedek(n)},15000);
 };
+// Parmak hafif kaysa da sayılır
+$('ac').onclick=ac;$('ac').addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault();ac()},{passive:false});
 v.onerror=()=>{if(calisiyor)yedek(tur)};
 v.onended=()=>{if(calisiyor){goster(99);son()}};
 // Başa dön: kapak yumuşakça geri gelir, video arkada başa sarılır

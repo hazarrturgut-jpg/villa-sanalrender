@@ -222,8 +222,8 @@ const ba = (ad, et, v, o) => alan('b.' + ad, et, v, o);
 const harfle = s => String(s || '').toLocaleLowerCase('tr-TR').replace(/[çğıöşüâîû]/g, c => 'cgiosuaiu'['çğıöşüâîû'.indexOf(c)]).normalize('NFD').replace(/[^a-z0-9]/g, '');
 /* alan adı önerisi: kutlamaya ve yazılan isme göre. Lara ve Hazar, Doruk’un sünneti, Mina 1 yaşında, kız mı erkek mi */
 const alanOrn = x => {
-  const d = bul(x.u), c = kat(d, x.s), t = String(bilgi(x).isim || ''), p = t.split(/,|\s+(?:ve|and|&|\+)\s+/i).map(q => q.trim()).filter(Boolean), [oi, oy] = ORNEK[x.u] || ['Lara', ''], ad = (p[0] || oi).replace(/^(bebek|baby)\s+/i, ''), yas = t ? (/(\d{1,3})/.exec(p.slice(1).join(' ')) || [])[1] || '' : oy, h = harfle, en = D.en;
-  if (['dugun', 'std', 'nisan'].includes(c)) return `${h(p[0] || 'Lara')}${en ? 'and' : 've'}${h(p[1] || 'Hazar')}.com`;
+  const d = bul(x.u), c = kat(d, x.s), t = String(bilgi(x).isim || ''), p = t.split(/,|\s+(?:ve|and|&|\+)\s+/i).map(q => q.trim()).filter(Boolean), [oi, oy] = ORNEK[x.u] || ['Lara', ''], ilk = (q, y) => (/\p{L}+/u.exec(String(q || '').replace(/^(bebek|baby)\s+/i, '')) || [y])[0], ad = ilk(p[0], oi), yas = t ? (/(\d{1,3})/.exec(t) || [])[1] || '' : oy, h = harfle, en = D.en;
+  if (['dugun', 'std', 'nisan'].includes(c)) { const i = p.length > 1; return `${h(i ? ilk(p[0], 'Lara') : 'Lara')}${en ? 'and' : 've'}${h(i ? ilk(p[1], 'Hazar') : 'Hazar')}.com`; } // yalnızca ön adlar; tek isim yazıldıysa örnek değişmez
   if (c === 'sunnet') return en ? `${h(ad)}scelebration.com` : `${h(ad + DVK.in_(ad))}sunneti.com`;
   if (c === 'kina') return en ? `${h(ad)}shennanight.com` : `${h(ad + DVK.in_(ad))}kinasi.com`;
   if (c === 'cinsiyet') return en ? 'boyorgirl.com' : 'kizmierkekmi.com';
@@ -277,7 +277,7 @@ const kapX = c => { const k = c.closest('[data-x]'); if (!k) return null; const 
 let ses = null, sesId = ''; const sesDur = () => { sesId = ''; if (ses) { ses.pause(); ses = null; } $$('.cal.on').forEach(b => b.classList.remove('on')); };
 /* açık önizlemedeki davetiyenin müziği */
 const dvm = f => { for (const e of [ek, bek]) try { const w = e.querySelector('iframe'); if (w && w.contentWindow.DVM) f(w.contentWindow.DVM); } catch (q) {} };
-const muzikSec = x => { const y = (bilgi(x).b || {}).muzik; return y && y.on && y.id ? y.id : parca(x.u); };
+const muzikSec = x => { if (bul(x.u).ck) return 'yok'; const y = (bilgi(x).b || {}).muzik; return y && y.on && y.id ? y.id : parca(x.u); };
 document.addEventListener('click', e => {
   const t = e.target; if (!t.closest) return; if (t.closest('[data-by="a"]')) { $('#byo').classList.add('mob'); byBoy(); return; }
   const c = t.closest('[data-bk]'), x = c && kapX(c); if (!x) return; const k = c.dataset.bk, id = kod(x.u, x.s) + k;

@@ -40,7 +40,7 @@ window.DVKALP = (() => {
   /* sayfadaki kalpler: beyaz bölümlerden biri ekrandayken yağar */
   function sayfa(cv, bolum, sec, canli) {
     if (!cv) return null; const L = [...document.querySelectorAll(bolum)], gor = new Set();
-    const k = kur({ cv, olc: () => [innerWidth, Math.max(innerHeight, cv.clientHeight)], kay: () => scrollY, resim: RENK(), boy: [3.4, 10.5], o: [.34, .85], adet: (w, h) => Math.max(70, Math.min(170, Math.round(w * h / 8200))), canli, yazi: () => L.filter(e => gor.has(e)).flatMap(e => yerler(e, sec, scrollY, 0, 0)) });
+    const k = kur({ cv, olc: () => [innerWidth, Math.max(innerHeight, cv.clientHeight)], kay: () => scrollY, resim: RENK(), boy: [3.4, 10.5], o: [.34, .85], adet: (w, h) => Math.max(46, Math.min(112, Math.round(w * h / 12000))), canli, yazi: () => L.filter(e => gor.has(e)).flatMap(e => yerler(e, sec, scrollY, 0, 0)) });
     const bak = () => k.ac(gor.size > 0 && !document.hidden); const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? gor.add(e.target) : gor.delete(e.target)); k.taze(); bak(); }); L.forEach(e => io.observe(e));
     document.addEventListener('visibilitychange', bak); addEventListener('dv-duzen', () => k.taze()); return k;
   }
@@ -49,7 +49,7 @@ window.DVKALP = (() => {
   function mektup(cv, kok, ic, sec, sabit) {
     let k = null, is = false;
     return { ac(a) { is = a; if (!a) { if (k) k.ac(false); return; } mktR(c => { if (!is) return;
-      k = k || kur({ cv, olc: () => [cv.clientWidth, cv.clientHeight], kay: () => ic.scrollTop, resim: [c], boy: [9, 17], hiz: 1.35, o: [.7, 1], adet: (w, h) => Math.max(16, Math.min(46, Math.round(w * h / 17000))), yazi: () => { const q = cv.getBoundingClientRect(); return [...yerler(ic, sec, ic.scrollTop, q.left, q.top), ...yerler(kok, sabit, 0, q.left, q.top).map(y => [...y, 1])]; } }); k.ac(true); k.taze(); }); }, taze() { if (k) k.taze(); } };
+      k = k || kur({ cv, olc: () => [cv.clientWidth, cv.clientHeight], kay: () => ic.scrollTop, resim: [c], boy: [9, 17], hiz: 1.35, o: [.7, 1], adet: (w, h) => Math.max(8, Math.min(22, Math.round(w * h / 36000))), yazi: () => { const q = cv.getBoundingClientRect(); return [...yerler(ic, sec, ic.scrollTop, q.left, q.top), ...yerler(kok, sabit, 0, q.left, q.top).map(y => [...y, 1])]; } }); k.ac(true); k.taze(); }); }, taze() { if (k) k.taze(); } };
   }
   /* sepete ekleme: düğmeden mektuplar fırlar, sepet simgesine uçar. hedef yoksa havada süzülüp kaybolur */
   function patlat(yer, hedef, bitti) {

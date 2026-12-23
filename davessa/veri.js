@@ -29,11 +29,11 @@ window.DV = (() => {
   // düğün tasarımlarının bölümleri: sıra, davetiyenin içindeki sayfa sırasıdır. Diğer bütün kutlamalarda yalnızca SADE seçenekler vardır
   const DBOL = { 4: ['acilis', 'sayac', 'hikaye', 'harita', 'program', 'dress', 'iban', 'lcv'], 2: ['acilis', 'sayac', 'harita', 'program', 'dress', 'lcv'], 7: ['acilis', 'sayac', 'harita', 'dress', 'iban', 'lcv'] };
   const SADE = ['muzik', 'domain', 'dil'], bk = k => BOLUM.find(b => b.k === k);
-  const sade = u => !DBOL[u], bolumler = u => (DBOL[u] ? [...DBOL[u], ...SADE] : SADE).map(bk);
+  const sade = u => !DBOL[u], bolumler = u => (DBOL[u] ? [...DBOL[u], ...SADE] : bul(u) && bul(u).ck ? SADE.filter(k => k !== 'muzik') : SADE).map(bk); // çocuk doğum günlerinde (ck) şarkı seçeneği yok
   // Parçalarımız: { id, ad, k: kısa açıklama } · ses dosyası davessa/muzik/<id>.m4a. Yeni parça eklemek için dosyayı koyup buraya bir satır yazmak yeterli
   const MUZIK = [
     { id: 'kanon', ad: 'Kanon', k: 'Pachelbel · piyano ve yaylılar' }, { id: 'inci-valsi', ad: 'İnci Valsi', k: 'Piyano ve arp' }, { id: 'akdeniz-aksami', ad: 'Akdeniz Akşamı', k: 'Arp ve flüt' },
-    { id: 'kadife', ad: 'Kadife', k: 'Piyano ve viyolonsel' }, { id: 'gymnopedie', ad: 'Gymnopédie No. 1', k: 'Satie · sakin piyano' }, { id: 'kucuk-kutlama', ad: 'Küçük Kutlama', k: 'Müzik kutusu, çocuklar için' }
+    { id: 'kadife', ad: 'Kadife', k: 'Piyano ve viyolonsel' }, { id: 'gymnopedie', ad: 'Gymnopédie No. 1', k: 'Satie · sakin piyano' }, { id: 'kucuk-kutlama', ad: 'Küçük Kutlama', k: 'Müzik kutusu' }
   ];
   // tasarımın kendi parçası; davetiye açılırken bunu çalar (davessa/alt.js içindeki listeyle aynı)
   const PARCA = { 2: 'inci-valsi', 4: 'akdeniz-aksami', 7: 'kadife', 11: 'kadife', 13: 'kanon', 14: 'gymnopedie', 19: 'inci-valsi', 21: 'kanon', 22: 'akdeniz-aksami', 24: 'gymnopedie', 23: 'kadife', 26: 'inci-valsi', 17: 'kanon' }, parca = u => PARCA[u] || 'kucuk-kutlama';

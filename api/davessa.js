@@ -8,7 +8,7 @@ const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKE
 const KURULUM = '7097c64943bdb4def77c544b80d591b2fd1fe9eb4973105f560dc44e82c457d7';
 const URUN = { dugun: 'Düğün davetiyesi', std: 'Save the Date', diger: 'Diğer kutlama davetiyesi' };
 const EK = { muzik: 'Müzik', harita: 'Konum ve harita', dil: 'Ek dil', lcv: 'LCV formu ve misafir listesi', dilek: 'Dilek ve temenniler', sayac: 'Geri sayım', program: 'Program', menu: 'Yemek menüsü', iban: 'Hediye hesabı', acilis: 'Açılış animasyonu', hikaye: 'Hikâyemiz', dress: 'Dress code', domain: 'Domain' };
-const DUGUN = new Set([2, 4, 7]), STD = new Set([11, 13, 14, 19, 21, 22, 24]); // davessa/veri.js içindeki katalogla aynı
+const DUGUN = new Set([2, 4, 7]), STD = new Set([11, 13, 14, 19, 21, 22, 24]), COCUK = new Set([5, 6, 12, 15, 18, 25]); // davessa/veri.js içindeki katalogla aynı
 const NISANLIK = new Set([19]); // hem Save the Date hem nişan olarak satılan tasarım
 const CIFT = new Set([...DUGUN, ...STD, 1, 3, 8, 27, 28]);
 const TASARIM = new Set([...DUGUN, ...STD, 5, 6, 9, 12, 15, 16, 17, 18, 20, 23, 25, 26]);
@@ -97,10 +97,10 @@ const yeniNo = () => 'DV' + Array.from({ length: 6 }, () => HARF[crypto.randomIn
 const ucretli = (a, g, k) => a.ek[k].k === 'hep' || (a.ek[k].k === 'diger' && g !== 'dugun');
 // Davetiyenin seçilen bölümleri: yalnızca bilinen alanlar, sınırlı uzunlukta
 const TARIH = v => /^\d{4}-\d\d-\d\d$/.test(v) ? v : '';
-function bolumTemizle(b, g) {
+function bolumTemizle(b, g, t) {
   b = b && typeof b === 'object' ? b : {}; const o = {}, O = k => b[k] && typeof b[k] === 'object' ? b[k] : b[k] ? {} : null;
   const d = Array.isArray(b.dil) ? [...new Set(b.dil.map(x => metin(x, 24)).filter(Boolean))].slice(0, 5) : []; if (d.length) o.dil = d;
-  if (O('muzik')) o.muzik = { ad: metin(b.muzik.ad, 160), link: metin(b.muzik.link, 300), bas: metin(b.muzik.bas, 12) };
+  if (O('muzik') && !COCUK.has(t)) o.muzik = { ad: metin(b.muzik.ad, 160), link: metin(b.muzik.link, 300), bas: metin(b.muzik.bas, 12) };
   if (O('domain')) o.domain = { ad: metin(b.domain.ad, 80).toLowerCase() };
   if (g === 'dugun') {
     if (O('sayac')) o.sayac = { y: metin(b.sayac.y, 120) };
@@ -133,7 +133,7 @@ async function siparisAl(b, ip) {
   const a = await ayarOku();
   const urunler = L.map(u => {
     const t = Number(u.t); if (!TASARIM.has(t) || (u.std ? !STD.has(t) : STD.has(t) && !NISANLIK.has(t))) throw hata(400, 'Sepette tanınmayan bir ürün var.');
-    const g = u.std ? 'std' : DUGUN.has(t) ? 'dugun' : 'diger', bl = bolumTemizle(u.b, g), ek = eklerOf(a, g, bl);
+    const g = u.std ? 'std' : DUGUN.has(t) ? 'dugun' : 'diger', bl = bolumTemizle(u.b, g, t), ek = eklerOf(a, g, bl);
     const fiyatli = a.fiyat[g] > 0 && ek.every(e => e.f > 0), fiyat = fiyatli ? a.fiyat[g] + ek.reduce((x, e) => x + e.f * e.n, 0) : 0;
     return { t, ad: metin(u.ad, 60), g, fiyat, isim: metin(u.isim, 120), tarih: TARIH(u.tarih), saat: /^\d\d:\d\d$/.test(u.saat) ? u.saat : '', mekan: metin(u.mekan, 200), not: metin(u.not, 1000), b: bl, ek };
   });

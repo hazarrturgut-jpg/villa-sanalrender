@@ -110,7 +110,7 @@ function frame(now){
  }
  if(gor)requestAnimationFrame(frame);else dur=1;
 }
-envHit.onclick=()=>window.DVAC&&window.DVAC();
+envHit.onclick=()=>window.DVS&&window.DVS.mektup(envHit.getBoundingClientRect());
 function startScene(){drawTree();sizes();if(envLanded){svg.appendChild(svg._front);envHit.style.left=(NEST.x-45)+'px';envHit.style.top=(NEST.y-50)+'px';envTip.style.left=NEST.x+'px';envTip.style.top=(NEST.y-BH()*.5-30)+'px'}}
 let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(startScene,120)});
 Promise.all(['img/b_body.webp','img/b_wu.webp','img/b_wf.webp','img/b_env.webp'].map(s=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=s}))).then(()=>{startScene();document.documentElement.classList.add('hazir');placeBird(HW+BW*2,0,0);placeEnv(HW+BW*2,0,0,1);if(az){t0=performance.now()-20000;}setTimeout(()=>requestAnimationFrame(frame),az?0:350)});

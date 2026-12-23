@@ -1,0 +1,118 @@
+// Ana sayfanın canlı parçaları: mektup, kayan davetiyeler, WhatsApp penceresi, LCV anlatımı, yorumlar ve kalpler
+window.DVS = (() => {
+  'use strict';
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)], A = window.DVA, { T, KAT, kat, bul, kacis: K, istek, AY } = window.DV, D = window.DVD || { en: false, c: s => s }, ce = s => D.c(s);
+  const az = matchMedia('(prefers-reduced-motion:reduce)').matches, dok = matchMedia('(hover:none)').matches, html = document.documentElement, bekle = ms => new Promise(r => setTimeout(r, ms));
+  const kay = (e, k, ms, o = {}) => e.animate(k, { duration: ms, easing: 'cubic-bezier(.22,.8,.24,1)', fill: 'both', ...o });
+  $$('[data-kap]').forEach(b => b.addEventListener('click', () => A.katKapat()));
+
+  /* ---------- kalpler ve mektup yağmuru ---------- */
+  window.DVKALP.sayfa($('#kalp'), '.kol,.pys,.nas,.icd,.sss,.son', 'h2,h3,p,li b,summary,.btn,.cp,.tkp a,.bilgi');
+  const yag = window.DVKALP.mektup($('#yag'), $('#sp .pn'), '.sb h2,.sb .kpt,.tm h3,.tm p,.no,.tm .btn,.tm>img,.hv span,.kop');
+  addEventListener('dv-siparis', () => setTimeout(() => yag.ac(true), 60)); addEventListener('dv-kapandi', e => { if (e.detail === 'sp') yag.ac(false); });
+
+  /* ---------- mektup: zarf yuvadan gelir, açılır, içinden mektup çıkar ---------- */
+  const mk = $('#mk'), zf = $('#zf'), mt = $('#mt1'); let mkT = 0, canli = [];
+  const temizle = () => { canli.forEach(a => a.cancel()); canli = []; mk.classList.remove('oku', 'ackp'); };
+  async function mektup(yer) {
+    const no = ++mkT; temizle(); A.katAc(mk, '#mektup'); html.classList.add('mka'); mt.scrollTop = 0;
+    if (az) { mk.classList.add('oku'); mt.focus({ preventScroll: true }); return; }
+    const z = zf.getBoundingClientRect(), y = yer || { left: innerWidth / 2 - 48, top: innerHeight * .4, width: 96, height: 80 }, dx = y.left + y.width / 2 - (z.left + z.width / 2), dy = y.top + y.height / 2 - (z.top + z.height / 2), k = Math.max(.12, 72 / z.width);
+    const git = a => (canli.push(a), a), el = q => zf.querySelector(q), dur = () => no !== mkT;
+    git(kay(zf, [{ transform: `translate(${dx}px,${dy}px) scale(${k}) rotate(-32deg)`, opacity: 1 }, { transform: `translate(${dx * .4}px,${dy * .4 - 60}px) scale(${.45 + k * .5}) rotate(9deg)`, opacity: 1, offset: .5 }, { transform: 'none', opacity: 1 }], 1050, { easing: 'cubic-bezier(.4,.1,.2,1)' }));
+    await bekle(1000); if (dur()) return; git(kay(el('.z5'), [{ transform: 'translate(-50%,-50%) scale(1)' }, { transform: 'translate(-50%,-50%) scale(1.25)' }, { transform: 'translate(-50%,-50%) scale(0)', opacity: 0 }], 420));
+    await bekle(300); if (dur()) return; git(kay(el('.z4'), [{ transform: 'rotateX(0)' }, { transform: 'rotateX(180deg)' }], 620, { easing: 'cubic-bezier(.5,0,.3,1)' })); setTimeout(() => !dur() && mk.classList.add('ackp'), 310);
+    await bekle(520); if (dur()) return; git(kay(el('.z2'), [{ transform: 'translateY(0)' }, { transform: 'translateY(-62%)' }], 760));
+    await bekle(520); if (dur()) return; const a = el('.z2').getBoundingClientRect(), b = mt.getBoundingClientRect(), s = a.width / b.width;
+    mk.classList.add('oku'); git(kay(mt, [{ transform: `translate(${a.left + a.width / 2 - b.left - b.width / 2}px,${a.top + b.height * s / 2 - b.top - b.height / 2}px) scale(${s})`, opacity: 0 }, { opacity: 1, offset: .22 }, { transform: 'none', opacity: 1 }], 1050, { easing: 'cubic-bezier(.3,.7,.2,1)' }));
+    git(kay(zf, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(46vh) scale(.86)', opacity: 0 }], 900));
+    [...mt.children].forEach((e, i) => git(kay(e, [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], 700, { delay: 330 + i * 95 }))); setTimeout(() => !dur() && mt.focus({ preventScroll: true }), 700);
+  }
+  $('#mkB').addEventListener('click', async () => { if (az) return sira(); kay(mt, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(8vh) scale(.62)', opacity: 0 }], 420, { fill: 'forwards' }).onfinish = e => { sira(); setTimeout(() => e.target.cancel(), 500); }; });
+
+  /* ---------- kayan davetiyeler ---------- */
+  const hk = $('#hk'), hs = $('#hks'), N = T.length; let kart = [], pos = 0, hiz = .26, v = 0, tut = null, dur0 = 0, hed = null, k0 = 0, sonT = 0, rf = 0, orta = -1, W = 0, B = 0;
+  function sKur() { if (kart.length) return; hs.innerHTML = T.map((d, i) => `<button type="button" class="hki" data-i="${i}" tabindex="-1" aria-label="${d.n}"><img src="img/k/${d.u}b.webp" alt="" decoding="async" draggable="false"></button>`).join(''); kart = [...hs.children]; }
+  const mod = (a, n) => ((a % n) + n) % n;
+  function adim(t) {
+    if (A.acik() !== hk) { rf = 0; return; } const dt = Math.min(.05, (t - sonT) / 1000 || 0); sonT = t; k0 = Math.min(1, k0 + dt / 1.7); hk.classList.toggle('gir', k0 < .7);
+    if (hed != null) { const f = hed - pos; pos += f * Math.min(1, dt * 7); if (Math.abs(f) < .004) { pos = hed; hed = null; dur0 = t + 1900; } } else if (!tut) { if (Math.abs(v) > .02) { pos += v * dt; v *= Math.pow(.06, dt); dur0 = t + 700; } else if (t > dur0 && !az) pos += hiz * dt * Math.min(1, (t - dur0) / 900); }
+    const g = B * 1.17; for (let i = 0; i < N; i++) {
+      let d = mod(i - pos, N); if (d > N / 2) d -= N; const m = Math.abs(d), e = kart[i], sin = W / 2 / g + 1; if (m > sin) { if (e._g !== 0) { e._g = 0; e.style.visibility = 'hidden'; } continue; } if (e._g !== 1) { e._g = 1; e.style.visibility = ''; }
+      const u = Math.min(1, Math.max(0, k0 * 1.5 - m * .09)), q = 1 - Math.pow(1 - u, 3), s = .76 + .24 * Math.exp(-d * d * 1.5), x = (d * g + Math.sign(d) * Math.min(1, m) * B * .14) * q, y = (1 - q) * innerHeight * .62;
+      e.style.transform = `translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0) rotateY(${Math.max(-24, Math.min(24, -d * 9)).toFixed(2)}deg) rotate(${((1 - q) * (d * 9 + 4)).toFixed(2)}deg) scale(${(s * (.35 + .65 * q)).toFixed(4)})`; e.style.zIndex = 200 - Math.round(m * 10); e.style.setProperty('--g', Math.min(.55, m * .17).toFixed(3));
+    }
+    const o = mod(Math.round(pos), N); if (o !== orta) { orta = o; const d = T[o], y = $('.hka'); $('#hkAd').textContent = d.n; $('#hkK').textContent = (KAT.find(q => q.id === kat(d, 1)) || {}).ad || ''; if (!az) kay(y.children[1], [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], 420); }
+    rf = requestAnimationFrame(adim);
+  }
+  const sBoy = () => { W = hs.clientWidth; B = Math.min(hs.clientHeight * .93 * 390 / 844, W * .6, 300); hs.style.setProperty('--b', B + 'px'); };
+  async function sira(donus) {
+    mkT++; sKur(); A.katAc(hk, '#davetiyeler'); sBoy(); v = 0; hed = null; tut = null; if (!donus) { k0 = az ? 1 : 0; pos = 0; orta = -1; hk.classList.toggle('gir', !az); }
+    if (!donus) await Promise.race([Promise.all([0, 1, 2, N - 1, N - 2].map(i => kart[i].firstChild.decode().catch(() => {}))), bekle(1200)]); if (A.acik() !== hk) return;
+    sonT = performance.now(); dur0 = sonT + (donus ? 1500 : 1700); if (!rf) rf = requestAnimationFrame(adim);
+  }
+  addEventListener('resize', () => { if (A.acik() === hk) sBoy(); });
+  hs.addEventListener('pointerdown', e => { tut = { x: e.clientX, p: pos, x0: e.clientX, t: performance.now(), y: 0 }; v = 0; hed = null; });
+  addEventListener('pointermove', e => { if (!tut) return; const g = B * 1.17, n = performance.now(), x = e.clientX; if (Math.abs(x - tut.x0) > 6) { tut.y = 1; hs.classList.add('sur'); } pos = tut.p - (x - tut.x0) / g; const dt = Math.max(8, n - tut.t); v = v * .6 + (-(x - tut.x) / g / dt * 1000) * .4; tut.x = x; tut.t = n; });
+  const birak = () => { if (!tut) return; const y = tut.y; if (performance.now() - tut.t > 90) v = 0; v = Math.max(-7, Math.min(7, v)); tut = null; dur0 = performance.now() + 1200; hs._y = y; setTimeout(() => { hs._y = 0; hs.classList.remove('sur'); }, 60); }; addEventListener('pointerup', birak); addEventListener('pointercancel', birak);
+  const git = i => { let d = mod(i - pos, N); if (d > N / 2) d -= N; hed = pos + d; v = 0; };
+  hs.addEventListener('click', e => { const b = e.target.closest('.hki'); if (!b || hs._y) return; const i = +b.dataset.i; if (i === orta) A.onAc(T[i].u); else git(i); });
+  hs.addEventListener('wheel', e => { const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; hed = null; pos += d / 520; v = 0; dur0 = performance.now() + 1100; e.preventDefault(); }, { passive: false });
+  addEventListener('keydown', e => { if (A.acik() !== hk) return; if (e.key === 'ArrowRight') git(Math.round(hed ?? pos) + 1); if (e.key === 'ArrowLeft') git(Math.round(hed ?? pos) - 1); });
+  $('#hkO').addEventListener('click', () => A.onAc(T[orta < 0 ? 0 : orta].u));
+  addEventListener('dv-kapandi', e => { if (e.detail === 'mk') { mkT++; html.classList.remove('mka'); setTimeout(() => { if (A.acik() !== mk) temizle(); }, 420); } });
+
+  /* ---------- WhatsApp ---------- */
+  const wy = $$('#wa .wy i'); let wi = 0; if (!az) setInterval(() => { if (document.hidden) return; wy[wi].classList.remove('on'); wy[wi].classList.add('cik'); const o = wy[wi]; setTimeout(() => o.classList.remove('cik'), 600); wi = (wi + 1) % wy.length; wy[wi].classList.add('on'); }, 2800);
+  function wpAc() {
+    const a = A.ayar(), m = ce('Merhaba, davetiyeler hakkında bir sorum var. Soru sorabilir miyim?'), q = encodeURIComponent(m);
+    $('#wpI').innerHTML = `<p class="wpm">${m}</p>` + (a.wa ? `<a class="btn w" ${dok ? 'target="_blank" rel="noopener" ' : ''}href="${dok ? `https://wa.me/${a.wa}?text=${q}` : `whatsapp://send?phone=${a.wa}&text=${q}`}">Uygulamayı aç</a><a class="btn l" target="_blank" rel="noopener" href="https://web.whatsapp.com/send?phone=${a.wa}&text=${q}">WhatsApp Web’e geçin</a><p class="wpn"><span>Uygulama yüklü değil mi?</span> <a target="_blank" rel="noopener" href="https://www.whatsapp.com/download">Şimdi indirin</a></p>`
+      : `<p class="bilgi">WhatsApp hattımız çok yakında açılıyor.</p>${a.mail ? `<a class="btn w" href="mailto:${K(a.mail)}?body=${q}">E-posta gönderin</a>` : ''}`);
+    A.katAc($('#wp'), '#whatsapp');
+  }
+  $('#wa').addEventListener('click', wpAc); document.addEventListener('click', e => { if (e.target.closest('[data-wa]')) wpAc(); });
+
+  /* ---------- LCV: misafir telefondan yanıtlar, mektup listeye uçar, kalp dolar ---------- */
+  const lm = $('#lcm'), LZ = [['Elif Aydın', 2], ['Murat Şen', 1], ['Zeynep Koç', 3], ['Can Demir', 2]], KL = '<svg viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.3 3.5 9.3A4.5 4.5 0 0 1 12 7.2a4.5 4.5 0 0 1 8.5 2.1c0 6-8.5 11.2-8.5 11.2Z"/></svg>', KS = 40;
+  let lg = false, ld = false; const lSifirla = () => { $('#lcN').textContent = 86; $('#lcK').innerHTML = Array.from({ length: KS }, (_, i) => `<i class="${i < 27 ? 'd' : i >= KS - 4 ? 'h' : ''}">${KL}</i>`).join(''); $('#lcZ').innerHTML = LZ.map(([a, n]) => `<div><i>${KL}</i><b>${a}</b><small>${n} kişi</small><em>Yanıt yok</em></div>`).join(''); };
+  async function lDon() {
+    if (ld) return; ld = true; const g = async ms => { await bekle(ms); while (!lg || document.hidden) await bekle(300); };
+    for (;;) {
+      lSifirla(); let n = 86, k = 27; await g(900);
+      for (let i = 0; i < LZ.length; i++) {
+        const [ad, ks] = LZ[i], u = $('#lcA'), sat = $('#lcZ').children[i]; $('#lcE').classList.remove('on'); $('#lcG').classList.remove('on'); $$('#lcS span').forEach(e => e.classList.remove('on')); u.textContent = '';
+        await g(500); for (const h of ad) { u.textContent += h; await bekle(55); } await g(350); $('#lcE').classList.add('on'); await g(450); $('#lcS').children[ks - 1].classList.add('on'); await g(550); $('#lcG').classList.add('on'); await g(200);
+        const z = $('#lcU'), a = $('#lcG').getBoundingClientRect(), b = sat.firstChild.getBoundingClientRect(), o = lm.getBoundingClientRect(), x0 = a.left + a.width / 2 - o.left, y0 = a.top + a.height / 2 - o.top, x1 = b.left + b.width / 2 - o.left, y1 = b.top + b.height / 2 - o.top;
+        if (!az) await z.animate(Array.from({ length: 13 }, (_, q) => { const t = q / 12, e = t * t * (3 - 2 * t), y = y0 + (y1 - y0) * e - Math.sin(Math.PI * t) * 110; return { transform: `translate(${x0 + (x1 - x0) * e}px,${y}px) translate(-50%,-50%) rotate(${Math.sin(t * 6) * 14}deg) scale(${.45 + Math.sin(Math.PI * t) * .55})`, opacity: t < .02 || t > .98 ? 0 : 1 }; }), { duration: 1150, easing: 'linear' }).finished.catch(() => {});
+        sat.classList.add('g'); sat.lastChild.textContent = 'Gelecek'; n += ks; $('#lcN').textContent = n; for (let q = 0; q < ks; q++) { const e = $('#lcK').children[k++]; if (e) e.className = 'd y'; } await g(1300);
+      }
+      await g(2600);
+    }
+  }
+  lSifirla(); new IntersectionObserver(e => { lg = e[e.length - 1].isIntersecting; if (lg) lDon(); }, { threshold: .25 }).observe(lm);
+
+  /* ---------- yorumlar: yalnızca gerçek, onaylanmış yorumlar ---------- */
+  const YLD = 'm12 3.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z', yl = n => `<span class="yld" role="img" aria-label="${n} / 5">${Array.from({ length: 5 }, (_, i) => `<svg viewBox="0 0 24 24" class="${i < n ? 'd' : ''}"><path d="${YLD}"/></svg>`).join('')}</span>`;
+  function yorumCiz() {
+    const y = A.ayar().yorum; if (!y) { $('#yoL').innerHTML = ''; return; } const n = y.length, or = n ? y.reduce((t, q) => t + q.y, 0) / n : 0;
+    $('#yoL').innerHTML = (n ? `<div class="yoz">${yl(Math.round(or))}<span><b>${or.toFixed(1).replace('.', D.en ? '.' : ',')}</b><small>${n} yorum</small></span><button type="button" class="btn lc" data-yaz>Yorum yazın</button></div><div class="yol">${y.map(q => { const t = new Date(q.t); return `<article>${yl(q.y)}<p>${K(q.m)}</p><footer><b>${K(q.ad)}</b><small>${[q.b && K(q.b), `${AY[t.getMonth()]} ${t.getFullYear()}`].filter(Boolean).join(' · ')}</small>${q.dg ? '<em>Doğrulanmış sipariş</em>' : ''}</footer></article>`; }).join('')}</div>`
+      : `<div class="ybs">${yl(0)}<h3>İlk yorum sizden gelsin.</h3><p>Davetiyenizi açan misafirleriniz ne dedi? Siz ne hissettiniz? Bir iki cümle yeter.</p><button type="button" class="btn c" data-yaz>Yorum yazın</button></div>`);
+  }
+  function yorumAc() {
+    $('#yrI').innerHTML = `<h2 id="yrA">Yorumunuzu yazın</h2><form class="frm" id="yrF" novalidate><fieldset class="yls"><legend>Kaç yıldız verirsiniz?</legend>${[5, 4, 3, 2, 1].map(n => `<input type="radio" name="y" id="ys${n}" value="${n}"><label for="ys${n}" aria-label="${n} yıldız"><svg viewBox="0 0 24 24"><path d="${YLD}"/></svg></label>`).join('')}</fieldset>
+     <label class="al1"><span>Dijital zarfa dokunduğunuzda ne hissettiniz?</span><textarea name="m" maxlength="1200"></textarea></label><div class="y"><label class="al1"><span>İsminiz</span><input name="ad" maxlength="60" autocomplete="name"></label><label class="al1"><span>Kutlamanız <b>(isteğe bağlı)</b></span><input name="b" maxlength="90" placeholder="Örn. Düğün, Bodrum"></label></div>
+     <div class="y"><label class="al1"><span>E-posta <b>(yayınlanmaz)</b></span><input name="mail" type="email" inputmode="email" autocomplete="email" maxlength="120"></label><label class="al1"><span>Sipariş numarası <b>(isteğe bağlı)</b></span><input name="no" maxlength="8" placeholder="DV······" autocapitalize="characters" autocomplete="off"></label></div><input name="web" tabindex="-1" autocomplete="off" class="gzl" aria-hidden="true">
+     <p class="acl">Yorumunuzu okuyup onayladıktan sonra yayınlarız. İsminiz yorumunuzla birlikte görünür. <a href="yasal/#kvkk" target="_blank">KVKK</a></p><p class="hta" role="alert" hidden></p><button class="btn w">Yorumu gönder</button></form>`;
+    A.katAc($('#yr'), '#yorum');
+  }
+  document.addEventListener('click', e => { if (e.target.closest('[data-yaz]')) yorumAc(); });
+  $('#yr').addEventListener('submit', async e => { e.preventDefault(); const f = e.target, h = f.querySelector('.hta'), b = f.querySelector('.btn'), g = Object.fromEntries(new FormData(f)); h.hidden = true; b.disabled = true;
+    try { await istek({ islem: 'yorum', ...g }); $('#yrI').innerHTML = '<div class="tm"><img src="img/bird_full.webp" alt=""><h3 id="yrA">Teşekkür ederiz</h3><p>Yorumunuz bize ulaştı. Onayladığımızda bu sayfada görünür.</p><div class="bt"><button type="button" class="btn w" data-kap2>Tamam</button></div></div>'; } catch (x) { h.hidden = false; h.textContent = x.message; b.disabled = false; } });
+  $('#yr').addEventListener('click', e => { if (e.target.closest('[data-kap2]')) A.katKapat(); });
+
+  /* ---------- sosyal medya: kullanıcı adları panelden gelir ---------- */
+  $$('[data-sos]').forEach(a => a.addEventListener('click', e => { if (!a.dataset.var) { e.preventDefault(); A.toast('Hesabımız çok yakında açılıyor'); } }));
+  addEventListener('dv-ayar', () => { const a = A.ayar(); yorumCiz(); $$('[data-sos]').forEach(e => { const u = a[e.dataset.sos]; if (!u) return; e.dataset.var = 1; e.target = '_blank'; e.rel = 'noopener'; e.href = e.dataset.sos === 'insta' ? `https://www.instagram.com/${u}/` : `https://www.tiktok.com/@${u}`; }); });
+  if (location.hash === '#yorum') setTimeout(yorumAc, 300);
+  return { mektup, sira };
+})();

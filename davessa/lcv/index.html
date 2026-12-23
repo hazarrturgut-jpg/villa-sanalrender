@@ -6,23 +6,24 @@
 <meta name="robots" content="noindex,nofollow">
 <title>Katılım formu · The Davéssa</title><meta name="theme-color" content="#f3e9df">
 <meta property="og:title" content="Aramızda olacak mısınız?"><meta property="og:description" content="Katılım durumunuzu buradan bildirin."><meta property="og:image" content="https://villa-sanalrender.vercel.app/davessa/img/og.jpg">
-<link rel="icon" href="../img/ikon.png"><link rel="stylesheet" href="../stil.css?v=3">
+<link rel="icon" href="../img/ikon.png"><link rel="stylesheet" href="../stil.css?v=4"><script src="../dil.js?v=1"></script>
 <style>
 body{background:radial-gradient(90% 60% at 50% 0,#fffdfb,#f3e9df)}main{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:36px 20px}
 .kg{width:min(440px,100%);text-align:center;display:grid;gap:18px;justify-items:center}.kg>img{width:104px}.kg h1{font-size:clamp(38px,10vw,50px);font-style:italic;line-height:1.1;color:var(--wine)}.kg .ay2{font-size:15px;color:var(--mute);line-height:1.65}
 form{width:100%;display:grid;gap:14px;text-align:left;margin-top:10px}.iki2{display:grid;gap:9px}.iki2 button{min-height:54px;border-radius:17px;border:1px solid #5e12242e;background:#fffdfb;font-size:15px;font-weight:600;transition:.25s}.iki2 .on{background:var(--wine);border-color:var(--wine);color:var(--cream)}
 .sy{display:flex;align-items:center;justify-content:space-between;font-size:14.5px;font-weight:500}.sy div{display:flex;align-items:center;gap:6px}.sy button{width:46px;height:46px;border-radius:50%;border:1px solid #5e122433;color:var(--wine);font-size:21px;line-height:1;background:#fffdfb}.sy b{width:36px;text-align:center;font-size:19px;font-variant-numeric:tabular-nums}form .btn{min-height:55px}.imz{font-size:13px;color:var(--mute);margin-top:6px}.imz a{text-decoration:underline;text-underline-offset:3px}
+.dl2{position:absolute;z-index:3;right:16px;top:16px;}body{min-height:100vh}.kg{position:relative;z-index:2}
 </style>
 </head>
-<body><main><div class="kg" id="k"><img src="../img/bird_full.webp" alt=""><p class="ay2">Açılıyor…</p></div></main>
-<script src="../veri.js?v=3"></script>
+<body><canvas id="kalp" aria-hidden="true"></canvas><div class="dl dl2" role="group" aria-label="Dil / Language"><button type="button" data-dl="tr" lang="tr">TR</button><button type="button" data-dl="en" lang="en">EN</button></div><main><div class="kg" id="k"><img src="../img/bird_full.webp" alt=""><p class="ay2">Açılıyor…</p></div></main>
+<script src="../veri.js?v=4"></script><script src="../kalp.js?v=1"></script>
 <script>
 (()=>{const $=s=>document.querySelector(s),{kacis:K,istek}=window.DV,k=$('#k'),kod=location.hash.slice(1).toUpperCase().replace(/[^A-Z0-9]/g,'');
-const AY=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],tar=s=>{const [y,a,g]=s.split('-').map(Number);return a?`${g} ${AY[a-1]} ${y}`:''},KUS='<img src="../img/bird_full.webp" alt="">',IMZ='<p class="imz">Yanıtınızı yalnızca davet sahipleri görür. <a href="../yasal/#kvkk" target="_blank">KVKK</a></p>';
+window.DVKALP.sayfa($('#kalp'),'main','h1,p,label,button,input,textarea,.sy,img');const AY=window.DV.AY,ce=s=>window.DVD?DVD.c(s):s,tar=s=>{const [y,a,g]=s.split('-').map(Number);return a?`${g} ${AY[a-1]} ${y}`:''},KUS='<img src="../img/bird_full.webp" alt="">',IMZ='<p class="imz">Yanıtınızı yalnızca davet sahipleri görür. <a href="../yasal/#kvkk" target="_blank">KVKK</a></p>';
 let B,durum='',n=1;const mesaj=(b,m)=>{k.innerHTML=`${KUS}<h1>${b}</h1><p class="ay2">${m}</p>`};
 if(!kod)return mesaj('Link eksik','Size gönderilen linki tekrar açın.');
-istek({islem:'lcv-bilgi',kod}).then(b=>{B=b;document.title=b.ad+' · Katılım formu';if(b.kapali)return mesaj(K(b.ad),'Yanıt süresi doldu. Katılım durumunuzu davet sahiplerine doğrudan bildirebilirsiniz.');
- k.innerHTML=`${KUS}<h1>${K(b.ad)}</h1><p class="ay2">${[b.tarih&&tar(b.tarih)+(b.saat?', '+K(b.saat):''),b.mekan&&K(b.mekan)].filter(Boolean).join('<br>')}</p><p class="ay2">${b.son?tar(b.son)+' tarihine kadar yanıtlamanızı rica ederiz.':'Sizi aramızda görmek isteriz.'}</p>
+istek({islem:'lcv-bilgi',kod}).then(b=>{B=b;document.title=b.ad+' · '+ce('Katılım formu');if(b.kapali)return mesaj(K(b.ad),'Yanıt süresi doldu. Katılım durumunuzu davet sahiplerine doğrudan bildirebilirsiniz.');
+ k.innerHTML=`${KUS}<h1>${K(b.ad)}</h1><p class="ay2">${[b.tarih&&tar(b.tarih)+(b.saat?', '+K(b.saat):''),b.mekan&&K(b.mekan)].filter(Boolean).join('<br>')}</p><p class="ay2">${b.son?`<span>Son yanıt tarihi</span> ${tar(b.son)}`:'Sizi aramızda görmek isteriz.'}</p>
  <form novalidate><label class="al1"><span>Ad soyad</span><input name="ad" autocomplete="name" maxlength="80"></label><div class="iki2"><button type="button" data-v="evet">Memnuniyetle katılacağım</button><button type="button" data-v="hayir">Üzülerek katılamıyorum</button></div>${b.kisi?'<div class="sy" hidden><span>Sizinle birlikte kaç kişi?</span><div><button type="button" data-n="-1" aria-label="Azalt">−</button><b>1</b><button type="button" data-n="1" aria-label="Artır">+</button></div></div>':''}<label class="al1"><span>Mesajınız <b>(isteğe bağlı)</b></span><textarea name="m" maxlength="600"></textarea></label><p class="hta" role="alert" hidden></p><button class="btn w">Gönder</button></form>${IMZ}`}).catch(h=>mesaj('Form açılamadı',K(h.message)));
 k.addEventListener('click',e=>{const v=e.target.closest('[data-v]'),a=e.target.closest('[data-n]');if(v){durum=v.dataset.v;k.querySelectorAll('[data-v]').forEach(b=>b.classList.toggle('on',b===v));const s=$('.sy');if(s)s.hidden=durum!=='evet'}if(a){n=Math.min(10,Math.max(1,n+ +a.dataset.n));$('.sy b').textContent=n}});
 k.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,h=$('.hta'),y=m=>{h.hidden=!m;h.textContent=m||''},ad=f.ad.value.trim();y('');if(ad.length<2){y('Adınızı ve soyadınızı yazın.');return f.ad.focus()}if(!durum)return y('Katılıp katılmayacağınızı seçin.');const b=f.querySelector('.btn');b.disabled=true;

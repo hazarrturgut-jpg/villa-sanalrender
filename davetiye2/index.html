@@ -46,7 +46,7 @@ main>section#p2>.st{-webkit-mask-image:linear-gradient(#0000 28%,#000 31.5%);mas
 <main>
 
 <style>
-#p1{height:100svh;display:grid;place-items:center;position:relative;overflow:hidden}
+#p1{height:100svh;display:grid;place-items:center;place-content:center;position:relative;overflow:hidden}
 #p1 .st{width:var(--sw);flex:none}
 .dr{animation:drp 7s ease-in-out infinite;transform-origin:50% 0}
 .tx p{position:absolute;left:0;right:0;text-align:center;transform:translateY(-50%);white-space:nowrap;opacity:0;filter:blur(6px);transition:opacity 1.8s ease,filter 1.8s ease}
@@ -79,7 +79,7 @@ body.ready:not(.scrolled) .hint{opacity:.85}
 @keyframes wat{to{background-position:-200% 0}}
 .win{position:absolute;left:14%;width:72%;top:38%;height:20%;background:radial-gradient(closest-side,rgba(255,205,120,.35),transparent);mix-blend-mode:screen;animation:tw 4.5s ease-in-out infinite}
 </style>
-<section id="p3"><div class="st"><img class="bg" src="i/p3.webp" alt="Detaylar: Düğün mekânı Swissôtel The Bosphorus, İstanbul. 3 Ekim, 15:15 – 23:00">
+<section id="p3"><div class="st"><img class="bg" src="i/p3-1.webp" alt="Detaylar: Düğün mekânı Swissôtel The Bosphorus, İstanbul. 3 Ekim, 15:15 – 23:00">
   <div class="win"></div><div class="wat"></div>
   <a class="btn" style="left:13.3%" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Swiss%C3%B4tel+The+Bosphorus+Istanbul" aria-label="Yol tarifi al"></a>
   <a class="btn" id="cal" style="left:51.8%" target="_blank" rel="noopener" aria-label="Takvime ekle"></a>
@@ -125,7 +125,7 @@ body.ready:not(.scrolled) .hint{opacity:.85}
 <style>
 #re{position:fixed;top:calc(12px + env(safe-area-inset-top));right:max(12px,calc(50vw - var(--cw)/2 + 12px));z-index:9;border:1px solid rgba(92,106,46,.4);background:rgba(245,239,227,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:var(--ol);font:600 15px "Cormorant Garamond",serif;letter-spacing:.08em;padding:9px 16px;border-radius:999px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s}
 body.ready #re{opacity:1;pointer-events:auto}
-#cv{position:fixed;top:0;bottom:0;left:50%;width:var(--cw);transform:translateX(-50%);display:grid;place-items:center;z-index:8;overflow:hidden;cursor:pointer}
+#cv{position:fixed;top:0;bottom:0;left:50%;width:var(--cw);transform:translateX(-50%);display:grid;place-items:center;place-content:center;z-index:8;overflow:hidden;cursor:pointer}
 #cv .st{width:var(--sw);flex:none;overflow:visible}
 .kv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 #go{position:absolute;left:18%;width:64%;top:82.9%;height:5.6%;border:0;border-radius:3cqw;background:rgba(242,236,220,.88);color:var(--ol);font:500 3.4cqw "Cormorant Garamond",serif;letter-spacing:.32em;padding-left:.32em;cursor:pointer;box-shadow:0 4px 18px rgba(60,50,20,.18);transition:opacity .5s;animation:pul 2.6s ease-in-out infinite}

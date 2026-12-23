@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sipariş takibi · The Davéssa</title>
+<meta name="theme-color" content="#fbf7f2">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../img/ikon.png">
+<link rel="stylesheet" href="../stil.css?v=1">
+</head>
+<body>
+<header id="ust" class="dolu"><div class="wrap hd">
+ <a href="../" class="logo" aria-label="The Davéssa ana sayfa"><img class="kus" src="../img/bird_full.webp" alt="" width="46" height="37"><img class="yz w" src="../img/wordmark.webp" alt="The Davéssa"></a>
+ <a class="btn l" style="min-height:42px;padding:0 20px" href="../#koleksiyon">Tasarımlar</a>
+</div></header>
+<style>
+.sf{display:grid;grid-template-columns:1fr 1fr auto;gap:12px;align-items:end;margin-top:34px}.sf .btn{min-height:50px}
+.yl{list-style:none;margin:34px 0 0;position:relative}.yl li{position:relative;padding:0 0 26px 40px;color:#7d5a6399}.yl li::before{content:"";position:absolute;left:5px;top:5px;width:14px;height:14px;border-radius:50%;border:1.5px solid #5e122440;background:var(--paper);z-index:1}.yl li:not(:last-child)::after{content:"";position:absolute;left:12px;top:16px;bottom:-6px;width:1.5px;background:#5e122426}
+.yl .v{color:var(--ink)}.yl .v::before{background:var(--wine);border-color:var(--wine)}.yl .v:not(:last-child)::after{background:var(--wine)}.yl b{display:block;font-weight:600}.yl small{font-size:13px;color:var(--mute)}
+.kd{margin-top:36px;padding:30px;border-radius:26px;background:#fffdfb;border:1px solid var(--hair)}.kd .uu{display:flex;gap:16px;align-items:center;padding:12px 0}.kd .uu img{width:44px;height:92px;object-fit:cover;border-radius:10px}.kd .uu h3{font-size:21px;font-style:italic;color:var(--wine)}.kd .uu small{color:var(--mute)}
+@media(max-width:640px){.sf{grid-template-columns:1fr}.kd{padding:22px 20px}}
+</style>
+<main class="say"><div class="dar"><h1 class="t">Sipariş takibi</h1><p class="lead" style="margin-top:12px">Sipariş numaranızı ve siparişte verdiğiniz telefonu yazın.</p>
+<form class="sf" id="sf"><label class="al1"><span>Sipariş numarası</span><input id="no" placeholder="DV······" maxlength="8" autocapitalize="characters" autocomplete="off" required style="text-transform:uppercase"></label><label class="al1"><span>Telefon</span><input id="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required></label><button class="btn w">Göster</button></form>
+<div id="snc" aria-live="polite"></div></div></main>
+<footer class="alt"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:6px 26px;justify-content:space-between"><span>© 2026 The Davéssa</span><span style="display:flex;flex-wrap:wrap;gap:0 22px"><a href="../siparis/">Sipariş takibi</a><a href="../yasal/#on-bilgi">Ön bilgilendirme</a><a href="../yasal/#sozlesme">Satış sözleşmesi</a><a href="../yasal/#iade">İptal ve iade</a><a href="../yasal/#kvkk">KVKK</a></span></div></footer>
+<div id="to" role="status"></div>
+<script src="../veri.js?v=1"></script>
+<script>
+(()=>{const $=s=>document.querySelector(s),{kacis:K,istek,PAKET,bul,para}=window.DV;let wa='';
+if(/^#DV[A-Z0-9]{6}$/i.test(location.hash))$('#no').value=location.hash.slice(1).toUpperCase();
+istek().then(a=>wa=a.wa).catch(()=>{});
+const tar=t=>new Date(t).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'});
+$('#sf').addEventListener('submit',async e=>{e.preventDefault();const b=e.target.querySelector('button');b.disabled=true;
+ try{const s=await istek({islem:'takip',no:$('#no').value,tel:$('#tel').value});
+  const A=[['yeni','Sipariş alındı'],['odendi',s.toplam?'Ödeme alındı':'Ödeme ve onay'],['hazirlaniyor','Davetiyeniz hazırlanıyor'],['onayda','Taslak onayınızda'],['teslim','Teslim edildi']],i=A.findIndex(a=>a[0]===s.durum),z=d=>{const g=[...s.gecmis].reverse().find(x=>x.d===d);return g?tar(g.t):''};
+  $('#snc').innerHTML=`<div class="kd"><div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline"><b style="font-size:18px;letter-spacing:.05em;color:var(--wine)">${K(s.no)}</b><small style="color:var(--mute)">${tar(s.t)}${s.toplam?' · '+para(s.toplam):''}</small></div>
+  ${s.urunler.map(u=>{const d=bul(u.t)||{};return `<div class="uu"><img src="../img/${u.t?'k/'+(+u.t)+'a.webp':'bird_full.webp'}" alt="" ${u.t?'':'style="object-fit:contain"'}><div><h3>${K(d.n||u.ad)}</h3><small>${K(PAKET[u.p]||'')} · ${K(u.isim)}</small></div></div>`}).join('')}
+  ${s.durum==='iptal'?'<p class="bilgi" style="margin-top:20px">Bu sipariş iptal edildi.</p>':`<ol class="yl">${A.map((a,k)=>`<li class="${k<=i?'v':''}"><b>${a[1]}</b><small>${k<=i?z(a[0]):''}</small></li>`).join('')}</ol>`}
+  ${s.havale?`<div class="hv"><div><span><small>Tutar</small><b>${para(s.toplam)}</b></span></div><div><span><small>Alıcı</small><b>${K(s.havale.ad)}</b></span></div><div><span><small>IBAN</small><b>${K(s.havale.iban)}</b></span></div><div><span><small>Açıklama</small><b>${K(s.no)}</b></span></div></div>`:''}
+  <div class="bt" style="margin-top:22px">${s.url?`<a class="btn w" href="${K(s.url)}">Ödemeyi tamamla</a>`:''}${s.link?`<a class="btn w" target="_blank" rel="noopener" href="${K(s.link)}">${s.durum==='teslim'?'Davetiyenizi açın':'Taslağı görün'}</a>`:''}${wa?`<a class="btn l" target="_blank" rel="noopener" href="https://wa.me/${K(wa)}?text=${encodeURIComponent('Merhaba, '+s.no+' numaralı siparişim hakkında yazıyorum.')}">WhatsApp’tan yazın</a>`:''}</div></div>`;
+ }catch(h){$('#snc').innerHTML=`<p class="hta" style="margin-top:24px" role="alert">${K(h.message)}</p>`}b.disabled=false});
+})();
+</script>
+</body></html>

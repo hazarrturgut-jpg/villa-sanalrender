@@ -2,7 +2,7 @@
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Kuzey 4 Yaşında · 19.06.2027</title><meta name="theme-color" content="#a9c1b4">
-<link rel="preload" as="image" href="i/zarf.jpg"><link rel="preload" as="image" href="i/bg.jpg?v=2"><link rel="preload" as="image" href="i/la.webp"><link rel="preload" as="image" href="i/lb.webp">
+<link rel="preload" as="image" href="i/zarf.jpg"><link rel="preload" as="image" href="i/bg2.jpg"><link rel="preload" as="image" href="i/la.webp"><link rel="preload" as="image" href="i/lb.webp">
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#f3ead6;-webkit-tap-highlight-color:transparent;touch-action:manipulation;font-family:Georgia,'Times New Roman',serif}
 *{box-sizing:border-box}
@@ -43,7 +43,7 @@ body.op #rst{opacity:1;pointer-events:auto;transition-delay:1s}
 </style></head><body>
 <div id="vw"><div id="stg">
  <div id="card">
-  <img id="bg" src="i/bg.jpg?v=2" alt="Kuzey'in Doğum Günü Partisi"><canvas id="fx" width="941" height="1672" style="left:0;top:0;width:941px;height:1672px;pointer-events:none"></canvas>
+  <img id="bg" src="i/bg2.jpg" alt="Kuzey'in Doğum Günü Partisi"><img id="ttl" src="i/baslik.webp" alt="" style="position:absolute;left:100px;top:80px;width:779px;height:124px;pointer-events:none"><canvas id="fx" width="941" height="1672" style="left:0;top:0;width:941px;height:1672px;pointer-events:none"></canvas>
   <div id="sb"></div><div class="ly" id="lb"><img src="i/lb.webp" alt=""></div>
   <div id="sa"></div><div class="ly" id="la"><img src="i/la.webp" alt=""><canvas></canvas></div>
  </div>
@@ -74,7 +74,7 @@ vec2 u=(p+o)/S;gl_FragColor=texture2D(T,clamp(u,.5/S,1.-.5/S));}`));
  let ok=null;return{start(){if(ok===null)ok=init();if(!ok||on)return;on=true;raf=requestAnimationFrame(draw)},stop(){on=false;cancelAnimationFrame(raf);raf=0}}}
 
 function layout(){const VW=innerWidth;VH=innerHeight;W=Math.min(VW,480);document.documentElement.style.setProperty('--W',W+'px');
- const s=Math.max(W/941,VH/1672);$('stg').style.transform=`translate(${(W-941*s)/2}px,${(VH-1672*s)/2}px) scale(${s})`}
+ const s=Math.max(W/941,VH/1672);$('stg').style.transform=`translate(${(W-941*s)/2}px,${(VH-1672*s)/2}px) scale(${s})`;/* uzun ekranda başlık kenarlardan kesilmesin */const tk=Math.min(1,W/s*.9/779);$('ttl').style.transform=`translate(${470.5-489.5}px,0) scale(${tk})`}
 addEventListener('resize',layout);layout();
 const im=$('la').querySelector('img');const wa=Warp(im,$('la').querySelector('canvas'),[
  [455,100,95,85,410,245,3.2,0,0,0,.42,0],[520,275,62,60,505,375,3.5,0,0,-4,.7,.9],[615,300,80,70,625,380,3,0,0,0,.5,2],

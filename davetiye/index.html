@@ -42,7 +42,7 @@ body.ready.scrolled .hint{opacity:0}
 <main id="m">
 
 <style>
-#p1{height:100svh;display:grid;place-items:center;position:relative;overflow:hidden}
+#p1{height:100svh;display:grid;place-items:center;place-content:center;position:relative;overflow:hidden}
 #p1 .st{width:var(--sw)}
 .ch{position:absolute;left:27.84%;top:11.96%;width:44.42%;height:22.73%;transform-origin:49.8% 1.3%;animation:sway 7s ease-in-out -1.75s infinite}
 .tx p{position:absolute;left:0;right:0;text-align:center;transform:translateY(-50%);margin:0;white-space:nowrap;opacity:0;filter:blur(6px);transition:opacity 1.6s ease,filter 1.6s ease}
@@ -177,7 +177,7 @@ body.ready .hint{opacity:.9}
 #re{position:fixed;top:calc(12px + env(safe-area-inset-top));right:max(12px,calc(50vw - var(--cw)/2 + 12px));z-index:9;border:1px solid rgba(168,122,63,.5);background:rgba(250,242,230,.88);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#6b4120;font:600 15px "Cormorant Garamond",serif;letter-spacing:.08em;padding:9px 16px;border-radius:999px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s}
 body.ready #re{opacity:1;pointer-events:auto}
 
-#cv{position:fixed;top:0;bottom:0;left:50%;width:var(--cw);transform:translateX(-50%);display:grid;place-items:center;z-index:8;overflow:hidden}
+#cv{position:fixed;top:0;bottom:0;left:50%;width:var(--cw);transform:translateX(-50%);display:grid;place-items:center;place-content:center;z-index:8;overflow:hidden}
 #cv .st{width:var(--sw);flex:none;overflow:visible;container-type:inline-size;perspective:1700px}
 .pk{position:absolute;inset:0;background:url(i/kapak_ns.webp) 0 0/100% 100%;clip-path:polygon(0 0,50% 52%,100% 0,100% 100%,0 100%);transition:transform 4s cubic-bezier(.65,0,.35,1) .3s;filter:drop-shadow(0 -3px 6px rgba(90,58,28,.22))}
 .flap{position:absolute;inset:0;transform-origin:50% 0;transform-style:preserve-3d;transition:transform 4s cubic-bezier(.65,0,.35,1) .3s,opacity 1.2s 3s;z-index:3}
@@ -204,7 +204,7 @@ body.noanim *,body.noanim *::before,body.noanim *::after{transition:none!importa
   <div class="st">
     <div class="pk"></div>
     <div class="flap"><div class="fr"></div><div class="bk"></div><button id="seal" aria-label="Davetiyeyi aç"></button></div>
-    <div class="tap">Açmak için mühre dokunun</div>
+    <div class="tap" style="color:#7a5227;font-weight:600">Açmak için mühre dokunun</div>
   </div>
 </div>
 

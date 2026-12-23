@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mina 1 Yaşında</title>
+<meta name="theme-color" content="#ecd9ce">
+<meta name="description" content="Mina’nın doğum günü partisine davetlisiniz.">
+<meta property="og:title" content="Mina 1 Yaşında"><meta property="og:description" content="Mina’nın Doğum Günü Partisi · 12 Haziran 2027, 16.00 · Türkbükü, Bodrum"><meta property="og:image" content="https://villa-sanalrender.vercel.app/davetiye25/og.jpg">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#ecd9ce;overflow:hidden}
+.bg{position:fixed;inset:-40px;background:url(sayfa.jpg) center/cover;filter:blur(30px);opacity:.55}
+/* Telefonda ekranı doldurur, geniş ekranda ortada 9:16 durur */
+#sahne{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);aspect-ratio:9/16;width:max(100vw,56.25vh);width:max(100vw,56.25dvh);overflow:hidden}
+@media(min-aspect-ratio:2/3){#sahne{width:auto;height:100vh;height:100dvh}}
+#sahne>*{position:absolute}
+.tam{inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#kapak{transition:opacity .7s ease}.acildi #kapak{transition:opacity .25s linear}
+#son{opacity:0;transition:opacity .8s ease}
+.yazi{opacity:0;transform:translateY(10px);transition:opacity 1.1s ease,transform 1.3s cubic-bezier(.2,.7,.2,1);margin:0}
+.yazi img,#dokun{display:block;width:100%;height:auto}
+.goster{opacity:1;transform:none}
+#dokun{left:21.041%;top:91.268%;width:57.917%;animation:nefes 2.6s ease-in-out infinite;transition:opacity .35s}
+@keyframes nefes{50%{opacity:.5}}
+#ac{inset:0;width:100%;height:100%;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#ac:focus-visible{outline:3px solid #6a2060;outline-offset:-8px}
+#buton{visibility:hidden;border-radius:99px}#buton.goster{visibility:visible}
+#buton:focus-visible{outline:3px solid #6a2060;outline-offset:3px}
+.acildi #kapak,.acildi #dokun{opacity:0;animation:none;pointer-events:none}
+#basa{left:calc(max(0px,(100% - 100vw)/2) + 12px);top:12px;display:flex;align-items:center;gap:6px;min-height:36px;padding:0 13px 0 10px;border:1px solid #6a206059;border-radius:99px;background:#fff6f1e0;color:#6a2060;font:500 14px/1 Georgia,'Times New Roman',serif;cursor:pointer;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility .8s;-webkit-tap-highlight-color:transparent}
+#basa::after{content:"";position:absolute;inset:-6px}
+#basa.goster{opacity:1;visibility:visible}
+#basa:focus-visible{outline:3px solid #6a2060;outline-offset:2px}
+.acildi #ac{display:none}
+#ac{touch-action:manipulation}
+#bekle{left:50%;top:93.5%;width:30px;height:30px;margin:-15px;border-radius:50%;border:2px solid #6a206033;border-top-color:#6a2060;opacity:0;pointer-events:none;transition:opacity .3s;animation:don .9s linear infinite}
+@keyframes don{to{transform:rotate(1turn)}}
+#bekle.goster{opacity:1;transform:none}.acildi #bekle{opacity:0}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#isik{inset:0;width:100%;height:100%;pointer-events:none}
+.yama{transform:none;transition:opacity .4s linear}
+</style></head><body>
+<div class="bg"></div>
+<main id="sahne">
+<video id="video" class="tam" preload="auto" playsinline disablepictureinpicture></video>
+<img id="kapak" class="tam" src="kapak.jpg" alt="">
+<img id="son" class="tam" src="sayfa.jpg" alt="">
+<canvas id="isik" width="540" height="960"></canvas>
+<img id="dokun" src="dokun.webp" alt="">
+<img class="yazi yama" data-sn="12.37" src="b1.webp" alt="" style="left:23.148%;top:12.083%;width:7.870%"><img class="yazi yama" data-sn="12.37" src="b2.webp" alt="" style="left:68.056%;top:12.083%;width:10.185%">
+<h1 class="yazi" data-sn="12.35" style="left:27.949%;top:14.175%;width:43.677%"><img src="isim.webp" alt="Mina 1 Yaşında"></h1>
+<p class="yazi" data-sn="12.95" style="left:22.104%;top:33.313%;width:55.048%"><img src="davet.webp" alt="Mina’nın Doğum Günü Partisine Davetlisiniz."></p>
+<p class="yazi" data-sn="13.35" style="left:29.756%;top:39.892%;width:39.957%"><img src="yer.webp" alt="Türkbükü, Bodrum. 12 Haziran 2027, 16.00"></p>
+<a id="buton" class="yazi" data-sn="13.75" style="left:32.306%;top:46.531%;width:34.644%" target="_blank" rel="noopener" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Mina%201%20Ya%C5%9F%C4%B1nda&amp;dates=20270612T160000/20270612T190000&amp;ctz=Europe/Istanbul&amp;location=T%C3%BCrkb%C3%BCk%C3%BC%2C%20Bodrum"><img src="buton.webp" alt="Takvime Ekle"></a>
+<i id="bekle"></i>
+<button id="ac" aria-label="Açmak için dokununuz"></button>
+<button id="basa"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5"/><path d="M4 3.5v5h5"/></svg>Başa dön</button>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i), v=$('video'), sahne=$('sahne');
+const yazilar=[...document.querySelectorAll('.yazi')];
+// Video kapak ekrandayken önceden iner; dokununca beklemeden, tek dokunuşta oynar
+let iptal=new AbortController(), kaynak=false;
+const bagla=u=>{if(!kaynak){kaynak=true;v.src=u;v.load()}};
+fetch('acilis.mp4',{signal:iptal.signal}).then(r=>r.ok?r.blob():Promise.reject()).then(b=>bagla(URL.createObjectURL(new Blob([b],{type:'video/mp4'})))).catch(()=>bagla('acilis.mp4'));
+// Kart gelince arkadaki ışıklar yumuşakça yanıp söner
+const ic=$('isik').getContext('2d');let isikAcik=false,son_=0;
+const N=[[28,152],[62,118],[142,103],[186,126],[902,196],[884,226],[806,242],[852,284],[923,360],[906,409],[826,497],[868,582],[902,600],[48,756],[56,828],[872,824],[90,362],[70,420],[118,420],[884,520],[30,590],[905,770],[250,72],[700,80],[840,110],[330,135]].map((p,i)=>({x:p[0]*540/941,y:p[1]*960/1672,h:i*2.4,w:.7+(i*37%10)/11,r:7+(i*53%9)}));
+const isikAc=()=>{if(isikAcik)return;isikAcik=true;requestAnimationFrame(isik)};
+const isik=z=>{if(!isikAcik)return;requestAnimationFrame(isik);if(z-son_<33)return;son_=z;const t=z/1000;ic.clearRect(0,0,540,960);
+ for(const p of N){const a=Math.pow(Math.max(0,Math.sin(t*p.w+p.h)),4);if(a<.02)continue;const r=p.r*(1+a),g=ic.createRadialGradient(p.x,p.y,0,p.x,p.y,r);g.addColorStop(0,`rgba(255,250,232,${.95*a})`);g.addColorStop(.25,`rgba(255,232,190,${.45*a})`);g.addColorStop(1,'rgba(255,225,180,0)');ic.fillStyle=g;ic.fillRect(p.x-r,p.y-r,2*r,2*r)}};
+let hazir=false, bitti=false, calisiyor=false, tur=0;
+const goster=t=>yazilar.forEach(y=>{if(t>=+y.dataset.sn)y.classList.add('goster')});
+const son=()=>{$('basa').classList.add('goster');isikAc()};
+// Kapak, videonun ilk karesi ekrana gelmeden kalkmaz: geçiş yeri görünmez
+const basladi=()=>{if(!hazir){hazir=true;$('bekle').classList.remove('goster');sahne.classList.add('acildi')}};
+const takip=n=>{if(n!==tur||bitti)return;if(v.currentTime>.02)basladi();goster(v.currentTime);if(!v.ended)requestAnimationFrame(()=>takip(n))};
+// Video oynatılamazsa davetiye yine açılır
+const yedek=n=>{if(n!==tur||bitti)return;bitti=true;v.pause();basladi();$('son').style.opacity=1;yazilar.forEach((y,i)=>setTimeout(()=>{if(n===tur)y.classList.add('goster')},500+i*350));setTimeout(()=>{if(n===tur)son()},2200)};
+const ac=()=>{
+  if(calisiyor)return;calisiyor=true;const n=++tur;
+  $('dokun').style.animation='none';$('dokun').style.opacity=0;
+  if(!kaynak){bagla('acilis.mp4');iptal.abort()} // henüz inmediyse akışla başlar
+  setTimeout(()=>{if(!hazir&&n===tur)$('bekle').classList.add('goster')},450);
+  v.play().then(()=>takip(n)).catch(()=>yedek(n));
+  setTimeout(()=>{if(!hazir)yedek(n)},25000);
+};
+// Parmak hafif kaysa da sayılır
+$('ac').onclick=ac;$('ac').addEventListener('touchend',e=>{if(e.cancelable)e.preventDefault();ac()},{passive:false});
+v.onerror=()=>{if(calisiyor)yedek(tur)};
+// Kart durduktan sonra yazılar sırayla gelir
+v.onended=()=>{if(!calisiyor)return;const n=tur,d=v.duration;yazilar.forEach(y=>setTimeout(()=>{if(n===tur)y.classList.add('goster')},Math.max(0,(+y.dataset.sn-d)*1000)));setTimeout(()=>{if(n===tur)son()},1900)};
+// Başa dön: kapak yumuşakça geri gelir, video arkada başa sarılır
+$('basa').onclick=()=>{
+  const n=++tur;v.pause();isikAcik=false;ic.clearRect(0,0,540,960);
+  $('basa').classList.remove('goster');yazilar.forEach(y=>y.classList.remove('goster'));
+  sahne.classList.remove('acildi');
+  setTimeout(()=>{if(n!==tur)return;v.currentTime=0;$('son').style.opacity=0;hazir=bitti=calisiyor=false;$('dokun').style.animation='';$('dokun').style.opacity='';$('ac').focus({preventScroll:true})},800);
+};
+}
+</script></body></html>

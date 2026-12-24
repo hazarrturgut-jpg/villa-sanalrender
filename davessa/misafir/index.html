@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <title>Misafir listesi · The Davéssa</title><meta name="theme-color" content="#fbf7f2">
-<link rel="icon" href="../img/ikon.png"><link rel="stylesheet" href="../stil.css?v=13"><script src="../dil.js?v=12"></script>
+<link rel="icon" href="../img/ikon.png"><link rel="stylesheet" href="../stil.css?v=14"><script src="../dil.js?v=13"></script>
 <style>
 body{background:var(--paper)}.gr{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px}.gr form{width:min(400px,100%);display:grid;gap:16px;text-align:center}.gr img{width:130px;margin:0 auto}.gr .t{font-size:38px}.gr .al1{text-align:left}
 .mu{display:flex;align-items:center;justify-content:space-between;padding:20px 0}.mu .logo{color:var(--wine)}.mu .logo .yz.w{display:block}.mu>div{display:flex;gap:8px}.mu .btn{min-height:42px;padding:0 18px;font-size:13.5px}
@@ -27,10 +27,11 @@ body{background:var(--paper)}.gr{min-height:100vh;min-height:100svh;display:grid
 .lnk{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 16px;border-radius:16px;background:#fffdfb;border:1px solid var(--hair);font-size:14px}.lnk span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hl{display:grid;gap:0}.hl div{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--hair);font-size:15px;font-weight:500}.hl div:first-child{border:0}.hl small{display:block;color:var(--mute);font-weight:400;font-size:13.5px}
 @media(max-width:1020px){.zl{grid-template-columns:1fr 1fr}}
 @media(max-width:860px){.mw{width:calc(100% - 32px)}.mu .btn{padding:0 13px;font-size:13px}.kb{grid-template-columns:1fr;border-radius:28px}.zl{grid-template-columns:1fr;gap:9px}.isl{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;margin-bottom:32px}.isl button{flex:none}.isl .so{margin:0}.sz{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}.sz .ar1{flex:0 0 74vw}.sz>*{flex:none}.pc{align-items:flex-end}.pk1{width:100%;border-radius:28px 28px 0 0;padding:26px 20px calc(22px + env(safe-area-inset-bottom));max-height:92%}.lb .btn{min-height:42px;padding:0 16px;font-size:13px}}
+.orn{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;margin:0 0 14px;padding:13px 20px;border-radius:18px;background:#f3e3cd;color:#5e1224;font-size:14px;line-height:1.5}.orn b{font:italic 500 18px/1.2 var(--serif)}.orn span{flex:1 1 260px}
 </style>
 </head>
 <body><div id="kok"></div><div class="pc" id="pc" role="dialog" aria-modal="true"><div class="pk1" id="pk"></div></div><div id="to" role="status"></div>
-<script src="../veri.js?v=11"></script>
+<script src="../veri.js?v=11"></script><script src="ornek.js?v=1"></script>
 <script>
 (()=>{'use strict';
 const $=s=>document.querySelector(s),{kacis:K,istek}=window.DV,kok=$('#kok'),pc=$('#pc'),pk=$('#pk');
@@ -38,7 +39,7 @@ const kod=(location.hash.slice(1).match(/^[A-Za-z0-9]{10}$/)||[''])[0].toUpperCa
 let ot='';try{ot=localStorage.getItem(YER)||''}catch(e){}
 let B=null,L=[],sz='',ar='',tr='',yn=false,acik=false;
 const kaydet=t=>{ot=t;try{t?localStorage.setItem(YER,t):localStorage.removeItem(YER)}catch(e){}};
-const ist=g=>istek(g,{'x-misafir':ot}).catch(h=>{if(h.kod===401&&ot){kaydet('');giris(h.message)}throw h});
+const ORN=window.DVORNEK,ist=g=>ORN?ORN.ist(g):istek(g,{'x-misafir':ot}).catch(h=>{if(h.kod===401&&ot){kaydet('');giris(h.message)}throw h});
 let tT;const toast=m=>{const t=$('#to');t.textContent=m;t.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>t.classList.remove('on'),2600)};
 const AY=window.DV.AY,ce=s=>window.DVD?DVD.c(s):s,tar=s=>{const [y,a,g]=s.split('-').map(Number);return a?`${g} ${AY[a-1]}${y!==new Date().getFullYear()?' '+y:''}`:''};
 const gunK=s=>{const [y,a,g]=s.split('-').map(Number),n=new Date();return Math.round((new Date(y,a-1,g)-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5)},once=t=>{const d=Math.floor((Date.now()-t)/864e5),s=Math.floor((Date.now()-t)/36e5);return d>0?d+' gün önce':s>0?s+' saat önce':'az önce'};
@@ -56,7 +57,7 @@ const satir=m=>`<button class="zk ${m.d}" data-m="${m.id}">${zarf(m.d)}<span><b>
 function liste(){const l=suzul();return l.length?l.map(satir).join(''):`<div class="bs bos1" style="padding:52px 20px"><h3>${L.length?'Aramanıza uyan misafir yok':'Listeniz henüz boş'}</h3><p>${L.length?'Filtreyi değiştirip tekrar bakın.':'Davetiyeden gelen yanıtlar buraya düşer. İsterseniz davetlilerinizi önceden ekleyin, kimin yanıt vermediğini de görün.'}</p>${L.length?'':'<button class="btn w" data-i="yap">Davetlileri ekle</button>'}</div>`}
 function ciz(){const e=say('evet'),y=say('yok'),h=say('hayir'),t=say(),nk=B.son?gunK(B.son):null,bg=B.tarih?gunK(B.tarih):null,yl=L.filter(m=>m.y).length,el=L.length>yl,odak=document.activeElement&&document.activeElement.id==='ara';document.title=B.ad+' · '+ce('Misafir listesi');
  const KAT_=t>600?Math.ceil(t/600):1,kb=Math.round(Math.max(9,Math.min(30,Math.sqrt(150000/Math.max(1,t/KAT_))*.62))),kl=['evet','yok','hayir'].flatMap(d=>{let a=[];for(const m of L.filter(x=>x.d===d))for(let q=0;q<m.k;q++)a.push(`<i class="${d}${sz&&sz!==d?' sn':''}" data-m="${m.id}"></i>`);return a.filter((_,q)=>q%KAT_===0)}).join('');
- kok.innerHTML=`<div class="mw"><div class="mu"><a class="logo" href="../"><img class="kus" src="../img/bird_full.webp" alt=""><img class="yz w" src="../img/wordmark.webp" alt="The Davéssa"></a><div><div class="dl" role="group" aria-label="Dil / Language"><button type="button" data-dl="tr" lang="tr">TR</button><button type="button" data-dl="en" lang="en">EN</button></div><button class="btn l" data-i="sifre">Şifre</button><button class="btn l" data-i="cik">Çıkış</button></div></div>
+ kok.innerHTML=`<div class="mw"><div class="mu"><a class="logo" href="../"><img class="kus" src="../img/bird_full.webp" alt=""><img class="yz w" src="../img/wordmark.webp" alt="The Davéssa"></a><div><div class="dl" role="group" aria-label="Dil / Language"><button type="button" data-dl="tr" lang="tr">TR</button><button type="button" data-dl="en" lang="en">EN</button></div>${ORN?'<a class="btn l" href="../">Siteye dön</a>':'<button class="btn l" data-i="sifre">Şifre</button><button class="btn l" data-i="cik">Çıkış</button>'}</div></div>${ORN?'<p class="orn"><b>Örnek liste</b><span>Düğün davetiyenizde LCV’yi seçtiğinizde misafir listeniz böyle görünür. İsimler kurgudur, dilediğiniz gibi deneyin.</span></p>':''}
  <section class="kb"><div><h1>${K(B.ad)}</h1><p class="gn1">${[B.tarih&&tar(B.tarih),bg===null?'':bg>0?bg+' gün kaldı':bg===0?'Bugün':''].filter(Boolean).map(x=>`<span>${x}</span>`).join(' · ')||'Misafir listeniz'}</p>
   <div class="by1"><b>${e}</b><span>kişi geliyor<small>${t} davetli</small></span></div>
   <div class="ls"><button data-s="${sz==='evet'?'':'evet'}" class="${sz==='evet'?'on':''}"><i class="evet"></i><span>Gelecek</span><b>${e}</b></button><button data-s="${sz==='yok'?'':'yok'}" class="${sz==='yok'?'on':''}"><i></i><span>Yanıt bekleniyor</span><b>${y}</b></button><button data-s="${sz==='hayir'?'':'hayir'}" class="${sz==='hayir'?'on':''}"><i class="hayir"></i><span>Gelemeyecek</span><b>${h}</b></button></div></div>
@@ -108,6 +109,7 @@ document.addEventListener('submit',async e=>{e.preventDefault();const f=e.target
 addEventListener('keydown',e=>{if(e.key==='Escape'&&acik)kapat()});addEventListener('hashchange',()=>location.reload());
 setInterval(()=>{if(B&&!acik&&!document.hidden&&!(document.activeElement&&document.activeElement.id==='ara'))yukle().catch(()=>{})},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&B&&!acik)yukle().catch(()=>{})});
-if(ot&&kod)yukle().catch(h=>{if(!B)giris(h.kod===401?h.message:h.message)});else giris();
+if(ORN){document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"],a[href*="/lcv/"],[data-kop]');if(a){e.preventDefault();e.stopPropagation();toast('Örnek listede mesaj ve link çalışmaz')}},true);yukle();setTimeout(function g(){if(acik||document.hidden)return setTimeout(g,3000);const m=ORN.yanit();if(m)yukle().then(()=>toast(`${m.ad}: ${ce('Gelecek')}, ${m.k} ${ce('kişi')}`))},7000)}
+else if(ot&&kod)yukle().catch(h=>{if(!B)giris(h.kod===401?h.message:h.message)});else giris();
 })();
 </script></body></html>

@@ -261,20 +261,24 @@ async function ilgi() {
   const h = json(await redis(['GET', 'dv:ist'])); if (h) return h;
   const [C, N] = await Promise.all([sayacOku(), redis(['ZREVRANGE', 'dv:liste', 0, 149])]), S = N.length ? (await redis(['MGET', ...N.map(n => 'dv:s:' + n)])).map(json).filter(Boolean) : [], o = {}, p = {}, s = {}, son = [], sinirT = Date.now() - 30 * GUN * 1000, g0 = new Date(sinirT + 3 * 3600e3).toISOString().slice(0, 10);
   for (const g in C) if (g > g0) for (const k in C[g]) { const q = k[0] === 'o' ? o : k[0] === 's' ? p : null, u = k.slice(1); if (q && u) q[u] = (q[u] || 0) + C[g][k]; }
-  for (const x of S) if (x.t > sinirT && x.kaynak !== 'elle' && x.durum !== 'iptal') { const al = PARALI.includes(x.durum), t = al ? (x.gecmis.find(g => PARALI.includes(g.d)) || x).t : x.t; x.urunler.forEach((u, n) => { if (al) s[u.t] = (s[u.t] || 0) + 1; if (al || Date.now() - t < 3 * GUN * 1000) son.push({ i: ozet(x.no + n + al).slice(0, 10), e: al ? 'a' : 'r', u: u.t, k: x.kim || '', yer: x.yer || '', t, ...(al && x.gor ? { ad: gorAd(x.musteri.ad) } : {}) }); }); }
-  const y = { o, p, s, son: son.sort((a, b) => b.t - a.t).slice(0, 30) }; await redis(['SET', 'dv:ist', JSON.stringify(y), 'EX', 600]); return y;
+  for (const x of S) if (x.t > sinirT && x.durum !== 'iptal') { const al = PARALI.includes(x.durum), t = al ? (x.gecmis.find(g => PARALI.includes(g.d)) || x).t : x.t; x.urunler.forEach((u, n) => { if (al) s[u.t] = (s[u.t] || 0) + 1; if (x.kaynak !== 'elle' && (al || Date.now() - t < 3 * GUN * 1000)) son.push({ i: ozet(x.no + n + al).slice(0, 10), e: al ? 'a' : 'r', u: u.t, k: x.kim || '', yer: x.yer || '', t, ...(al && x.gor ? { ad: gorAd(x.musteri.ad) } : {}) }); }); }
+  const y = { o, p, s, son: son.sort((a, b) => b.t - a.t).slice(0, 30) }; await redis(['SET', 'dv:ist', JSON.stringify(y), 'EX', 120]); return y;
 }
 const acikIlgi = i => i && { o: i.o, p: i.p, s: i.s };
 // kendi hareketiniz size gösterilmez; bakma bir gün, sepet yedi gün sonra akıştan düşer
+// o an sitede olanlar: tek listede "tasarım:rastgele kod" (0 = ana sayfa), 75 saniye haber gelmeyen düşer. n = o tasarıma bakan herkes, c = sizden başka bakanlar, z = sitedeki kişi
+async function buradakiler(t, id, onceki) {
+  const z = Date.now(), R = await redisler([['ZREM', 'dv:cn', `${Number(onceki) || 0}:${id}`], ['ZADD', 'dv:cn', z, `${t}:${id}`], ['ZREMRANGEBYSCORE', 'dv:cn', 0, z - 75000], ['ZREVRANGE', 'dv:cn', 0, 4999], ['EXPIRE', 'dv:cn', 300]]), c = {}, K = new Set(); let n = 0;
+  for (const x of R[3] || []) { const [u, k] = String(x).split(':'); K.add(k); if (+u === t) n++; if (+u && k !== id) c[u] = (c[u] || 0) + 1; } return { n: n || 1, c, z: K.size || 1 };
+}
 async function akis(b, ip) {
-  await sinir('akis', ip, 400, 3600); const k = kimOf(b.id), z = Date.now(), [L, i] = await Promise.all([redis(['LRANGE', 'dv:ak', 0, 119]), ilgi()]);
-  return { akis: [...(L || []).map(json).filter(x => x && z - x.t < (x.e === 'b' ? 1 : 7) * GUN * 1000), ...i.son].filter(x => !k || x.k !== k).sort((p, q) => q.t - p.t).slice(0, 24).map(x => ({ i: x.i, e: x.e, u: x.u, yer: x.yer, ad: x.ad, sn: Math.max(0, Math.round((z - x.t) / 1000)) })) };
+  await sinir('akis', ip, 400, 3600); const k = kimOf(b.id), z = Date.now(); if (!k) throw hata(400, 'Geçersiz istek.'); const [L, i, h] = await Promise.all([redis(['LRANGE', 'dv:ak', 0, 119]), ilgi(), buradakiler(0, k, b.e)]);
+  return { ...h, akis: [...(L || []).map(json).filter(x => x && z - x.t < (x.e === 'b' ? 1 : 7) * GUN * 1000), ...i.son].filter(x => x.k !== k).sort((p, q) => q.t - p.t).slice(0, 24).map(x => ({ i: x.i, e: x.e, u: x.u, yer: x.yer, ad: x.ad, sn: Math.max(0, Math.round((z - x.t) / 1000)) })) };
 }
 async function sepetYaz(b, ip, req) { await sinir('olay', ip, 40, 3600); const u = Number(b.u); if (!TASARIM.has(u)) throw hata(400, 'Geçersiz istek.'); await akisYaz('s', u, kimOf(b.id), yerOf(req)); return { ok: true }; }
-// aynı anda aynı tasarıma bakanlar: rastgele oturum kodu, 70 saniye sonra düşer
 async function canliBak(b, ip, req) {
   await sinir('canli', ip, 400, 3600); const t = Number(b.u), id = kimOf(b.id); if (!TASARIM.has(t) || !id) throw hata(400, 'Geçersiz istek.');
-  const k = 'dv:c:' + t, z = Date.now(), R = await redisler([['ZADD', k, z, id], ['ZREMRANGEBYSCORE', k, 0, z - 70000], ['ZCARD', k], ['EXPIRE', k, 120]]); if (b.ilk) await akisYaz('b', t, id, yerOf(req)); return { n: Number(R[2]) || 1 };
+  const h = await buradakiler(t, id, b.e); if (b.ilk) await akisYaz('b', t, id, yerOf(req)); return h;
 }
 /* ---------- panelden elle sipariş ---------- */
 const listelerAc = async s => { const S = []; if (['odendi', 'hazirlaniyor', 'onayda', 'teslim'].includes(s.durum)) for (let i = 0; i < s.urunler.length; i++) if (s.urunler[i].b && s.urunler[i].b.lcv && !s.urunler[i].lk) S.push(await listeAc(s, i)); return S; };
@@ -286,7 +290,7 @@ async function elleEkle(b) {
   const durum = DURUM.has(b.durum) ? b.durum : 'yeni', g = std ? 'std' : DUGUN.has(t) ? 'dugun' : 'diger', isim = metin(b.isim, 120) || mu.ad;
   const s = { no: '', t: simdi, durum, musteri: mu, urunler: [{ t, ad: metin(b.urun, 60), g, fiyat: f, isim, tarih: TARIH(b.tarih), saat: /^\d\d:\d\d$/.test(b.saat) ? b.saat : '', mekan: metin(b.mekan, 200), not: metin(b.not, 1000), b: b.lcv ? { lcv: { son: '', kisi: true } } : {}, ek: [] }], toplam: f, odeme: 'elle', link: '', notum: '', dil: 'tr', gecmis: [{ d: 'yeni', t: simdi }, ...(durum !== 'yeni' ? [{ d: durum, t: simdi }] : [])], kaynak: 'elle' };
   for (let i = 0; ; i++) { s.no = yeniNo(); if (await redis(['SET', `dv:s:${s.no}`, JSON.stringify(s), 'NX'])) break; if (i > 5) throw new Error('no'); }
-  await redis(['ZADD', 'dv:liste', s.t, s.no]); const sifreler = await listelerAc(s); if (sifreler.length) await redis(['SET', `dv:s:${s.no}`, JSON.stringify(s), 'XX']); return { siparis: s, sifreler };
+  await redis(['DEL', 'dv:ist']); await redis(['ZADD', 'dv:liste', s.t, s.no]); const sifreler = await listelerAc(s); if (sifreler.length) await redis(['SET', `dv:s:${s.no}`, JSON.stringify(s), 'XX']); return { siparis: s, sifreler };
 }
 
 module.exports = async (req, res) => {
@@ -335,7 +339,7 @@ module.exports = async (req, res) => {
       case 'misafir-cikis': { await redis(['DEL', 'dv:lo:' + ozet(String(req.headers['x-misafir'] || ''))]); return res.status(200).json({ ok: true }); }
       case 'giris': {
         await sinir('giris', ip, 10, 900);
-        if (!(await sifreDogru(b.sifre))) throw hata(401, 'Şifre yanlış.');
+        if (!(await sifreDogru(b.sifre)) && !(await sifreDogru(String(b.sifre || '').trim()))) throw (await redis(['EXISTS', 'dv:sifre'])) ? hata(401, 'Şifre yanlış. “Göster”e dokunup yazdığınızı kontrol edin.') : hata(409, 'Panel şifresi henüz belirlenmemiş. Önce size verilen şifre belirleme linkini açın.');
         return res.status(200).json({ oturum: await oturumAc() });
       }
       case 'kurulum': { // panel şifresini ilk kez belirleme; anahtar bir kez çalışır

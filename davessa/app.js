@@ -54,7 +54,7 @@ let suz = ''; kategoriCiz();
 /* gizli tasarımlar da çizilir, görünmez; panelde açılınca sayfa yenilenmeden belirir */
 $('#grid').innerHTML = [...T, ...HEP.filter(d => !T.includes(d))].map(d => `<article class="kt1 rv" ${T.includes(d) ? '' : 'hidden'} data-c="${d.c}" data-d="${d.c2 || ''}" data-u="${d.u}">
  <button class="kr" style="--z:${(window.DVZ || {})[d.u] || '#e9dcd0'}" data-on="${d.u}" aria-label="${d.n} tasarımını önizle"><span class="ets">${etiket(d)}</span><span class="tel"><img src="${R}${d.u}a.webp" alt="" loading="lazy" decoding="async"><img class="b" src="${R}${d.u}b.webp" alt="" loading="lazy" decoding="async"><i class="cpr" aria-hidden="true"><b>© The Davéssa</b><small>Telif hakkı saklıdır</small></i></span></button>
- <h3>${d.n}</h3><b class="fy" hidden></b><p>${d.t}</p><div class="al"><button class="btn w" data-on="${d.u}">Önizle</button><button class="btn l" data-ek="${d.u}" aria-label="${d.n} tasarımını sepete ekle">Sepete ekle</button></div></article>`).join('');
+ <h3>${d.n}</h3><b class="fy" hidden></b><span class="bkn" data-bk="${d.u}" hidden></span><p>${d.t}</p><div class="al"><button class="btn w" data-on="${d.u}">Önizle</button><button class="btn l" data-ek="${d.u}" aria-label="${d.n} tasarımını sepete ekle">Sepete ekle</button></div></article>`).join('');
 function fiyatYaz() { $$('#grid .kt1').forEach(e => { const u = +e.dataset.u, f = taban(AYAR, u, gz(u) ? 1 : 0), b = e.querySelector('.fy'); b.hidden = !f; b.textContent = f ? para(f) : ''; }); }
 function suzgec(k, git) {
   suz = k; fiyatYaz(); $$('#flt .cp').forEach(b => { const s = b.dataset.k === k; b.classList.toggle('on', s); b.setAttribute('aria-pressed', s); if (s) $('#flt').scrollTo({ left: b.offsetLeft - 60, behavior: 'smooth' }); });

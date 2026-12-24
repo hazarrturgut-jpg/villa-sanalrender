@@ -53,7 +53,9 @@ const EKB = Object.fromEntries(Object.keys(EK).map(k => [k, { k: k === 'dil' || 
 const KARTB = Object.fromEntries([...Object.keys(URUN), ...Object.keys(EK)].map(k => [k, '']));
 const BOS = { fiyat: { dugun: 0, diger: 0, std: 0 }, ek: EKB, kart: KARTB, wa: '', mail: '', insta: '', tiktok: '', havale: { ad: '', banka: '', iban: '' }, satici: { unvan: '', adres: '', vergi: '', mersis: '', tel: '' }, teslim: '' };
 // tasarıma özel fiyat: anahtar tasarım numarası (Save the Date olarak satılan nişan tasarımında sonuna s). f: fiyat, l: Shopify linki. Panelden değişir
-const OZELB = { 4: { f: 5000, l: '' }, 22: { f: 3000, l: '' }, 24: { f: 3000, l: '' } };
+// her satır bir fiyat paketi: panelde son kayıttan sonra eklenen paketler kayıtlı fiyatların üstüne yazılır, panelden kaydedince panel geçerli olur
+const PAKET = [{ 4: 5000, 22: 3000, 24: 3000 }, { 26: 3000, 2: 4500, 7: 4500, 23: 3500 }];
+const ozelOku = a => { const o = {}, v = a.ozv ?? (a.ozel ? 1 : 0); for (const [k, x] of Object.entries(a.ozel || {})) o[k] = { f: +(x || {}).f || 0, l: (x || {}).l || '' }; PAKET.slice(v).forEach(p => { for (const k in p) o[k] = { l: (o[k] || {}).l || '', f: p[k] }; }); return o; };
 const ozelK = (t, std) => t + (std && NISANLIK.has(t) ? 's' : ''), ozelGec = k => /^\d{1,2}s?$/.test(k) && TASARIM.has(parseInt(k, 10));
 async function ayarOku() {
   const a = json(await redis(['GET', 'dv:ayar'])) || {}, o = {};
@@ -61,7 +63,7 @@ async function ayarOku() {
     if (typeof BOS[k] !== 'object') { o[k] = a[k] || BOS[k]; continue; }
     o[k] = {}; for (const q in BOS[k]) o[k][q] = (a[k] || {})[q] ?? BOS[k][q]; // eski paket alanları okunmaz
   }
-  o.ozel = a.ozel && typeof a.ozel === 'object' ? a.ozel : OZELB; return o;
+  o.ozel = ozelOku(a); o.ozv = PAKET.length; return o;
 }
 // Shopify "Create checkout link" bağlantısı: https://magaza.com/cart/123456:1
 function kartCoz(u) {
@@ -84,7 +86,7 @@ function ayarTemizle(b) {
   for (const p in URUN) o.fiyat[p] = tl((b.fiyat || {})[p], URUN[p]);
   for (const e in EK) { const x = (b.ek || {})[e] || {}; o.ek[e] = { k: ['yok', 'diger', 'hep'].includes(x.k) ? x.k : EKB[e].k, f: tl(x.f, EK[e]) }; }
   for (const p in KARTB) { const k = metin((b.kart || {})[p], 400); if (k && !kartCoz(k)) throw hata(400, `${URUN[p] || EK[p]} için ödeme linki tanınmadı. Shopify'da ürünü açıp "Create checkout link" ile kopyaladığınız linki yapıştırın.`); o.kart[p] = k; }
-  o.ozel = {}; for (const [k, x] of Object.entries(b.ozel && typeof b.ozel === 'object' ? b.ozel : OZELB)) { if (!ozelGec(k)) continue; const f = tl((x || {}).f, 'Tasarım'), l = metin((x || {}).l, 400); if (l && !kartCoz(l)) throw hata(400, 'Tasarıma özel ödeme linki tanınmadı. Shopify\'da ürünü açıp "Create checkout link" ile kopyaladığınız linki yapıştırın.'); if (f || l) o.ozel[k] = { f, l }; }
+  o.ozv = PAKET.length; o.ozel = {}; for (const [k, x] of Object.entries(b.ozel && typeof b.ozel === 'object' ? b.ozel : ozelOku({}))) { if (!ozelGec(k)) continue; const f = tl((x || {}).f, 'Tasarım'), l = metin((x || {}).l, 400); if (l && !kartCoz(l)) throw hata(400, 'Tasarıma özel ödeme linki tanınmadı. Shopify\'da ürünü açıp "Create checkout link" ile kopyaladığınız linki yapıştırın.'); if (f || l) o.ozel[k] = { f, l }; }
   const hostlar = new Set([...Object.values(o.kart), ...Object.values(o.ozel).map(x => x.l)].filter(Boolean).map(k => kartCoz(k).host)); if (hostlar.size > 1) throw hata(400, 'Ödeme linkleri aynı mağazadan olmalı.');
   let w = rakam(b.wa); if (w) { if (w.startsWith('00')) w = w.slice(2); if (w.length === 11 && w[0] === '0') w = '9' + w; if (w.length === 10 && w[0] === '5') w = '90' + w; if (w.length < 10 || w.length > 15) throw hata(400, 'WhatsApp numarası geçersiz.'); } o.wa = w;
   o.mail = metin(b.mail, 120); if (o.mail && !/^\S+@\S+\.\S+$/.test(o.mail)) throw hata(400, 'E-posta adresi geçersiz.');

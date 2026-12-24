@@ -8,7 +8,7 @@ const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKE
 const KURULUM = '7097c64943bdb4def77c544b80d591b2fd1fe9eb4973105f560dc44e82c457d7';
 const URUN = { dugun: 'Düğün davetiyesi', std: 'Save the Date', diger: 'Diğer kutlama davetiyesi' };
 const EK = { muzik: 'Müzik', harita: 'Konum ve harita', dil: 'Ek dil', lcv: 'LCV formu ve misafir listesi', dilek: 'Dilek ve temenniler', sayac: 'Geri sayım', program: 'Program', menu: 'Yemek menüsü', iban: 'Hediye hesabı', acilis: 'Açılış animasyonu', hikaye: 'Hikâyemiz', dress: 'Dress code', domain: 'Domain' };
-const DUGUN = new Set([2, 4, 7]), STD = new Set([11, 13, 14, 19, 21, 22, 24]), COCUK = new Set([5, 6, 12, 15, 18, 25]); // davessa/veri.js içindeki katalogla aynı
+const DUGUN = new Set([2, 4, 7]), STD = new Set([11, 13, 14, 19, 21, 22, 24]); // davessa/veri.js içindeki katalogla aynı
 const NISANLIK = new Set([19]); // hem Save the Date hem nişan olarak satılan tasarım
 const CIFT = new Set([...DUGUN, ...STD, 1, 3, 8, 27, 28]);
 const TASARIM = new Set([...DUGUN, ...STD, 5, 6, 9, 12, 15, 16, 17, 18, 20, 23, 25, 26]);
@@ -57,13 +57,16 @@ const BOS = { fiyat: { dugun: 0, diger: 0, std: 0 }, ek: EKB, kart: KARTB, wa: '
 const PAKET = [{ 4: 5000, 22: 3000, 24: 3000 }, { 26: 3000, 2: 4500, 7: 4500, 23: 3500 }, { 11: 2500, 21: 3000, 5: 3000, 20: 2500, 18: 3000, 19: 2500, '19s': 2500, 25: 3000, 17: 2500, 13: 3000, 14: 3000, 16: 2500, 9: 2500, 6: 3000, 12: 2500, 15: 2500 }];
 const ozelOku = a => { const o = {}, v = a.ozv ?? (a.ozel ? 1 : 0); for (const [k, x] of Object.entries(a.ozel || {})) o[k] = { f: +(x || {}).f || 0, l: (x || {}).l || '' }; PAKET.slice(v).forEach(p => { for (const k in p) o[k] = { l: (o[k] || {}).l || '', f: p[k] }; }); return o; };
 const ozelK = (t, std) => t + (std && NISANLIK.has(t) ? 's' : ''), ozelGec = k => /^\d{1,2}s?$/.test(k) && TASARIM.has(parseInt(k, 10));
+// eklerin ücreti. f: fiyat, d: düğün davetiyesindeki farklı fiyat, dl: onun Shopify linki
+const EKPAKET = { domain: { k: 'hep', f: 1500 }, muzik: { k: 'diger', f: 500 }, dil: { k: 'hep', f: 300, d: 500 } };
+const ekD = (a, g, k) => g === 'dugun' && a.ek[k].d > 0;
 async function ayarOku() {
   const a = json(await redis(['GET', 'dv:ayar'])) || {}, o = {};
   for (const k in BOS) {
     if (typeof BOS[k] !== 'object') { o[k] = a[k] || BOS[k]; continue; }
     o[k] = {}; for (const q in BOS[k]) o[k][q] = (a[k] || {})[q] ?? BOS[k][q]; // eski paket alanları okunmaz
   }
-  o.ozel = ozelOku(a); o.ozv = PAKET.length; return o;
+  o.ozel = ozelOku(a); if ((a.ekv || 0) < 1) for (const k in EKPAKET) o.ek[k] = { ...o.ek[k], ...EKPAKET[k] }; o.ozv = PAKET.length; o.ekv = 1; return o;
 }
 // Shopify "Create checkout link" bağlantısı: https://magaza.com/cart/123456:1
 function kartCoz(u) {
@@ -72,8 +75,8 @@ function kartCoz(u) {
   return x.protocol === 'https:' && m ? { host: x.host, id: m[1] } : null;
 }
 const acikAyar = a => ({
-  fiyat: a.fiyat, ozel: Object.fromEntries(Object.entries(a.ozel).filter(([, x]) => x.f > 0).map(([k, x]) => [k, { f: x.f, k: !!kartCoz(x.l || '') }])), ek: a.ek, wa: a.wa, mail: a.mail, insta: a.insta, tiktok: a.tiktok, teslim: a.teslim, satici: a.satici,
-  odeme: { kart: Object.keys(a.kart).filter(k => kartCoz(a.kart[k])), havale: !!(a.havale.iban && a.havale.ad) }
+  fiyat: a.fiyat, ozel: Object.fromEntries(Object.entries(a.ozel).filter(([, x]) => x.f > 0).map(([k, x]) => [k, { f: x.f, k: !!kartCoz(x.l || '') }])), ek: Object.fromEntries(Object.entries(a.ek).map(([k, x]) => [k, { k: x.k, f: x.f, ...(x.d ? { d: x.d } : {}) }])), wa: a.wa, mail: a.mail, insta: a.insta, tiktok: a.tiktok, teslim: a.teslim, satici: a.satici,
+  odeme: { kart: [...Object.keys(a.kart).filter(k => kartCoz(a.kart[k])), ...Object.keys(a.ek).filter(k => kartCoz(a.ek[k].dl || '')).map(k => k + '_d')], havale: !!(a.havale.iban && a.havale.ad) }
 });
 function ibanTamam(s) {
   s = s.replace(/\s/g, '').toUpperCase(); if (!/^[A-Z]{2}\d{2}[A-Z0-9]{11,30}$/.test(s)) return false;
@@ -84,10 +87,10 @@ function ayarTemizle(b) {
   const o = JSON.parse(JSON.stringify(BOS));
   const tl = (v, ad) => { const f = Math.round(Number(v) || 0); if (f < 0 || f > 1e6) throw hata(400, `${ad} fiyatı geçersiz.`); return f; };
   for (const p in URUN) o.fiyat[p] = tl((b.fiyat || {})[p], URUN[p]);
-  for (const e in EK) { const x = (b.ek || {})[e] || {}; o.ek[e] = { k: ['yok', 'diger', 'hep'].includes(x.k) ? x.k : EKB[e].k, f: tl(x.f, EK[e]) }; }
+  for (const e in EK) { const x = (b.ek || {})[e] || {}; o.ek[e] = { k: ['yok', 'diger', 'hep'].includes(x.k) ? x.k : EKB[e].k, f: tl(x.f, EK[e]) }; const d = tl(x.d, EK[e]), dl = metin(x.dl, 400); if (dl && !kartCoz(dl)) throw hata(400, `${EK[e]}, düğün için ödeme linki tanınmadı.`); if (d) o.ek[e].d = d; if (dl) o.ek[e].dl = dl; }
   for (const p in KARTB) { const k = metin((b.kart || {})[p], 400); if (k && !kartCoz(k)) throw hata(400, `${URUN[p] || EK[p]} için ödeme linki tanınmadı. Shopify'da ürünü açıp "Create checkout link" ile kopyaladığınız linki yapıştırın.`); o.kart[p] = k; }
-  o.ozv = PAKET.length; o.ozel = {}; for (const [k, x] of Object.entries(b.ozel && typeof b.ozel === 'object' ? b.ozel : ozelOku({}))) { if (!ozelGec(k)) continue; const f = tl((x || {}).f, 'Tasarım'), l = metin((x || {}).l, 400); if (l && !kartCoz(l)) throw hata(400, 'Tasarıma özel ödeme linki tanınmadı. Shopify\'da ürünü açıp "Create checkout link" ile kopyaladığınız linki yapıştırın.'); if (f || l) o.ozel[k] = { f, l }; }
-  const hostlar = new Set([...Object.values(o.kart), ...Object.values(o.ozel).map(x => x.l)].filter(Boolean).map(k => kartCoz(k).host)); if (hostlar.size > 1) throw hata(400, 'Ödeme linkleri aynı mağazadan olmalı.');
+  o.ozv = PAKET.length; o.ekv = 1; o.ozel = {}; for (const [k, x] of Object.entries(b.ozel && typeof b.ozel === 'object' ? b.ozel : ozelOku({}))) { if (!ozelGec(k)) continue; const f = tl((x || {}).f, 'Tasarım'), l = metin((x || {}).l, 400); if (l && !kartCoz(l)) throw hata(400, 'Tasarıma özel ödeme linki tanınmadı. Shopify\'da ürünü açıp "Create checkout link" ile kopyaladığınız linki yapıştırın.'); if (f || l) o.ozel[k] = { f, l }; }
+  const hostlar = new Set([...Object.values(o.kart), ...Object.values(o.ozel).map(x => x.l), ...Object.values(o.ek).map(x => x.dl)].filter(Boolean).map(k => kartCoz(k).host)); if (hostlar.size > 1) throw hata(400, 'Ödeme linkleri aynı mağazadan olmalı.');
   let w = rakam(b.wa); if (w) { if (w.startsWith('00')) w = w.slice(2); if (w.length === 11 && w[0] === '0') w = '9' + w; if (w.length === 10 && w[0] === '5') w = '90' + w; if (w.length < 10 || w.length > 15) throw hata(400, 'WhatsApp numarası geçersiz.'); } o.wa = w;
   o.mail = metin(b.mail, 120); if (o.mail && !/^\S+@\S+\.\S+$/.test(o.mail)) throw hata(400, 'E-posta adresi geçersiz.');
   for (const k of ['insta', 'tiktok']) { const v = metin(b[k], 200).replace(/^https?:\/\/(www\.)?(instagram|tiktok)\.com\//i, '').replace(/[/?#].*$/, '').replace(/^@/, ''); if (v && !/^[\w.]{2,30}$/.test(v)) throw hata(400, (k === 'insta' ? 'Instagram' : 'TikTok') + ' kullanıcı adı geçersiz.'); o[k] = v; }
@@ -103,10 +106,10 @@ const yeniNo = () => 'DV' + Array.from({ length: 6 }, () => HARF[crypto.randomIn
 const ucretli = (a, g, k) => a.ek[k].k === 'hep' || (a.ek[k].k === 'diger' && g !== 'dugun');
 // Davetiyenin seçilen bölümleri: yalnızca bilinen alanlar, sınırlı uzunlukta
 const TARIH = v => /^\d{4}-\d\d-\d\d$/.test(v) ? v : '';
-function bolumTemizle(b, g, t) {
+function bolumTemizle(b, g) {
   b = b && typeof b === 'object' ? b : {}; const o = {}, O = k => b[k] && typeof b[k] === 'object' ? b[k] : b[k] ? {} : null;
   const d = Array.isArray(b.dil) ? [...new Set(b.dil.map(x => metin(x, 24)).filter(Boolean))].slice(0, 5) : []; if (d.length) o.dil = d;
-  if (O('muzik') && !COCUK.has(t)) o.muzik = { ad: metin(b.muzik.ad, 160), link: metin(b.muzik.link, 300), bas: metin(b.muzik.bas, 12) };
+  if (O('muzik')) o.muzik = { ad: metin(b.muzik.ad, 160), link: metin(b.muzik.link, 300), bas: metin(b.muzik.bas, 12) };
   if (O('domain')) o.domain = { ad: metin(b.domain.ad, 80).toLowerCase() };
   if (g === 'dugun') {
     if (O('sayac')) o.sayac = { y: metin(b.sayac.y, 120) };
@@ -120,10 +123,10 @@ function bolumTemizle(b, g, t) {
   }
   return o;
 }
-const eklerOf = (a, g, b) => Object.keys(EK).filter(k => b[k] && ucretli(a, g, k)).map(k => ({ k, n: k === 'dil' ? b.dil.length : 1, f: a.ek[k].f }));
+const eklerOf = (a, g, b) => Object.keys(EK).filter(k => b[k] && ucretli(a, g, k)).map(k => ({ k, n: k === 'dil' ? b.dil.length : 1, f: ekD(a, g, k) ? a.ek[k].d : a.ek[k].f }));
 function kartUrl(a, s) {
   const say = {}; let host = ''; const ekle = (p, n, l) => { const k = kartCoz((l === undefined ? a.kart[p] : l) || ''); if (!k) return false; host = k.host; say[k.id] = (say[k.id] || 0) + n; return true; };
-  for (const u of s.urunler) { if (!u.g || !(u.oz ? ekle('', 1, (a.ozel[u.oz] || {}).l || '') : ekle(u.g, 1))) return null; for (const e of u.ek || []) if (!ekle(e.k, e.n)) return null; }
+  for (const u of s.urunler) { if (!u.g || !(u.oz ? ekle('', 1, (a.ozel[u.oz] || {}).l || '') : ekle(u.g, 1))) return null; for (const e of u.ek || []) if (!(ekD(a, u.g, e.k) ? ekle('', e.n, a.ek[e.k].dl || '') : ekle(e.k, e.n))) return null; }
   const q = new URLSearchParams(); q.set('checkout[email]', s.musteri.mail); q.set('note', 'The Davéssa sipariş no: ' + s.no); q.set('attributes[siparis_no]', s.no);
   return `https://${host}/cart/${Object.entries(say).map(([i, n]) => `${i}:${n}`).join(',')}?${q}`;
 }
@@ -139,7 +142,7 @@ async function siparisAl(b, ip) {
   const a = await ayarOku();
   const urunler = L.map(u => {
     const t = Number(u.t); if (!TASARIM.has(t) || (u.std ? !STD.has(t) : STD.has(t) && !NISANLIK.has(t))) throw hata(400, 'Sepette tanınmayan bir ürün var.');
-    const g = u.std ? 'std' : DUGUN.has(t) ? 'dugun' : 'diger', bl = bolumTemizle(u.b, g, t), ek = eklerOf(a, g, bl);
+    const g = u.std ? 'std' : DUGUN.has(t) ? 'dugun' : 'diger', bl = bolumTemizle(u.b, g), ek = eklerOf(a, g, bl);
     const oz = ozelK(t, !!u.std), of = +(a.ozel[oz] || {}).f || 0, taban = of || a.fiyat[g];
     const fiyatli = taban > 0 && ek.every(e => e.f > 0), fiyat = fiyatli ? taban + ek.reduce((x, e) => x + e.f * e.n, 0) : 0;
     return { t, ad: metin(u.ad, 60), g, ...(of ? { oz } : {}), fiyat, isim: metin(u.isim, 120), tarih: TARIH(u.tarih), saat: /^\d\d:\d\d$/.test(u.saat) ? u.saat : '', mekan: metin(u.mekan, 200), not: metin(u.not, 1000), b: bl, ek };

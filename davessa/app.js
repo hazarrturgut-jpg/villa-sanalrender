@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const { KAT, BOLUM, OZ, T, MUZIK, parca, ORNEK, AY, bul, kat, grup, sade, bolumler, ucretli, hesap, taban, ozelK, yol, para, kacis, istek } = window.DV;
+const { KAT, BOLUM, OZ, T, MUZIK, parca, ORNEK, AY, bul, kat, grup, sade, bolumler, ucretli, hesap, taban, ozelK, ekF, yol, para, kacis, istek } = window.DV;
 const D = window.DVD || { en: false, c: s => s }, ce = s => D.c(s);
 const R = 'img/k/', html = document.documentElement;
 const oku = (d, k, y) => { try { return JSON.parse(d.getItem(k)) ?? y; } catch (e) { return y; } };
@@ -150,12 +150,12 @@ function ekle(u, s, sessiz, el) {
 }
 /* seçilen bölümler: kapatılanın yazdıkları saklanır ama siparişe gitmez */
 const bilgi = x => BIL.u[kod(x.u, x.s)] = { ...onYaz(x), ...(BIL.u[kod(x.u, x.s)] || {}) };
-function secili(x) { const b = bilgi(x).b || {}, o = {}; for (const q of bolumler(x.u)) { const y = b[q.k]; if (!y || !y.on) continue; if (q.k === 'dil') { if ((y.l || []).length) o.dil = y.l; } else o[q.k] = y; } return o; }
+function secili(x) { const b = bilgi(x).b || {}, o = {}; for (const q of bolumler(x.u)) { const y = b[q.k]; if (!y || !y.on) continue; if (q.k === 'dil') { if ((y.l || []).length) o.dil = y.l; } else o[q.k] = q.k === 'domain' ? { ...y, ad: adDuz(y.ad) } : y; } return o; }
 function tutar(x) { return hesap(AYAR, grup(bul(x.u), x.s), secili(x), taban(AYAR, x.u, x.s)); }
 const toplam = () => { let t = 0; for (const x of SEP) { const f = tutar(x).toplam; if (!f) return 0; t += f; } return t; };
 function yontemler() {
   if (!toplam()) return []; const L = [];
-  if (SEP.every(x => { const t = tutar(x), o = (AYAR.ozel || {})[ozelK(x.u, x.s)]; return (o && o.f ? o.k : AYAR.odeme.kart.includes(grup(bul(x.u), x.s))) && t.ek.every(e => AYAR.odeme.kart.includes(e.k)); })) L.push(['kart', 'Kredi veya banka kartı', 'Shopify’ın güvenli ödeme sayfasında ödersiniz. Kart bilgileriniz bize ulaşmaz.']);
+  if (SEP.every(x => { const t = tutar(x), o = (AYAR.ozel || {})[ozelK(x.u, x.s)]; return (o && o.f ? o.k : AYAR.odeme.kart.includes(grup(bul(x.u), x.s))) && t.ek.every(e => AYAR.odeme.kart.includes(e.k + (e.d ? '_d' : ''))); })) L.push(['kart', 'Kredi veya banka kartı', 'Shopify’ın güvenli ödeme sayfasında ödersiniz. Kart bilgileriniz bize ulaşmaz.']);
   if (AYAR.odeme.havale) L.push(['havale', 'Havale / EFT', 'Hesap bilgileri ve sipariş numaranız bir sonraki ekranda çıkar.']);
   return L;
 }
@@ -168,7 +168,7 @@ const minik = x => `<img src="${R}${x.u}a.webp" alt="">`;
 const urAd = x => ce(bul(x.u).n) + (x.s ? ', Save the Date' : '');
 /* seçilen ek hizmetin sağında ücreti yazar */
 const ucr = e => e.f ? '+' + para(e.f * e.n) : 'Ücretli';
-const ekSat = x => { const s = secili(x), g = grup(bul(x.u), x.s), t = tutar(x); return bolumler(x.u).filter(q => ['muzik', 'domain', 'dil'].includes(q.k) && s[q.k]).map(q => { const e = t.ek.find(y => y.k === q.k), n = bOzet(q.k, (bilgi(x).b || {})[q.k], x); return `<div class="ez"><span><i>${q.ad}</i>${n ? `<small>${kacis(n)}</small>` : ''}</span><b>${e ? ucr(e) : 'Ücretsiz'}</b></div>`; }).join(''); };
+const ekSat = x => { const s = secili(x), g = grup(bul(x.u), x.s), t = tutar(x); return bolumler(x.u).filter(q => ['muzik', 'domain', 'dil'].includes(q.k) && s[q.k]).map(q => { const e = t.ek.find(y => y.k === q.k), n = bOzet(q.k, (bilgi(x).b || {})[q.k], x) || (q.k === 'domain' ? ce('Adresi birlikte seçeriz') : ''); return `<div class="ez"><span><i>${q.ad}</i>${n ? `<small>${kacis(n)}</small>` : ''}</span><b>${e ? ucr(e) : 'Ücretsiz'}</b></div>`; }).join(''); };
 
 function ciz() {
   const gv = $('#gv'), sa = $('#sa'), son = adim === 5, dg = DG(), bl = dg.length > 0; $('#adm').hidden = son || !SEP.length;
@@ -218,9 +218,12 @@ let ackB = '';
 /* ilk girişte temel bölümler açık gelir; ücretli olan kendiliğinden açılmaz */
 function bIlk(x) { const v = bilgi(x); if (v.ilk) return; v.ilk = 1; for (const k of ['acilis', 'sayac', 'harita']) if (!ucretli(AYAR, 'dugun', k)) bv(x, k).on = 1; bKaydet(); }
 const ong = (x, k) => { const d = bv(x, k); if (k === 'muzik' && !d.id) { d.id = parca(x.u); d.ad = (MUZIK.find(m => m.id === d.id) || {}).ad; delete d.link; } if (k === 'program' && !d.l) d.l = PROG.map(([s, m]) => ({ s, m: ce(m) })); if (k === 'lcv') { if (d.kisi === undefined) d.kisi = true; const t = bilgi(x).tarih; if (d.son === undefined) { d.son = ''; if (t) { const q = new Date(t + 'T12:00:00'); q.setDate(q.getDate() - 14); if (q > new Date()) d.son = q.toISOString().slice(0, 10); } } } return d; };
-const rozetF = (g, k) => { if (!ucretli(AYAR, g, k)) return '<i class="uz">Ücretsiz</i>'; const f = +(AYAR.ek[k] || {}).f || 0; return f ? `<i class="uz p">+${para(f)}${k === 'dil' ? ` / ${ce('dil')}` : ''}</i>` : '<i class="uz p">Ücretli</i>'; };
+const rozetF = (g, k) => { if (!ucretli(AYAR, g, k)) return '<i class="uz">Ücretsiz</i>'; const f = ekF(AYAR, g, k); return f ? `<i class="uz p">+${para(f)}${k === 'dil' ? ` / ${ce('dil')}` : ''}</i>` : '<i class="uz p">Ücretli</i>'; };
 const ba = (ad, et, v, o) => alan('b.' + ad, et, v, o);
 const harfle = s => String(s || '').toLocaleLowerCase('tr-TR').replace(/[çğıöşüâîû]/g, c => 'cgiosuaiu'['çğıöşüâîû'.indexOf(c)]).normalize('NFD').replace(/[^a-z0-9]/g, '');
+/* yazılan adresin internette görüneceği hâli */
+const adDuz = s => { let a = String(s || '').trim().toLocaleLowerCase('tr-TR').replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '').split('.').map(q => q.split('-').map(harfle).filter(Boolean).join('-')).filter(Boolean).join('.'); return a && !/\.[a-z]{2,}$/.test(a) ? a + '.com' : a; };
+addEventListener('input', e => { const i = e.target; if (!/domain\.ad$/.test(i.name || '')) return; const k = i.closest('[data-bk]') || document, b = k.querySelector('[data-adb]'); if (b) b.textContent = adDuz(i.value) || b.dataset.adb; });
 /* alan adı önerisi: kutlamaya ve yazılan isme göre. Lara ve Hazar, Doruk’un sünneti, Mina 1 yaşında, kız mı erkek mi */
 const alanOrn = x => {
   const d = bul(x.u), c = kat(d, x.s), t = String(bilgi(x).isim || ''), p = t.split(/,|\s+(?:ve|and|&|\+)\s+/i).map(q => q.trim()).filter(Boolean), [oi, oy] = ORNEK[x.u] || ['Lara', ''], ilk = (q, y) => (/\p{L}+/u.exec(String(q || '').replace(/^(bebek|baby)\s+/i, '')) || [y])[0], ad = ilk(p[0], oi), yas = t ? (/(\d{1,3})/.exec(t) || [])[1] || '' : oy, h = harfle, en = D.en;
@@ -233,7 +236,8 @@ const alanOrn = x => {
 };
 function bAlan(k, d, x) {
   if (k === 'muzik') { const S = d.id || parca(x.u); return `<div class="mzb">Parçalarımız</div><div class="mzl" role="radiogroup" aria-label="Parçalarımız">${MUZIK.map(m => `<div class="${S === m.id ? 'on' : ''}"><button type="button" class="cal ${sesId === m.id ? 'on' : ''}" data-cal="${m.id}" aria-label="${m.ad} parçasını dinle"><svg class="a" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="b" viewBox="0 0 24 24"><path d="M7 5.5h3.4v13H7zM13.6 5.5H17v13h-3.4z"/></svg></button><button type="button" class="sec" role="radio" aria-checked="${S === m.id}" data-muz="${m.id}"><b>${m.ad}</b><small>${m.k}</small></button><i></i></div>`).join('')}</div>`; }
-  if (k === 'domain') return `${ba('domain.ad', 'İstediğiniz adres', d.ad, { ist: 1, max: 80, ph: alanOrn(x), ek: 'autocapitalize="none" autocomplete="off" spellcheck="false" inputmode="url"' })}<p class="acl">Adresin boş olup olmadığına bakıp size haber veririz.</p>`;
+  if (k === 'domain') return `${ba('domain.ad', 'İstediğiniz adres', d.ad, { ist: 1, max: 80, ph: alanOrn(x), ek: 'autocapitalize="none" autocomplete="off" spellcheck="false" inputmode="url"' })}<div class="adb"><div aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="10.5" width="12" height="9" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span data-adb="${alanOrn(x)}">${adDuz(d.ad) || alanOrn(x)}</span></div><small>Misafiriniz bu adresi görür</small></div>
+     <dl class="adl"><div><dt>Adresi siz seçersiniz</dt><dd>Türkçe harf ve boşluk kullanılmaz; ç yerine c, ş yerine s yazılır. Boş olup olmadığına biz bakarız, doluysa yakın seçenekler göndeririz.</dd></div><div><dt>Kurulumu biz yaparız</dt><dd>Adresi alır, davetiyenize bağlarız. Sizin bir şey yapmanız gerekmez.</dd></div><div><dt>Bir yıl açık kalır</dt><dd>Alınan adres sonradan değiştirilemez, bu yüzden yazımını önce size onaylatırız.</dd></div></dl><p class="acl">Domain zorunlu değildir. Almazsanız davetiyeniz aynı şekilde çalışır, size The Davéssa linkiyle gelir.</p>`;
   if (k === 'dil') { const L = d.l || [], b = L.find(y => !DIL.includes(y)) || ''; return `<div class="chp">${DIL.map(y => `<button type="button" class="cp ${L.includes(y) ? 'on' : ''}" aria-pressed="${L.includes(y)}" data-dil="${y}">${y}</button>`).join('')}</div>${ba('dil.b', 'Başka bir dil', b, { ist: 1, max: 24, ph: 'Örn. İspanyolca' })}`; }
   if (k === 'hikaye') return ba('hikaye.m', 'Hikâyenizi anlatın', d.m, { uzun: 1, max: 1500, ph: 'Nasıl tanıştınız, evlenmeye nasıl karar verdiniz?' }) + '<p class="acl">Kısa notlar da yeterli, metni davetiyenize göre düzenleriz.</p>';
   if (k === 'dress') return `<div class="chp">${GIY.map(y => `<button type="button" class="cp ${d.s === y ? 'on' : ''}" aria-pressed="${d.s === y}" data-giy="${y}">${y}</button>`).join('')}</div>${ba('dress.n', 'Kıyafet notunuz', d.n, { ist: 1, max: 300, ph: 'Örn. Beyaz giyilmemesini rica ederiz' })}`;
@@ -245,13 +249,13 @@ function bAlan(k, d, x) {
   return '';
 }
 function bOzet(k, d, x) {
-  d = d || {}; if (k === 'dil') return (d.l || []).map(ce).join(', '); if (k === 'muzik') return ce((MUZIK.find(m => m.id === (d.id || parca(x.u))) || {}).ad || ''); if (k === 'domain') return d.ad || '';
+  d = d || {}; if (k === 'dil') return (d.l || []).map(ce).join(', '); if (k === 'muzik') return ce((MUZIK.find(m => m.id === (d.id || parca(x.u))) || {}).ad || ''); if (k === 'domain') return adDuz(d.ad);
   if (k === 'lcv') return d.son ? `${ce('Son yanıt')} ${tarihYaz(d.son)}` : ''; if (k === 'program') return (d.l || []).filter(q => q.m).map(q => (q.s ? q.s + ' ' : '') + q.m).join(', ');
   if (k === 'hikaye') return d.m || ''; if (k === 'dress') return [d.s && ce(d.s), d.n].filter(Boolean).join(', '); if (k === 'iban') return d.iban || ''; if (k === 'harita') return d.adres || bilgi(x).mekan || ''; return d.y || '';
 }
 const SOR = { muzik: ['Müzik ister misiniz?', 'Önizlemede duyduğunuz gibi, davetiyeniz açılırken seçtiğiniz parça çalar.'], domain: ['Domain ister misiniz?'], dil: ['Ek dil ister misiniz?', 'Yabancı misafirleriniz davetiyeyi kendi dilinde de okur.'] };
 function bKart(q, x) {
-  const g = grup(bul(x.u), x.s), d = (bilgi(x).b || {})[q.k] || {}, S = sade(x.u), on = !!d.on, form = q.k !== 'acilis', ac = on && form && (S || ackB === kod(x.u, x.s) + q.k), oz = bOzet(q.k, d, x), [ad, a0] = S ? SOR[q.k] : [q.ad, q.a], a = q.k === 'domain' ? `Domain, davetiyenizin internetteki adresidir. Davetiyeniz ${alanOrn(x)} gibi yalnızca size ait bir adreste açılır.` : a0;
+  const g = grup(bul(x.u), x.s), d = (bilgi(x).b || {})[q.k] || {}, S = sade(x.u), on = !!d.on, form = q.k !== 'acilis', ac = on && form && (S || ackB === kod(x.u, x.s) + q.k), oz = bOzet(q.k, d, x), [ad, a0] = S ? SOR[q.k] : [q.ad, q.a], a = q.k === 'domain' ? `Davetiyenizin internetteki kendi adresi. Misafirinize uzun bir link yerine ${alanOrn(x)} gönderirsiniz.` : a0;
   return `<div class="bk ${on ? 'on' : ''} ${ac ? 'ac' : ''}" data-bk="${q.k}"><div class="bh"><span class="im">${q.i}</span><div><h4>${ad}${rozetF(g, q.k)}</h4><p>${on && oz && !ac && !S ? kacis(oz) : a}</p></div><button type="button" class="sv" role="switch" aria-checked="${on}" aria-label="${ad}" data-bs></button></div>${ac ? `<div class="bf">${bAlan(q.k, d, x)}${S ? '' : '<button type="button" class="kop" data-bd>Tamam</button>'}</div>` : on && form ? '<button type="button" class="kop dz" data-bd>Düzenle</button>' : ''}</div>`;
 }
 function bolumCiz() {
@@ -278,7 +282,7 @@ const kapX = c => { const k = c.closest('[data-x]'); if (!k) return null; const 
 let ses = null, sesId = ''; const sesDur = () => { sesId = ''; if (ses) { ses.pause(); ses = null; } $$('.cal.on').forEach(b => b.classList.remove('on')); };
 /* açık önizlemedeki davetiyenin müziği */
 const dvm = f => { for (const e of [ek, bek]) try { const w = e.querySelector('iframe'); if (w && w.contentWindow.DVM) f(w.contentWindow.DVM); } catch (q) {} };
-const muzikSec = x => { if (bul(x.u).ck) return 'yok'; const y = (bilgi(x).b || {}).muzik; return y && y.on && y.id ? y.id : parca(x.u); };
+const muzikSec = x => { const y = (bilgi(x).b || {}).muzik; return y && y.on && y.id ? y.id : parca(x.u); };
 document.addEventListener('click', e => {
   const t = e.target; if (!t.closest) return; if (t.closest('[data-by="a"]')) { $('#byo').classList.add('mob'); byBoy(); return; }
   const c = t.closest('[data-bk]'), x = c && kapX(c); if (!x) return; const k = c.dataset.bk, id = kod(x.u, x.s) + k;
@@ -360,7 +364,7 @@ function ayarKur(a) {
   AYAR = { ...AYAR, ...a, odeme: { kart: [], havale: false, ...(a.odeme || {}) } };
   if (AYAR.teslim) $('#qTes').textContent = `${ce('Bilgileriniz bize ulaştıktan sonra davetiyenizi hazırlayıp onayınıza sunma süremiz:')} ${ce(AYAR.teslim)}.`;
   $('#altI').innerHTML = (AYAR.wa ? `<a target="_blank" rel="noopener" href="https://wa.me/${AYAR.wa}">WhatsApp</a>` : '') + (AYAR.mail ? `<a href="mailto:${kacis(AYAR.mail)}">${kacis(AYAR.mail)}</a>` : '');
-  fiyatYaz(); if (acik && acik.id === 'on') { formlar(); oDugme(); } if (acik && acik.id === 'sp' && adim === 1) ciz(); olay('dv-ayar');
+  fiyatYaz(); { const f = ekF(AYAR, 'diger', 'domain'); $('#qDom').textContent = f ? `${ce('Ücreti bütün davetiyelerde aynıdır:')} ${para(f)}.` : ''; } if (acik && acik.id === 'on') { formlar(); oDugme(); } if (acik && acik.id === 'sp' && adim === 1) ciz(); olay('dv-ayar');
 }
 window.DVA = { katAc, katKapat, onAc, toast, ekle, waLink, ayar: () => AYAR, acik: () => acik, sepetAc: () => spAc(1) };
 setTimeout(() => { ayarKur({}); istek().then(ayarKur).catch(() => ayarKur({ yorum: [] })); }, 0);

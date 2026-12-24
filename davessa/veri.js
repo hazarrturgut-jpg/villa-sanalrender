@@ -23,13 +23,13 @@ window.DV = (() => {
     { k: 'acilis', ad: 'Açılış animasyonu', a: 'Davetiye, tasarımın kendi açılışıyla başlar.', i: sv('<path d="M8.5 6.3v11.4l9-5.7z"/>') },
     { k: 'hikaye', ad: 'Hikâyemiz', a: 'Nasıl tanıştığınızı kendi cümlelerinizle anlatın.', i: sv('<path d="M12 6.500C9.500 4.800 6.800 4.500 4 5v13.500c2.800-.5 5.500-.2 8 1.500 2.500-1.700 5.200-2 8-1.500V5c-2.800-.5-5.500-.2-8 1.500ZM12 6.500V20"/>') },
     { k: 'dress', ad: 'Dress code', a: 'Misafirleriniz ne giyeceğini önceden bilsin.', i: sv('<path d="M12 7.800a2 2 0 1 0-2-2M12 7.800v1.700l8 6.300c.9.7.4 2.200-.8 2.200H4.800c-1.200 0-1.700-1.500-.8-2.200l8-6.300"/>') },
-    { k: 'domain', ad: 'Domain', a: 'Davetiyeniz laravehazar.com gibi size ait bir adreste açılır.', i: sv('<rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M3.500 9.200h17M6.500 7.100h.01M8.800 7.100h.01M8 14.200h8"/>') },
+    { k: 'domain', ad: 'Domain', a: 'Davetiyenizin internetteki kendi adresi.', i: sv('<rect x="3.500" y="5" width="17" height="14" rx="3"/><path d="M3.500 9.200h17M6.500 7.100h.01M8.800 7.100h.01M8 14.200h8"/>') },
     { k: 'muzik', ad: 'Müzik', a: 'Davetiye açılınca seçtiğiniz parça çalar.', i: sv('<path d="M9.5 17.5V6l9-1.8v11.5"/><circle cx="7" cy="17.5" r="2.5"/><circle cx="16" cy="15.7" r="2.5"/>') }
   ];
   // düğün tasarımlarının bölümleri: sıra, davetiyenin içindeki sayfa sırasıdır. Diğer bütün kutlamalarda yalnızca SADE seçenekler vardır
   const DBOL = { 4: ['acilis', 'sayac', 'hikaye', 'harita', 'program', 'dress', 'iban', 'lcv'], 2: ['acilis', 'sayac', 'harita', 'program', 'dress', 'lcv'], 7: ['acilis', 'sayac', 'harita', 'dress', 'iban', 'lcv'] };
   const SADE = ['muzik', 'domain', 'dil'], bk = k => BOLUM.find(b => b.k === k);
-  const sade = u => !DBOL[u], bolumler = u => (DBOL[u] ? [...DBOL[u], ...SADE] : bul(u) && bul(u).ck ? SADE.filter(k => k !== 'muzik') : SADE).map(bk); // çocuk doğum günlerinde (ck) şarkı seçeneği yok
+  const sade = u => !DBOL[u], bolumler = u => (DBOL[u] ? [...DBOL[u], ...SADE] : SADE).map(bk);
   // Parçalarımız: { id, ad, k: kısa açıklama } · ses dosyası davessa/muzik/<id>.m4a. Yeni parça eklemek için dosyayı koyup buraya bir satır yazmak yeterli
   const MUZIK = [
     { id: 'kanon', ad: 'Kanon', k: 'Pachelbel · piyano ve yaylılar' }, { id: 'inci-valsi', ad: 'İnci Valsi', k: 'Piyano ve arp' }, { id: 'akdeniz-aksami', ad: 'Akdeniz Akşamı', k: 'Arp ve flüt' },
@@ -43,11 +43,13 @@ window.DV = (() => {
   const grup = (d, s) => { const k = kat(d, s); return k === 'std' || k === 'dugun' ? k : 'diger'; };
   // k: yok = ücretsiz, diger = düğün dışında ücretli, hep = her davetiyede ücretli
   const ucretli = (a, g, k) => { const e = (a.ek || {})[k] || { k: { muzik: 'diger', domain: 'hep', dil: 'hep' }[k] || 'yok' }; return e.k === 'hep' || (e.k === 'diger' && g !== 'dugun'); };
+  // ekin fiyatı: düğün davetiyesinde ayrı fiyat varsa o
+  const ekD = (a, g, k) => g === 'dugun' && +((a.ek || {})[k] || {}).d > 0, ekF = (a, g, k) => { const e = (a.ek || {})[k] || {}; return +(ekD(a, g, k) ? e.d : e.f) || 0; };
   // b: seçili bölümler. Fiyatı girilmemiş bir kalem varsa toplam 0 döner (fiyat sonradan iletilir)
   // tasarıma özel fiyat varsa o, yoksa türünün fiyatı
   const ozelK = (u, s) => u + (s && bul(u).c2 ? 's' : ''), taban = (a, u, s) => +((a.ozel || {})[ozelK(u, s)] || {}).f || +(a.fiyat || {})[grup(bul(u), s)] || 0;
   function hesap(a, g, b, f) {
-    const taban = f === undefined ? +(a.fiyat || {})[g] || 0 : f, ek = BOLUM.filter(x => b[x.k] && ucretli(a, g, x.k)).map(x => ({ k: x.k, ad: x.ad, n: x.k === 'dil' ? b.dil.length : 1, f: +((a.ek || {})[x.k] || {}).f || 0 })).filter(e => e.n);
+    const taban = f === undefined ? +(a.fiyat || {})[g] || 0 : f, ek = BOLUM.filter(x => b[x.k] && ucretli(a, g, x.k)).map(x => ({ k: x.k, ad: x.ad, n: x.k === 'dil' ? b.dil.length : 1, f: ekF(a, g, x.k), d: ekD(a, g, x.k) })).filter(e => e.n);
     return { taban, ek, toplam: taban && ek.every(e => e.f) ? taban + ek.reduce((t, e) => t + e.f * e.n, 0) : 0 };
   }
   const OZ = { g: 'Geri sayım', k: 'Konum', l: 'LCV formu', t: 'Takvime ekle', m: 'Ses', d: 'Türkçe / İngilizce', p: 'Program' };
@@ -87,6 +89,6 @@ window.DV = (() => {
     return j;
   }
   const AY = (window.DVD && DVD.en) ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] : ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
-  return { KAT, URUN, BOLUM, OZ, T, MUZIK, parca, ORNEK, AY, bul, kat, grup, sade, bolumler, ucretli, hesap, taban, ozelK, yol, para, kacis, istek };
+  return { KAT, URUN, BOLUM, OZ, T, MUZIK, parca, ORNEK, AY, bul, kat, grup, sade, bolumler, ucretli, hesap, taban, ozelK, ekF, yol, para, kacis, istek };
 })();
 window.DVZ = {"1":"#e2d8cb","2":"#e3d8cb","3":"#e5d6c9","4":"#dad5d4","5":"#dad1dd","6":"#e1cdd1","7":"#e6c8c8","8":"#e1d7cd","9":"#e1d7cd","10":"#c8e6d3","11":"#e6c8ca","12":"#dbded0","13":"#e2d8cc","14":"#e1d8cd","15":"#ded0d8","16":"#e6c9c8","17":"#cdd7e1","18":"#e5cbc9","19":"#d4dada","20":"#e1d8cd","21":"#dfcfd0","22":"#e4cacb","23":"#e6c8c8","24":"#e6c8cb","25":"#e4d3ca","26":"#e6c8c8","27":"#ccdad2","28":"#d3dde6"}; // kart zemin renkleri

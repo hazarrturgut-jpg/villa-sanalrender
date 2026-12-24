@@ -15,13 +15,14 @@ let toT; function toast(m) { const t = $('#to'); t.textContent = m; t.classList.
 /* ---------- katmanlar: odak, kaydırma kilidi ve telefonun geri tuşu ---------- */
 let acik = null, sonOdak = null, siradan = false; // siradan: önizleme, kayan davetiyelerden açıldı
 function katAc(el, iz) {
+  sesDur();
   if (acik && acik !== el) { acik.classList.remove('on'); if (acik.id === 'on') bosalt(); olay('dv-kapandi', acik.id); }
   else if (!acik) sonOdak = document.activeElement;
   acik = el; el.classList.add('on'); $('#sayfa').inert = true; html.style.overflow = 'hidden';
   const durum = { kat: el.id, iz }; history.state && history.state.kat ? history.replaceState(durum, '', iz) : history.pushState(durum, '', iz);
 }
 function katKapat(geriden) {
-  if (!acik) return; const el = acik; acik = null; siradan = false; el.classList.remove('on'); $('#sayfa').inert = false; html.style.overflow = '';
+  if (!acik) return; sesDur(); const el = acik; acik = null; siradan = false; el.classList.remove('on'); $('#sayfa').inert = false; html.style.overflow = '';
   ksAc(false); if (el.id === 'on') setTimeout(() => { if (acik !== el) bosalt(); }, 420);
   if (el.id === 'sp') { byKapat(); if (adim === 5) { adim = 1; siparis = null; } }
   olay('dv-kapandi', el.id);
@@ -118,25 +119,31 @@ function oDugme() {
   const x = simX(), v = varMi(sim, x.s), f = tutar(x).toplam;
   $('#oE').textContent = v ? 'Sepette, devam et' : ce('Sepete ekle') + (f ? ` · ${para(f)}` : ''); $('#kE').textContent = $('#oE').textContent; $('#oEM').textContent = v ? 'Sepette' : 'Sepete ekle';
 }
-[$('#oE'), $('#oEM'), $('#kE')].forEach(b => b.onclick = () => { const x = simX(); const y = !varMi(sim, x.s); if (y) ekle(sim, x.s, true, b); ksAc(false); siradan = false; if (y) { b.disabled = true; setTimeout(() => { b.disabled = false; if (acik && acik.id === 'on') spAc(); }, 650); } else spAc(); });
+[$('#oE'), $('#oEM'), $('#kE')].forEach(b => b.onclick = () => { const x = simX(); const y = !varMi(sim, x.s); if (y) ekle(sim, x.s, true, b); ksAc(false); siradan = false; if (y) { b.disabled = true; setTimeout(() => { b.disabled = false; if (acik && acik.id === 'on') spAc(1); }, 650); } else spAc(1); });
 $('#oB').onclick = () => oynat(); $('#og').onclick = $('#ogM').onclick = () => gez(-1); $('#il').onclick = $('#ilM').onclick = () => gez(1);
 $$('[data-ok]').forEach(b => b.onclick = kapat); addEventListener('resize', () => { if (acik && acik.id === 'on') olcek(); else if (acik) byBoy(); olay('dv-duzen'); });
 $('#on').addEventListener('click', e => { if (e.target.id === 'on' || e.target.classList.contains('sah')) kapat(); });
 
 /* ---------- kendi isimleriyle görme ---------- */
+/* telefonda ekranın altındaki kısa yol: müzik, domain, ek dil */
+function mCiz() {
+  const e = $('#oM'), d = bul(sim); if (!d) return; const x = simX(), g = grup(d, x.s), s = secili(x), S = sade(sim); e.hidden = !S; if (!S) return;
+  e.innerHTML = bolumler(sim).map(q => { const f = ekF(AYAR, g, q.k), on = !!s[q.k], oz = on && (bOzet(q.k, (bilgi(x).b || {})[q.k], x) || (q.k === 'domain' ? alanOrn(x) : '')); return `<button type="button" data-mo="${q.k}" class="${on ? 'on' : ''}"><b>${q.ad}</b><small>${on ? kacis(oz) : !ucretli(AYAR, g, q.k) ? 'Ücretsiz' : f ? '+' + para(f) : 'Ücretli'}</small></button>`; }).join('');
+}
 function formlar() {
   const d = bul(sim); if (!d) return; const A = DVK.alanlar(d), v = DVK.doluMu(d, KISI), x = simX();
   const E = { a: ['Gelin', 'Lara', 24], b: ['Damat', 'Hazar', 24], isim: [d.c === 'baby' ? 'Bebeğin adı' : 'İsim', (ORNEK[d.u] || ['Lara'])[0], 24], yas: ['Yaş', '3', 3], tarih: ['Tarih', '', 10], saat: ['Saat', '', 5], yer: ['Mekân, şehir', 'Sait Halim Paşa Yalısı, İstanbul', 60] };
   const h = `<h3>Kendi ${A.includes('a') ? 'isimlerinizle' : A.includes('isim') ? 'isminizle' : 'bilgilerinizle'} görün</h3><div class="ksy">${A.map(k => `<label class="al1 k-${k}"><span>${E[k][0]}</span><input name="${k}" value="${kacis(KISI[k] || '')}" placeholder="${E[k][1]}" maxlength="${E[k][2]}" ${k === 'tarih' ? 'type="date"' : k === 'saat' ? 'type="time"' : k === 'yas' ? 'inputmode="numeric"' : ''}></label>`).join('')}</div><div class="bt"><button class="btn c">Davetiyede göster</button>${v ? '<button type="button" class="btn lc" data-kst>Örneğe dön</button>' : ''}</div>${sade(sim) ? (v ? '<p class="nt">Mühür ve fiyonktaki harfler siparişinizde sizinkiyle değişir.</p>' : '') : '<p class="nt">Mühürdeki harfler, kapak süsleri ve alt sayfalardaki örnek bilgiler siparişinizde sizinkiyle değişir.</p>'}`;
   $('#oF').innerHTML = h; $('#kF').innerHTML = h; $('#oNM').textContent = sade(sim) ? 'Kişiselleştir' : v ? 'İsmi değiştir' : 'İsminizi yazın';
-  for (const q of ['#oX', '#kX']) { const e = $(q); e.hidden = !sade(sim); e.dataset.x = kod(x.u, x.s); e.innerHTML = sade(sim) ? bolumler(sim).map(b => bKart(b, x)).join('') : ''; }
+  for (const q of ['#oX', '#kX']) { const e = $(q); e.hidden = !sade(sim); e.dataset.x = kod(x.u, x.s); e.innerHTML = sade(sim) ? '<h3 class="skb">İsterseniz ekleyin</h3>' + bolumler(sim).map(b => bKart(b, x)).join('') : ''; }
+  mCiz();
 }
 const ksAc = a => { const k = $('#ks'); if (a === k.classList.contains('on')) return; k.classList.toggle('on', a); k.setAttribute('aria-hidden', !a); if (a) $('#kS').scrollTop = 0; else if (document.activeElement && k.contains(document.activeElement)) document.activeElement.blur(); };
 function kisiYaz(f) { for (const i of f.querySelectorAll('input')) KISI[i.name] = i.value.trim(); KISI = { ...KISI, ...DVK.temiz(KISI) }; yaz(localStorage, 'dv_kisi', KISI); const x = simX(); Object.assign(bilgi(x), onYaz(x)); bKaydet(); }
 function kisiSil() { KISI = {}; yaz(localStorage, 'dv_kisi', KISI); }
 ['#oF', '#kF'].forEach(q => { $(q).addEventListener('submit', e => { e.preventDefault(); kisiYaz(e.target); ksAc(false); formlar(); oynat(); });
   $(q).addEventListener('click', e => { if (e.target.closest('[data-kst]')) { kisiSil(); ksAc(false); formlar(); oynat(); } }); });
-$('#oNM').onclick = () => ksAc(true); $('[data-kk]').onclick = () => ksAc(false);
+$('#oNM').onclick = () => ksAc(true); $('#oM').addEventListener('click', e => { const b = e.target.closest('[data-mo]'); if (!b) return; ksAc(true); const s = $('#kS'), c = s.querySelector(`[data-bk="${b.dataset.mo}"]`); if (c) s.scrollTop += c.getBoundingClientRect().top - s.getBoundingClientRect().top - 18; }); $('[data-kk]').onclick = () => ksAc(false);
 addEventListener('message', e => { if (e.origin === location.origin && e.data === 'dv-bas' && acik) { if (acik.id === 'on') oynat(); else if (byU) byOynat(); } });
 
 /* ---------- sepet ---------- */
@@ -197,13 +204,13 @@ function ciz() {
   tutarYaz(); $('#dv').disabled = bekle; $('#saN').textContent = '';
   const sona = () => toplam() ? 'Ödemeye geç' : 'Özete geç';
   if (adim === 1) {
-    $('#dv').textContent = 'Bilgilere geç'; $('#dv').disabled = bekle || !!AYAR.kapali; $('#saN').textContent = toplam() ? 'Fiyatlara vergiler dahildir. Kargo yoktur, davetiye link olarak gelir.' : '';
-    gv.innerHTML = (AYAR.kapali && SEP.length ? `<p class="bilgi" style="margin-bottom:14px">${kacis(AYAR.kapali.m) || 'Şu an yeni sipariş alamıyoruz. Sepetiniz burada kalır.'}</p>` : '') + (SEP.length ? SEP.map((x, i) => { const d = bul(x.u), f = taban(AYAR, x.u, x.s), e = ekSat(x); return `<div class="ur"><div class="rs">${minik(x)}</div><div><h3>${d.n}</h3><small>${katAd(kat(d, x.s))}</small></div><button class="cik" data-cik="${i}" aria-label="${d.n} ürününü çıkar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="d"><p>${d.t}</p>${f ? `<b>${para(f)}</b>` : ''}</div>${e ? `<div class="eks2">${e}</div>` : ''}</div>`; }).join('')
+    ackB = ''; $('#dv').textContent = 'Bilgilere geç'; $('#dv').disabled = bekle || !!AYAR.kapali; $('#saN').textContent = toplam() ? 'Fiyatlara vergiler dahildir. Kargo yoktur, davetiye link olarak gelir.' : '';
+    gv.innerHTML = (AYAR.kapali && SEP.length ? `<p class="bilgi" style="margin-bottom:14px">${kacis(AYAR.kapali.m) || 'Şu an yeni sipariş alamıyoruz. Sepetiniz burada kalır.'}</p>` : '') + (SEP.length ? SEP.map((x, i) => { const d = bul(x.u), f = taban(AYAR, x.u, x.s), S = sade(x.u), e = S ? '' : ekSat(x); return `<div class="ur"><div class="rs">${minik(x)}</div><div><h3>${d.n}</h3><small>${katAd(kat(d, x.s))}</small></div><button class="cik" data-cik="${i}" aria-label="${d.n} ürününü çıkar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="d"><p>${d.t}</p>${f ? `<b>${para(f)}</b>` : ''}</div>${e ? `<div class="eks2">${e}</div>` : ''}${S ? `<div class="urx"><h4>İsterseniz ekleyin</h4><div class="sck" data-x="${kod(x.u, x.s)}">${bolumler(x.u).map(q => bKart(q, x, 1)).join('')}</div></div>` : ''}</div>`; }).join('')
       : '<div class="bs"><img src="img/bird_full.webp" alt=""><h3>Sepetiniz boş</h3><p>Beğendiğiniz tasarımı ekleyin, burada görünsün.</p><button class="btn w" data-sk2>Tasarımlara bak</button></div>');
   } else if (adim === 2) {
     const m = BIL.m; $('#dv').textContent = bl ? 'Bölümlere geç' : sona();
     gv.innerHTML = '<form class="frm" id="frm" novalidate>' +
-      SEP.map(x => { const v = bilgi(x), [e, p] = isimEt(x), n = 'u.' + kod(x.u, x.s) + '.'; return `<h3>${urAd(x)}</h3>${alan(n + 'isim', e, v.isim, { ph: p, ek: 'required', h: 'Davetiyede yazacak ismi girin.' })}<div class="y">${alan(n + 'tarih', 'Tarih', v.tarih, { tip: 'date', ist: 1 })}${alan(n + 'saat', 'Saat', v.saat, { tip: 'time', ist: 1 })}</div>${alan(n + 'mekan', 'Mekân', v.mekan, { ist: 1, ph: 'Mekân adı ve şehir', max: 200 })}${sade(x.u) ? `<div class="sck" data-x="${kod(x.u, x.s)}">${bolumler(x.u).map(q => bKart(q, x)).join('')}</div>${alan(n + 'not', 'Eklemek istedikleriniz', v.not, { ist: 1, uzun: 1, ph: 'Renk, metin veya başka bir isteğiniz' })}` : ''}`; }).join('') +
+      SEP.map(x => { const v = bilgi(x), [e, p] = isimEt(x), n = 'u.' + kod(x.u, x.s) + '.'; return `<h3>${urAd(x)}</h3>${alan(n + 'isim', e, v.isim, { ph: p, ek: 'required', h: 'Davetiyede yazacak ismi girin.' })}<div class="y">${alan(n + 'tarih', 'Tarih', v.tarih, { tip: 'date', ist: 1 })}${alan(n + 'saat', 'Saat', v.saat, { tip: 'time', ist: 1 })}</div>${alan(n + 'mekan', 'Mekân', v.mekan, { ist: 1, ph: 'Mekân adı ve şehir', max: 200 })}${sade(x.u) ? `${alan(n + 'not', 'Eklemek istedikleriniz', v.not, { ist: 1, uzun: 1, ph: 'Renk, metin veya başka bir isteğiniz' })}` : ''}`; }).join('') +
       `<h3>Size nasıl ulaşalım?</h3>${alan('m.ad', 'Ad soyad', m.ad, { ek: 'autocomplete="name" required', max: 80, h: 'Adınızı ve soyadınızı yazın.' })}<div class="y">${alan('m.tel', 'Telefon', m.tel, { tip: 'tel', ek: 'autocomplete="tel" inputmode="tel" required', ph: '05xx xxx xx xx', max: 24, h: 'Telefonunuzu eksiksiz yazın.' })}${alan('m.mail', 'E-posta', m.mail, { tip: 'email', ek: 'autocomplete="email" inputmode="email" required', h: 'Geçerli bir e-posta yazın.' })}</div>${alan('m.wa', 'WhatsApp numaranız', m.wa, { ist: 1, tip: 'tel', ek: 'inputmode="tel"', ph: 'Telefonunuzdan farklıysa yazın', max: 24 })}</form>`;
   } else if (adim === 3) {
     $('#dv').textContent = sr < dg.length - 1 ? 'Sıradaki davetiye' : sona(); bolumCiz(); byAc();
@@ -212,7 +219,7 @@ function ciz() {
     $('#dv').textContent = bekle ? 'Gönderiliyor…' : yol1 === 'kart' ? 'Siparişi onayla ve öde' : 'Siparişi onayla';
     $('#saN').textContent = Y.length ? 'Siparişi onayladığınızda ödeme yükümlülüğü altına girersiniz.' : 'Şu an ödeme alınmaz.';
     gv.innerHTML = SEP.map(x => { const v = bilgi(x), t = tutar(x), s = secili(x), S = sade(x.u), i = S ? -1 : dg.indexOf(x), L = S ? [] : bolumler(x.u).filter(q => s[q.k] && !['muzik', 'dil', 'domain'].includes(q.k)).map(q => ce(q.ad));
-        return `<div class="oz"><div><span>${urAd(x)}<small>${kacis([v.isim, v.tarih && tarihYaz(v.tarih), v.saat, v.mekan].filter(Boolean).join(' · '))}</small></span>${t.taban ? `<b>${para(t.taban)}</b>` : ''}</div>${ekSat(x)}${S ? `${v.not ? `<div><span><small class="nt2">${kacis(v.not)}</small></span></div>` : ''}<div><span></span><button class="kop" data-dz>Düzenle</button></div>` : `<div><span><small>${L.length ? `<i>Bölümler</i>: ${L.join(', ')}` : 'Bölüm seçilmedi'}</small>${v.not ? `<small class="nt2">${kacis(v.not)}</small>` : ''}</span><button class="kop" data-bz="${i}">Düzenle</button></div>`}</div>`; }).join('') +
+        return `<div class="oz"><div><span>${urAd(x)}<small>${kacis([v.isim, v.tarih && tarihYaz(v.tarih), v.saat, v.mekan].filter(Boolean).join(' · '))}</small></span>${t.taban ? `<b>${para(t.taban)}</b>` : ''}</div>${ekSat(x)}${S ? `${v.not ? `<div><span><small class="nt2">${kacis(v.not)}</small></span></div>` : ''}<div><button class="kop" data-sz>Ekleri değiştir</button><button class="kop" data-dz>Düzenle</button></div>` : `<div><span><small>${L.length ? `<i>Bölümler</i>: ${L.join(', ')}` : 'Bölüm seçilmedi'}</small>${v.not ? `<small class="nt2">${kacis(v.not)}</small>` : ''}</span><button class="kop" data-bz="${i}">Düzenle</button></div>`}</div>`; }).join('') +
       `<div class="oz"><div><span>${kacis(BIL.m.ad)}<small>${kacis([BIL.m.tel, BIL.m.mail].join(' · '))}</small>${BIL.m.wa ? `<small>WhatsApp ${kacis(BIL.m.wa)}</small>` : ''}</span><button class="kop" data-dz>Düzenle</button></div></div><div class="frm"><h3>Ödeme</h3>` +
       (Y.length ? `<fieldset class="od">${Y.map(y => `<label><input type="radio" name="od" value="${y[0]}" ${y[0] === yol1 ? 'checked' : ''}><b>${y[1]}</b><small>${y[2]}</small></label>`).join('')}</fieldset>` : `<p class="bilgi">${toplam() ? 'Siparişiniz bize ulaşınca ödeme bilgisini size iletiriz. Siz onaylamadan hazırlığa başlamayız.' : 'Siparişiniz bize ulaşınca fiyatı ve ödeme bilgisini size iletiriz. Siz onaylamadan hazırlığa başlamayız.'}</p>`) +
       `</div><label class="ony"><input type="checkbox" id="ony"><span>${D.en ? 'I have read and accept the <a href="yasal/#on-bilgi" target="_blank">pre-contract information</a> and the <a href="yasal/#sozlesme" target="_blank">distance sales agreement</a>. My data is processed as described in the <a href="yasal/#kvkk" target="_blank">privacy notice</a>.' : '<a href="yasal/#on-bilgi" target="_blank">Ön bilgilendirme formunu</a> ve <a href="yasal/#sozlesme" target="_blank">mesafeli satış sözleşmesini</a> okudum, kabul ediyorum. Verilerim <a href="yasal/#kvkk" target="_blank">KVKK metninde</a> anlatıldığı gibi işlenir.'}</span></label><label class="ony"><input type="checkbox" id="onyG" ${BIL.gor ? 'checked' : ''}><span>Siparişimi sitedeki bildirimlerde ilk adım ve soyadımın baş harfiyle gösterebilirsiniz (örneğin “Lara H. satın aldı”). İsteğe bağlı.</span></label><div id="ht"></div>`;
@@ -255,10 +262,10 @@ const alanOrn = x => {
   if (c === 'baby') return en ? `welcomebaby${h(ad)}.com` : `hosgeldin${h(ad)}.com`;
   return yas ? (en ? `${h(ad)}turns${yas}.com` : `${h(ad)}${yas}yasinda.com`) : en ? `${h(ad)}sbirthday.com` : `${h(ad + DVK.in_(ad))}dogumgunu.com`;
 };
+const DMN = `<dl class="adl"><div><dt>Adresi siz seçersiniz</dt><dd>Türkçe harf ve boşluk kullanılmaz; ç yerine c, ş yerine s yazılır. Boş olup olmadığına biz bakarız, doluysa yakın seçenekler göndeririz.</dd></div><div><dt>Kurulumu biz yaparız</dt><dd>Adresi alır, davetiyenize bağlarız. Sizin bir şey yapmanız gerekmez.</dd></div><div><dt>Bir yıl açık kalır</dt><dd>Alınan adres sonradan değiştirilemez, bu yüzden yazımını önce size onaylatırız.</dd></div></dl><p class="acl">Domain zorunlu değildir. Almazsanız davetiyeniz aynı şekilde çalışır, size The Davéssa linkiyle gelir.</p>`;
 function bAlan(k, d, x) {
   if (k === 'muzik') { const S = d.id || parca(x.u); return `<div class="mzb">Parçalarımız</div><div class="mzl" role="radiogroup" aria-label="Parçalarımız">${MUZIK.map(m => `<div class="${S === m.id ? 'on' : ''}"><button type="button" class="cal ${sesId === m.id ? 'on' : ''}" data-cal="${m.id}" aria-label="${m.ad} parçasını dinle"><svg class="a" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="b" viewBox="0 0 24 24"><path d="M7 5.5h3.4v13H7zM13.6 5.5H17v13h-3.4z"/></svg></button><button type="button" class="sec" role="radio" aria-checked="${S === m.id}" data-muz="${m.id}"><b>${m.ad}</b><small>${m.k}</small></button><i></i></div>`).join('')}</div>`; }
-  if (k === 'domain') return `${ba('domain.ad', 'İstediğiniz adres', d.ad, { ist: 1, max: 80, ph: alanOrn(x), ek: 'autocapitalize="none" autocomplete="off" spellcheck="false" inputmode="url"' })}<div class="adb"><div aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="10.5" width="12" height="9" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span data-adb="${alanOrn(x)}">${adDuz(d.ad) || alanOrn(x)}</span></div><small>Misafiriniz bu adresi görür</small></div>
-     <dl class="adl"><div><dt>Adresi siz seçersiniz</dt><dd>Türkçe harf ve boşluk kullanılmaz; ç yerine c, ş yerine s yazılır. Boş olup olmadığına biz bakarız, doluysa yakın seçenekler göndeririz.</dd></div><div><dt>Kurulumu biz yaparız</dt><dd>Adresi alır, davetiyenize bağlarız. Sizin bir şey yapmanız gerekmez.</dd></div><div><dt>Bir yıl açık kalır</dt><dd>Alınan adres sonradan değiştirilemez, bu yüzden yazımını önce size onaylatırız.</dd></div></dl><p class="acl">Domain zorunlu değildir. Almazsanız davetiyeniz aynı şekilde çalışır, size The Davéssa linkiyle gelir.</p>`;
+  if (k === 'domain') return `${ba('domain.ad', 'İstediğiniz adres', d.ad, { ist: 1, max: 80, ph: alanOrn(x), ek: 'autocapitalize="none" autocomplete="off" spellcheck="false" inputmode="url"' })}<div class="adb"><div aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="10.5" width="12" height="9" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span data-adb="${alanOrn(x)}">${adDuz(d.ad) || alanOrn(x)}</span></div><small>Misafiriniz bu adresi görür</small></div>${DMN}`;
   if (k === 'dil') { const L = d.l || [], b = L.find(y => !DIL.includes(y)) || ''; return `<div class="chp">${DIL.map(y => `<button type="button" class="cp ${L.includes(y) ? 'on' : ''}" aria-pressed="${L.includes(y)}" data-dil="${y}">${y}</button>`).join('')}</div>${ba('dil.b', 'Başka bir dil', b, { ist: 1, max: 24, ph: 'Örn. İspanyolca' })}`; }
   if (k === 'hikaye') return ba('hikaye.m', 'Hikâyenizi anlatın', d.m, { uzun: 1, max: 1500, ph: 'Nasıl tanıştınız, evlenmeye nasıl karar verdiniz?' }) + '<p class="acl">Kısa notlar da yeterli, metni davetiyenize göre düzenleriz.</p>';
   if (k === 'dress') return `<div class="chp">${GIY.map(y => `<button type="button" class="cp ${d.s === y ? 'on' : ''}" aria-pressed="${d.s === y}" data-giy="${y}">${y}</button>`).join('')}</div>${ba('dress.n', 'Kıyafet notunuz', d.n, { ist: 1, max: 300, ph: 'Örn. Beyaz giyilmemesini rica ederiz' })}`;
@@ -276,10 +283,11 @@ function bOzet(k, d, x) {
   if (k === 'lcv') return d.son ? `${ce('Son yanıt')} ${tarihYaz(d.son)}` : ''; if (k === 'program') return (d.l || []).filter(q => q.m).map(q => (q.s ? q.s + ' ' : '') + q.m).join(', ');
   if (k === 'menu') return (d.l || []).map(q => (q.m || '').trim()).filter(Boolean).join(', '); if (k === 'hikaye') return d.m || ''; if (k === 'dress') return [d.s && ce(d.s), d.n].filter(Boolean).join(', '); if (k === 'iban') return d.iban || ''; if (k === 'harita') return d.adres || bilgi(x).mekan || ''; return d.y || '';
 }
-const SOR = { muzik: ['Müzik ister misiniz?', 'Önizlemede duyduğunuz gibi, davetiyeniz açılırken seçtiğiniz parça çalar.'], domain: ['Domain ister misiniz?'], dil: ['Ek dil ister misiniz?', 'Yabancı misafirleriniz davetiyeyi kendi dilinde de okur.'] };
-function bKart(q, x) {
-  const g = grup(bul(x.u), x.s), d = (bilgi(x).b || {})[q.k] || {}, S = sade(x.u), on = !!d.on, form = q.k !== 'acilis', ac = on && form && (S || ackB === kod(x.u, x.s) + q.k), oz = bOzet(q.k, d, x), [ad, a0] = S ? SOR[q.k] : [q.ad, q.a], a = q.k === 'domain' ? `Davetiyenizin internetteki kendi adresi. Misafirinize uzun bir link yerine ${alanOrn(x)} gönderirsiniz.` : a0;
-  return `<div class="bk ${on ? 'on' : ''} ${ac ? 'ac' : ''}" data-bk="${q.k}"><div class="bh"><span class="im">${q.i}</span><div><h4>${ad}${rozetF(g, q.k)}</h4><p>${on && oz && !ac && !S ? kacis(oz) : a}</p></div><button type="button" class="sv" role="switch" aria-checked="${on}" aria-label="${ad}" data-bs></button></div>${ac ? `<div class="bf">${bAlan(q.k, d, x)}${S ? '' : '<button type="button" class="kop" data-bd>Tamam</button>'}</div>` : on && form ? '<button type="button" class="kop dz" data-bd>Düzenle</button>' : ''}</div>`;
+const SOR = { muzik: ['Müzik ister misiniz?', 'Önizlemede duyduğunuz gibi, davetiyeniz açılırken seçtiğiniz parça çalar.'], domain: ['Özel domain ister misiniz?'], dil: ['Ek dil ister misiniz?', 'Yabancı misafirleriniz davetiyeyi kendi dilinde de okur.'] };
+function bKart(q, x, z) { // z: sepetin içinde. Seçilen kutu orada kapalı durur, seçimi özetler
+  const g = grup(bul(x.u), x.s), d = (bilgi(x).b || {})[q.k] || {}, S = sade(x.u), on = !!d.on, form = q.k !== 'acilis', Z = S && !!z, ac = on && form && (S && !Z || ackB === kod(x.u, x.s) + q.k), oz = bOzet(q.k, d, x) || (Z && q.k === 'domain' ? 'Adresi birlikte seçeriz' : ''), [ad, a0] = S && !(Z && on) ? SOR[q.k] : [q.ad, S ? SOR[q.k][1] : q.a], a = q.k === 'domain' ? `Davetiyenizin internetteki kendi adresi. Misafirinize uzun bir link yerine ${alanOrn(x)} gönderirsiniz; akılda kalır, adınızla açılır.` : a0,
+    ned = S && !on && q.k === 'domain' ? `<div class="dmn">${Z ? '' : `<div class="adb"><div aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="10.5" width="12" height="9" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span data-adb="${alanOrn(x)}">${adDuz(d.ad) || alanOrn(x)}</span></div><small>Misafiriniz bu adresi görür</small></div>`}<details class="ned"><summary>Domain nedir, nasıl çalışır?</summary>${DMN}</details></div>` : '', uc = Z && on && !ac && q.k === 'dil' && ekF(AYAR, g, 'dil') && (d.l || []).length ? `<i class="uz p">+${para(ekF(AYAR, g, 'dil') * d.l.length)}</i>` : rozetF(g, q.k);
+  return `<div class="bk ${on ? 'on' : ''} ${ac ? 'ac' : ''}" data-bk="${q.k}"><div class="bh"><span class="im">${q.i}</span><div><h4>${ad}${uc}</h4><p>${on && oz && !ac && (!S || Z) ? kacis(oz) : a}</p></div><button type="button" class="sv" role="switch" aria-checked="${on}" aria-label="${ad}" data-bs></button></div>${ac ? `<div class="bf">${bAlan(q.k, d, x)}${S && !Z ? '' : '<button type="button" class="kop" data-bd>Tamam</button>'}</div>` : on && form ? '<button type="button" class="kop dz" data-bd>Düzenle</button>' : ned}</div>`;
 }
 function bolumCiz() {
   const x = aktif(), n = DG().length; bIlk(x); const v = bilgi(x), id = kod(x.u, x.s);
@@ -288,8 +296,8 @@ function bolumCiz() {
 }
 function bYenile(x, k, odak) {
   const id = kod(x.u, x.s), L = bolumler(x.u), sp = acik && acik.id === 'sp', gv = $('#gv'), st = gv.scrollTop;
-  $$(`[data-x="${id}"]`).forEach(e => e.querySelectorAll('[data-bk]').forEach(c => { const q = L.find(y => y.k === c.dataset.bk), t = document.createElement('div'); t.innerHTML = bKart(q, x); if (q.k === k || c.outerHTML !== t.innerHTML) c.replaceWith(t.firstChild); }));
-  bKaydet(); if (!sp) { oDugme(); } gv.scrollTop = st; if (sp && !sade(x.u)) atla(k, x);
+  $$(`[data-x="${id}"]`).forEach(e => e.querySelectorAll('[data-bk]').forEach(c => { const q = L.find(y => y.k === c.dataset.bk), t = document.createElement('div'); t.innerHTML = bKart(q, x, gv.contains(c)); const n0 = c.querySelector('.ned'), n1 = t.querySelector('.ned'); if (n0 && n1 && n0.open) n1.open = true; if (q.k === k || c.outerHTML !== t.innerHTML) c.replaceWith(t.firstChild); }));
+  bKaydet(); if (!sp) { oDugme(); mCiz(); } gv.scrollTop = st; if (sp && !sade(x.u)) atla(k, x);
   if (odak) { const kap = sp ? gv : $('#ks').classList.contains('on') ? $('#kS') : $('.byn'), c = kap.querySelector(`[data-x="${id}"] [data-bk="${k}"]`); if (!c) return; const i = c.querySelector('.bf :is(input,textarea)'); if (i && matchMedia('(hover:hover)').matches) i.focus({ preventScroll: true });
     const a = c.getBoundingClientRect(), b = kap.getBoundingClientRect(), alt = b.bottom - (sp ? 10 : 96); if (a.bottom > alt) kap.scrollTo({ top: kap.scrollTop + Math.min(a.bottom - alt + 14, a.top - b.top - 14), behavior: 'smooth' }); }
 }
@@ -361,15 +369,15 @@ $('#gv').addEventListener('submit', e => { e.preventDefault(); $('#dv').click();
 $('#gv').addEventListener('click', e => { const t = e.target;
   const c = t.closest('[data-cik]'); if (c) { SEP.splice(+c.dataset.cik, 1); kaydet(); return ciz(); }
   const z = t.closest('[data-bz]'); if (z) { sr = +z.dataset.bz; adim = 3; return ciz(); }
-  if (t.closest('[data-dz]')) { adim = 2; return ciz(); }
+  if (t.closest('[data-dz]')) { adim = 2; return ciz(); } if (t.closest('[data-sz]')) { adim = 1; return ciz(); }
   if (t.closest('[data-sk2]')) { katKapat(); setTimeout(() => $('#koleksiyon').scrollIntoView(), 80); return; }
   const k = t.closest('[data-kop]'); if (k) kopyala(k.dataset.kop); });
 function kopyala(m) { const ok = () => toast('Kopyalandı'); if (navigator.clipboard) navigator.clipboard.writeText(m).then(ok, () => toast('Kopyalanamadı, elle seçin')); }
 $('#gr').onclick = () => { const n = DG().length; if (adim === 3 && sr > 0) sr--; else if (adim === 4) { adim = n ? 3 : 2; sr = Math.max(0, n - 1); } else adim--; sesDur(); ciz(); };
 $('#dv').onclick = async () => {
-  sesDur(); if (adim === 1) { adim = 2; return ciz(); }
+  sesDur(); if (adim === 1) { for (const x of SEP) if (sade(x.u) && bEksik(x)) return; adim = 2; return ciz(); }
   if (adim === 2) { const b = [...$('#frm').querySelectorAll('input,textarea')].filter(i => { if (i.name.startsWith('b.')) return false; const o = gecerli(i); i.closest('.al1').classList.toggle('er', !o); return !o; }); if (b.length) { b[0].focus(); b[0].scrollIntoView({ block: 'center' }); return; }
-    for (const x of SEP) if (sade(x.u) && bEksik(x)) return; adim = DG().length ? 3 : 4; sr = 0; return ciz(); }
+    adim = DG().length ? 3 : 4; sr = 0; return ciz(); }
   if (adim === 3) { if (bEksik(aktif())) return; if (sr < DG().length - 1) sr++; else adim = 4; return ciz(); }
   if (!$('#ony').checked) { const o = $('#ony').closest('.ony'); o.classList.add('er'); o.scrollIntoView({ block: 'center' }); return toast('Devam etmek için koşulları onaylayın'); }
   if (bekle) return; bekle = true; $('#dv').disabled = true; $('#dv').textContent = 'Gönderiliyor…'; $('#ht').innerHTML = '';

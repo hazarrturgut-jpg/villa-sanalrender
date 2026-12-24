@@ -147,7 +147,7 @@ window.DVS = (() => {
   }
   /* telefonda başlığın altındaki satır: canlı sayı, sonra diğerleri sırayla */
   function dnYaz() { const m = $('#oIlM'), x = dnL[dnI % Math.max(1, dnL.length)]; m.hidden = !x; if (x) { m.className = x[0]; m.textContent = x[2]; } } setInterval(() => { if (dnL.length > 1 && A.sim()) { dnI++; dnYaz(); } }, 3600);
-  const kartBak = () => { const i = IST(), ac = (A.ayar().canli || {}).ilgi; $$('[data-bk]').forEach(e => { const u = e.dataset.bk, n = canC[u] || 0, o = (i.o[u] || 0) + (BEN[u] || 0), y = !ac ? '' : n ? `Şu an ${n} kişi inceliyor` : o > 1 ? `30 günde ${o} inceleme` : ''; e.classList.toggle('c', n > 0); e.hidden = !y; if (e.textContent !== y) e.textContent = y; }); };
+  const kartBak = () => { const i = IST(), ac = (A.ayar().canli || {}).ilgi; $$('.bkn[data-bk]').forEach(e => { const u = e.dataset.bk, n = canC[u] || 0, o = (i.o[u] || 0) + (BEN[u] || 0), y = !ac ? '' : n ? `Şu an ${n} kişi inceliyor` : o > 1 ? `30 günde ${o} inceleme` : ''; e.classList.toggle('c', n > 0); e.hidden = !y; if (e.textContent !== y) e.textContent = y; }); };
   const burada = h => { canC = h.c || {}; canZ = h.z || 1; kartBak(); siteBak(); };
   /* koleksiyon başlığının altındaki satır: o an sitedeki kişi ve son 30 günün toplam incelemesi */
   function siteBak() { const e = $('#sbk'), i = IST(), ac = (A.ayar().canli || {}).ilgi, o = Object.values(i.o).reduce((t, n) => t + n, 0) + Object.values(BEN).reduce((t, n) => t + n, 0), y = !ac ? '' : (canZ > 1 ? `<span class="c">Şu an ${canZ} kişi davetiyelere bakıyor</span>` : '') + (o > 9 ? `<span>Son 30 günde ${o.toLocaleString('tr-TR')} kez incelendi</span>` : ''); e.hidden = !y; if (e.dataset.y !== y) { e.dataset.y = y; e.innerHTML = y; } }

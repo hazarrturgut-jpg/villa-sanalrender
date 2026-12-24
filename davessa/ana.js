@@ -45,8 +45,9 @@ window.DVS = (() => {
   $('#mkB').addEventListener('click', async () => { if (az) return sira(); kay(mt, [{ transform: 'none', opacity: 1 }, { transform: 'translateY(8vh) scale(.62)', opacity: 0 }], 420, { fill: 'forwards' }).onfinish = e => { sira(); setTimeout(() => e.target.cancel(), 500); }; });
 
   /* ---------- kayan davetiyeler ---------- */
-  const hk = $('#hk'), hs = $('#hks'), N = T.length; let kart = [], pos = 0, hiz = .26, v = 0, tut = null, dur0 = 0, hed = null, k0 = 0, sonT = 0, rf = 0, orta = -1, W = 0, B = 0;
-  function sKur() { if (kart.length) return; hs.innerHTML = T.map((d, i) => `<button type="button" class="hki" data-i="${i}" tabindex="-1" aria-label="${d.n}"><img src="img/k/${d.u}b.webp" alt="" decoding="async" draggable="false"></button>`).join(''); kart = [...hs.children]; }
+  const hk = $('#hk'), hs = $('#hks'); let N = T.length, kart = [], pos = 0, hiz = .26, v = 0, tut = null, dur0 = 0, hed = null, k0 = 0, sonT = 0, rf = 0, orta = -1, W = 0, B = 0;
+  addEventListener('dv-vitrin', () => { kart = []; orta = -1; });
+  function sKur() { if (kart.length) return; N = T.length; hs.innerHTML = T.map((d, i) => `<button type="button" class="hki" data-i="${i}" tabindex="-1" aria-label="${d.n}"><img src="img/k/${d.u}b.webp" alt="" decoding="async" draggable="false"></button>`).join(''); kart = [...hs.children]; }
   const mod = (a, n) => ((a % n) + n) % n;
   function adim(t) {
     if (A.acik() !== hk) { rf = 0; return; } const dt = Math.min(.05, (t - sonT) / 1000 || 0); sonT = t; k0 = Math.min(1, k0 + dt / 1.7); hk.classList.toggle('gir', k0 < .7);
@@ -84,7 +85,7 @@ window.DVS = (() => {
       : `<p class="bilgi">WhatsApp hattımız çok yakında açılıyor.</p>${a.mail ? `<a class="btn w" href="mailto:${K(a.mail)}?body=${q}">E-posta gönderin</a>` : ''}`);
     A.katAc($('#wp'), '#whatsapp');
   }
-  $('#wa').addEventListener('click', wpAc); document.addEventListener('click', e => { if (e.target.closest('[data-wa]')) wpAc(); });
+  $('#wa').addEventListener('click', wpAc); document.addEventListener('click', e => { if (e.target.closest('[data-wa]')) wpAc(); }); $('#wpI').addEventListener('click', e => { if (e.target.closest('a')) dispatchEvent(new Event('dv-wa')); });
 
   /* ---------- LCV: misafir telefondan yanıtlar, mektup listeye uçar; gelecek, yanıt yok ve gelemeyecek sayıları değişir ---------- */
   const lm = $('#lcm'), LZ = [['Elif Aydın', 2, 1], ['Murat Şen', 2, 0], ['Zeynep Koç', 3, 1], ['Can Demir', 1, 1]], KL = '<svg viewBox="0 0 24 24"><path d="M12 20.5S3.5 15.3 3.5 9.3A4.5 4.5 0 0 1 12 7.2a4.5 4.5 0 0 1 8.5 2.1c0 6-8.5 11.2-8.5 11.2Z"/></svg>', KS = 120;
@@ -119,8 +120,8 @@ window.DVS = (() => {
   /* ---------- yorumlar: yalnızca gerçek, onaylanmış yorumlar ---------- */
   const YLD = 'm12 3.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z', yl = n => `<span class="yld" role="img" aria-label="${n} / 5">${Array.from({ length: 5 }, (_, i) => `<svg viewBox="0 0 24 24" class="${i < n ? 'd' : ''}"><path d="${YLD}"/></svg>`).join('')}</span>`;
   function yorumCiz() {
-    const y = A.ayar().yorum; if (y) { html.classList.toggle('yvar', y.length > 0); try { y.length ? localStorage.setItem('dv_yvar', 1) : localStorage.removeItem('dv_yvar'); } catch (e) {} } if (!y) { $('#yoL').innerHTML = ''; return; } const n = y.length, or = n ? y.reduce((t, q) => t + q.y, 0) / n : 0;
-    $('#yoL').innerHTML = (n ? `<div class="yoz">${yl(Math.round(or))}<span><b>${or.toFixed(1).replace('.', D.en ? '.' : ',')}</b><small>${n} yorum</small></span><a class="btn lc" href="yorumlar/#yaz">Yorum yazın</a></div><div class="yol">${y.slice(0, 6).map(q => { const t = new Date(q.t); return `<article>${yl(q.y)}<p>${K(q.m)}</p><footer><b>${K(q.ad)}</b><small>${[q.b && K(q.b), `${AY[t.getMonth()]} ${t.getFullYear()}`].filter(Boolean).join(' · ')}</small>${q.dg ? '<em>Doğrulanmış sipariş</em>' : ''}</footer></article>`; }).join('')}</div><p class="ybt"><a class="btn lc" href="yorumlar/">Bütün yorumlar</a></p>`
+    const y = A.ayar().yorum; if (y) { html.classList.toggle('yvar', y.length > 0); try { y.length ? localStorage.setItem('dv_yvar', 1) : localStorage.removeItem('dv_yvar'); } catch (e) {} } if (!y) { $('#yoL').innerHTML = ''; return; } const n = A.ayar().yorumN || y.length, or = A.ayar().yorumO || (n ? y.reduce((t, q) => t + q.y, 0) / n : 0);
+    $('#yoL').innerHTML = (n ? `<div class="yoz">${yl(Math.round(or))}<span><b>${or.toFixed(1).replace('.', D.en ? '.' : ',')}</b><small>${n} yorum</small></span><a class="btn lc" href="yorumlar/#yaz">Yorum yazın</a></div><div class="yol">${y.slice(0, 6).map(q => { const t = new Date(q.t); return `<article>${yl(q.y)}<p>${K(q.m)}</p><footer><b>${K(q.ad)}</b><small>${[q.b && K(q.b), `${AY[t.getMonth()]} ${t.getFullYear()}`].filter(Boolean).join(' · ')}</small>${q.dg ? '<em>Doğrulanmış sipariş</em>' : ''}</footer>${q.c ? `<div class="cvp"><b>The Davéssa</b><span>${K(q.c)}</span></div>` : ''}</article>`; }).join('')}</div><p class="ybt"><a class="btn lc" href="yorumlar/">Bütün yorumlar</a></p>`
       : `<div class="ybs">${yl(0)}<h3>İlk yorum sizden gelsin.</h3><p>Davetiyenizi açan misafirleriniz ne dedi? Siz ne hissettiniz? Bir iki cümle yeter.</p><a class="btn c" href="yorumlar/#yaz">Yorum yazın</a></div>`);
   }
   function yorumAc() {

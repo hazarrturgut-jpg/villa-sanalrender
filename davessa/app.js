@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-const { KAT, BOLUM, OZ, T, MUZIK, parca, ORNEK, AY, bul, kat, grup, sade, bolumler, ucretli, hesap, taban, ozelK, ekF, yol, para, kacis, istek } = window.DV;
+const { KAT, BOLUM, OZ, T, HEP, vitrin, MUZIK, parca, ORNEK, AY, bul, kat, grup, sade, bolumler, ucretli, hesap, taban, ozelK, ekF, yol, para, kacis, istek } = window.DV;
 const D = window.DVD || { en: false, c: s => s }, ce = s => D.c(s);
 const R = 'img/k/', html = document.documentElement;
 const oku = (d, k, y) => { try { return JSON.parse(d.getItem(k)) ?? y; } catch (e) { return y; } };
@@ -45,17 +45,21 @@ addEventListener('keydown', e => {
 /* ---------- koleksiyon ---------- */
 const icinde = (d, k) => d.c === k || d.c2 === k, say = id => T.filter(d => icinde(d, id)).length, katAd = id => (KAT.find(k => k.id === id) || {}).ad || '';
 const etiket = d => [d.r === 'cok' && '<b>En çok tercih edilen</b>', d.r === 'fav' && '<b class="f"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5S3.5 15.3 3.5 9.3A4.5 4.5 0 0 1 12 7.2a4.5 4.5 0 0 1 8.5 2.1c0 6-8.5 11.2-8.5 11.2Z"/></svg>Favori</b>', d.ck && '<b class="c">Çocuk</b>', d.y && '<b class="y">Yeni</b>'].filter(Boolean).join('');
-$('#flt').innerHTML = `<button class="cp on" data-k="">Tümü<i>${T.length}</i></button>` + KAT.filter(k => say(k.id)).map(k => `<button class="cp" data-k="${k.id}">${k.ad}<i>${say(k.id)}</i></button>`).join('');
-$('#altK').innerHTML = KAT.filter(k => say(k.id)).map(k => `<a href="#koleksiyon" data-kat="${k.id}">${k.ad}</a>`).join('');
-$('#grid').innerHTML = T.map(d => `<article class="kt1 rv" data-c="${d.c}" data-d="${d.c2 || ''}" data-u="${d.u}">
+function kategoriCiz() {
+  $('#flt').innerHTML = `<button class="cp ${suz ? '' : 'on'}" data-k="">Tümü<i>${T.length}</i></button>` + KAT.filter(k => say(k.id)).map(k => `<button class="cp ${suz === k.id ? 'on' : ''}" data-k="${k.id}">${k.ad}<i>${say(k.id)}</i></button>`).join('');
+  $('#altK').innerHTML = KAT.filter(k => say(k.id)).map(k => `<a href="#koleksiyon" data-kat="${k.id}">${k.ad}</a>`).join('');
+  $$('.mgi [data-kat],#mn [data-kat]').forEach(a => a.hidden = !say(a.dataset.kat));
+}
+let suz = ''; kategoriCiz();
+/* gizli tasarımlar da çizilir, görünmez; panelde açılınca sayfa yenilenmeden belirir */
+$('#grid').innerHTML = [...T, ...HEP.filter(d => !T.includes(d))].map(d => `<article class="kt1 rv" ${T.includes(d) ? '' : 'hidden'} data-c="${d.c}" data-d="${d.c2 || ''}" data-u="${d.u}">
  <button class="kr" style="--z:${(window.DVZ || {})[d.u] || '#e9dcd0'}" data-on="${d.u}" aria-label="${d.n} tasarımını önizle"><span class="ets">${etiket(d)}</span><span class="tel"><img src="${R}${d.u}a.webp" alt="" loading="lazy" decoding="async"><img class="b" src="${R}${d.u}b.webp" alt="" loading="lazy" decoding="async"></span></button>
  <h3>${d.n}</h3><b class="fy" hidden></b><p>${d.t}</p><div class="al"><button class="btn w" data-on="${d.u}">Önizle</button><button class="btn l" data-ek="${d.u}" aria-label="${d.n} tasarımını sepete ekle">Sepete ekle</button></div></article>`).join('');
-let suz = '';
 function fiyatYaz() { $$('#grid .kt1').forEach(e => { const u = +e.dataset.u, f = taban(AYAR, u, gz(u) ? 1 : 0), b = e.querySelector('.fy'); b.hidden = !f; b.textContent = f ? para(f) : ''; }); }
 function suzgec(k, git) {
   suz = k; fiyatYaz(); $$('#flt .cp').forEach(b => { const s = b.dataset.k === k; b.classList.toggle('on', s); b.setAttribute('aria-pressed', s); if (s) $('#flt').scrollTo({ left: b.offsetLeft - 60, behavior: 'smooth' }); });
   $('#stdN').hidden = k !== 'std';
-  $$('.kt1').forEach(c => { c.hidden = !!k && c.dataset.c !== k && c.dataset.d !== k; if (!c.hidden && k) c.classList.add('in'); });
+  $$('.kt1').forEach(c => { c.hidden = !T.some(d => d.u === +c.dataset.u) || !!k && c.dataset.c !== k && c.dataset.d !== k; if (!c.hidden && k) c.classList.add('in'); });
   isaret(); olay('dv-duzen'); if (git || $('#grid').getBoundingClientRect().top < 0) $('#flt').scrollIntoView({ block: 'start' });
 }
 /* Save the Date olarak mı satılıyor? Mavi Porselen, Nişan seçiliyken nişan davetiyesidir */
@@ -102,7 +106,7 @@ async function oynat(e = ek, u = sim, bilgi = KISI, hazir) {
 function olcek() { const s = $('.sah'), k = Math.min(1, (s.clientHeight - 60) / 862, (s.clientWidth - 190) / 408); ek.style.setProperty('--k', k); }
 const simX = () => ({ u: sim, s: gz(sim) ? 1 : 0 });
 function onAc(u) {
-  const d = bul(u); if (!d) return; if (acik && acik.id === 'hk') siradan = true; sim = d.u; const x = simX(), S = sade(u);
+  const d = bul(u); if (!d) return; if (acik && acik.id === 'hk') siradan = true; if (sim !== d.u || !acik || acik.id !== 'on') syArt('o', d.u); sim = d.u; const x = simX(), S = sade(u);
   $('#oK').textContent = katAd(kat(d, x.s)); $('#oAd').textContent = $('#oAdM').textContent = d.n; $('#oT').textContent = d.t;
   $('#oO').innerHTML = S ? '' : [...d.v].map(h => `<li>${OZ[h]}</li>`).join(''); $('#oO').hidden = $('#oNt').hidden = S; $('#on').classList.toggle('sd', S);
   katAc($('#on'), '#' + d.s); olcek(); formlar(); oynat(); oDugme(); $('.byn').scrollTop = 0;
@@ -140,13 +144,28 @@ let SEP = oku(localStorage, 'dv_sepet', []); SEP = (Array.isArray(SEP) ? SEP : [
 let BIL = oku(sessionStorage, 'dv_bilgi', null) || {}, adim = 1, sr = 0, siparis = null, yol1 = '', bekle = false; BIL.m = BIL.m || {}; BIL.u = BIL.u || {};
 { const S = oku(localStorage, 'dv_sec', {}) || {}; for (const k in S) { const v = BIL.u[k] = BIL.u[k] || {}; v.b = { ...S[k], ...(v.b || {}) }; } for (const k in BIL.u) { const m = (BIL.u[k].b || {}).muzik; if (m && !MUZIK.some(q => q.id === m.id)) delete BIL.u[k].b.muzik; } }
 const DG = () => SEP.filter(x => !sade(x.u)); // bölümleri olan (düğün) davetiyeler
+/* panelden gelen vitrin ayarı: sıra, etiket, gizleme */
+function vitrinKur() {
+  try { localStorage.setItem('dv_vitrin', JSON.stringify({ tas: AYAR.tas, sira: AYAR.sira })); } catch (e) {}
+  if (!vitrin(AYAR.tas, AYAR.sira)) return; if (suz && !say(suz)) suz = ''; kategoriCiz(); const g = $('#grid'), E = Object.fromEntries($$('.kt1').map(e => [e.dataset.u, e]));
+  T.forEach(d => { const e = E[d.u]; e.querySelector('.ets').innerHTML = etiket(d); g.append(e); e.classList.add('in'); }); $$('.kt1').forEach(c => { c.hidden = !T.some(d => d.u === +c.dataset.u) || !!suz && c.dataset.c !== suz && c.dataset.d !== suz; }); olay('dv-vitrin'); olay('dv-duzen');
+}
+function duyuruKur() {
+  const d = AYAR.duyuru, e = $('#duy'), m = d ? (D.en && d.en) || d.tr : ''; html.classList.toggle('dyr', !!m); e.hidden = !m; if (!m) return; const a = d.link; e.innerHTML = a ? `<a href="${kacis(a)}"${/^https/.test(a) ? ' target="_blank" rel="noopener"' : ''}>${kacis(m)}</a>` : `<span>${kacis(m)}</span>`;
+}
+/* panelden eklenen sorular */
+function sssKur() { $$('#qas .qae').forEach(e => e.remove()); (AYAR.sss || []).forEach(q => { const e = document.createElement('details'); e.className = 'qa qae'; e.innerHTML = `<summary>${kacis((D.en && q.se) || q.s)}</summary><p style="white-space:pre-line">${kacis((D.en && q.ce) || q.c)}</p>`; $('#qas').append(e); }); }
+/* sayaç: kişi bilgisi tutmadan ziyaret, önizleme, sepete ekleme ve WhatsApp dokunuşu. Panele giren cihaz sayılmaz */
+const SY = { o: {}, s: {}, w: 0, z: 0 }; let syVar = false, syPanel = false; try { syPanel = !!localStorage.getItem('dv_panel'); if (!sessionStorage.getItem('dv_z')) { sessionStorage.setItem('dv_z', 1); SY.z = 1; syVar = true; } } catch (e) {}
+const syArt = (g, u) => { SY[g][u] = (SY[g][u] || 0) + 1; syVar = true; }, syYolla = () => { if (!syVar || syPanel) return; syVar = false; const b = JSON.stringify({ islem: 'say', ...SY }); SY.o = {}; SY.s = {}; SY.w = SY.z = 0; try { fetch('/api/davessa', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: b }).catch(() => {}); } catch (e) {} };
+setTimeout(syYolla, 5000); document.addEventListener('visibilitychange', () => { if (document.hidden) syYolla(); }); addEventListener('dv-wa', () => { SY.w++; syVar = true; });
 function rozet() { const n = $('#sepN'); n.hidden = !SEP.length; n.textContent = SEP.length; $('#sepAc').setAttribute('aria-label', SEP.length ? `Sepet, ${SEP.length} davetiye` : 'Sepet'); isaret(); }
 function kaydet() { yaz(localStorage, 'dv_sepet', SEP); rozet(); }
 function isaret() { $$('[data-ek]').forEach(b => { const u = +b.dataset.ek, v = varMi(u, gz(u)); b.classList.toggle('v', v); b.textContent = v ? 'Sepette' : 'Sepete ekle'; }); }
 function ekle(u, s, sessiz, el) {
   s = s ? 1 : 0; if (varMi(u, s)) { if (!sessiz) spAc(1); return; }
   if (SEP.length >= 10) return toast('Sepete en fazla 10 davetiye eklenebilir');
-  SEP.push({ u, s }); kaydet(); olay('dv-eklendi', { el, sepete: !sessiz }); if (!sessiz) toast(`${ce(bul(u).n)} ${ce('sepete eklendi')}`);
+  SEP.push({ u, s }); syArt('s', u); kaydet(); olay('dv-eklendi', { el, sepete: !sessiz }); if (!sessiz) toast(`${ce(bul(u).n)} ${ce('sepete eklendi')}`);
 }
 /* seçilen bölümler: kapatılanın yazdıkları saklanır ama siparişe gitmez */
 const bilgi = x => BIL.u[kod(x.u, x.s)] = { ...onYaz(x), ...(BIL.u[kod(x.u, x.s)] || {}) };
@@ -177,9 +196,9 @@ function ciz() {
   tutarYaz(); $('#dv').disabled = bekle; $('#saN').textContent = '';
   const sona = () => toplam() ? 'Ödemeye geç' : 'Özete geç';
   if (adim === 1) {
-    $('#dv').textContent = 'Bilgilere geç'; $('#saN').textContent = toplam() ? 'Fiyatlara vergiler dahildir. Kargo yoktur, davetiye link olarak gelir.' : '';
-    gv.innerHTML = SEP.length ? SEP.map((x, i) => { const d = bul(x.u), f = taban(AYAR, x.u, x.s), e = ekSat(x); return `<div class="ur"><div class="rs">${minik(x)}</div><div><h3>${d.n}</h3><small>${katAd(kat(d, x.s))}</small></div><button class="cik" data-cik="${i}" aria-label="${d.n} ürününü çıkar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="d"><p>${d.t}</p>${f ? `<b>${para(f)}</b>` : ''}</div>${e ? `<div class="eks2">${e}</div>` : ''}</div>`; }).join('')
-      : '<div class="bs"><img src="img/bird_full.webp" alt=""><h3>Sepetiniz boş</h3><p>Beğendiğiniz tasarımı ekleyin, burada görünsün.</p><button class="btn w" data-sk2>Tasarımlara bak</button></div>';
+    $('#dv').textContent = 'Bilgilere geç'; $('#dv').disabled = bekle || !!AYAR.kapali; $('#saN').textContent = toplam() ? 'Fiyatlara vergiler dahildir. Kargo yoktur, davetiye link olarak gelir.' : '';
+    gv.innerHTML = (AYAR.kapali && SEP.length ? `<p class="bilgi" style="margin-bottom:14px">${kacis(AYAR.kapali.m) || 'Şu an yeni sipariş alamıyoruz. Sepetiniz burada kalır.'}</p>` : '') + (SEP.length ? SEP.map((x, i) => { const d = bul(x.u), f = taban(AYAR, x.u, x.s), e = ekSat(x); return `<div class="ur"><div class="rs">${minik(x)}</div><div><h3>${d.n}</h3><small>${katAd(kat(d, x.s))}</small></div><button class="cik" data-cik="${i}" aria-label="${d.n} ürününü çıkar"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div class="d"><p>${d.t}</p>${f ? `<b>${para(f)}</b>` : ''}</div>${e ? `<div class="eks2">${e}</div>` : ''}</div>`; }).join('')
+      : '<div class="bs"><img src="img/bird_full.webp" alt=""><h3>Sepetiniz boş</h3><p>Beğendiğiniz tasarımı ekleyin, burada görünsün.</p><button class="btn w" data-sk2>Tasarımlara bak</button></div>');
   } else if (adim === 2) {
     const m = BIL.m; $('#dv').textContent = bl ? 'Bölümlere geç' : sona();
     gv.innerHTML = '<form class="frm" id="frm" novalidate>' +
@@ -364,7 +383,7 @@ function ayarKur(a) {
   AYAR = { ...AYAR, ...a, odeme: { kart: [], havale: false, ...(a.odeme || {}) } };
   if (AYAR.teslim) $('#qTes').textContent = `${ce('Bilgileriniz bize ulaştıktan sonra davetiyenizi hazırlayıp onayınıza sunma süremiz:')} ${ce(AYAR.teslim)}.`;
   $('#altI').innerHTML = (AYAR.wa ? `<a target="_blank" rel="noopener" href="https://wa.me/${AYAR.wa}">WhatsApp</a>` : '') + (AYAR.mail ? `<a href="mailto:${kacis(AYAR.mail)}">${kacis(AYAR.mail)}</a>` : '');
-  fiyatYaz(); { const f = ekF(AYAR, 'diger', 'domain'); $('#qDom').textContent = f ? `${ce('Ücreti bütün davetiyelerde aynıdır:')} ${para(f)}.` : ''; } if (acik && acik.id === 'on') { formlar(); oDugme(); } if (acik && acik.id === 'sp' && adim === 1) ciz(); olay('dv-ayar');
+  if (a.tas) vitrinKur(); duyuruKur(); sssKur(); fiyatYaz(); { const f = ekF(AYAR, 'diger', 'domain'); $('#qDom').textContent = f ? `${ce('Ücreti bütün davetiyelerde aynıdır:')} ${para(f)}.` : ''; } if (acik && acik.id === 'on') { formlar(); oDugme(); } if (acik && acik.id === 'sp' && adim === 1) ciz(); olay('dv-ayar');
 }
 window.DVA = { katAc, katKapat, onAc, toast, ekle, waLink, ayar: () => AYAR, acik: () => acik, sepetAc: () => spAc(1) };
 setTimeout(() => { ayarKur({}); istek().then(ayarKur).catch(() => ayarKur({ yorum: [] })); }, 0);

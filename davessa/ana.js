@@ -47,7 +47,7 @@ window.DVS = (() => {
   /* ---------- kayan davetiyeler ---------- */
   const hk = $('#hk'), hs = $('#hks'); let N = T.length, kart = [], pos = 0, hiz = .26, v = 0, tut = null, dur0 = 0, hed = null, k0 = 0, sonT = 0, rf = 0, orta = -1, W = 0, B = 0;
   addEventListener('dv-vitrin', () => { kart = []; orta = -1; });
-  function sKur() { if (kart.length) return; N = T.length; hs.innerHTML = T.map((d, i) => `<button type="button" class="hki" data-i="${i}" tabindex="-1" aria-label="${d.n}"><img src="img/k/${d.u}b.webp" alt="" decoding="async" draggable="false"></button>`).join(''); kart = [...hs.children]; }
+  function sKur() { if (kart.length) return; N = T.length; hs.innerHTML = T.map((d, i) => `<button type="button" class="hki" data-i="${i}" tabindex="-1" aria-label="${d.n}"><img src="img/k/${d.u}b.webp" alt="" decoding="async" draggable="false"><i class="cpr" aria-hidden="true"><b>© The Davéssa</b><small>Telif hakkı saklıdır</small></i></button>`).join(''); kart = [...hs.children]; }
   const mod = (a, n) => ((a % n) + n) % n;
   function adim(t) {
     if (A.acik() !== hk) { rf = 0; return; } const dt = Math.min(.05, (t - sonT) / 1000 || 0); sonT = t; k0 = Math.min(1, k0 + dt / 1.7); hk.classList.toggle('gir', k0 < .7);

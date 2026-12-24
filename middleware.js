@@ -1,6 +1,6 @@
 export const config = { matcher: '/((?!msk/|duzce/|api/).*)' };
 // Ayrı alan adları -> repodaki klasör
-const HOSTS = { 'msk-insaat.vercel.app': '/msk', 'arz-duzce.vercel.app': '/duzce', 'truetime-northgarden.vercel.app': '/northgarden', 'anilkaya-mimarlik.vercel.app': '/kose' };
+const HOSTS = { 'msk-insaat.vercel.app': '/msk', 'arz-duzce.vercel.app': '/duzce', 'truetime-northgarden.vercel.app': '/northgarden', 'anilkaya-mimarlik.vercel.app': '/kose', 'zerayapi-rezidans.vercel.app': '/ikiblok' };
 export default function middleware(request) {
   const url = new URL(request.url);
   const base = HOSTS[url.hostname];

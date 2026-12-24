@@ -56,7 +56,7 @@ window.DV = (() => {
   const OZ = { g: 'Geri sayım', k: 'Konum', l: 'LCV formu', t: 'Takvime ekle', m: 'Ses', d: 'Türkçe / İngilizce', p: 'Program', y: 'Yemek menüsü', s: 'Şarkı önerisi' };
   const T = [
     { u: 31, c: 'dogum', s: 'disko-gecesi', n: 'Disko Gecesi', t: 'Simli siyah zarf açılır, disko topları döner, konfeti patlar.', v: 'm', y: 1 },
-    { u: 32, c: 'nisan', s: 'cocukluk-aski', n: 'Çocukluk Aşkı', t: 'Kırmızı mühürlü zarftan kalpler ve çocukluk fotoğraflarınız çıkar.', v: 'mt', y: 1 },
+    { u: 32, c: 'nisan', s: 'masum-ask', n: 'Masum Aşk', t: 'Kırmızı mühürlü zarftan kalpler ve çocukluk fotoğraflarınız çıkar.', v: 'mt', y: 1 },
     { u: 30, c: 'dugun', s: 'yildizli-gece', n: 'Yıldızlı Gece', t: 'Altın mühür ikiye ayrılır, boncuk işlemeli gökyüzü akmaya başlar.', v: 'gkpylmt', y: 1 },
     { u: 29, c: 'dugun', s: 'mercan-avize', n: 'Mercan Avize', t: 'Mercan zarf ağır ağır açılır, avizeli bir düğün sofrası canlanır.', v: 'gkyslmt', y: 1 },
     { u: 4, c: 'dugun', s: 'akdeniz-kurdelesi', n: 'Akdeniz Kurdelesi', t: 'Kurdele çözülür, suluboya Akdeniz kıyısı belirir.', v: 'gklmdp', r: 'fav' },

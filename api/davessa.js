@@ -52,13 +52,16 @@ async function oturumSart(req) {
 const EKB = Object.fromEntries(Object.keys(EK).map(k => [k, { k: k === 'dil' || k === 'domain' ? 'hep' : k === 'muzik' ? 'diger' : 'yok', f: 0 }]));
 const KARTB = Object.fromEntries([...Object.keys(URUN), ...Object.keys(EK)].map(k => [k, '']));
 const BOS = { fiyat: { dugun: 0, diger: 0, std: 0 }, ek: EKB, kart: KARTB, wa: '', mail: '', insta: '', tiktok: '', havale: { ad: '', banka: '', iban: '' }, satici: { unvan: '', adres: '', vergi: '', mersis: '', tel: '' }, teslim: '' };
+// tasarıma özel fiyat: anahtar tasarım numarası (Save the Date olarak satılan nişan tasarımında sonuna s). f: fiyat, l: Shopify linki. Panelden değişir
+const OZELB = { 4: { f: 5000, l: '' }, 22: { f: 3000, l: '' }, 24: { f: 3000, l: '' } };
+const ozelK = (t, std) => t + (std && NISANLIK.has(t) ? 's' : ''), ozelGec = k => /^\d{1,2}s?$/.test(k) && TASARIM.has(parseInt(k, 10));
 async function ayarOku() {
   const a = json(await redis(['GET', 'dv:ayar'])) || {}, o = {};
   for (const k in BOS) {
     if (typeof BOS[k] !== 'object') { o[k] = a[k] || BOS[k]; continue; }
     o[k] = {}; for (const q in BOS[k]) o[k][q] = (a[k] || {})[q] ?? BOS[k][q]; // eski paket alanları okunmaz
   }
-  return o;
+  o.ozel = a.ozel && typeof a.ozel === 'object' ? a.ozel : OZELB; return o;
 }
 // Shopify "Create checkout link" bağlantısı: https://magaza.com/cart/123456:1
 function kartCoz(u) {
@@ -67,7 +70,7 @@ function kartCoz(u) {
   return x.protocol === 'https:' && m ? { host: x.host, id: m[1] } : null;
 }
 const acikAyar = a => ({
-  fiyat: a.fiyat, ek: a.ek, wa: a.wa, mail: a.mail, insta: a.insta, tiktok: a.tiktok, teslim: a.teslim, satici: a.satici,
+  fiyat: a.fiyat, ozel: Object.fromEntries(Object.entries(a.ozel).filter(([, x]) => x.f > 0).map(([k, x]) => [k, { f: x.f, k: !!kartCoz(x.l || '') }])), ek: a.ek, wa: a.wa, mail: a.mail, insta: a.insta, tiktok: a.tiktok, teslim: a.teslim, satici: a.satici,
   odeme: { kart: Object.keys(a.kart).filter(k => kartCoz(a.kart[k])), havale: !!(a.havale.iban && a.havale.ad) }
 });
 function ibanTamam(s) {
@@ -81,7 +84,8 @@ function ayarTemizle(b) {
   for (const p in URUN) o.fiyat[p] = tl((b.fiyat || {})[p], URUN[p]);
   for (const e in EK) { const x = (b.ek || {})[e] || {}; o.ek[e] = { k: ['yok', 'diger', 'hep'].includes(x.k) ? x.k : EKB[e].k, f: tl(x.f, EK[e]) }; }
   for (const p in KARTB) { const k = metin((b.kart || {})[p], 400); if (k && !kartCoz(k)) throw hata(400, `${URUN[p] || EK[p]} için ödeme linki tanınmadı. Shopify'da ürünü açıp "Create checkout link" ile kopyaladığınız linki yapıştırın.`); o.kart[p] = k; }
-  const hostlar = new Set(Object.values(o.kart).filter(Boolean).map(k => kartCoz(k).host)); if (hostlar.size > 1) throw hata(400, 'Ödeme linkleri aynı mağazadan olmalı.');
+  o.ozel = {}; for (const [k, x] of Object.entries(b.ozel && typeof b.ozel === 'object' ? b.ozel : OZELB)) { if (!ozelGec(k)) continue; const f = tl((x || {}).f, 'Tasarım'), l = metin((x || {}).l, 400); if (l && !kartCoz(l)) throw hata(400, 'Tasarıma özel ödeme linki tanınmadı. Shopify\'da ürünü açıp "Create checkout link" ile kopyaladığınız linki yapıştırın.'); if (f || l) o.ozel[k] = { f, l }; }
+  const hostlar = new Set([...Object.values(o.kart), ...Object.values(o.ozel).map(x => x.l)].filter(Boolean).map(k => kartCoz(k).host)); if (hostlar.size > 1) throw hata(400, 'Ödeme linkleri aynı mağazadan olmalı.');
   let w = rakam(b.wa); if (w) { if (w.startsWith('00')) w = w.slice(2); if (w.length === 11 && w[0] === '0') w = '9' + w; if (w.length === 10 && w[0] === '5') w = '90' + w; if (w.length < 10 || w.length > 15) throw hata(400, 'WhatsApp numarası geçersiz.'); } o.wa = w;
   o.mail = metin(b.mail, 120); if (o.mail && !/^\S+@\S+\.\S+$/.test(o.mail)) throw hata(400, 'E-posta adresi geçersiz.');
   for (const k of ['insta', 'tiktok']) { const v = metin(b[k], 200).replace(/^https?:\/\/(www\.)?(instagram|tiktok)\.com\//i, '').replace(/[/?#].*$/, '').replace(/^@/, ''); if (v && !/^[\w.]{2,30}$/.test(v)) throw hata(400, (k === 'insta' ? 'Instagram' : 'TikTok') + ' kullanıcı adı geçersiz.'); o[k] = v; }
@@ -116,8 +120,8 @@ function bolumTemizle(b, g, t) {
 }
 const eklerOf = (a, g, b) => Object.keys(EK).filter(k => b[k] && ucretli(a, g, k)).map(k => ({ k, n: k === 'dil' ? b.dil.length : 1, f: a.ek[k].f }));
 function kartUrl(a, s) {
-  const say = {}; let host = ''; const ekle = (p, n) => { const k = kartCoz(a.kart[p] || ''); if (!k) return false; host = k.host; say[k.id] = (say[k.id] || 0) + n; return true; };
-  for (const u of s.urunler) { if (!u.g || !ekle(u.g, 1)) return null; for (const e of u.ek || []) if (!ekle(e.k, e.n)) return null; }
+  const say = {}; let host = ''; const ekle = (p, n, l) => { const k = kartCoz((l === undefined ? a.kart[p] : l) || ''); if (!k) return false; host = k.host; say[k.id] = (say[k.id] || 0) + n; return true; };
+  for (const u of s.urunler) { if (!u.g || !(u.oz ? ekle('', 1, (a.ozel[u.oz] || {}).l || '') : ekle(u.g, 1))) return null; for (const e of u.ek || []) if (!ekle(e.k, e.n)) return null; }
   const q = new URLSearchParams(); q.set('checkout[email]', s.musteri.mail); q.set('note', 'The Davéssa sipariş no: ' + s.no); q.set('attributes[siparis_no]', s.no);
   return `https://${host}/cart/${Object.entries(say).map(([i, n]) => `${i}:${n}`).join(',')}?${q}`;
 }
@@ -134,8 +138,9 @@ async function siparisAl(b, ip) {
   const urunler = L.map(u => {
     const t = Number(u.t); if (!TASARIM.has(t) || (u.std ? !STD.has(t) : STD.has(t) && !NISANLIK.has(t))) throw hata(400, 'Sepette tanınmayan bir ürün var.');
     const g = u.std ? 'std' : DUGUN.has(t) ? 'dugun' : 'diger', bl = bolumTemizle(u.b, g, t), ek = eklerOf(a, g, bl);
-    const fiyatli = a.fiyat[g] > 0 && ek.every(e => e.f > 0), fiyat = fiyatli ? a.fiyat[g] + ek.reduce((x, e) => x + e.f * e.n, 0) : 0;
-    return { t, ad: metin(u.ad, 60), g, fiyat, isim: metin(u.isim, 120), tarih: TARIH(u.tarih), saat: /^\d\d:\d\d$/.test(u.saat) ? u.saat : '', mekan: metin(u.mekan, 200), not: metin(u.not, 1000), b: bl, ek };
+    const oz = ozelK(t, !!u.std), of = +(a.ozel[oz] || {}).f || 0, taban = of || a.fiyat[g];
+    const fiyatli = taban > 0 && ek.every(e => e.f > 0), fiyat = fiyatli ? taban + ek.reduce((x, e) => x + e.f * e.n, 0) : 0;
+    return { t, ad: metin(u.ad, 60), g, ...(of ? { oz } : {}), fiyat, isim: metin(u.isim, 120), tarih: TARIH(u.tarih), saat: /^\d\d:\d\d$/.test(u.saat) ? u.saat : '', mekan: metin(u.mekan, 200), not: metin(u.not, 1000), b: bl, ek };
   });
   if (urunler.some(u => !u.isim)) throw hata(400, 'Davetiyede yazacak isim eksik.');
   const fiyatli = urunler.every(u => u.fiyat > 0), toplam = fiyatli ? urunler.reduce((x, u) => x + u.fiyat, 0) : 0;

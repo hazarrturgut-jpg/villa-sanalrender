@@ -44,8 +44,10 @@ window.DV = (() => {
   // k: yok = ücretsiz, diger = düğün dışında ücretli, hep = her davetiyede ücretli
   const ucretli = (a, g, k) => { const e = (a.ek || {})[k] || { k: { muzik: 'diger', domain: 'hep', dil: 'hep' }[k] || 'yok' }; return e.k === 'hep' || (e.k === 'diger' && g !== 'dugun'); };
   // b: seçili bölümler. Fiyatı girilmemiş bir kalem varsa toplam 0 döner (fiyat sonradan iletilir)
-  function hesap(a, g, b) {
-    const taban = +(a.fiyat || {})[g] || 0, ek = BOLUM.filter(x => b[x.k] && ucretli(a, g, x.k)).map(x => ({ k: x.k, ad: x.ad, n: x.k === 'dil' ? b.dil.length : 1, f: +((a.ek || {})[x.k] || {}).f || 0 })).filter(e => e.n);
+  // tasarıma özel fiyat varsa o, yoksa türünün fiyatı
+  const ozelK = (u, s) => u + (s && bul(u).c2 ? 's' : ''), taban = (a, u, s) => +((a.ozel || {})[ozelK(u, s)] || {}).f || +(a.fiyat || {})[grup(bul(u), s)] || 0;
+  function hesap(a, g, b, f) {
+    const taban = f === undefined ? +(a.fiyat || {})[g] || 0 : f, ek = BOLUM.filter(x => b[x.k] && ucretli(a, g, x.k)).map(x => ({ k: x.k, ad: x.ad, n: x.k === 'dil' ? b.dil.length : 1, f: +((a.ek || {})[x.k] || {}).f || 0 })).filter(e => e.n);
     return { taban, ek, toplam: taban && ek.every(e => e.f) ? taban + ek.reduce((t, e) => t + e.f * e.n, 0) : 0 };
   }
   const OZ = { g: 'Geri sayım', k: 'Konum', l: 'LCV formu', t: 'Takvime ekle', m: 'Ses', d: 'Türkçe / İngilizce', p: 'Program' };
@@ -85,6 +87,6 @@ window.DV = (() => {
     return j;
   }
   const AY = (window.DVD && DVD.en) ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] : ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
-  return { KAT, URUN, BOLUM, OZ, T, MUZIK, parca, ORNEK, AY, bul, kat, grup, sade, bolumler, ucretli, hesap, yol, para, kacis, istek };
+  return { KAT, URUN, BOLUM, OZ, T, MUZIK, parca, ORNEK, AY, bul, kat, grup, sade, bolumler, ucretli, hesap, taban, ozelK, yol, para, kacis, istek };
 })();
 window.DVZ = {"1":"#e2d8cb","2":"#e3d8cb","3":"#e5d6c9","4":"#dad5d4","5":"#dad1dd","6":"#e1cdd1","7":"#e6c8c8","8":"#e1d7cd","9":"#e1d7cd","10":"#c8e6d3","11":"#e6c8ca","12":"#dbded0","13":"#e2d8cc","14":"#e1d8cd","15":"#ded0d8","16":"#e6c9c8","17":"#cdd7e1","18":"#e5cbc9","19":"#d4dada","20":"#e1d8cd","21":"#dfcfd0","22":"#e4cacb","23":"#e6c8c8","24":"#e6c8cb","25":"#e4d3ca","26":"#e6c8c8","27":"#ccdad2","28":"#d3dde6"}; // kart zemin renkleri

@@ -159,13 +159,14 @@ function sssKur() { $$('#qas .qae').forEach(e => e.remove()); (AYAR.sss || []).f
 const SY = { o: {}, s: {}, w: 0, z: 0 }; let syVar = false, syPanel = false; try { syPanel = !!localStorage.getItem('dv_panel'); if (!sessionStorage.getItem('dv_z')) { sessionStorage.setItem('dv_z', 1); SY.z = 1; syVar = true; } } catch (e) {}
 const syArt = (g, u) => { SY[g][u] = (SY[g][u] || 0) + 1; syVar = true; }, syYolla = () => { if (!syVar || syPanel) return; syVar = false; const b = JSON.stringify({ islem: 'say', ...SY }); SY.o = {}; SY.s = {}; SY.w = SY.z = 0; try { fetch('/api/davessa', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' }, body: b }).catch(() => {}); } catch (e) {} };
 setTimeout(syYolla, 5000); document.addEventListener('visibilitychange', () => { if (document.hidden) syYolla(); }); addEventListener('dv-wa', () => { SY.w++; syVar = true; });
+document.addEventListener('change', e => { if (e.target.id === 'onyG') { BIL.gor = e.target.checked; bKaydet(); } });
 function rozet() { const n = $('#sepN'); n.hidden = !SEP.length; n.textContent = SEP.length; $('#sepAc').setAttribute('aria-label', SEP.length ? `Sepet, ${SEP.length} davetiye` : 'Sepet'); isaret(); }
 function kaydet() { yaz(localStorage, 'dv_sepet', SEP); rozet(); }
 function isaret() { $$('[data-ek]').forEach(b => { const u = +b.dataset.ek, v = varMi(u, gz(u)); b.classList.toggle('v', v); b.textContent = v ? 'Sepette' : 'Sepete ekle'; }); }
 function ekle(u, s, sessiz, el) {
   s = s ? 1 : 0; if (varMi(u, s)) { if (!sessiz) spAc(1); return; }
   if (SEP.length >= 10) return toast('Sepete en fazla 10 davetiye eklenebilir');
-  SEP.push({ u, s }); syArt('s', u); kaydet(); olay('dv-eklendi', { el, sepete: !sessiz }); if (!sessiz) toast(`${ce(bul(u).n)} ${ce('sepete eklendi')}`);
+  SEP.push({ u, s }); syArt('s', u); olay('dv-sepette', u); kaydet(); olay('dv-eklendi', { el, sepete: !sessiz }); if (!sessiz) toast(`${ce(bul(u).n)} ${ce('sepete eklendi')}`);
 }
 /* seçilen bölümler: kapatılanın yazdıkları saklanır ama siparişe gitmez */
 const bilgi = x => BIL.u[kod(x.u, x.s)] = { ...onYaz(x), ...(BIL.u[kod(x.u, x.s)] || {}) };
@@ -214,7 +215,7 @@ function ciz() {
         return `<div class="oz"><div><span>${urAd(x)}<small>${kacis([v.isim, v.tarih && tarihYaz(v.tarih), v.saat, v.mekan].filter(Boolean).join(' · '))}</small></span>${t.taban ? `<b>${para(t.taban)}</b>` : ''}</div>${ekSat(x)}${S ? `${v.not ? `<div><span><small class="nt2">${kacis(v.not)}</small></span></div>` : ''}<div><span></span><button class="kop" data-dz>Düzenle</button></div>` : `<div><span><small>${L.length ? `<i>Bölümler</i>: ${L.join(', ')}` : 'Bölüm seçilmedi'}</small>${v.not ? `<small class="nt2">${kacis(v.not)}</small>` : ''}</span><button class="kop" data-bz="${i}">Düzenle</button></div>`}</div>`; }).join('') +
       `<div class="oz"><div><span>${kacis(BIL.m.ad)}<small>${kacis([BIL.m.tel, BIL.m.mail].join(' · '))}</small>${BIL.m.wa ? `<small>WhatsApp ${kacis(BIL.m.wa)}</small>` : ''}</span><button class="kop" data-dz>Düzenle</button></div></div><div class="frm"><h3>Ödeme</h3>` +
       (Y.length ? `<fieldset class="od">${Y.map(y => `<label><input type="radio" name="od" value="${y[0]}" ${y[0] === yol1 ? 'checked' : ''}><b>${y[1]}</b><small>${y[2]}</small></label>`).join('')}</fieldset>` : `<p class="bilgi">${toplam() ? 'Siparişiniz bize ulaşınca ödeme bilgisini size iletiriz. Siz onaylamadan hazırlığa başlamayız.' : 'Siparişiniz bize ulaşınca fiyatı ve ödeme bilgisini size iletiriz. Siz onaylamadan hazırlığa başlamayız.'}</p>`) +
-      `</div><label class="ony"><input type="checkbox" id="ony"><span>${D.en ? 'I have read and accept the <a href="yasal/#on-bilgi" target="_blank">pre-contract information</a> and the <a href="yasal/#sozlesme" target="_blank">distance sales agreement</a>. My data is processed as described in the <a href="yasal/#kvkk" target="_blank">privacy notice</a>.' : '<a href="yasal/#on-bilgi" target="_blank">Ön bilgilendirme formunu</a> ve <a href="yasal/#sozlesme" target="_blank">mesafeli satış sözleşmesini</a> okudum, kabul ediyorum. Verilerim <a href="yasal/#kvkk" target="_blank">KVKK metninde</a> anlatıldığı gibi işlenir.'}</span></label><div id="ht"></div>`;
+      `</div><label class="ony"><input type="checkbox" id="ony"><span>${D.en ? 'I have read and accept the <a href="yasal/#on-bilgi" target="_blank">pre-contract information</a> and the <a href="yasal/#sozlesme" target="_blank">distance sales agreement</a>. My data is processed as described in the <a href="yasal/#kvkk" target="_blank">privacy notice</a>.' : '<a href="yasal/#on-bilgi" target="_blank">Ön bilgilendirme formunu</a> ve <a href="yasal/#sozlesme" target="_blank">mesafeli satış sözleşmesini</a> okudum, kabul ediyorum. Verilerim <a href="yasal/#kvkk" target="_blank">KVKK metninde</a> anlatıldığı gibi işlenir.'}</span></label><label class="ony"><input type="checkbox" id="onyG" ${BIL.gor ? 'checked' : ''}><span>Siparişimi sitedeki bildirimlerde ilk adım ve soyadımın baş harfiyle gösterebilirsiniz (örneğin “Lara H. satın aldı”). İsteğe bağlı.</span></label><div id="ht"></div>`;
   } else {
     const s = siparis, ad = (BIL.m.ad || '').split(' ')[0];
     gv.innerHTML = `<div class="tm"><img src="img/bird_full.webp" alt=""><h3>${ce('Teşekkürler')}${ad ? ' ' + kacis(ad) : ''}</h3><p>${s.odeme === 'kart' ? 'Siparişiniz kaydedildi. Ödeme sayfası açılmadıysa aşağıdaki düğmeye dokunun.' : s.odeme === 'havale' ? 'Aşağıdaki hesaba ödemenizi yapın, açıklamaya sipariş numaranızı yazın.' : s.toplam ? 'Siparişiniz bize ulaştı. Ödeme bilgisi için sizinle iletişime geçeceğiz.' : 'Siparişiniz bize ulaştı. Fiyat ve ödeme bilgisi için sizinle iletişime geçeceğiz.'}</p>
@@ -368,7 +369,7 @@ $('#dv').onclick = async () => {
   if (!$('#ony').checked) { const o = $('#ony').closest('.ony'); o.classList.add('er'); o.scrollIntoView({ block: 'center' }); return toast('Devam etmek için koşulları onaylayın'); }
   if (bekle) return; bekle = true; $('#dv').disabled = true; $('#dv').textContent = 'Gönderiliyor…'; $('#ht').innerHTML = '';
   try {
-    siparis = await istek({ islem: 'siparis', musteri: BIL.m, onay: true, web: '', dil: D.en ? 'en' : 'tr', odeme: yol1 || 'sonra', toplam: toplam(), urunler: SEP.map(x => { const v = bilgi(x); return { t: x.u, std: !!x.s, ad: bul(x.u).n, isim: v.isim, tarih: v.tarih, saat: v.saat, mekan: v.mekan, not: v.not, b: secili(x) }; }) });
+    siparis = await istek({ islem: 'siparis', musteri: BIL.m, onay: true, gor: !!BIL.gor, id: window.DVKIM || '', web: '', dil: D.en ? 'en' : 'tr', odeme: yol1 || 'sonra', toplam: toplam(), urunler: SEP.map(x => { const v = bilgi(x); return { t: x.u, std: !!x.s, ad: bul(x.u).n, isim: v.isim, tarih: v.tarih, saat: v.saat, mekan: v.mekan, not: v.not, b: secili(x) }; }) });
     siparis.lcv = SEP.some(x => secili(x).lcv); bekle = false; adim = 5; SEP = []; kaydet(); BIL.u = {}; bKaydet(); ciz();
     if (siparis.url) setTimeout(() => { location.href = siparis.url; }, 1600);
   } catch (h) {
@@ -385,7 +386,7 @@ function ayarKur(a) {
   $('#altI').innerHTML = (AYAR.wa ? `<a target="_blank" rel="noopener" href="https://wa.me/${AYAR.wa}">WhatsApp</a>` : '') + (AYAR.mail ? `<a href="mailto:${kacis(AYAR.mail)}">${kacis(AYAR.mail)}</a>` : '');
   if (a.tas) vitrinKur(); duyuruKur(); sssKur(); fiyatYaz(); { const f = ekF(AYAR, 'diger', 'domain'); $('#qDom').textContent = f ? `${ce('Ücreti bütün davetiyelerde aynıdır:')} ${para(f)}.` : ''; } if (acik && acik.id === 'on') { formlar(); oDugme(); } if (acik && acik.id === 'sp' && adim === 1) ciz(); olay('dv-ayar');
 }
-window.DVA = { katAc, katKapat, onAc, toast, ekle, waLink, ayar: () => AYAR, acik: () => acik, sepetAc: () => spAc(1) };
+window.DVA = { sim: () => (acik && acik.id === 'on' ? sim : 0), kisi: () => KISI, katAc, katKapat, onAc, toast, ekle, waLink, ayar: () => AYAR, acik: () => acik, sepetAc: () => spAc(1) };
 setTimeout(() => { ayarKur({}); istek().then(ayarKur).catch(() => ayarKur({ yorum: [] })); }, 0);
 
 /* ---------- üst çubuk, menü, beliriş ---------- */

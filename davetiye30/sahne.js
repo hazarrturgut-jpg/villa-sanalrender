@@ -73,7 +73,7 @@ const KAN = `uniform vec4 m;
 vec3 kanat(float s,float o){float k=m.y/470.+1e-5,A=m.x-m.y*.42,g=A+k*s;vec2 r=vec2((sin(g)-sin(A))/k,(cos(A)-cos(g))/k);r+=vec2(-sin(g),cos(g))*o;return vec3(r,g);}
 vec4 yans(float X,float y,float z){float D=2500./(2500.-z);float x=470.5+(X-470.5)*D;if(m.z>.5)x=941.-x;float yy=Hs/G*.5+(y-Hs/G*.5)*D;return yer(vec2(x,yy));}`;
 const KVS = ORT + KAN + SAL.slice(0, SAL.indexOf('vec2 oyna')) + `attribute vec2 a;varying vec2 v;varying vec2 pp;varying float is;
-void main(){v=vec2(m.z>.5?941.-a.x:a.x,a.y);vec3 k=kanat(a.x,m.w);vec2 dl=dalga(v)*smoothstep(0.,30.,a.x)*smoothstep(470.,440.,a.x)*smoothstep(-2.,34.,a.y);is=1.-.30*sin(clamp(k.z,0.,1.6))*(m.z>.5?.6:1.);pp=v;gl_Position=yans(k.x+(m.z>.5?-dl.x:dl.x)*cos(k.z),my(a.y+dl.y),k.y);}`;
+void main(){v=vec2(m.z>.5?941.-a.x:a.x,a.y);vec3 k=kanat(a.x,m.w);/* kâğıdın ortası ve mühür hiç oynamaz, yalnız boncuklar dalgalanır */vec2 sb=abs(v-vec2(462.,790.))/330.;sb*=sb;vec2 dl=dalga(v)*smoothstep(.90,1.22,pow(dot(sb,sb),.25))*smoothstep(0.,30.,a.x)*smoothstep(470.,440.,a.x)*smoothstep(-2.,34.,a.y);is=1.-.30*sin(clamp(k.z,0.,1.6))*(m.z>.5?.6:1.);pp=v;gl_Position=yans(k.x+(m.z>.5?-dl.x:dl.x)*cos(k.z),my(a.y+dl.y),k.y);}`;
 const KFS = GOK + `void main(){vec3 c=gok(v);vec2 q=v-vec2(460.,780.);float r=length(q);
  float bd=q.x*.8+q.y*.6,sw=mod(t*150.,1150.)-420.;c+=(1.-smoothstep(150.,166.,r))*vec3(.55,.46,.27)*exp(-pow((bd-sw)/34.,2.))*smoothstep(.25,.75,c.r);
  gl_FragColor=vec4(c*is*isik,1.);}`;

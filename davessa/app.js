@@ -337,7 +337,7 @@ function byAc() { const x = aktif(), id = kod(x.u, x.s) + JSON.stringify(byBilgi
 function byKapat() { $('#byo').classList.remove('mob'); if (byU) { byU = ''; hedef = ''; clearTimeout(byT); bosalt(bek); } }
 $('#byo').addEventListener('click', e => { const b = e.target.closest('[data-by]'); if (!b) return; if (b.dataset.by === 'x') return $('#byo').classList.remove('mob'); if (b.dataset.by === 'r') { hedef = ''; byOynat(); } });
 /* davetiyenin içindeki sayfalar */
-const SAYFA = { 2: { sayac: '#p2', harita: '#p3', program: '#p4', dress: '#p5', lcv: '#p6' }, 4: { sayac: '#s2', hikaye: '#s3', harita: '#s4', program: '#s5', dress: '#s6', iban: '#s7', lcv: '#s9' }, 7: { sayac: '#c3', harita: '#v3', dress: '#c4', iban: '#c5', lcv: '#c6' }, 29: { sayac: 2, harita: 3, menu: 4, sarki: 5, lcv: 6 } };
+const SAYFA = { 2: { sayac: '#p2', harita: '#p3', program: '#p4', dress: '#p5', lcv: '#p6' }, 4: { sayac: '#s2', hikaye: '#s3', harita: '#s4', program: '#s5', dress: '#s6', iban: '#s7', lcv: '#s9' }, 7: { sayac: '#c3', harita: '#v3', dress: '#c4', iban: '#c5', lcv: '#c6' }, 29: { sayac: 2, harita: 3, menu: 4, sarki: 5, lcv: 6 }, 30: { sayac: 2, harita: 3, program: 4, menu: 5, dress: 6, lcv: 7 } };
 function atla(k, x) {
   const v = (bilgi(x).b || {})[k] || {}, h = (SAYFA[x.u] || {})[k], f = bek.querySelector('iframe'); if (!v.on || !byU) return;
   if (k === 'acilis') { if (f) byOynat(); return; } if (!h) return; if (!f || !bek.classList.contains('hz')) { hedef = k; return; }

@@ -182,7 +182,7 @@ window.Sahne = function (cv, OPT) {
     (t, al) => { for (const q of AT2) { const T = (t + q.f) % q.s, n = Math.floor((t + q.f) / q.s), e = q.e, u = T; let x = e[0] + e[2] * q.vx * (1 - Math.exp(-u * 1.5)) * 1.15 + 16 * Math.sin(u * 2.2 + q.q), y = e[1] - q.vy * u * Math.exp(-u * 1.15) * 1.5 + 34 * u * u * .55 + 26 * u; const a = al * sm(u / .25) * (1 - sm((T - q.s + 1) / 1)); const w = q.k[2] * q.b * .5, h = q.k[3] * q.b * .5; tane(x, Math.min(y, 1660), w * (.35 + .65 * Math.abs(Math.cos(u * 2.6 + q.q))), h, u * q.d + q.q, 0, q.k[0], q.c[0], q.c[1], q.c[2], a); } yaprak(7, t, al); },
     (t, al) => { /* büyük kuş başlığın üstünde süzülür, küçükler gezer */
       const d = Math.sin(t * .33), g = sm(d * .5 + .5); let x = 775 - 28 * Math.sin(t * .7), y = 165 + 15 * Math.sin(t * 1.3) + 6 * Math.sin(t * 2.9); kus(x, y, 1, 1, .05 * Math.sin(t * 1.3 + .6), t, 0, al);
-      kus(722 + 20 * Math.sin(t * .62 + 1), 52 + 9 * Math.sin(t * 1.7), .44, 1, .06 * Math.sin(t), t, 2, al); kus(714 - 24 * Math.sin(t * .54 + 2), 222 + 10 * Math.sin(t * 1.5 + 1), .43, 1, .06 * Math.sin(t + 2), t, 4, al);
+      kus(722 + 20 * Math.sin(t * .62 + 1), 52 + 9 * Math.sin(t * 1.7), .44, 1, .06 * Math.sin(t), t, 2, al); kus(632 - 22 * Math.sin(t * .54 + 2), 196 + 10 * Math.sin(t * 1.5 + 1), .43, 1, .06 * Math.sin(t + 2), t, 4, al);
       /* otelin önünden geçen kuş */ const L = 15, k = ((t + 3) % L) / L, n = Math.floor((t + 3) / L) % 2, X = n ? mix(1010, -70, k) : mix(-70, 1010, k); kus(X, 640 + 120 * Math.sin(k * 5.2 + n) + 8 * Math.sin(t * 2.6), .5, n ? 1 : -1, .1 * Math.cos(k * 5.2), t, 1, al);
       kus(156 + 9 * Math.sin(t * .8), 1552 + 9 * Math.sin(t * 1.6), .55, -1, .06 * Math.sin(t * .9), t, 3, al); yaprak(5, t, al * .9); },
     (t, al) => yaprak(15, t, al),

@@ -94,6 +94,8 @@ const vv = window.visualViewport, kay = () => { const a = document.activeElement
 if (!S) { B.classList.add('nogl', 'rdy'); P.forEach((p, i) => p && (p.style.backgroundImage = `url(p${i}.webp)`)); $('ac').onclick = () => { B.classList.add('acik'); ac = 1; acildi(); }; vw.style.background = 'url(nogl.jpg) 50%/cover'; requestAnimationFrame(don); return; }
 $('c').addEventListener('webglcontextlost', k => { k.preventDefault(); }); $('c').addEventListener('webglcontextrestored', () => location.reload());
 Promise.all(['kapak', 'govde', 'golge', 'p1', 'parca'].map(S.yukle)).then(() => { S.pr(1); S.ciz(0, 1, .5); S.ciz(0, 1, 0); B.classList.add('rdy'); requestAnimationFrame(don); return ['p2', 'p3', 'p4', 'p5', 'kure', 'p6'].reduce((z, a, i) => z.then(() => S.yukle(a)).then(() => { const n = [2, 3, 4, 0, 5, 6][i]; n && S.pr(n); }), Promise.resolve()); }).catch(x => console.error('yüklenemedi', x));
+/* mağaza önizlemesi: zarfı açık getirip istenen sayfaya gider */
+window.DVSAYFA = n => { if (!B.classList.contains('rdy')) return setTimeout(() => window.DVSAYFA(n), 200); if (ac < 2) { B.classList.add('acik'); if (S) S.S.salla = 1.5; acildi(); } git(n); };
 window.__D = { S, git, get poz() { return poz; }, get e() { return e; }, get ac() { return ac; }, set(p) { poz = hedef = p; hiz = 0; durum(); }, zar(x) { ac = 9; e = x; durum(); }, ciz(t) { S.ciz(t, poz, e); } };
 })();
 </script><script src="/davessa/alt.js?v=4" data-d="29" data-m="inci-valsi" defer></script>

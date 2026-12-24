@@ -62,7 +62,7 @@ function suzgec(k, git) {
   $$('.kt1').forEach(c => { c.hidden = !T.some(d => d.u === +c.dataset.u) || !!k && c.dataset.c !== k && c.dataset.d !== k; if (!c.hidden && k) c.classList.add('in'); });
   isaret(); olay('dv-duzen'); if (git || $('#grid').getBoundingClientRect().top < 0) $('#flt').scrollIntoView({ block: 'start' });
 }
-/* Save the Date olarak mı satılıyor? Mavi Porselen, Nişan seçiliyken nişan davetiyesidir */
+/* Save the Date olarak mı satılıyor? iki kategorili tasarım, ikinci kategorisi seçiliyken o kategorinin davetiyesidir */
 const gz = u => { const d = bul(u); return !!d && d.c === 'std' && !(d.c2 && suz === d.c2); };
 $('#flt').addEventListener('click', e => { const b = e.target.closest('.cp'); if (b) suzgec(b.dataset.k); });
 document.addEventListener('click', e => {
@@ -211,7 +211,7 @@ function ciz() {
     const Y = yontemler(); if (!Y.some(y => y[0] === yol1)) yol1 = Y.length ? Y[0][0] : '';
     $('#dv').textContent = bekle ? 'Gönderiliyor…' : yol1 === 'kart' ? 'Siparişi onayla ve öde' : 'Siparişi onayla';
     $('#saN').textContent = Y.length ? 'Siparişi onayladığınızda ödeme yükümlülüğü altına girersiniz.' : 'Şu an ödeme alınmaz.';
-    gv.innerHTML = SEP.map(x => { const v = bilgi(x), t = tutar(x), s = secili(x), S = sade(x.u), i = S ? -1 : dg.indexOf(x), L = S ? [] : bolumler(x.u).filter(q => s[q.k] && !['muzik', 'dil'].includes(q.k)).map(q => ce(q.ad));
+    gv.innerHTML = SEP.map(x => { const v = bilgi(x), t = tutar(x), s = secili(x), S = sade(x.u), i = S ? -1 : dg.indexOf(x), L = S ? [] : bolumler(x.u).filter(q => s[q.k] && !['muzik', 'dil', 'domain'].includes(q.k)).map(q => ce(q.ad));
         return `<div class="oz"><div><span>${urAd(x)}<small>${kacis([v.isim, v.tarih && tarihYaz(v.tarih), v.saat, v.mekan].filter(Boolean).join(' · '))}</small></span>${t.taban ? `<b>${para(t.taban)}</b>` : ''}</div>${ekSat(x)}${S ? `${v.not ? `<div><span><small class="nt2">${kacis(v.not)}</small></span></div>` : ''}<div><span></span><button class="kop" data-dz>Düzenle</button></div>` : `<div><span><small>${L.length ? `<i>Bölümler</i>: ${L.join(', ')}` : 'Bölüm seçilmedi'}</small>${v.not ? `<small class="nt2">${kacis(v.not)}</small>` : ''}</span><button class="kop" data-bz="${i}">Düzenle</button></div>`}</div>`; }).join('') +
       `<div class="oz"><div><span>${kacis(BIL.m.ad)}<small>${kacis([BIL.m.tel, BIL.m.mail].join(' · '))}</small>${BIL.m.wa ? `<small>WhatsApp ${kacis(BIL.m.wa)}</small>` : ''}</span><button class="kop" data-dz>Düzenle</button></div></div><div class="frm"><h3>Ödeme</h3>` +
       (Y.length ? `<fieldset class="od">${Y.map(y => `<label><input type="radio" name="od" value="${y[0]}" ${y[0] === yol1 ? 'checked' : ''}><b>${y[1]}</b><small>${y[2]}</small></label>`).join('')}</fieldset>` : `<p class="bilgi">${toplam() ? 'Siparişiniz bize ulaşınca ödeme bilgisini size iletiriz. Siz onaylamadan hazırlığa başlamayız.' : 'Siparişiniz bize ulaşınca fiyatı ve ödeme bilgisini size iletiriz. Siz onaylamadan hazırlığa başlamayız.'}</p>`) +
@@ -231,13 +231,14 @@ function tutarYaz() { const tp = toplam(); $('#tp').textContent = tp ? para(tp) 
 
 /* ---------- seçenekler: istenen açılır, istenmeyen kapatılır. Düğünde bölümler, diğerlerinde müzik, domain ve ek dil ---------- */
 const PROG = [['18:00', 'Karşılama'], ['19:00', 'Nikâh'], ['20:00', 'Yemek'], ['21:30', 'İlk dans']], GIY = ['Black tie', 'Resmî kıyafet', 'Kokteyl', 'Şık ve rahat'];
+const YEMEK = [['Başlangıç', 'Zeytinyağlı yaprak sarma, haydari ve muhammara'], ['Ara sıcak', 'Peynirli su böreği'], ['Ana yemek', 'İç pilav eşliğinde kuzu tandır'], ['Tatlı', 'Kaymaklı fıstık baklavası']];
 const DIL = ['İngilizce', 'Almanca', 'Fransızca', 'İtalyanca', 'Rusça', 'Arapça'];
 const aktif = () => DG()[sr], bv = (x, k) => { const v = bilgi(x); v.b = v.b || {}; return v.b[k] = v.b[k] || {}; };
 function bKaydet() { yaz(sessionStorage, 'dv_bilgi', BIL); const S = {}; for (const k in BIL.u) { const b = BIL.u[k].b || {}, o = {}; for (const q of ['muzik', 'domain', 'dil']) if (b[q]) o[q] = b[q]; if (Object.keys(o).length) S[k] = o; } yaz(localStorage, 'dv_sec', S); tutarYaz(); }
 let ackB = '';
 /* ilk girişte temel bölümler açık gelir; ücretli olan kendiliğinden açılmaz */
 function bIlk(x) { const v = bilgi(x); if (v.ilk) return; v.ilk = 1; for (const k of ['acilis', 'sayac', 'harita']) if (!ucretli(AYAR, 'dugun', k)) bv(x, k).on = 1; bKaydet(); }
-const ong = (x, k) => { const d = bv(x, k); if (k === 'muzik' && !d.id) { d.id = parca(x.u); d.ad = (MUZIK.find(m => m.id === d.id) || {}).ad; delete d.link; } if (k === 'program' && !d.l) d.l = PROG.map(([s, m]) => ({ s, m: ce(m) })); if (k === 'lcv') { if (d.kisi === undefined) d.kisi = true; const t = bilgi(x).tarih; if (d.son === undefined) { d.son = ''; if (t) { const q = new Date(t + 'T12:00:00'); q.setDate(q.getDate() - 14); if (q > new Date()) d.son = q.toISOString().slice(0, 10); } } } return d; };
+const ong = (x, k) => { const d = bv(x, k); if (k === 'muzik' && !d.id) { d.id = parca(x.u); d.ad = (MUZIK.find(m => m.id === d.id) || {}).ad; delete d.link; } if (k === 'program' && !d.l) d.l = PROG.map(([s, m]) => ({ s, m: ce(m) })); if (k === 'menu' && !d.l) d.l = YEMEK.map(([s]) => ({ s: ce(s), m: '' })); if (k === 'lcv') { if (d.kisi === undefined) d.kisi = true; const t = bilgi(x).tarih; if (d.son === undefined) { d.son = ''; if (t) { const q = new Date(t + 'T12:00:00'); q.setDate(q.getDate() - 14); if (q > new Date()) d.son = q.toISOString().slice(0, 10); } } } return d; };
 const rozetF = (g, k) => { if (!ucretli(AYAR, g, k)) return '<i class="uz">Ücretsiz</i>'; const f = ekF(AYAR, g, k); return f ? `<i class="uz p">+${para(f)}${k === 'dil' ? ` / ${ce('dil')}` : ''}</i>` : '<i class="uz p">Ücretli</i>'; };
 const ba = (ad, et, v, o) => alan('b.' + ad, et, v, o);
 const harfle = s => String(s || '').toLocaleLowerCase('tr-TR').replace(/[çğıöşüâîû]/g, c => 'cgiosuaiu'['çğıöşüâîû'.indexOf(c)]).normalize('NFD').replace(/[^a-z0-9]/g, '');
@@ -263,6 +264,8 @@ function bAlan(k, d, x) {
   if (k === 'dress') return `<div class="chp">${GIY.map(y => `<button type="button" class="cp ${d.s === y ? 'on' : ''}" aria-pressed="${d.s === y}" data-giy="${y}">${y}</button>`).join('')}</div>${ba('dress.n', 'Kıyafet notunuz', d.n, { ist: 1, max: 300, ph: 'Örn. Beyaz giyilmemesini rica ederiz' })}`;
   if (k === 'lcv') return `${ba('lcv.son', 'Son yanıt tarihi', d.son, { tip: 'date', ist: 1 })}<label class="tik"><input type="checkbox" name="b.lcv.kisi" ${d.kisi !== false ? 'checked' : ''}><span>Kaç kişi geleceklerini de sor</span></label><p class="acl">Ödemenizden sonra size özel bir link ve şifre gelir. Gelecek, gelmeyecek ve yanıt vermeyen misafirlerinizi orada görürsünüz.</p>`;
   if (k === 'harita') return ba('harita.adres', 'Nikâh ve yemek yerinin adresi', d.adres, { ist: 1, uzun: 1, max: 300, ph: bilgi(x).mekan ? kacis(bilgi(x).mekan) : 'Açık adres veya Google Haritalar linki' });
+  if (k === 'menu') return `${(d.l || []).map((q, i) => ba(`menu.l.${i}.m`, YEMEK[i][0], q.m, { ist: 1, max: 160, ph: YEMEK[i][1] })).join('')}<p class="acl">Menünüz henüz belli değilse boş bırakın, sonra alırız.</p>`;
+  if (k === 'sarki') return `${ba('sarki.y', 'Kutucuğun üstünde yazsın', d.y, { ist: 1, max: 160, ph: 'Sizi dans pistine çağıran şarkıyı bizimle paylaşır mısınız?' })}<p class="acl">Misafiriniz şarkının adını yazıp “Listeye ekle”ye dokunur. Öneriler, katılım yanıtıyla birlikte misafir listenize gelir; bu yüzden LCV formuyla beraber açılır.</p>`;
   if (k === 'sayac') return ba('sayac.y', 'Sayacın üstünde yazsın', d.y, { ist: 1, ph: 'Düğüne kalan' });
   if (k === 'program') return `<div class="stl">${(d.l || []).map((q, i) => `<div><input type="time" name="b.program.l.${i}.s" value="${kacis(q.s)}" aria-label="Saat"><input name="b.program.l.${i}.m" value="${kacis(q.m)}" maxlength="80" placeholder="Ne olacak?" aria-label="Program satırı"><button type="button" class="cik" data-stc="${i}" aria-label="Satırı sil"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>`).join('')}</div>${(d.l || []).length < 12 ? '<button type="button" class="kop" data-ste>Satır ekle</button>' : ''}`;
   if (k === 'iban') return `<div class="y">${ba('iban.ad', 'Hesap sahibi', d.ad, { h: 'Hesap sahibinin adını yazın.' })}${ba('iban.banka', 'Banka', d.banka, { ist: 1 })}</div>${ba('iban.iban', 'IBAN', d.iban, { ph: 'TR', max: 34, ek: 'autocomplete="off"', h: 'IBAN hatalı görünüyor, kontrol edin.' })}<p class="acl">Şimdi yazmak istemezseniz boş bırakın, siparişten sonra alırız.</p>`;
@@ -271,7 +274,7 @@ function bAlan(k, d, x) {
 function bOzet(k, d, x) {
   d = d || {}; if (k === 'dil') return (d.l || []).map(ce).join(', '); if (k === 'muzik') return ce((MUZIK.find(m => m.id === (d.id || parca(x.u))) || {}).ad || ''); if (k === 'domain') return adDuz(d.ad);
   if (k === 'lcv') return d.son ? `${ce('Son yanıt')} ${tarihYaz(d.son)}` : ''; if (k === 'program') return (d.l || []).filter(q => q.m).map(q => (q.s ? q.s + ' ' : '') + q.m).join(', ');
-  if (k === 'hikaye') return d.m || ''; if (k === 'dress') return [d.s && ce(d.s), d.n].filter(Boolean).join(', '); if (k === 'iban') return d.iban || ''; if (k === 'harita') return d.adres || bilgi(x).mekan || ''; return d.y || '';
+  if (k === 'menu') return (d.l || []).map(q => (q.m || '').trim()).filter(Boolean).join(', '); if (k === 'hikaye') return d.m || ''; if (k === 'dress') return [d.s && ce(d.s), d.n].filter(Boolean).join(', '); if (k === 'iban') return d.iban || ''; if (k === 'harita') return d.adres || bilgi(x).mekan || ''; return d.y || '';
 }
 const SOR = { muzik: ['Müzik ister misiniz?', 'Önizlemede duyduğunuz gibi, davetiyeniz açılırken seçtiğiniz parça çalar.'], domain: ['Domain ister misiniz?'], dil: ['Ek dil ister misiniz?', 'Yabancı misafirleriniz davetiyeyi kendi dilinde de okur.'] };
 function bKart(q, x) {
@@ -298,6 +301,8 @@ function bEksik(x) {
   const d = b.iban; if (!var_('iban') || (!(d.ad || '').trim() && !(d.iban || '').trim()) || (ibanOk(d.iban) && (d.ad || '').trim())) return false;
   git('iban', 'Hediye hesabını tamamlayın ya da boş bırakın'); $$('#gv [data-bk="iban"] .al1').forEach(l => { const i = l.querySelector('input'); l.classList.toggle('er', i.name === 'b.iban.ad' ? !i.value.trim() : i.name === 'b.iban.iban' && !ibanOk(i.value)); }); return true;
 }
+/* şarkı önerileri LCV yanıtıyla gelir: ikisi birlikte açık kalır */
+function sarkiLcv(x, k, d) { if (!bolumler(x.u).some(q => q.k === 'sarki')) return; if (k === 'sarki' && d.on) { const l = ong(x, 'lcv'); if (!l.on) { l.on = 1; toast('LCV formunu da açtık, şarkılar yanıtlarla birlikte gelir'); } } if (k === 'lcv' && !d.on && bv(x, 'sarki').on) { bv(x, 'sarki').on = 0; toast('Şarkı önerisi de kapandı, LCV formuyla birlikte çalışır'); } }
 const kapX = c => { const k = c.closest('[data-x]'); if (!k) return null; const v = k.dataset.x; return { u: parseInt(v, 10), s: v.endsWith('s') ? 1 : 0 }; };
 let ses = null, sesId = ''; const sesDur = () => { sesId = ''; if (ses) { ses.pause(); ses = null; } $$('.cal.on').forEach(b => b.classList.remove('on')); };
 /* açık önizlemedeki davetiyenin müziği */
@@ -306,7 +311,7 @@ const muzikSec = x => { if (bul(x.u).ck) return 'yok'; const y = (bilgi(x).b || 
 document.addEventListener('click', e => {
   const t = e.target; if (!t.closest) return; if (t.closest('[data-by="a"]')) { $('#byo').classList.add('mob'); byBoy(); return; }
   const c = t.closest('[data-bk]'), x = c && kapX(c); if (!x) return; const k = c.dataset.bk, id = kod(x.u, x.s) + k;
-  if (t.closest('[data-bs]')) { const d = ong(x, k); d.on = d.on ? 0 : 1; if (k === 'muzik') { sesDur(); dvm(q => q.sec(muzikSec(x))); } ackB = d.on ? id : ackB === id ? '' : ackB; return bYenile(x, k, d.on); }
+  if (t.closest('[data-bs]')) { const d = ong(x, k); d.on = d.on ? 0 : 1; if (k === 'muzik') { sesDur(); dvm(q => q.sec(muzikSec(x))); } ackB = d.on ? id : ackB === id ? '' : ackB; sarkiLcv(x, k, d); return bYenile(x, k, d.on); }
   if (t.closest('[data-bd]')) { ong(x, k); ackB = ackB === id ? '' : id; return bYenile(x, k, ackB === id); }
   const l = t.closest('[data-dil]'); if (l) { const d = bv(x, 'dil'), y = l.dataset.dil; d.l = (d.l || []).includes(y) ? d.l.filter(q => q !== y) : [...(d.l || []), y].slice(0, 5); return bYenile(x, 'dil'); }
   const g = t.closest('[data-giy]'); if (g) { const d = bv(x, 'dress'); d.s = d.s === g.dataset.giy ? '' : g.dataset.giy; return bYenile(x, 'dress'); }
@@ -332,12 +337,12 @@ function byAc() { const x = aktif(), id = kod(x.u, x.s) + JSON.stringify(byBilgi
 function byKapat() { $('#byo').classList.remove('mob'); if (byU) { byU = ''; hedef = ''; clearTimeout(byT); bosalt(bek); } }
 $('#byo').addEventListener('click', e => { const b = e.target.closest('[data-by]'); if (!b) return; if (b.dataset.by === 'x') return $('#byo').classList.remove('mob'); if (b.dataset.by === 'r') { hedef = ''; byOynat(); } });
 /* davetiyenin içindeki sayfalar */
-const SAYFA = { 2: { sayac: '#p2', harita: '#p3', program: '#p4', dress: '#p5', lcv: '#p6' }, 4: { sayac: '#s2', hikaye: '#s3', harita: '#s4', program: '#s5', dress: '#s6', iban: '#s7', lcv: '#s9' }, 7: { sayac: '#c3', harita: '#v3', dress: '#c4', iban: '#c5', lcv: '#c6' } };
+const SAYFA = { 2: { sayac: '#p2', harita: '#p3', program: '#p4', dress: '#p5', lcv: '#p6' }, 4: { sayac: '#s2', hikaye: '#s3', harita: '#s4', program: '#s5', dress: '#s6', iban: '#s7', lcv: '#s9' }, 7: { sayac: '#c3', harita: '#v3', dress: '#c4', iban: '#c5', lcv: '#c6' }, 29: { sayac: 2, harita: 3, menu: 4, sarki: 5, lcv: 6 } };
 function atla(k, x) {
   const v = (bilgi(x).b || {})[k] || {}, h = (SAYFA[x.u] || {})[k], f = bek.querySelector('iframe'); if (!v.on || !byU) return;
   if (k === 'acilis') { if (f) byOynat(); return; } if (!h) return; if (!f || !bek.classList.contains('hz')) { hedef = k; return; }
   try {
-    const w = f.contentWindow, b = w.document, c = b.body.classList; let kap = b.scrollingElement;
+    const w = f.contentWindow; if (typeof h === 'number') return w.DVSAYFA && w.DVSAYFA(h); const b = w.document, c = b.body.classList; let kap = b.scrollingElement;
     if (x.u === 7) { kap = b.getElementById('main'); if (!c.contains('names')) { b.getElementById('cover').style.display = 'none'; c.add('tapped'); const vd = b.getElementById('vid'); try { vd.currentTime = Math.max(0, (vd.duration || 0) - .05); } catch (q) {} w.names(); } }
     else if (c.contains('closed')) { c.remove('closed'); c.add('opening', 'playing', 'vdone', 'shown', 'split', 'open', 'ready'); const kv = b.getElementById('kv'); if (kv) kv.pause(); }
     requestAnimationFrame(() => { const e = b.querySelector(h); if (!e) return; const y = e.getBoundingClientRect().top + kap.scrollTop - (h === '#v3' ? 90 : 0); kap.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); });

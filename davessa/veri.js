@@ -1,5 +1,5 @@
 // Koleksiyon. u: /davetiyeN klasörü · c: kategori · v: örnekte bulunan özellikler
-// v harfleri: g geri sayım, k konum, l LCV, t takvime ekle, m müzik/ses, d iki dil, p program
+// v harfleri: g geri sayım, k konum, l LCV, t takvime ekle, m müzik/ses, d iki dil, p program, y yemek menüsü, s şarkı önerisi
 // c2: ikinci kategori · r: cok (en çok tercih edilen) / fav (favori) · y: yeni · ck: çocuk
 window.DV = (() => {
   const KAT = [
@@ -18,7 +18,8 @@ window.DV = (() => {
     { k: 'harita', ad: 'Konum ve harita', a: 'Mekân bilgisi, misafiriniz dokununca haritada açılır.', i: sv('<path d="M12 20.5s6.5-5.7 6.5-10.7a6.5 6.5 0 0 0-13 0c0 5 6.5 10.7 6.5 10.7Z"/><circle cx="12" cy="9.8" r="2.3"/>') },
     { k: 'sayac', ad: 'Geri sayım', a: 'Büyük güne kalan süre davetiyede akar.', i: sv('<path d="M7 3.5h10M7 20.5h10M8 3.5c0 4.5 8 4.5 8 8.5s-8 4-8 8.5M16 3.5c0 4.5-8 4.5-8 8.5s8 4 8 8.5"/>') },
     { k: 'program', ad: 'Program', a: 'Günün akışı, saat saat.', i: sv('<circle cx="12" cy="12" r="8.2"/><path d="M12 7.5V12l3 2"/>') },
-    { k: 'menu', x: 1, ad: 'Yemek menüsü', a: 'Servis edilecek yemekler.', i: sv('<path d="M7 3.5v6M4.8 3.5v4a2.2 2.2 0 0 0 4.4 0v-4M7 9.7v10.8M16.5 20.5v-7M16.5 13.5c-2 0-2.7-1.7-2.7-4.5 0-3.3 1.3-5.5 2.7-5.5Z"/>') },
+    { k: 'menu', ad: 'Yemek menüsü', a: 'Misafirleriniz sofrada ne olduğunu önceden görür.', i: sv('<path d="M7 3.5v6M4.8 3.5v4a2.2 2.2 0 0 0 4.4 0v-4M7 9.7v10.8M16.5 20.5v-7M16.5 13.5c-2 0-2.7-1.7-2.7-4.5 0-3.3 1.3-5.5 2.7-5.5Z"/>') },
+    { k: 'sarki', ad: 'Şarkı önerisi', a: 'Misafirleriniz çalmasını istediği şarkıyı kutucuğa yazar, siz listenizde görürsünüz.', i: sv('<path d="M14.5 16.800V5.200l5-1.200v3.600l-5 1.200"/><circle cx="12" cy="16.800" r="2.500"/><path d="M4 6.500h6.500M4 10.500h6.500M4 14.500h3.500"/>') },
     { k: 'iban', ad: 'Hediye hesabı', a: 'Hediyesini havaleyle göndermek isteyenler için.', i: sv('<path d="M4 9.5 12 4.5l8 5M5.5 9.5h13M6.5 17.5v-8M10.2 17.5v-8M13.8 17.5v-8M17.5 17.5v-8M4.5 19.5h15"/>') },
     { k: 'acilis', ad: 'Açılış animasyonu', a: 'Davetiye, tasarımın kendi açılışıyla başlar.', i: sv('<path d="M8.5 6.3v11.4l9-5.7z"/>') },
     { k: 'hikaye', ad: 'Hikâyemiz', a: 'Nasıl tanıştığınızı kendi cümlelerinizle anlatın.', i: sv('<path d="M12 6.500C9.500 4.800 6.800 4.500 4 5v13.500c2.800-.5 5.500-.2 8 1.500 2.500-1.700 5.200-2 8-1.500V5c-2.800-.5-5.500-.2-8 1.500ZM12 6.500V20"/>') },
@@ -27,7 +28,7 @@ window.DV = (() => {
     { k: 'muzik', ad: 'Müzik', a: 'Davetiye açılınca seçtiğiniz parça çalar.', i: sv('<path d="M9.5 17.5V6l9-1.8v11.5"/><circle cx="7" cy="17.5" r="2.5"/><circle cx="16" cy="15.7" r="2.5"/>') }
   ];
   // düğün tasarımlarının bölümleri: sıra, davetiyenin içindeki sayfa sırasıdır. Diğer bütün kutlamalarda yalnızca SADE seçenekler vardır
-  const DBOL = { 4: ['acilis', 'sayac', 'hikaye', 'harita', 'program', 'dress', 'iban', 'lcv'], 2: ['acilis', 'sayac', 'harita', 'program', 'dress', 'lcv'], 7: ['acilis', 'sayac', 'harita', 'dress', 'iban', 'lcv'] };
+  const DBOL = { 4: ['acilis', 'sayac', 'hikaye', 'harita', 'program', 'dress', 'iban', 'lcv'], 2: ['acilis', 'sayac', 'harita', 'program', 'dress', 'lcv'], 7: ['acilis', 'sayac', 'harita', 'dress', 'iban', 'lcv'], 29: ['acilis', 'sayac', 'harita', 'menu', 'sarki', 'lcv'] };
   const SADE = ['muzik', 'domain', 'dil'], bk = k => BOLUM.find(b => b.k === k);
   const sade = u => !DBOL[u], bolumler = u => (DBOL[u] ? [...DBOL[u], ...SADE] : bul(u) && bul(u).ck ? SADE.filter(k => k !== 'muzik') : SADE).map(bk); // çocuk doğum günlerinde (ck) şarkı yok
   // Parçalarımız: { id, ad, k: kısa açıklama } · ses dosyası davessa/muzik/<id>.m4a. Yeni parça eklemek için dosyayı koyup buraya bir satır yazmak yeterli
@@ -36,7 +37,7 @@ window.DV = (() => {
     { id: 'kadife', ad: 'Kadife', k: 'Piyano ve viyolonsel' }, { id: 'gymnopedie', ad: 'Gymnopédie No. 1', k: 'Satie · sakin piyano' }, { id: 'kucuk-kutlama', ad: 'Küçük Kutlama', k: 'Müzik kutusu' }
   ];
   // tasarımın kendi parçası; davetiye açılırken bunu çalar (davessa/alt.js içindeki listeyle aynı)
-  const PARCA = { 2: 'inci-valsi', 4: 'akdeniz-aksami', 7: 'kadife', 11: 'kadife', 13: 'kanon', 14: 'gymnopedie', 19: 'inci-valsi', 21: 'kanon', 22: 'akdeniz-aksami', 24: 'gymnopedie', 23: 'kadife', 26: 'inci-valsi', 17: 'kanon' }, parca = u => PARCA[u] || 'kucuk-kutlama';
+  const PARCA = { 2: 'inci-valsi', 4: 'akdeniz-aksami', 7: 'kadife', 11: 'kadife', 13: 'kanon', 14: 'gymnopedie', 19: 'inci-valsi', 21: 'kanon', 22: 'akdeniz-aksami', 24: 'gymnopedie', 23: 'kadife', 26: 'inci-valsi', 17: 'kanon', 29: 'inci-valsi' }, parca = u => PARCA[u] || 'kucuk-kutlama';
   // tasarımdaki örnek isimler: alan adı önerisinde kullanılır
   const ORNEK = { 5: ['Kıvanç', 6], 6: ['Derin', 3], 12: ['Kuzey', 4], 15: ['Vera', 1], 18: ['Mira', 3], 25: ['Mina', 1], 26: ['Lara', ''], 16: ['Dora'], 9: ['Dora'], 17: ['Doruk'], 23: ['Lara'] };
   const kat = (d, s) => d.c === 'std' && !s ? d.c2 || 'std' : d.c;
@@ -52,8 +53,9 @@ window.DV = (() => {
     const taban = f === undefined ? +(a.fiyat || {})[g] || 0 : f, ek = BOLUM.filter(x => b[x.k] && ucretli(a, g, x.k)).map(x => ({ k: x.k, ad: x.ad, n: x.k === 'dil' ? b.dil.length : 1, f: ekF(a, g, x.k), d: ekD(a, g, x.k) })).filter(e => e.n);
     return { taban, ek, toplam: taban && ek.every(e => e.f) ? taban + ek.reduce((t, e) => t + e.f * e.n, 0) : 0 };
   }
-  const OZ = { g: 'Geri sayım', k: 'Konum', l: 'LCV formu', t: 'Takvime ekle', m: 'Ses', d: 'Türkçe / İngilizce', p: 'Program' };
+  const OZ = { g: 'Geri sayım', k: 'Konum', l: 'LCV formu', t: 'Takvime ekle', m: 'Ses', d: 'Türkçe / İngilizce', p: 'Program', y: 'Yemek menüsü', s: 'Şarkı önerisi' };
   const T = [
+    { u: 29, c: 'dugun', s: 'mercan-avize', n: 'Mercan Avize', t: 'Mercan zarf ağır ağır açılır, avizeli bir düğün sofrası canlanır.', v: 'gkyslmt', y: 1 },
     { u: 4, c: 'dugun', s: 'akdeniz-kurdelesi', n: 'Akdeniz Kurdelesi', t: 'Kurdele çözülür, suluboya Akdeniz kıyısı belirir.', v: 'gklmdp', r: 'fav' },
     { u: 22, c: 'std', s: 'bahce-cesmesi', n: 'Bahçe Çeşmesi', t: 'Saten kurdele çözülür, çiçekli bahçe canlanır.', v: 't', r: 'cok' },
     { u: 7, c: 'dugun', s: 'kirmizi-perde', n: 'Kırmızı Perde', t: 'Simlere dokunulur, kadife perde aralanır.', v: 'glmtd', r: 'fav' },
@@ -66,7 +68,7 @@ window.DV = (() => {
     { u: 23, c: 'kina', s: 'kadife-yelpaze', n: 'Kadife Yelpaze', t: 'Yelpazeler açılır, kadife kapıdan kına gecesine girilir.', v: 't', y: 1 },
     { u: 20, c: 'cinsiyet', s: 'bir-masal-basliyor', n: 'Bir Masal Başlıyor', t: 'Masal kitabı açılır, periler sihrini yapar: şövalye mi, prenses mi?', v: 't', y: 1 },
     { u: 18, c: 'dogum', s: 'masal-kitabi', n: 'Masal Kitabı', t: 'Kitabın sayfalarından pembe bir şato yükselir.', v: 't', y: 1, ck: 1 },
-    { u: 19, c: 'std', c2: 'nisan', s: 'mavi-porselen', n: 'Mavi Porselen', t: 'Fiyonk çözülür, porselen mavisi bir bahçe belirir.', v: 't', y: 1 },
+    { u: 19, c: 'nisan', s: 'mavi-porselen', n: 'Mavi Porselen', t: 'Fiyonk çözülür, porselen mavisi bir bahçe belirir.', v: 't', y: 1 },
     { u: 25, c: 'dogum', s: 'ayicik-balonlari', n: 'Ayıcık Balonları', t: 'Zarftan balonlar yükselir, iki ayıcık karşılar.', v: 't', y: 1, ck: 1 },
     { u: 17, c: 'sunnet', s: 'kraliyet-mavisi', n: 'Kraliyet Mavisi', t: 'Kabartma mavi zarf, altın taç mühür.', v: 'mt', y: 1 },
     { u: 13, c: 'std', s: 'fildisi-dantel', n: 'Fildişi Dantel', t: 'Dantel zarf açılır, kırmızı pullar saçılır.', v: 'mtd' },
@@ -82,7 +84,7 @@ window.DV = (() => {
   function vitrin(tas, sira) {
     tas = tas || {}; sira = sira || []; const once = T.map(d => d.u + (d.r || '') + (d.y || '')).join();
     HEP.forEach(d => { const e = (tas[d.u] || {}).e; d.r = e === undefined ? d.r0 : e === 'cok' || e === 'fav' ? e : undefined; d.y = e === undefined ? d.y0 : e === 'yeni' ? 1 : undefined; });
-    const yer = d => { const i = sira.indexOf(d.u); return i < 0 ? 1000 + HEP.indexOf(d) : i; };
+    const yer = d => { const i = sira.indexOf(d.u); return i < 0 ? HEP.indexOf(d) - (sira.length ? 1000 : -1000) : i; }; // sıralama kaydedildikten sonra eklenen yeni tasarım en başta durur
     T.splice(0, T.length, ...HEP.filter(d => !(tas[d.u] || {}).g).sort((a, b) => yer(a) - yer(b))); return once !== T.map(d => d.u + (d.r || '') + (d.y || '')).join();
   }
   try { const v = JSON.parse(localStorage.getItem('dv_vitrin')); if (v) vitrin(v.tas, v.sira); } catch (e) {}
@@ -100,4 +102,4 @@ window.DV = (() => {
   const AY = (window.DVD && DVD.en) ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] : ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
   return { KAT, URUN, BOLUM, OZ, T, HEP, vitrin, MUZIK, parca, ORNEK, AY, bul, kat, grup, sade, bolumler, ucretli, hesap, taban, ozelK, ekF, yol, para, kacis, istek };
 })();
-window.DVZ = {"1":"#e2d8cb","2":"#e3d8cb","3":"#e5d6c9","4":"#dad5d4","5":"#dad1dd","6":"#e1cdd1","7":"#e6c8c8","8":"#e1d7cd","9":"#e1d7cd","10":"#c8e6d3","11":"#e6c8ca","12":"#dbded0","13":"#e2d8cc","14":"#e1d8cd","15":"#ded0d8","16":"#e6c9c8","17":"#cdd7e1","18":"#e5cbc9","19":"#d4dada","20":"#e1d8cd","21":"#dfcfd0","22":"#e4cacb","23":"#e6c8c8","24":"#e6c8cb","25":"#e4d3ca","26":"#e6c8c8","27":"#ccdad2","28":"#d3dde6"}; // kart zemin renkleri
+window.DVZ = {"1":"#e2d8cb","2":"#e3d8cb","3":"#e5d6c9","4":"#dad5d4","5":"#dad1dd","6":"#e1cdd1","7":"#e6c8c8","8":"#e1d7cd","9":"#e1d7cd","10":"#c8e6d3","11":"#e6c8ca","12":"#dbded0","13":"#e2d8cc","14":"#e1d8cd","15":"#ded0d8","16":"#e6c9c8","17":"#cdd7e1","18":"#e5cbc9","19":"#d4dada","20":"#e1d8cd","21":"#dfcfd0","22":"#e4cacb","23":"#e6c8c8","24":"#e6c8cb","25":"#e4d3ca","26":"#e6c8c8","27":"#ccdad2","28":"#d3dde6","29":"#ecd2c4"}; // kart zemin renkleri

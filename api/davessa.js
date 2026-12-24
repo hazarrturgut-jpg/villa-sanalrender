@@ -7,11 +7,11 @@ const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKE
 // Tek kullanımlık kurulum anahtarının özeti (anahtarın kendisi kodda yoktur)
 const KURULUM = '7097c64943bdb4def77c544b80d591b2fd1fe9eb4973105f560dc44e82c457d7';
 const URUN = { dugun: 'Düğün davetiyesi', std: 'Save the Date', diger: 'Diğer kutlama davetiyesi' };
-const EK = { muzik: 'Müzik', harita: 'Konum ve harita', dil: 'Ek dil', lcv: 'LCV formu ve misafir listesi', dilek: 'Dilek ve temenniler', sayac: 'Geri sayım', program: 'Program', menu: 'Yemek menüsü', iban: 'Hediye hesabı', acilis: 'Açılış animasyonu', hikaye: 'Hikâyemiz', dress: 'Dress code', domain: 'Domain' };
-const DUGUN = new Set([2, 4, 7]), STD = new Set([11, 13, 14, 19, 21, 22, 24]), COCUK = new Set([5, 6, 12, 15, 18, 25]); // COCUK: çocuk doğum günü, şarkı seçilemez. davessa/veri.js içindeki katalogla aynı
-const NISANLIK = new Set([19]); // hem Save the Date hem nişan olarak satılan tasarım
-const CIFT = new Set([...DUGUN, ...STD, 1, 3, 8, 27, 28]);
-const TASARIM = new Set([...DUGUN, ...STD, 5, 6, 9, 12, 15, 16, 17, 18, 20, 23, 25, 26]);
+const EK = { muzik: 'Müzik', harita: 'Konum ve harita', dil: 'Ek dil', lcv: 'LCV formu ve misafir listesi', dilek: 'Dilek ve temenniler', sayac: 'Geri sayım', program: 'Program', menu: 'Yemek menüsü', sarki: 'Şarkı önerisi', iban: 'Hediye hesabı', acilis: 'Açılış animasyonu', hikaye: 'Hikâyemiz', dress: 'Dress code', domain: 'Domain' };
+const DUGUN = new Set([2, 4, 7, 29]), STD = new Set([11, 13, 14, 21, 22, 24]), COCUK = new Set([5, 6, 12, 15, 18, 25]); // COCUK: çocuk doğum günü, şarkı seçilemez. davessa/veri.js içindeki katalogla aynı
+const NISANLIK = new Set([]); // hem Save the Date hem nişan olarak satılan tasarım (19 artık yalnızca nişan)
+const CIFT = new Set([...DUGUN, ...STD, 1, 3, 8, 19, 27, 28]);
+const TASARIM = new Set([...DUGUN, ...STD, 5, 6, 9, 12, 15, 16, 17, 18, 19, 20, 23, 25, 26]);
 const DURUM = new Set(['yeni', 'odendi', 'hazirlaniyor', 'onayda', 'teslim', 'iptal']);
 const GUN = 86400;
 
@@ -133,6 +133,8 @@ function bolumTemizle(b, g, t) {
     if (O('lcv')) o.lcv = { son: TARIH(b.lcv.son), kisi: b.lcv.kisi !== false };
     if (O('harita')) o.harita = { adres: metin(b.harita.adres, 300) };
     if (O('program')) o.program = { l: (Array.isArray(b.program.l) ? b.program.l : []).slice(0, 12).map(x => ({ s: /^\d\d:\d\d$/.test((x || {}).s) ? x.s : '', m: metin((x || {}).m, 80) })).filter(x => x.m) };
+    if (O('menu')) o.menu = { l: (Array.isArray(b.menu.l) ? b.menu.l : []).slice(0, 8).map(x => ({ s: metin((x || {}).s, 40), m: metin((x || {}).m, 200) })).filter(x => x.m) };
+    if (O('sarki')) { o.sarki = { y: metin(b.sarki.y, 200) }; if (!o.lcv) o.lcv = { son: '', kisi: true }; } // şarkılar LCV yanıtıyla gelir
     if (O('iban')) { const x = { ad: metin(b.iban.ad, 120), banka: metin(b.iban.banka, 80), iban: metin(b.iban.iban, 50).toUpperCase() }; if ((x.ad || x.iban) && (!x.ad || !ibanTamam(x.iban))) throw hata(400, 'Hediye hesabındaki IBAN veya ad hatalı görünüyor.'); o.iban = x; }
   }
   return o;
@@ -155,7 +157,7 @@ async function siparisAl(b, ip, req) {
   const L = Array.isArray(b.urunler) ? b.urunler.slice(0, 10) : []; if (!L.length) throw hata(400, 'Sepet boş.');
   const a = await ayarOku(); if (a.kapali.ac) throw hata(403, a.kapali.m || 'Şu an yeni sipariş alamıyoruz. Kısa süre sonra tekrar deneyin.');
   const urunler = L.map(u => {
-    const t = Number(u.t); if (!TASARIM.has(t) || (u.std ? !STD.has(t) : STD.has(t) && !NISANLIK.has(t))) throw hata(400, 'Sepette tanınmayan bir ürün var.'); if ((a.tas[t] || {}).g) throw hata(400, `${metin(u.ad, 60) || 'Bir tasarım'} şu an satışta değil. Sepetinizden çıkarıp devam edin.`);
+    const t = Number(u.t); if (t === 19) u.std = false; if (!TASARIM.has(t) || (u.std ? !STD.has(t) : STD.has(t) && !NISANLIK.has(t))) throw hata(400, 'Sepette tanınmayan bir ürün var.'); if ((a.tas[t] || {}).g) throw hata(400, `${metin(u.ad, 60) || 'Bir tasarım'} şu an satışta değil. Sepetinizden çıkarıp devam edin.`);
     const g = u.std ? 'std' : DUGUN.has(t) ? 'dugun' : 'diger', bl = bolumTemizle(u.b, g, t), ek = eklerOf(a, g, bl);
     const oz = ozelK(t, !!u.std), of = +(a.ozel[oz] || {}).f || 0, taban = of || a.fiyat[g];
     const fiyatli = taban > 0 && ek.every(e => e.f > 0), fiyat = fiyatli ? taban + ek.reduce((x, e) => x + e.f * e.n, 0) : 0;

@@ -119,7 +119,7 @@ window.DVS = (() => {
   /* ---------- yorumlar: yalnızca gerçek, onaylanmış yorumlar ---------- */
   const YLD = 'm12 3.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z', yl = n => `<span class="yld" role="img" aria-label="${n} / 5">${Array.from({ length: 5 }, (_, i) => `<svg viewBox="0 0 24 24" class="${i < n ? 'd' : ''}"><path d="${YLD}"/></svg>`).join('')}</span>`;
   function yorumCiz() {
-    const y = A.ayar().yorum; if (!y) { $('#yoL').innerHTML = ''; return; } const n = y.length, or = n ? y.reduce((t, q) => t + q.y, 0) / n : 0;
+    const y = A.ayar().yorum; if (y) { html.classList.toggle('yvar', y.length > 0); try { y.length ? localStorage.setItem('dv_yvar', 1) : localStorage.removeItem('dv_yvar'); } catch (e) {} } if (!y) { $('#yoL').innerHTML = ''; return; } const n = y.length, or = n ? y.reduce((t, q) => t + q.y, 0) / n : 0;
     $('#yoL').innerHTML = (n ? `<div class="yoz">${yl(Math.round(or))}<span><b>${or.toFixed(1).replace('.', D.en ? '.' : ',')}</b><small>${n} yorum</small></span><a class="btn lc" href="yorumlar/#yaz">Yorum yazın</a></div><div class="yol">${y.slice(0, 6).map(q => { const t = new Date(q.t); return `<article>${yl(q.y)}<p>${K(q.m)}</p><footer><b>${K(q.ad)}</b><small>${[q.b && K(q.b), `${AY[t.getMonth()]} ${t.getFullYear()}`].filter(Boolean).join(' · ')}</small>${q.dg ? '<em>Doğrulanmış sipariş</em>' : ''}</footer></article>`; }).join('')}</div><p class="ybt"><a class="btn lc" href="yorumlar/">Bütün yorumlar</a></p>`
       : `<div class="ybs">${yl(0)}<h3>İlk yorum sizden gelsin.</h3><p>Davetiyenizi açan misafirleriniz ne dedi? Siz ne hissettiniz? Bir iki cümle yeter.</p><a class="btn c" href="yorumlar/#yaz">Yorum yazın</a></div>`);
   }

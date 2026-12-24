@@ -356,3 +356,5 @@ html:not(.gec) .kon{display:none}.gec .hero{overflow:hidden;overflow:clip}.gec .
 @keyframes isil{0%,30%{opacity:0;transform:scale(.2) rotate(-20deg)}38%{opacity:1;transform:none}50%,100%{opacity:0;transform:scale(.3) rotate(25deg)}}
 .uyku .hcopy h1 em,.uyku .hcopy h1 em::after{animation-play-state:paused}@media(prefers-reduced-motion:reduce){.hcopy h1 em,.hcopy h1 em::after{animation:none}}
 .ybt{text-align:center;margin-top:26px}
+/* yayında yorum yokken yorum bölümü ve bağlantıları görünmez; ilk onaylanan yorumla açılır */
+html:not(.yvar) [data-yor],html.yvar [data-yoks]{display:none!important}

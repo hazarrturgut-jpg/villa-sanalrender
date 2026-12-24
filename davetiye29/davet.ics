@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//The Davessa//Davetiye//TR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ozum-ozkan-20271008@thedavessa
+DTSTAMP:20261224T150000Z
+DTSTART:20271008T130000Z
+SUMMARY:Özüm & Özkan · Düğün
+LOCATION:JW Marriott Hotel Ankara\, Kızılırmak Mah. Muhsin Yazıcıoğlu Cad. No: 1\, Söğütözü\, Ankara
+DESCRIPTION:Düğün töreni 16.00
+END:VEVENT
+END:VCALENDAR

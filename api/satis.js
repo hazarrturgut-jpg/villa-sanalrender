@@ -6,7 +6,10 @@ const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKE
 // kur: tek kullanımlık kurulum anahtarının özeti (anahtarın kendisi kodda yoktur)
 const PROJE = {
   northgarden: { on: 'ng', daire: n => n >= 1 && n <= 42 || n >= 101 && n <= 104, // 1-42 daire, 101-104 dükkan
-     kur: 'f3300804e12af94c434abe63feb28484eee43c0215a80f9da118c80bbe723a0d' }
+     kur: 'f3300804e12af94c434abe63feb28484eee43c0215a80f9da118c80bbe723a0d' },
+  // bölüm adı 'blok-kat-daire' (dubleks alt katıyla); no: panelden girilen daire numarası sitede de görünür
+  zera: { on: 'zr', metin: true, no: true, daire: n => /^([AB]-[1-5]-[TB][LR]|C-[1-5]-[WE]|C-6-W|D-[0-5]-[TB][LMR]|D-6-[TB]R)$/.test(n),
+     kur: 'ed8e4fd95a02b1d74c7defad72cb96ca88e037ef99da951b962e2c0e7639744f' }
 };
 const DURUM = new Set(['müsait', 'rezerve', 'satıldı']), GUN = 86400;
 async function redis(cmd) {
@@ -31,7 +34,9 @@ module.exports = async (req, res) => {
     const oku = async () => { const a = (await redis(['HGETALL', A('d')])) || [], d = {}; let aktif = false; for (let i = 0; i < a.length; i += 2) { if (a[i] === '_aktif') aktif = true; else { const v = json(a[i + 1]); if (v) d[a[i]] = v; } } return { aktif, d }; };
     if (req.method === 'GET') {
       const { aktif, d } = await oku(), durum = {}; for (const n in d) if (d[n].d !== 'müsait') durum[n] = d[n].d;
-      return res.status(200).json({ aktif, durum });
+      if (!P.no) return res.status(200).json({ aktif, durum });
+      const no = {}; for (const n in d) if (d[n].no) no[n] = d[n].no;
+      return res.status(200).json({ aktif, durum, no });
     }
     if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); throw hata(405, 'Yöntem desteklenmiyor.'); }
 
@@ -58,10 +63,10 @@ module.exports = async (req, res) => {
       case 'baslat': await oturum(); await redis(['HSET', A('d'), '_aktif', '1']); return res.status(200).json(await hepsi());
       case 'sifre': { await oturum(); await sinir('sifre'); if (!dogru(metin(b.eski, 80), await sifre())) throw hata(400, 'Şu anki şifreniz yanlış.'); return res.status(200).json({ oturum: await oturumAc(await sifreYaz(b.yeni)) }); }
       case 'kaydet': {
-        await oturum(); const n = Number(b.n), d = String(b.durum || ''); if (!Number.isInteger(n) || !P.daire(n) || !DURUM.has(d)) throw hata(400, 'Geçersiz bilgi.');
-        const e = json(await redis(['HGET', A('d'), n])) || { d: 'müsait' }, y = { d, ad: metin(b.ad, 80), tel: metin(b.tel, 30), not: metin(b.not, 1000), son: d === 'rezerve' && /^\d{4}-\d\d-\d\d$/.test(b.son || '') ? b.son : '', t: e.d === d && e.t ? e.t : Date.now() };
+        await oturum(); const n = P.metin ? String(b.n || '') : Number(b.n), d = String(b.durum || ''); if (!(P.metin || Number.isInteger(n)) || !P.daire(n) || !DURUM.has(d)) throw hata(400, 'Geçersiz bilgi.');
+        const e = json(await redis(['HGET', A('d'), n])) || { d: 'müsait' }, y = { d, ad: metin(b.ad, 80), tel: metin(b.tel, 30), not: metin(b.not, 1000), son: d === 'rezerve' && /^\d{4}-\d\d-\d\d$/.test(b.son || '') ? b.son : '', t: e.d === d && e.t ? e.t : Date.now() }; if (P.no) y.no = metin(b.no, 8);
         await redis(['HSET', A('d'), '_aktif', '1']); // panel kullanılmaya başladı: site artık yalnızca bu bilgiyi gösterir
-        if (d === 'müsait' && !y.ad && !y.tel && !y.not) await redis(['HDEL', A('d'), n]); else await redis(['HSET', A('d'), n, JSON.stringify(y)]);
+        if (d === 'müsait' && !y.ad && !y.tel && !y.not && !y.no) await redis(['HDEL', A('d'), n]); else await redis(['HSET', A('d'), n, JSON.stringify(y)]);
         if (e.d !== d) await kayit({ n, d, e: e.d }); return res.status(200).json(await hepsi());
       }
     }

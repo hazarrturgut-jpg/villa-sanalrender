@@ -24,19 +24,20 @@ function harita(i, Hs) {
 }
 
 /* ---------- gölgelendiriciler ---------- */
-const ORT = `precision highp float;uniform float t,Hs,Z,salla;uniform vec2 K[10];
+const ORT = `precision highp float;uniform float t,Hs,Z,salla,O;uniform vec2 K[10];
 float my(float y){float r=y;for(int i=0;i<9;i++){if(y>=K[i].x)r=K[i].y+(y-K[i].x)*(K[i+1].y-K[i].y)/max(K[i+1].x-K[i].x,.001);}return r;}
-vec4 yer(vec2 p){vec2 q=vec2(p.x/470.5-1.,1.-2.*p.y/Hs);return vec4(q*Z,0.,1.);}
+/* O: sayfanın şeritteki yeri */
+vec4 yer(vec2 p){vec2 q=vec2(p.x/470.5-1.,1.-2.*p.y/Hs)*Z;q.y-=2.*O/Hs;return vec4(q,0.,1.);}
 vec2 don(vec2 p,vec2 c,float a){p-=c;float s=sin(a),k=cos(a);return vec2(k*p.x-s*p.y,s*p.x+k*p.y)-p;}
 float el(vec2 p,vec2 c,vec2 r){return 1.-smoothstep(.45,1.,length((p-c)/r));}
 float ar(float a,float b,float f,float x){return smoothstep(a-f,a,x)*(1.-smoothstep(b,b+f,x));}
 `;
 const VS = d => ORT + `attribute vec2 a;varying vec2 v;varying vec2 pp;${d}
 void main(){v=a;vec2 q=a+oyna(a);q.y=my(q.y);pp=vec2(q.x,q.y/Hs);gl_Position=yer(q);}`;
-const FS = c => `precision highp float;varying vec2 v;varying vec2 pp;uniform sampler2D T,T2;uniform float t,F,isik;uniform vec2 ek;
+const FS = c => `precision highp float;varying vec2 v;varying vec2 pp;uniform sampler2D T,T2;uniform float t,isik;uniform vec2 F;
 float rs(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 ${c}
-void main(){vec3 c=renk(v);float a=F>=1.?1.:smoothstep(0.,1.,(pp.y-mix(1.,-.75,F))/.75);gl_FragColor=vec4(c*mix(vec3(.86,.70,.60),vec3(1.),isik)*a,a);}`;
+void main(){vec3 c=renk(v);float a=(F.x>0.?smoothstep(0.,F.x,pp.y):1.)*F.y;gl_FragColor=vec4(c*mix(vec3(.86,.70,.60),vec3(1.),isik)*a,a);}`;
 const DUZ = 'vec3 renk(vec2 p){return texture2D(T,p/vec2(941.,1672.)).rgb;}';
 const liste = (n, L) => `vec4 ${n}(int i){${L.map((v, i) => `if(i==${i})return vec4(${v.map(x => (+x).toFixed(3)).join(',')});`).join('')}return vec4(0.);}`;
 /* avize taşları: x, üst, alt, yarı genişlik */
@@ -152,7 +153,7 @@ window.Sahne = function (cv, OPT) {
   const D = {}; const yukle = ad => D[ad] && D[ad].s ? D[ad].s : (D[ad] = { s: new Promise((ok, er) => { const i = new Image; i.decoding = 'async'; i.onload = () => { const b = () => { D[ad].t = doku(i, ad == 'kure'); ok(); }; i.decode ? i.decode().then(b, b) : b(); }; i.onerror = () => { D[ad].s = null; er(ad); }; i.src = OPT.yol + ad + '.webp'; }) }).s;
   let W = 1, H = 1, Hs = SH, M = [], dpr = 1;
   const boy = (w, h) => { dpr = Math.min(devicePixelRatio || 1, 3); while (w * h * dpr * dpr > 3.1e6) dpr *= .94; W = w; H = h; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); Hs = h * SW / w; M = DUZEN.map((_, i) => harita(i, Hs)); };
-  const kur = (P, i, t, Z) => { gl.useProgram(P.p); gl.uniform1f(P.u.t, t); gl.uniform1f(P.u.Hs, Hs); gl.uniform1f(P.u.Z, Z || 1); P.u.K && gl.uniform2fv(P.u.K, M[i].u); P.u.salla && gl.uniform1f(P.u.salla, S.salla); };
+  let OF = 0; const kur = (P, i, t, Z) => { gl.useProgram(P.p); gl.uniform1f(P.u.t, t); gl.uniform1f(P.u.Hs, Hs); gl.uniform1f(P.u.Z, Z || 1); gl.uniform1f(P.u.O, OF); P.u.K && gl.uniform2fv(P.u.K, M[i].u); P.u.salla && gl.uniform1f(P.u.salla, S.salla); };
   const ag = (P, g) => { gl.bindBuffer(gl.ARRAY_BUFFER, g.b); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, g.e); gl.enableVertexAttribArray(P.at.a); gl.vertexAttribPointer(P.at.a, 2, gl.FLOAT, false, 0, 0); gl.drawElements(gl.TRIANGLES, g.n, gl.UNSIGNED_SHORT, 0); };
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   /* parçacıklar */
@@ -191,7 +192,9 @@ window.Sahne = function (cv, OPT) {
     (t, al) => yaprak(22, t, al, 1)];
   const SAYI = { ad: i => 'p' + i };
   const hazir = i => !!(D['p' + i] && D['p' + i].t) && (i != 5 || D.kure && D.kure.t);
-  const sayfa = (i, t, F, Z, isik) => { if (!hazir(i)) return; mi = i; const P = pr(i); kur(P, i, t, Z); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, D['p' + i].t); gl.uniform1i(P.u.T, 0); if (i == 5) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, D.kure.t); gl.uniform1i(P.u.T2, 1); } gl.uniform1f(P.u.F, F); gl.uniform1f(P.u.isik, isik); ag(P, AG); if (i == 1) ag(P, ALG); if (D.parca && D.parca.t) EKLER[i](t, F >= 1 ? 1 : sm((F - .35) / .6)); taneler(i, t, Z); };
+  const sayfa = (i, t, of, k, m, Z, isik) => { if (!hazir(i) || k <= .002) return; mi = i; OF = of; const P = pr(i); kur(P, i, t, Z); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, D['p' + i].t); gl.uniform1i(P.u.T, 0); if (i == 5) { gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, D.kure.t); gl.uniform1i(P.u.T2, 1); } gl.uniform2f(P.u.F, m / Hs, k); gl.uniform1f(P.u.isik, isik); ag(P, AG); if (i == 1) ag(P, ALG); if (D.parca && D.parca.t) EKLER[i](t, k); taneler(i, t, Z); OF = 0; };
+  /* bütün sayfalar tek şerit: hepsi aynı hızda kayar, birleşme yeri kâğıt payında yumuşakça erir */
+  const OV = 130, ara = () => Hs - OV, gir = f => sm(f / .1), erime = f => Math.min(OV, (1 - f) * ara() * 1.2);
   /* zarf: p 0 kapalı, 1 açık. Kapak ile alt bölüm aynı değerle hareket eder */
   const zarf = (e, t) => { if (!D.kapak || !D.kapak.t || !D.govde || !D.govde.t) return; const u = ZP.u; kur(ZP, 0, t, 1); gl.uniform1f(u.G, M[0].g); gl.uniform1i(u.T, 0); gl.activeTexture(gl.TEXTURE0);
     const kay = e * (Hs * 1.03 - 250), th = 1.55 * Math.pow(Math.sin(e * Math.PI / 2), .62), cu = .62 * Math.sin(Math.PI * Math.min(1, e * 1.08)), hy = -170 * sm((e - .46) / .40);
@@ -201,7 +204,7 @@ window.Sahne = function (cv, OPT) {
     if (e < .94) { const ks = sm(e / .03) * (1 - sm((e - .25) / .6)); if (ks > 0) for (const [o, a] of [[4, .06], [12, .05], [22, .04], [34, .03]]) ciz('kapak', ZG, [1, th, cu, 0], [hy, 1, o * .4, o], [.36, .10, .04, -a * ks], 910);
       const kl = sm(e / .02); if (kl > 0) for (let j = 9; j > 0; j--) { const c = .80 + .24 * (1 - j / 9); ciz('kapak', ZG, [1, th, cu, j * 1.75], [hy, 0, 0, 0], [c, c * .80, c * .64, -1], 910); }
       ciz('kapak', ZG, [1, th, cu, 0], [hy, 0, 0, 0], [1, 1, 1, 1], 910); } };
-  const ciz = (t, poz, e) => { gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(.99, .955, .915, 1); gl.clear(gl.COLOR_BUFFER_BIT); S.t = t; const i = cl(Math.floor(poz), 1, 6), f = cl(poz - i, 0, 1); if (e < 1) { sayfa(1, t, 1, 1 + .05 * (1 - sm(e * 1.1)), mix(.12, 1, sm(e * 1.25))); zarf(e, t); return; } sayfa(i, t, 1, 1 + .035 * sm(f), 1); if (f > .001 && i < 6) sayfa(i + 1, t, f, 1 + .035 * (1 - sm(f)), 1); };
-  return { gl, boy, ciz, yukle, hazir, S, my: (i, y) => M[i].f(y) * M[i].g, oran: (i, y) => M[i].o(y) * M[i].g, get Hs() { return Hs; }, pr, get dpr() { return dpr; }, kis(k) { dpr *= k; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); } };
+  const ciz = (t, poz, e) => { gl.viewport(0, 0, cv.width, cv.height); gl.clearColor(.99, .955, .915, 1); gl.clear(gl.COLOR_BUFFER_BIT); S.t = t; const i = cl(Math.floor(poz), 1, 6), f = cl(poz - i, 0, 1); if (e < 1) { sayfa(1, t, 0, 1, 0, 1 + .05 * (1 - sm(e * 1.1)), mix(.12, 1, sm(e * 1.25))); zarf(e, t); return; } sayfa(i, t, -f * ara(), 1, 0, 1, 1); if (f > .0005 && i < 6) sayfa(i + 1, t, (1 - f) * ara(), gir(f), erime(f), 1, 1); };
+  return { gl, boy, ciz, yukle, hazir, S, ara, OV, my: (i, y) => M[i].f(y) * M[i].g, oran: (i, y) => M[i].o(y) * M[i].g, get Hs() { return Hs; }, pr, get dpr() { return dpr; }, kis(k) { dpr *= k; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); } };
 };
 })();

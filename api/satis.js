@@ -5,7 +5,8 @@ const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 // kur: tek kullanımlık kurulum anahtarının özeti (anahtarın kendisi kodda yoktur)
 const PROJE = {
-  northgarden: { on: 'ng', daire: n => n >= 11 && n <= 42, kur: 'f3300804e12af94c434abe63feb28484eee43c0215a80f9da118c80bbe723a0d' }
+  northgarden: { on: 'ng', daire: n => n >= 1 && n <= 42 || n >= 101 && n <= 104, // 1-42 daire, 101-104 dükkan
+     kur: 'f3300804e12af94c434abe63feb28484eee43c0215a80f9da118c80bbe723a0d' }
 };
 const DURUM = new Set(['müsait', 'rezerve', 'satıldı']), GUN = 86400;
 async function redis(cmd) {

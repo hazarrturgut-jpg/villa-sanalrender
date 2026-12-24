@@ -33,6 +33,7 @@ module.exports = async (req, res) => {
     const A = k => `st:${P.on}:${k}`;
     const oku = async () => { const a = (await redis(['HGETALL', A('d')])) || [], d = {}; let aktif = false; for (let i = 0; i < a.length; i += 2) { if (a[i] === '_aktif') aktif = true; else { const v = json(a[i + 1]); if (v) d[a[i]] = v; } } return { aktif, d }; };
     if (req.method === 'GET') {
+      res.setHeader('Access-Control-Allow-Origin', '*'); // yalnızca herkese açık daire durumu
       const { aktif, d } = await oku(), durum = {}; for (const n in d) if (d[n].d !== 'müsait') durum[n] = d[n].d;
       if (!P.no) return res.status(200).json({ aktif, durum });
       const no = {}; for (const n in d) if (d[n].no) no[n] = d[n].no;

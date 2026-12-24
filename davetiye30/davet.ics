@@ -1,0 +1,15 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//The Davessa//Davetiye//TR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:leyla-deniz-20270918@thedavessa
+DTSTAMP:20261224T150000Z
+DTSTART:20270918T140000Z
+DTEND:20270918T210000Z
+SUMMARY:Leyla & Deniz · Düğün
+LOCATION:Esma Sultan Yalısı\, Muallim Naci Cad.\, Yalı Çıkmazı No:20\, Ortaköy\, Beşiktaş\, İstanbul
+DESCRIPTION:17.00 Misafir karşılama · 19.00 Nikâh töreni
+END:VEVENT
+END:VCALENDAR

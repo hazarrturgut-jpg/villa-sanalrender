@@ -40,7 +40,7 @@ window.DVKALP = (() => {
   /* sayfadaki kalpler: beyaz bölümlerden biri ekrandayken yağar */
   function sayfa(cv, bolum, sec, canli) {
     if (!cv) return null; const L = [...document.querySelectorAll(bolum)], gor = new Set();
-    const k = kur({ cv, olc: () => [innerWidth, Math.max(innerHeight, cv.clientHeight)], kay: () => scrollY, resim: RENK(), boy: [3.4, 10.5], o: [.34, .85], adet: (w, h) => Math.max(46, Math.min(112, Math.round(w * h / 12000))), canli, yazi: () => L.filter(e => gor.has(e)).flatMap(e => yerler(e, sec, scrollY, 0, 0)) });
+    const k = kur({ cv, olc: () => [innerWidth, Math.max(innerHeight, cv.clientHeight)], kay: () => scrollY, resim: RENK(), boy: [3.4, 10.5], o: [.34, .85], adet: (w, h) => Math.max(26, Math.min(66, Math.round(w * h / 19500))), canli, yazi: () => L.filter(e => gor.has(e)).flatMap(e => yerler(e, sec, scrollY, 0, 0)) });
     const bak = () => k.ac(gor.size > 0 && !document.hidden); const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? gor.add(e.target) : gor.delete(e.target)); k.taze(); bak(); }); L.forEach(e => io.observe(e));
     document.addEventListener('visibilitychange', bak); addEventListener('dv-duzen', () => k.taze()); return k;
   }

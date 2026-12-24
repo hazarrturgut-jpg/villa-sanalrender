@@ -7,7 +7,7 @@
 <meta name="description" content="Davetiyesini The Davéssa’dan alanların kendi cümleleri. Siz de zarfa dokunduğunuz anı yazın.">
 <meta name="theme-color" content="#5e1224">
 <link rel="icon" href="../img/ikon.png">
-<link rel="stylesheet" href="../stil.css?v=6"><script src="../dil.js?v=4"></script>
+<link rel="stylesheet" href="../stil.css?v=6"><script src="../dil.js?v=5"></script>
 <style>
 main{opacity:0;transition:opacity .5s}.ysh main{opacity:1}.yhb,.yaz{z-index:3}.y0 .yhb{display:none}.y0 .yaz{padding-top:clamp(128px,17vh,180px);min-height:100vh}
 .yhb{position:relative;overflow:hidden;padding:clamp(130px,17vh,190px) 0 clamp(70px,9vw,120px);text-align:center;color:var(--cream);background:radial-gradient(90% 130% at 50% 0,#7a1a30,#5e1224 46%,#3d0c18)}.yhb .t{color:var(--cream);max-width:15ch;margin:0 auto}.yhb .lead{max-width:46ch;margin:20px auto 0;color:#f7eee5cc}.yhb .bt{justify-content:center;margin-top:30px}
@@ -19,6 +19,7 @@ main{opacity:0;transition:opacity .5s}.ysh main{opacity:1}.yhb,.yaz{z-index:3}.y
 .kag{position:relative;width:calc(100% - 34px);margin:0 auto;padding:30px 28px 96px;border-radius:10px 10px 0 0;background:linear-gradient(#fffdf9,#fbf3ea);box-shadow:0 18px 40px -18px #2b081180,0 0 0 1px #5e122414;color:var(--ink);transition:transform 1.1s cubic-bezier(.2,.8,.25,1)}.mek.rv .kag{transform:translateY(86px)}.mek.rv.in .kag{transform:none}
 .kag .yld{color:#5e12241f}.kag .yld .d{color:#d3a250}.kag p{font:italic 500 19px/1.55 var(--serif);color:#4a1f2a;margin:14px 0 18px;white-space:pre-line;overflow-wrap:anywhere}.imz{font:400 34px/1.1 var(--script);color:var(--wine);overflow-wrap:anywhere}.kag small{display:block;margin-top:4px;font-size:13px;color:var(--mute)}.kag em{display:inline-block;margin-top:10px;padding:4px 11px;border-radius:99px;background:#d3a25026;color:#7d5516;font-style:normal;font-size:12px;font-weight:600}
 .cep{position:relative;height:102px;margin-top:-66px;border-radius:0 0 14px 14px;background:linear-gradient(var(--z),var(--z2));clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%);z-index:1}.cep::before{content:"";position:absolute;inset:0;background:linear-gradient(to top right,#0000 49.6%,var(--zc) 49.6%,var(--zc) 50.4%,#0000 50.4%) left bottom/50% 72% no-repeat,linear-gradient(to top left,#0000 49.6%,var(--zc) 49.6%,var(--zc) 50.4%,#0000 50.4%) right bottom/50% 72% no-repeat;transform:scaleY(-1);opacity:.55}.mhr{position:absolute;left:50%;bottom:27px;z-index:2;width:34px;height:34px;margin-left:-17px;background:#e9bf7c;-webkit-mask:var(--klp) center/contain no-repeat;mask:var(--klp) center/contain no-repeat}
+.obs{max-width:720px;margin:0 auto clamp(20px,3vw,36px);text-align:center}.obs .lead{margin:16px auto 0;max-width:56ch}#orn .mek{--z:#dcb5b6;--z2:#c79a9e;--zc:#5e122430}#orn .mhr{background:var(--wine)}.oet{display:inline-block;padding:5px 13px;border-radius:99px;border:1px dashed #5e122466;font-size:12.5px;font-weight:600;color:var(--wine)}
 /* yazma bölümü */
 .yaz{position:relative;overflow:hidden;color:var(--cream);background:radial-gradient(80% 90% at 78% 40%,#7a1a30,#5e1224 46%,#430e1b);padding:clamp(76px,9vw,130px) 0}.yaz>.wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(34px,5vw,80px);align-items:center}.yaz .t{color:var(--cream)}.yaz .bas1{grid-column:1/-1}.yaz .lead{color:#f7eee5cc;margin-top:14px}
 .ykr{padding:clamp(22px,2.6vw,36px);border-radius:30px;background:var(--paper);color:var(--ink);box-shadow:0 34px 60px -30px #14040acc}.ykr form{display:grid;gap:18px}.ykr .y{display:grid;grid-template-columns:1fr 1fr;gap:14px}.ykr textarea{min-height:140px}.bsl{display:flex;flex-wrap:wrap;gap:8px}.bsl legend,.bsl b{width:100%;font-size:13.5px;font-weight:500}.bsl button{min-height:40px;padding:0 15px;border-radius:99px;border:1px solid #5e122433;font-size:13.5px;font-weight:500;color:var(--wine);transition:.25s}.bsl button:hover{background:var(--wine);color:var(--cream)}.ykr .hta{margin:0}.ykr form .btn{justify-self:start;min-width:210px}
@@ -50,10 +51,11 @@ main{opacity:0;transition:opacity .5s}.ysh main{opacity:1}.yhb,.yaz{z-index:3}.y
  </form></div>
  <div class="mek onm" id="onm" aria-hidden="true"><div class="kag"><div id="oY"></div><p id="oM"></p><div class="imz" id="oA"></div><small id="oB"></small></div><div class="cep"></div><i class="mhr"></i></div>
 </div></section>
+<section class="mks" id="orn" hidden><div class="wrap"><div class="obs"><h2 class="t">Nasıl yazsam diyorsanız</h2><p class="lead">İlham olsun diye altı örnek mektup yazdık. Bunlar müşteri yorumu değildir, ilk gerçek mektuplar gelince yerlerini onlara bırakırlar.</p></div><div class="mkl" id="orl"></div></div></section>
 </main>
 <footer class="alt"><div class="wrap" style="display:flex;flex-wrap:wrap;gap:6px 26px;justify-content:space-between"><span>© <span data-yil>2026</span> The Davéssa</span><span style="display:flex;flex-wrap:wrap;gap:0 22px"><a href="../siparis/">Sipariş takibi</a><a href="../yasal/#on-bilgi">Ön bilgilendirme</a><a href="../yasal/#sozlesme">Satış sözleşmesi</a><a href="../yasal/#iade">İptal ve iade</a><a href="../yasal/#kvkk">KVKK</a><a href="../telif/">Telif hakkı</a></span></div></footer>
 <div id="to" role="status"></div>
-<script src="../veri.js?v=6"></script><script src="../kalp.js?v=3"></script>
+<script src="../veri.js?v=6"></script><script src="../kalp.js?v=4"></script>
 <script>
 (()=>{'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],{kacis:K,istek,AY}=window.DV,en=!!(window.DVD&&DVD.en),ce=s=>window.DVD?DVD.c(s):s,YLD='m12 3.6 2.6 5.4 5.9.8-4.3 4.1 1 5.9-5.2-2.8-5.2 2.8 1-5.9L3.5 9.8l5.9-.8z';
@@ -61,7 +63,9 @@ $$('.yls path').forEach(p=>p.setAttribute('d',YLD));document.querySelector('[dat
 const yl=n=>`<span class="yld" role="img" aria-label="${n} / 5">${Array.from({length:5},(_,i)=>`<svg viewBox="0 0 24 24" class="${i<n?'d':''}"><path d="${YLD}"/></svg>`).join('')}</span>`,ay=t=>{t=new Date(t);return en?t.toLocaleDateString('en-GB',{month:'long',year:'numeric'}):`${AY[t.getMonth()]} ${t.getFullYear()}`};
 let L=[],sz=0;const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.2});
 const mek=q=>`<article class="mek rv"><div class="kag">${yl(q.y)}<p>${K(q.m)}</p><div class="imz">${K(q.ad)}</div><small>${[q.b&&K(q.b),ay(q.t)].filter(Boolean).join(' · ')}</small>${q.dg?'<em>Doğrulanmış sipariş</em>':''}</div><div class="cep"></div><i class="mhr"></i></article>`;
-function ciz(){const n=L.length;$('#mks').hidden=!n;if(!n){document.body.classList.add('y0');$('#yzT').textContent='İlk mektup sizden gelsin.';return}const or=L.reduce((t,q)=>t+q.y,0)/n,S=[5,4,3,2,1].filter(y=>L.some(q=>q.y===y));
+const ORN=[["Lara ve Hazar", "Düğün", "Linki ilk anneme gönderdim. Kurdele çözülürken sustu, isimlerimizi görünce gözleri doldu. Düğünümüz sanki o an başladı."], ["Mina’nın annesi", "1 yaş", "Mina daha okuyamıyor ama balonlar yükselince ekrana el salladı. Doğum günü gelene kadar o zarfı belki yüz kere açtık."], ["Hazar", "Save the Date", "Yurt dışındaki kardeşime hiçbir şey söylemeden linki attım. İki dakika sonra uçak biletinin fotoğrafı geldi."], ["Doruk’un babası", "Sünnet", "Doruk davetiyeyi bütün sınıfa kendisi gösterdi. Adını orada görünce omuzları dikleşti. Oğlumun büyüdüğünü o ekranda fark ettim."], ["Lara", "Kına", "Dedem teknolojiyle hiç barışamadı. Zarfa dokunup açınca “bana mektup gelmiş” dedi. O gülüşünü hiç unutmayacağım."], ["Dora’nın ailesi", "Baby shower", "Onu kucağımıza almadan önce adını bir davetiyede okuduk. Eşim ekran görüntüsünü aldı, hâlâ telefonunun kapağında duruyor."]];
+function ornek(){$('#orn').hidden=false;$('#orl').innerHTML=ORN.map(([a,b,m])=>`<article class="mek rv"><div class="kag"><span class="oet">Örnek mektup</span><p>${m}</p><div class="imz">${a}</div><small>${b}</small></div><div class="cep"></div><i class="mhr"></i></article>`).join('');$$('#orl .mek').forEach(e=>io.observe(e))}
+function ciz(){const n=L.length;$('#mks').hidden=!n;if(!n){document.body.classList.add('y0');$('#yzT').textContent='İlk mektup sizden gelsin.';ornek();return}const or=L.reduce((t,q)=>t+q.y,0)/n,S=[5,4,3,2,1].filter(y=>L.some(q=>q.y===y));
  $('#ort').innerHTML=`<div class="ort"><b>${or.toFixed(1).replace('.',en?'.':',')}</b><span>${yl(Math.round(or))}<small>${n} yorum</small></span></div>`;
  const g=$('#szg');g.hidden=n<4||S.length<2;g.innerHTML=`<button class="cp ${sz?'':'on'}" data-y="0">Tümü</button>`+S.map(y=>`<button class="cp ${sz===y?'on':''}" data-y="${y}" aria-label="${y} yıldız">${y}<svg viewBox="0 0 24 24"><path d="${YLD}"/></svg></button>`).join('');
  const l=L.filter(q=>!sz||q.y===sz);$('#mkl').className='mkl'+(l.length<3?' az1':'');$('#mkl').innerHTML=l.map(mek).join('');$$('#mkl .mek').forEach(e=>io.observe(e))}
@@ -77,7 +81,7 @@ f.addEventListener('submit',async e=>{e.preventDefault();const h=f.querySelector
   $('#krt').innerHTML='<div class="ytm" tabindex="-1"><img src="../img/bird_full.webp" alt=""><h3>Mektubunuz yola çıktı</h3><p>Teşekkür ederiz. Okuyup onayladığımızda bu sayfadaki yerini alır.</p><a class="btn w" href="../">Ana sayfaya dön</a></div>';$('.ytm').focus({preventScroll:true});if(innerWidth<861)$('#krt').scrollIntoView({block:'center',behavior:'smooth'})}
  catch(x){h.hidden=false;h.textContent=x.message;b.disabled=false}});
 const yh=/^#yaz-(DV[A-Z0-9]{6})$/i.exec(location.hash);if(yh){f.elements.no.value=yh[1].toUpperCase();}
-window.DVKALP.sayfa($('#kalp'),'.mks','.mek,.szg');
+window.DVKALP.sayfa($('#kalp'),'.mks','.mek,.szg,.obs h2,.obs p');
 })();
 </script>
 </body></html>

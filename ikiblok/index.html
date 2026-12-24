@@ -465,7 +465,7 @@ try{const e=JSON.parse(localStorage.zrDurum||'null');if(e){dSon=JSON.stringify(e
  G.onclick=()=>{if(entered)return;entered=1;$('#in').classList.add('off');B.classList.remove('in');toB()};
  /* logo: ana sayfa. Açık ne varsa arkada kapanır, giriş ekranı üstte belirir */
  $('#lg').onclick=async()=>{if(!entered||busy)return;busy=1;const i=$('#in');i.classList.remove('off');B.classList.add('in');await new Promise(r=>setTimeout(r,620));for(let k=0;k<6&&(gO||planOpen);k++){history.back();await new Promise(r=>setTimeout(r,140))}back='';after=null;drag=null;p=tg=v=0;cur=0;if(gece)geceSec(0);if(sat)satSec(0);busy=0;entered=0;set('A')};
- mk('d2').then(()=>mk('d3'));setTimeout(geceAl,2500);for(let l=1;l<3;l++){const L=[0,1,5,2,4,3];while(L.length){const c=md(cur,M);L.sort((a,b)=>Math.min(md(a-c,M),md(c-1-a,M))-Math.min(md(b-c,M),md(c-1-b,M)));await pack(l,L.shift())}}
+ mk('d2').then(()=>mk('d2r')).then(()=>mk('d3'));setTimeout(geceAl,2500);for(let l=1;l<3;l++){const L=[0,1,5,2,4,3];while(L.length){const c=md(cur,M);L.sort((a,b)=>Math.min(md(a-c,M),md(c-1-a,M))-Math.min(md(b-c,M),md(c-1-b,M)));await pack(l,L.shift())}}
  if(!conn.saveData)for(const k of['ter','oto','kam','cat','cp']){if(YER[k].v)await clip('../v9/'+YER[k].v).catch(()=>{});await yGor(k)}
  if(SZ=='L'&&W*DP>2300)for(const k of'BA')grab(k.toLowerCase()+'X.webp').then(dec).then(b=>{if(b){ab[k]=b;dirty=1;run()}});
  for(let j=0;j<M;j++){const k='s'+j+q4();await(stB[k]=stB[k]||grab(k+'.webp'))}await mk('d2r');await mk('d1r');for(const k in PL)await im1(k,'S').catch(()=>{})})();

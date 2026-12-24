@@ -54,7 +54,7 @@ const KARTB = Object.fromEntries([...Object.keys(URUN), ...Object.keys(EK)].map(
 const BOS = { fiyat: { dugun: 0, diger: 0, std: 0 }, ek: EKB, kart: KARTB, wa: '', mail: '', insta: '', tiktok: '', havale: { ad: '', banka: '', iban: '' }, satici: { unvan: '', adres: '', vergi: '', mersis: '', tel: '' }, teslim: '' };
 // tasarıma özel fiyat: anahtar tasarım numarası (Save the Date olarak satılan nişan tasarımında sonuna s). f: fiyat, l: Shopify linki. Panelden değişir
 // her satır bir fiyat paketi: panelde son kayıttan sonra eklenen paketler kayıtlı fiyatların üstüne yazılır, panelden kaydedince panel geçerli olur
-const PAKET = [{ 4: 5000, 22: 3000, 24: 3000 }, { 26: 3000, 2: 4500, 7: 4500, 23: 3500 }];
+const PAKET = [{ 4: 5000, 22: 3000, 24: 3000 }, { 26: 3000, 2: 4500, 7: 4500, 23: 3500 }, { 11: 2500, 21: 3000, 5: 3000, 20: 2500, 18: 3000, 19: 2500, '19s': 2500, 25: 3000, 17: 2500, 13: 3000, 14: 3000, 16: 2500, 9: 2500, 6: 3000, 12: 2500, 15: 2500 }];
 const ozelOku = a => { const o = {}, v = a.ozv ?? (a.ozel ? 1 : 0); for (const [k, x] of Object.entries(a.ozel || {})) o[k] = { f: +(x || {}).f || 0, l: (x || {}).l || '' }; PAKET.slice(v).forEach(p => { for (const k in p) o[k] = { l: (o[k] || {}).l || '', f: p[k] }; }); return o; };
 const ozelK = (t, std) => t + (std && NISANLIK.has(t) ? 's' : ''), ozelGec = k => /^\d{1,2}s?$/.test(k) && TASARIM.has(parseInt(k, 10));
 async function ayarOku() {

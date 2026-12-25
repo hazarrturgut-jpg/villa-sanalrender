@@ -28,6 +28,15 @@
       ]
     },
     {
+      "source": "/hiralife/(v[0-9]+|f)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
       "source": "/v([0-9]+)/(.*)",
       "headers": [
         {

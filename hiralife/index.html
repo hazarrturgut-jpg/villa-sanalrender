@@ -398,7 +398,8 @@ const galYan=d=>galKay(cl(gi+d,0,GL[gm].length-1));$('#gl').onclick=()=>galYan(-
 function disGece(){$$('#ray .nn').forEach(n=>n.style.opacity=gece?1:0)}
 /* ───────── binaya giriş ve asansör ───────── */
 const AS=D.as;let asA=0,asDur=null,asK={w:1,h:1,x:0,y:0};const ac2=$('#askan'),ax=ac2.getContext('2d');let lobi=null,kabD=null;
-function asOlcu(){const s=Math.max(W/1920,H/1080);asK={s,x:(W-1920*s)/2,y:(H-1080*s)/2};for(const e of['#vid','#kabin'])Object.assign($(e).style,{width:1920*s+'px',height:1080*s+'px',left:asK.x+'px',top:asK.y+'px'});
+function asOlcu(){const s=Math.max(W/1920,H/1080);asK={s,x:(W-1920*s)/2,y:(H-1080*s)/2};for(const e of['#vid','#kabin'])Object.assign($(e).style,{width:1920*s+'px',height:1080*s+'px',left:asK.x+'px',top:asK.y+'px'});$('#kabin').style.top=Math.min(0,Math.max(asK.y,(30-AS.k.ekran[0][1]*1080)*s))+'px'; // çok geniş ekranda kat göstergesi üstte kesilmesin
+
  // lobide kapı sağda değil ortada kalsın
  const lx=cl(W/2-AS.mrk[0]*s,W-1920*s,0);asK.lx=dik?lx:asK.x;$('#vid').style.left=asK.lx+'px';ac2.width=Math.round(W*DP_);ac2.height=Math.round(H*DP_);
  const k=AS.k,q=(x,y)=>[x*1920*s,y*1080*s],a=q(...k.kapi[0]),b=q(...k.kapi[1]);Object.assign($('#kpl').style,{left:a[0]+'px',top:a[1]+'px',width:b[0]-a[0]+'px',height:b[1]-a[1]+'px'});const e0=q(...k.ekran[0]),e1=q(...k.ekran[1]);Object.assign($('#ekr').style,{left:e0[0]+'px',top:e0[1]+'px',width:e1[0]-e0[0]+'px',height:e1[1]-e0[1]+'px',fontSize:(e1[1]-e0[1])*.66+'px'});

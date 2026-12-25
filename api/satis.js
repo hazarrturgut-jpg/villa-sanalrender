@@ -7,6 +7,8 @@ const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKE
 const PROJE = {
   northgarden: { on: 'ng', daire: n => n >= 1 && n <= 42 || n >= 101 && n <= 104, // 1-42 daire, 101-104 dükkan
      kur: 'f3300804e12af94c434abe63feb28484eee43c0215a80f9da118c80bbe723a0d' },
+  hiralife: { on: 'hl', daire: n => n >= 1 && n <= 21,
+     kur: 'bd1bd99d4298dc2bcb5df3538ca5752f59825904c18db569bd8f6cc73b29158c' },
   // bölüm adı 'blok-kat-daire' (dubleks alt katıyla); no: panelden girilen daire numarası sitede de görünür
   zera: { on: 'zr', metin: true, no: true, daire: n => /^([AB]-[1-5]-[TB][LR]|C-[1-5]-[WE]|C-6-W|D-[0-5]-[TB][LMR]|D-6-[TB]R)$/.test(n),
      kur: 'ed8e4fd95a02b1d74c7defad72cb96ca88e037ef99da951b962e2c0e7639744f' }

@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0b0c0e">
 <title>Satış Paneli · ARZ UNİPORT Rezidans</title>
 <style>
-:root{--bg:#0b0c0e;--card:rgba(255,255,255,.045);--hair:rgba(255,255,255,.1);--mute:rgba(255,255,255,.55);--or:#c9a46a;--acc:#e8e8ea;--sold:#ff5a5a;--res:#ffb020;--ok:#3ddc97;
+:root{--bg:#0b0c0e;--card:rgba(255,255,255,.045);--hair:rgba(255,255,255,.1);--mute:rgba(255,255,255,.55);--or:#c9a46a;--acc:#e8e8ea;--sold:#ff5a5a;--res:#ffb020;--ok:#3ddc97;--rent:#4da3ff;
  --sf:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;--e:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{background:var(--bg);color:#fff;font-family:var(--sf);-webkit-font-smoothing:antialiased;min-height:100%}
@@ -38,11 +38,11 @@ h1 em{font-style:normal;color:var(--mute)}
 @keyframes sh{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
 @keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 /* özet */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 24px}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:28px 0 24px}
 .st{padding:18px 18px 16px;border-radius:20px;background:var(--card);border:1px solid var(--hair)}
 .st small{display:block;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
 .st b{font-size:30px;font-weight:650;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.st.s b{color:var(--sold)}.st.r b{color:var(--res)}.st.m b{color:var(--ok)}
+.st.s b{color:var(--sold)}.st.r b{color:var(--res)}.st.m b{color:var(--ok)}.st.k b{color:var(--rent)}
 /* seçiciler */
 .seg{display:flex;gap:4px;padding:5px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid var(--hair);overflow-x:auto;scrollbar-width:none;position:relative}
 .seg::-webkit-scrollbar{display:none}
@@ -57,23 +57,52 @@ h1 em{font-style:normal;color:var(--mute)}
 .ap{position:relative;padding:18px;border-radius:22px;background:var(--card);border:1px solid var(--hair);display:grid;gap:14px;transition:border-color .4s,background .4s,transform .4s var(--e)}
 .ap.satıldı{border-color:rgba(255,90,90,.45);background:rgba(255,90,90,.07)}
 .ap.rezerve{border-color:rgba(255,176,32,.45);background:rgba(255,176,32,.07)}
+.ap.kiralandı{border-color:rgba(77,163,255,.5);background:rgba(77,163,255,.08)}
 .ap .h{display:flex;flex-direction:column;gap:4px}
 .ap .h b{font-size:22px;font-weight:650;letter-spacing:-.02em}
 .ap .h span{font-size:12.5px;color:var(--mute)}
 .ap .tag{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;color:var(--ok)}
-.ap.satıldı .tag{color:var(--sold)}.ap.rezerve .tag{color:var(--res)}
-.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.25)}
+.ap.satıldı .tag{color:var(--sold)}.ap.rezerve .tag{color:var(--res)}.ap.kiralandı .tag{color:var(--rent)}
+.opts{align-self:end;display:grid;grid-template-columns:repeat(2,1fr);gap:4px;padding:4px;border-radius:14px;background:rgba(0,0,0,.25)}
 .opts button{height:36px;border-radius:11px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.65);transition:background .3s,color .3s}
 .opts button.on[data-d="müsait"]{background:var(--ok);color:#06120c}
 .opts button.on[data-d="satıldı"]{background:var(--sold);color:#1a0505}
 .opts button.on[data-d="rezerve"]{background:var(--res);color:#1a1205}
+.opts button.on[data-d="kiralandı"]{background:var(--rent);color:#04121f}
+/* daire notu */
+.ap{grid-template-rows:auto auto 1fr}
+.ap .h{width:100%;text-align:left;padding-right:42px}
+.ap .pen{position:absolute;right:12px;top:12px;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;border:1px solid var(--hair);color:var(--mute);pointer-events:none;transition:color .3s,border-color .3s,background .3s}
+.ap .pen svg{width:17px;height:17px}
+.ap .h:hover .pen{color:#fff;border-color:rgba(255,255,255,.3)}
+.ap.not .pen{color:#1a1205;background:var(--or);border-color:var(--or)}
+.ap .nt{align-self:start;width:100%;text-align:left;font-size:13px;line-height:1.45;color:rgba(255,255,255,.82);padding:9px 11px;border-radius:12px;background:rgba(201,164,106,.12);border-left:2px solid var(--or);}
+.ap .nt span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.ap .h:focus-visible,.ap .nt:focus-visible,.nd button:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:10px}
+.nd{margin:max(8vh,calc(env(safe-area-inset-top) + 14px)) auto auto;width:min(480px,calc(100% - 28px));border:1px solid var(--hair);border-radius:26px;background:#17191d;color:#fff;padding:22px;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+.nd::backdrop{background:rgba(5,6,8,.68)}
+.nd[open]{animation:in .45s var(--e)}
+.nd .nh{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.nd .nh small{display:block;font-size:12.5px;color:var(--mute);margin-top:4px}
+.nd .nh b{font-size:22px;font-weight:650;letter-spacing:-.02em}
+.nd .nx{flex:none;width:38px;height:38px;border-radius:12px;border:1px solid var(--hair);display:grid;place-items:center;color:var(--mute)}
+.nd .nx svg{width:16px;height:16px}
+.nd textarea{display:block;width:100%;height:min(190px,30vh);min-height:96px;resize:none;border-radius:16px;border:1px solid var(--hair);background:rgba(255,255,255,.05);color:#fff;font:16px/1.5 var(--sf);padding:14px 16px;outline:none}
+.nd textarea:focus{border-color:rgba(255,255,255,.4)}
+.nd textarea::placeholder{color:rgba(255,255,255,.35)}
+.nd .ng{display:flex;justify-content:space-between;gap:12px;margin:10px 2px 18px;font-size:12px;line-height:1.45;color:var(--mute)}
+.nd .ng span+span{white-space:nowrap;font-variant-numeric:tabular-nums}
+.nd .nb{display:flex;gap:10px}
+.nd .nb button{height:46px;border-radius:14px;font-size:14.5px;font-weight:600;padding:0 18px}
+.nd .nk{flex:1;background:#fff;color:#0b0c0e}.nd .ns{border:1px solid var(--hair);color:var(--sold)}.nd .ns[hidden]{display:none}
+.nd .nb button:disabled{opacity:.55}
 .ap.busy{opacity:.6;pointer-events:none}
 /* son işlemler */
 .log{margin-top:34px;border-radius:22px;background:var(--card);border:1px solid var(--hair);overflow:hidden}
 .log li{list-style:none;display:flex;justify-content:space-between;gap:12px;padding:13px 18px;border-top:1px solid var(--hair);font-size:14px}
 .log li:first-child{border-top:0}
 .log li span{color:var(--mute);font-size:12.5px;white-space:nowrap}
-.log .d-satıldı{color:var(--sold)}.log .d-rezerve{color:var(--res)}.log .d-müsait{color:var(--ok)}
+.log .d-satıldı{color:var(--sold)}.log .d-rezerve{color:var(--res)}.log .d-müsait{color:var(--ok)}.log .d-kiralandı{color:var(--rent)}
 .empty{padding:18px;color:var(--mute);font-size:14px}
 #q{height:38px;width:170px;border-radius:999px;border:1px solid var(--hair);background:rgba(255,255,255,.05);color:#fff;font:14px var(--sf);padding:0 16px;outline:none}#q:focus{border-color:rgba(255,255,255,.4)}
 .ap.hit{border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.18)}
@@ -88,7 +117,7 @@ h1 em{font-style:normal;color:var(--mute)}
 #toast.bad{background:var(--sold);color:#fff}
 #app{display:none}
 body.in #app{display:block;animation:in .7s var(--e)}body.in #login{display:none}
-@media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.st b{font-size:26px}.grid{grid-template-columns:1fr 1fr}.ap{padding:14px;gap:12px}.ap .h b{font-size:19px}.opts button{font-size:11.5px;height:34px}}
+@media (max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}.stats .st:first-child{grid-column:1/-1}.st b{font-size:26px}.grid{grid-template-columns:1fr 1fr}.ap{padding:14px;gap:12px}.ap .h b{font-size:19px}.opts button{font-size:11.5px;height:34px}}
 @media (max-width:380px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
@@ -108,12 +137,13 @@ body.in #app{display:block;animation:in .7s var(--e)}body.in #login{display:none
 <div id="app"><div class="wrap">
   <header><img src="../a/arz.png" alt="ARZ GYD"><div style="display:flex;gap:12px;align-items:center"><span class="who">Satış Paneli</span><button class="out" id="out">Çıkış</button></div></header>
   <h1>ARZ UNİPORT<br><em>satış durumu.</em></h1>
-  <p class="sub">Bir daireye dokunun, durumunu seçin. Değişiklik sitede anında görünür.</p>
+  <p class="sub">Durumunu seçin, değişiklik sitede anında görünür. Not almak için daire numarasına dokunun; notlar sitede görünmez.</p>
   <div class="stats">
     <div class="st"><small>Toplam</small><b id="sT">–</b></div>
     <div class="st m"><small>Müsait</small><b id="sM">–</b></div>
     <div class="st s"><small>Satıldı</small><b id="sS">–</b></div>
     <div class="st r"><small>Rezerve</small><b id="sR">–</b></div>
+    <div class="st k"><small>Kiralandı</small><b id="sK">–</b></div>
   </div>
   <div class="sel">
     <div class="rowh"><h2>Blok</h2></div>
@@ -128,6 +158,12 @@ body.in #app{display:block;animation:in .7s var(--e)}body.in #login{display:none
   <div class="imp" id="imp" hidden><div><b>Panel henüz kullanılmadı.</b><span>Sitede şu an örnek satış işaretleri görünüyor. İlk değişikliğinizle site yalnızca bu paneldeki bilgileri göstermeye başlar.</span></div><button id="impB">Örnek işaretleri panele aktar</button></div>
   <div class="links"><a href="../" target="_blank" rel="noopener">Siteyi aç ↗</a></div>
 </div></div>
+<dialog class="nd" id="nd" aria-labelledby="ndT">
+  <div class="nh"><div><b id="ndT"></b><small id="ndS"></small></div><button class="nx" id="ndX" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
+  <textarea id="ndM" maxlength="1000" placeholder="Bu daireyle ilgili notunuz" aria-label="Daire notu"></textarea>
+  <div class="ng"><span>Bu notu yalnızca panele girenler görür.</span><span id="ndN"></span></div>
+  <div class="nb"><button class="ns" id="ndD" hidden>Notu sil</button><button class="nk" id="ndK">Kaydet</button></div>
+</dialog>
 <div id="toast"></div>
 
 <script>
@@ -143,10 +179,12 @@ const M2 = {}; BLOK.forEach(b => KATS.forEach(k => (U[b][k.id] || []).forEach(([
 const uName = n => `Daire ${n}`;
 const uTip = (b, n) => { const x = M2[`${b}-${n}`]; return x && x.m ? `1+1 · ${String(x.m).replace('.', ',')} m²` : x ? `${KT[x.k]} katı` : ''; };
 const SAMPLE = {"A":{"s":[4,10,11,16,17,24,25,37,41,48,49,78,102,115,116,120,122,131],"r":[]},"B":{"s":[2,8,22,49,51,59,60,62,66,72,76,81,84,105,113,118,119,128,133],"r":[]}};
-const LBL = { 'müsait': 'Müsait', 'satıldı': 'Satıldı', 'rezerve': 'Rezerve' };
-let PW = '', D = {}, blok = 'A', kat = 'Z', AKTIF = true, HIT = null;
+const LBL = { 'müsait': 'Müsait', 'satıldı': 'Satıldı', 'rezerve': 'Rezerve', 'kiralandı': 'Kiralandı' };
+let PW = '', D = {}, N = {}, NK = '', NB = false, blok = 'A', kat = 'Z', AKTIF = true, HIT = null;
 try { PW = sessionStorage.getItem('duzce_pw') || ''; } catch (e) {}
 const st = k => D[k] || 'müsait';
+const kac = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
+const PEN = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4zM13.5 6.5l4 4"/></svg>';
 function toast(t, bad) { const e = $('toast'); e.textContent = t; e.classList.toggle('bad', !!bad); e.classList.add('on'); clearTimeout(e._t); e._t = setTimeout(() => e.classList.remove('on'), 2200); }
 async function api(method, body, q = '') {
   const r = await fetch(API + q, { method, headers: { 'Content-Type': 'application/json', 'x-panel-sifre': PW }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
@@ -160,21 +198,21 @@ async function login(p) {
 $('lf').addEventListener('submit', async e => { e.preventDefault(); $('lerr').textContent = '';
   try { await login($('pw').value); } catch (er) { $('lerr').textContent = er.code === 401 ? 'Şifre yanlış.' : er.code === 503 ? 'Veritabanı henüz bağlanmadı.' : 'Bağlantı hatası, tekrar deneyin.'; const f = $('lf'); f.classList.remove('shake'); void f.offsetWidth; f.classList.add('shake'); PW = ''; } });
 $('out').addEventListener('click', () => { try { sessionStorage.removeItem('duzce_pw'); } catch (e) {} PW = ''; location.reload(); });
-async function load() { const j = await api('GET', null, '?log'); D = j.durum || {}; AKTIF = !!j.aktif; $('imp').hidden = AKTIF; renderAll(); renderLog(j.log || []); }
-function counts(f) { let m = 0, s = 0, r = 0; BLOK.forEach(b => { KATS.flatMap(k => (U[b][k.id] || []).map(x => x[0])).forEach(d => { if (f && !f(b)) return; const v = st(`${b}-${d}`); v === 'satıldı' ? s++ : v === 'rezerve' ? r++ : m++; }); }); return { m, s, r }; }
+async function load() { const j = await api('GET', null, '?log'); D = j.durum || {}; N = j.notlar || {}; AKTIF = !!j.aktif; $('imp').hidden = AKTIF; renderAll(); renderLog(j.log || []); }
+function counts(f) { let m = 0, s = 0, r = 0, k = 0; BLOK.forEach(b => { KATS.flatMap(g => (U[b][g.id] || []).map(x => x[0])).forEach(d => { if (f && !f(b)) return; const v = st(`${b}-${d}`); v === 'satıldı' ? s++ : v === 'rezerve' ? r++ : v === 'kiralandı' ? k++ : m++; }); }); return { m, s, r, k }; }
 function renderAll() {
-  const c = counts(); $('sT').textContent = c.m + c.s + c.r; $('sM').textContent = c.m; $('sS').textContent = c.s; $('sR').textContent = c.r;
+  const c = counts(); $('sT').textContent = c.m + c.s + c.r + c.k; $('sK').textContent = c.k; $('sM').textContent = c.m; $('sS').textContent = c.s; $('sR').textContent = c.r;
   const ca = counts(b => b === 'A'), cb = counts(b => b === 'B');
-  [['sT', 'm+s+r'], ['sM', 'm'], ['sS', 's'], ['sR', 'r']].forEach(([id, f]) => { const v = x => f === 'm+s+r' ? x.m + x.s + x.r : x[f]; let e = $(id).parentNode.querySelector('.bb'); if (!e) { e = document.createElement('span'); e.className = 'bb'; $(id).parentNode.appendChild(e); } e.textContent = `A ${v(ca)} · B ${v(cb)}`; });
+  [['sT', 'T'], ['sM', 'm'], ['sS', 's'], ['sR', 'r'], ['sK', 'k']].forEach(([id, f]) => { const v = x => f === 'T' ? x.m + x.s + x.r + x.k : x[f]; let e = $(id).parentNode.querySelector('.bb'); if (!e) { e = document.createElement('span'); e.className = 'bb'; $(id).parentNode.appendChild(e); } e.textContent = `A ${v(ca)} · B ${v(cb)}`; });
   $('segB').innerHTML = BLOK.map(b => { const x = counts(bb => bb === b); return `<button data-b="${b}" class="${b === blok ? 'on' : ''}">${b} Blok${x.m === 0 ? '<i></i>' : ''}</button>`; }).join('');
   $('segK').innerHTML = KATS.map(g => `<button data-k="${g.id}" class="${g.id === kat ? 'on' : ''}">${g.t}</button>`).join('');
   renderGrid();
 }
 function renderGrid() {
   $('gT').textContent = `${blok} Blok · ${KT[kat]} · ${(U[blok][kat] || []).length} daire`;
-  $('grid').innerHTML = (U[blok][kat] || []).map(([d]) => { const k = `${blok}-${d}`, v = st(k);
-    return `<div class="ap ${v}${HIT === k ? ' hit' : ''}" data-k="${k}" data-d="${d}"><div class="h"><b>${uName(d)}</b><span>${uTip(blok, d)}</span></div><div class="tag">${LBL[v]}</div>
-      <div class="opts">${['müsait', 'satıldı', 'rezerve'].map(o => `<button data-d="${o}" class="${o === v ? 'on' : ''}">${LBL[o]}</button>`).join('')}</div></div>`; }).join('');
+  $('grid').innerHTML = (U[blok][kat] || []).map(([d]) => { const k = `${blok}-${d}`, v = st(k), n = N[k];
+    return `<div class="ap ${v}${n ? ' not' : ''}${HIT === k ? ' hit' : ''}" data-k="${k}" data-d="${d}"><button class="h" data-not aria-label="${uName(d)}, ${n ? 'notu aç' : 'not ekle'}"><b>${uName(d)}</b><span>${uTip(blok, d)}</span><i class="pen">${PEN}</i></button><div class="tag">${LBL[v]}</div>${n ? `<button class="nt" data-not><span>${kac(n.m)}</span></button>` : ''}
+      <div class="opts">${['müsait', 'satıldı', 'rezerve', 'kiralandı'].map(o => `<button data-d="${o}" class="${o === v ? 'on' : ''}">${LBL[o]}</button>`).join('')}</div></div>`; }).join('');
 }
 function renderLog(L) {
   $('log').innerHTML = L.length ? L.slice(0, 15).map(x => { const [b, k] = x.k.split('-'); const t = new Date(x.t);
@@ -182,7 +220,17 @@ function renderLog(L) {
 }
 $('segB').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; blok = b.dataset.b; renderAll(); });
 $('segK').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; kat = b.dataset.k; renderAll(); });
-$('grid').addEventListener('click', async e => { const o = e.target.closest('.opts button'); if (!o) return; const card = o.closest('.ap'), k = card.dataset.k, v = o.dataset.d;
+/* daire notu: numaraya dokununca açılır; kapatınca yazılan kaybolmaz, kaydedilir */
+const nd = $('nd'), nSay = () => { $('ndN').textContent = `${$('ndM').value.length} / 1000`; }, eski = () => (N[NK] ? N[NK].m : '');
+function notAc(k) { NK = k; const [b, d] = k.split('-'), n = N[k]; $('ndT').textContent = `${b} Blok · ${uName(+d)}`; $('ndS').textContent = n ? `Son düzenleme ${new Date(n.t).toLocaleDateString('tr-TR')} ${new Date(n.t).toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })}` : LBL[st(k)]; $('ndM').value = eski(); $('ndD').hidden = !n; nSay(); nd.showModal(); $('ndM').focus({ preventScroll: true }); }
+async function notYaz(m) { if (NB) return; m = m.trim(); if (m === eski()) return nd.close(); NB = true; const k = NK, [b, d] = k.split('-'), B = [$('ndK'), $('ndD'), $('ndX')]; B.forEach(x => { x.disabled = true; });
+  try { const j = await api('POST', { blok: b, daire: +d, not: m }); if (j.not) N[k] = j.not; else delete N[k]; nd.close(); renderGrid(); toast(j.not ? `${b} Blok · ${uName(+d)} notu kaydedildi` : 'Not silindi'); }
+  catch (er) { if (er.code === 401) { toast('Oturum süresi doldu, tekrar giriş yapın.', 1); nd.close(); setTimeout(() => $('out').click(), 1200); } else { $('ndS').textContent = 'Kaydedilemedi, internetinizi kontrol edip tekrar deneyin.'; } }
+  NB = false; B.forEach(x => { x.disabled = false; }); }
+$('ndM').addEventListener('input', nSay); $('ndK').addEventListener('click', () => notYaz($('ndM').value)); $('ndX').addEventListener('click', () => notYaz($('ndM').value)); $('ndD').addEventListener('click', () => notYaz(''));
+nd.addEventListener('cancel', e => { e.preventDefault(); notYaz($('ndM').value); });
+nd.addEventListener('click', e => { if (e.target !== nd) return; const r = nd.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) notYaz($('ndM').value); });
+$('grid').addEventListener('click', async e => { const nb = e.target.closest('[data-not]'); if (nb) return notAc(nb.closest('.ap').dataset.k); const o = e.target.closest('.opts button'); if (!o) return; const card = o.closest('.ap'), k = card.dataset.k, v = o.dataset.d;
   if (st(k) === v) return; const [b, d] = k.split('-'); card.classList.add('busy');
   try { await api('POST', { blok: b, daire: +d, durum: v }); if (v === 'müsait') delete D[k]; else D[k] = v; AKTIF = true; $('imp').hidden = true; renderAll(); toast(`${b} Blok · ${uName(+d)} → ${LBL[v]}`);
     api('GET', null, '?log').then(j => renderLog(j.log || [])).catch(() => {}); }

@@ -2,8 +2,8 @@
 const crypto = require('crypto');
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
-const KEY = 'duzce:durum', LOG = 'duzce:log';
-const OK = new Set(['müsait', 'satıldı', 'rezerve']);
+const KEY = 'duzce:durum', LOG = 'duzce:log', NOT = 'duzce:not';   // NOT: daire notları, yalnızca panel şifresiyle okunur; herkese açık cevapta asla yer almaz
+const OK = new Set(['müsait', 'satıldı', 'rezerve', 'kiralandı']);
 const BLOK = new Set(['A', 'B']);
 const DAIRE = { has: n => Number.isInteger(n) && n >= 1 && n <= 140 };
 async function redis(cmd) {
@@ -23,8 +23,9 @@ module.exports = async (req, res) => {
       for (let i = 0; i < arr.length; i += 2) { if (arr[i] === '_aktif') aktif = true; else durum[arr[i]] = arr[i + 1]; }
       if (req.query && req.query.log !== undefined) {
         if (!sifreDogru(req.headers['x-panel-sifre'])) return res.status(401).json({ hata: 'Şifre yanlış' });
-        const log = ((await redis(['LRANGE', LOG, 0, 49])) || []).map(x => { try { return JSON.parse(x); } catch (e) { return null; } }).filter(Boolean);
-        return res.status(200).json({ durum, aktif, log });
+        const [L, N] = await Promise.all([redis(['LRANGE', LOG, 0, 49]), redis(['HGETALL', NOT])]), coz = x => { try { return JSON.parse(x); } catch (e) { return null; } };
+        const log = (L || []).map(coz).filter(Boolean), notlar = {}; for (let i = 0; i < (N || []).length; i += 2) { const n = coz(N[i + 1]); if (n) notlar[N[i]] = n; }
+        return res.status(200).json({ durum, aktif, log, notlar });
       }
       return res.status(200).json({ durum, aktif });
     }
@@ -38,6 +39,11 @@ module.exports = async (req, res) => {
         await redis(cmd); await redis(['LPUSH', LOG, JSON.stringify({ k: 'toplu', durum: 'aktarım', t: Date.now() })]); return res.status(200).json({ ok: true });
       }
       const blok = String(b.blok || '').toUpperCase(), daire = parseInt(b.daire), durum = String(b.durum || '').toLocaleLowerCase('tr-TR');
+      if (b.not !== undefined) {   // daireye özel not: boş gelirse silinir
+        if (!BLOK.has(blok) || !DAIRE.has(daire)) return res.status(400).json({ hata: 'Geçersiz bilgi' });
+        const m = String(b.not == null ? '' : b.not).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ').trim().slice(0, 1000), n = `${blok}-${daire}`, kayit = m ? { m, t: Date.now() } : null;
+        await redis(kayit ? ['HSET', NOT, n, JSON.stringify(kayit)] : ['HDEL', NOT, n]); return res.status(200).json({ ok: true, k: n, not: kayit });
+      }
       if (!BLOK.has(blok) || !DAIRE.has(daire) || !OK.has(durum)) return res.status(400).json({ hata: 'Geçersiz bilgi' });
       const k = `${blok}-${daire}`;
       await redis(['HSET', KEY, '_aktif', '1']);   // panel kullanılmaya başlandı → site artık sadece panel verisini gösterir

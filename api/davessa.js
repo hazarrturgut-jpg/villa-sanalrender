@@ -10,8 +10,8 @@ const URUN = { dugun: 'Düğün davetiyesi', std: 'Save the Date', diger: 'Diğe
 const EK = { muzik: 'Müzik', harita: 'Konum ve harita', dil: 'Ek dil', lcv: 'LCV formu ve misafir listesi', dilek: 'Dilek ve temenniler', sayac: 'Geri sayım', program: 'Program', menu: 'Yemek menüsü', sarki: 'Şarkı önerisi', iban: 'Hediye hesabı', acilis: 'Açılış animasyonu', hikaye: 'Hikâyemiz', dress: 'Dress code', domain: 'Domain' };
 const DUGUN = new Set([2, 4, 7, 29, 30]), STD = new Set([11, 13, 14, 21, 22, 24, 33]), COCUK = new Set([5, 6, 12, 15, 18, 25]); // COCUK: çocuk doğum günü, şarkı seçilemez. davessa/veri.js içindeki katalogla aynı
 const NISANLIK = new Set([]); // hem Save the Date hem nişan olarak satılan tasarım (19 artık yalnızca nişan)
-const CIFT = new Set([...DUGUN, ...STD, 1, 3, 8, 19, 27, 28, 32]);
-const TASARIM = new Set([...DUGUN, ...STD, 5, 6, 9, 12, 15, 16, 17, 18, 19, 20, 23, 25, 26, 31, 32]);
+const CIFT = new Set([...DUGUN, ...STD, 1, 3, 8, 19, 27, 28, 32, 34]);
+const TASARIM = new Set([...DUGUN, ...STD, 5, 6, 9, 12, 15, 16, 17, 18, 19, 20, 23, 25, 26, 31, 32, 34]);
 const DURUM = new Set(['yeni', 'odendi', 'hazirlaniyor', 'onayda', 'teslim', 'iptal']);
 const GUN = 86400;
 

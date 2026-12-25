@@ -37,7 +37,7 @@ window.DV = (() => {
     { id: 'kadife', ad: 'Kadife', k: 'Piyano ve viyolonsel' }, { id: 'gymnopedie', ad: 'Gymnopédie No. 1', k: 'Satie · sakin piyano' }, { id: 'kucuk-kutlama', ad: 'Küçük Kutlama', k: 'Müzik kutusu' }
   ];
   // tasarımın kendi parçası; davetiye açılırken bunu çalar (davessa/alt.js içindeki listeyle aynı)
-  const PARCA = { 2: 'inci-valsi', 4: 'akdeniz-aksami', 7: 'kadife', 11: 'kadife', 13: 'kanon', 14: 'gymnopedie', 19: 'inci-valsi', 21: 'kanon', 22: 'akdeniz-aksami', 24: 'gymnopedie', 23: 'kadife', 26: 'inci-valsi', 17: 'kanon', 29: 'inci-valsi', 30: 'gymnopedie', 32: 'kanon', 33: 'inci-valsi' }, parca = u => PARCA[u] || 'kucuk-kutlama';
+  const PARCA = { 2: 'inci-valsi', 4: 'akdeniz-aksami', 7: 'kadife', 11: 'kadife', 13: 'kanon', 14: 'gymnopedie', 19: 'inci-valsi', 21: 'kanon', 22: 'akdeniz-aksami', 24: 'gymnopedie', 23: 'kadife', 26: 'inci-valsi', 17: 'kanon', 29: 'inci-valsi', 30: 'gymnopedie', 32: 'kanon', 33: 'inci-valsi', 34: 'akdeniz-aksami' }, parca = u => PARCA[u] || 'kucuk-kutlama';
   // tasarımdaki örnek isimler: alan adı önerisinde kullanılır
   const ORNEK = { 31: ['Büşra', 29], 5: ['Kıvanç', 6], 6: ['Derin', 3], 12: ['Kuzey', 4], 15: ['Vera', 1], 18: ['Mira', 3], 25: ['Mina', 1], 26: ['Lara', ''], 16: ['Dora'], 9: ['Dora'], 17: ['Doruk'], 23: ['Lara'] };
   const kat = (d, s) => d.c === 'std' && !s ? d.c2 || 'std' : d.c;
@@ -55,6 +55,7 @@ window.DV = (() => {
   }
   const OZ = { g: 'Geri sayım', k: 'Konum', l: 'LCV formu', t: 'Takvime ekle', m: 'Ses', d: 'Türkçe / İngilizce', p: 'Program', y: 'Yemek menüsü', s: 'Şarkı önerisi' };
   const T = [
+    { u: 34, c: 'nisan', s: 'mor-salkim', n: 'Mor Salkım', t: 'Saten kurdele çözülür, mor salkımların altında isimleriniz belirir.', v: 'mt', y: 1 },
     { u: 33, c: 'std', s: 'altin-yagmur', n: 'Altın Yağmur', t: 'Altın perde iki yana açılır, altın tozlar isimlerinizi yazar.', v: 'm', y: 1 },
     { u: 31, c: 'dogum', s: 'disko-gecesi', n: 'Disko Gecesi', t: 'Simli siyah zarf açılır, disko topları döner, konfeti patlar.', v: 'm', y: 1 },
     { u: 32, c: 'nisan', s: 'masum-ask', n: 'Masum Aşk', t: 'Kırmızı mühürlü zarftan kalpler ve çocukluk fotoğraflarınız çıkar.', v: 'mt', y: 1 },
@@ -106,4 +107,4 @@ window.DV = (() => {
   const AY = (window.DVD && DVD.en) ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] : ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
   return { KAT, URUN, BOLUM, OZ, T, HEP, vitrin, MUZIK, parca, ORNEK, AY, bul, kat, grup, sade, bolumler, ucretli, hesap, taban, ozelK, ekF, yol, para, kacis, istek };
 })();
-window.DVZ = {"1":"#e2d8cb","2":"#e3d8cb","3":"#e5d6c9","4":"#dad5d4","5":"#dad1dd","6":"#e1cdd1","7":"#e6c8c8","8":"#e1d7cd","9":"#e1d7cd","10":"#c8e6d3","11":"#e6c8ca","12":"#dbded0","13":"#e2d8cc","14":"#e1d8cd","15":"#ded0d8","16":"#e6c9c8","17":"#cdd7e1","18":"#e5cbc9","19":"#d4dada","20":"#e1d8cd","21":"#dfcfd0","22":"#e4cacb","23":"#e6c8c8","24":"#e6c8cb","25":"#e4d3ca","26":"#e6c8c8","27":"#ccdad2","28":"#d3dde6","29":"#ecd2c4","30":"#cfd6e6","31":"#d8d4cf","32":"#edd3d2","33":"#d3d8e4"}; // kart zemin renkleri
+window.DVZ = {"1":"#e2d8cb","2":"#e3d8cb","3":"#e5d6c9","4":"#dad5d4","5":"#dad1dd","6":"#e1cdd1","7":"#e6c8c8","8":"#e1d7cd","9":"#e1d7cd","10":"#c8e6d3","11":"#e6c8ca","12":"#dbded0","13":"#e2d8cc","14":"#e1d8cd","15":"#ded0d8","16":"#e6c9c8","17":"#cdd7e1","18":"#e5cbc9","19":"#d4dada","20":"#e1d8cd","21":"#dfcfd0","22":"#e4cacb","23":"#e6c8c8","24":"#e6c8cb","25":"#e4d3ca","26":"#e6c8c8","27":"#ccdad2","28":"#d3dde6","29":"#ecd2c4","30":"#cfd6e6","31":"#d8d4cf","32":"#edd3d2","33":"#d3d8e4","34":"#dfd6e4"}; // kart zemin renkleri

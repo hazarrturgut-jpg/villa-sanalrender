@@ -186,8 +186,12 @@
 <div id="yr" class="kat" role="dialog" aria-modal="true" aria-labelledby="yrA"><div class="mko" data-kap></div><div class="wpk yrk"><button class="kpt" data-kap aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div id="yrI"></div></div></div>
 <aside id="bld" aria-live="polite"></aside><div id="to" role="status"></div>
 <script src="veri.js?v=20"></script><script src="kisi.js?v=12"></script><script src="app.js?v=20"></script><script src="kalp.js?v=4"></script><script src="ana.js?v=14"></script><script src="sahne.js?v=5" defer></script><script src="kod.js?v=3" defer></script>
- <script>
+<script>
 (() => {
+  const st = document.createElement('style');
+  st.textContent = '#oIl > :not(#dv-yeni-sayac), #oIlM { display: none !important; }';
+  document.head.appendChild(st);
+
   const hash = (s) => {
     let h = 2166136261;
     for (let i = 0; i < s.length; i++) {
@@ -199,68 +203,63 @@
   const aralik = (k, min, max) => min + (hash(k) % (max - min + 1));
 
   const durum = {};
+  let timer = null;
 
-  const guncelle = () => {
-    const ad = document.getElementById('oAd')?.textContent?.trim();
+  const render = (ad, adimUygula) => {
     const kutu = document.getElementById('oIl');
     if (!ad || !kutu) return;
 
     if (!durum[ad]) {
-      const bantSayisi = 4; // 30-40, 40-50, 50-60, 60-70
-      const bantIdx = hash(ad + ':bant') % bantSayisi;
+      const bantIdx = hash(ad + ':bant') % 4; // 30-40, 40-50, 50-60, 60-70
       const min = 30 + bantIdx * 10;
       const max = min + 10;
-      const baslangic = aralik(ad + ':canli-bas', min, max);
-      durum[ad] = { min, max, canli: baslangic };
+      durum[ad] = { min, max, canli: aralik(ad + ':canli-bas', min, max) };
     }
 
     const d = durum[ad];
-    const adim = (Math.random() < 0.5 ? -1 : 1) * (Math.random() < 0.65 ? 1 : 2);
-    d.canli = Math.max(d.min, Math.min(d.max, d.canli + adim));
+    if (adimUygula) {
+      const yon = d.canli <= d.min ? 1 : d.canli >= d.max ? -1 : (Math.random() < 0.5 ? -1 : 1);
+      d.canli = Math.max(d.min, Math.min(d.max, d.canli + yon));
+    }
 
     const aylik = aralik(ad + ':30g', 10345, 17233).toLocaleString('tr-TR');
     const satis = aralik(ad + ':ay-satis', 100, 300).toLocaleString('tr-TR');
 
     kutu.hidden = false;
     kutu.innerHTML =
-      `<span style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:12px;">` +
+      `<div id="dv-yeni-sayac" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">` +
         `<span style="display:inline-flex;align-items:center;gap:6px;">` +
           `<span style="width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block;"></span>` +
           `<b>Şu an ${d.canli} kişi inceliyor</b>` +
         `</span>` +
         `<span style="opacity:.85;">Son 30 günde <b>${aylik}</b> kez incelendi</span>` +
         `<span style="opacity:.85;">Bu ay <b>${satis}</b> kez satın alındı</span>` +
-      `</span>`;
+      `</div>`;
   };
 
-  const mo = new MutationObserver(() => {
+  const senkron = () => {
     const ad = document.getElementById('oAd')?.textContent?.trim();
-    if (ad && durum[ad]) {
-      const d = durum[ad];
-      const kutu = document.getElementById('oIl');
-      if (kutu && !kutu.dataset.syncing) {
-        kutu.dataset.syncing = '1';
-        const aylik = aralik(ad + ':30g', 10345, 17233).toLocaleString('tr-TR');
-        const satis = aralik(ad + ':ay-satis', 100, 300).toLocaleString('tr-TR');
-        kutu.hidden = false;
-        kutu.innerHTML =
-          `<span style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:12px;">` +
-            `<span style="display:inline-flex;align-items:center;gap:6px;">` +
-              `<span style="width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block;"></span>` +
-              `<b>Şu an ${d.canli} kişi inceliyor</b>` +
-            `</span>` +
-            `<span style="opacity:.85;">Son 30 günde <b>${aylik}</b> kez incelendi</span>` +
-            `<span style="opacity:.85;">Bu ay <b>${satis}</b> kez satın alındı</span>` +
-          `</span>`;
-        delete kutu.dataset.syncing;
-      }
-    }
-  });
+    if (!ad) return;
+    render(ad, false);
+  };
+
+  const zamanla = () => {
+    clearTimeout(timer);
+    const gecikme = 2000 + Math.floor(Math.random() * 1001); // 2000-3000 ms
+    timer = setTimeout(() => {
+      const ad = document.getElementById('oAd')?.textContent?.trim();
+      if (ad && document.getElementById('oIl')) render(ad, true);
+      zamanla();
+    }, gecikme);
+  };
 
   const baslat = () => {
-    const ad = document.getElementById('oAd');
-    if (ad) mo.observe(ad, { childList: true, characterData: true, subtree: true });
-    guncelle();
+    const adEl = document.getElementById('oAd');
+    if (adEl) {
+      new MutationObserver(senkron).observe(adEl, { childList: true, characterData: true, subtree: true });
+    }
+    senkron();
+    zamanla();
   };
 
   if (document.readyState === 'loading') {
@@ -268,10 +267,9 @@
   } else {
     baslat();
   }
-
-  document.addEventListener('click', () => setTimeout(guncelle, 80));
-  setInterval(guncelle, 1000);
+  document.addEventListener('click', () => setTimeout(senkron, 80));
 })();
+</script>
 </script>
 </body>
 </html>

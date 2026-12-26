@@ -407,7 +407,8 @@ function isikAdim(dt,w){let is=0;const T=new Map;if(fx>=0&&!gnA&&!gece&&mod_=='3
  for(const[k,c]of isik){const h=T.get(k)||0,n=c<h?Math.min(h,c+dt*5.5):Math.max(h,c-dt*.62);if(n!==c)is=1;if(n<=0&&!h){isik.delete(k);is=1}else isik.set(k,n)}return is}
 
 /* ───────── gece: projenin kendi gece görselleri; gündüzden aynı açıya süzülerek geçilir ───────── */
-const GS=$('#gs'),GT=$('#gt'),GNN=D.gn.length,GI=D.gn.map(g=>{const d=document.createElement('div');d.className='gi';const m=document.createElement('canvas');m.width=m.height=1;d.append(m);GS.append(d);return{d,m,ad:'g'+g.ad,s:null,w:0}});
+D.im.gdukkan2=D.im.gdukkan;D.kc.push('gdukkan2');
+const GS=$('#gs'),GT=$('#gt'),GNN=D.gn.length,GI=D.gn.map(g=>{const d=document.createElement('div');d.className='gi';const m=document.createElement('canvas');m.width=m.height=1;d.append(m);GS.append(d);return{d,m,ad:'g'+g.ad+(g.ad=='dukkan'?2:''),s:null,w:0}});
 let gnA=0,gnF=0,gnL=0,nq=0,nt=0,nv=0,ndr=null,gnN=0,gpT=0,gpX=.5;
 const m4=i=>((i%GNN)+GNN)%GNN,gnI=()=>m4(Math.round(nq)),gnDur=()=>Math.abs(nq-Math.round(nq))<.004;
 /* görselin ekrandaki yeri: bina ortada, kenarlar hep dolu */

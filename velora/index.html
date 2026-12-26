@@ -339,7 +339,7 @@ function isikAdim(dt,w){let is=0;const T=new Map;if(fx>=0&&mod_=='360'&&girdi&&!
  for(const[k,c]of isik){const h=T.get(k)||0,n=c<h?Math.min(h,c+dt*5.5):Math.max(h,c-dt*.62);if(n!==c)is=1;if(n<=0&&!h){isik.delete(k);is=1}else isik.set(k,n)}return is}
 
 /* ───────── döngü ───────── */
-const gtAt=()=>{const m=(gece?'n':'g')+SET;if(veri[m]&&veri[m][0])gt=gece};
+const gtAt=()=>{const m=(gece?'n':'g')+SET;if(veri[m]&&veri[m][0]&&gt!==gece){gt=gece;dirty=uTem=1}};
 function run(){if(!raf)raf=requestAnimationFrame(tik)}
 function tik(t){raf=0;if(!yolOk)return;const dt=cl((t-son)/1000,.001,.034);son=t;let go=0;if(mod_!='360'&&girdi&&!(mod_=='plan'&&uP<.6))return;
  if(p!==tg||v){const e=Math.exp(-om*dt),x=p-tg,k=(v+om*x)*dt;let nv=(v-om*k)*e,np=tg+(x+k)*e;const mx=vc*dt;if(Math.abs(np-p)>mx){np=p+Math.sign(np-p)*mx;nv=Math.sign(np-p)*vc}v=nv;p=np;if(!drag&&Math.abs(p-tg)<.012&&Math.abs(v)<.3){p=tg;v=0;const k2=Math.floor(p/N)*N;p-=k2;tg-=k2;if(kd)kd.p-=k2}if(Math.abs(v)>1)ld=Math.sign(v);dirty=uTem=1;go=1;kadran();etiket()}
@@ -386,7 +386,7 @@ function geceSec(n){n=n?1:0;if(n===gece)return;gece=n;$$('.gg').forEach(e=>e.cla
 $$('.gg').forEach(e=>{e.children[1].onclick=()=>geceSec(0);e.children[2].onclick=()=>geceSec(1)});
 const SEK=['360','plan','ic','dis'];
 function sekme(m,ek){if(m===mod_)return;const on=mod_;mod_=m;SEK.forEach(k=>B.classList.toggle('m-'+k,k==m));const i=SEK.indexOf(m),bs=$('#sek').children[i+1];sekTop(bs);$$('#sek button').forEach(b=>b.setAttribute('aria-selected',b==bs));$('#gg').classList.remove('w');$('#not').classList.remove('on');
- if(m=='plan')planGir(on,ek);else{if(m=='360'){if(on=='plan')ucGit(0);else{ucKapali();dai=0;PLB.classList.remove('sec');pdGoster(0);planOlcu(0);hov=-1}if(gt!==gece)$('#gg').classList.add('w');dirty=uTem=1;run();ej=-1;etiket(1)}else{hov=-1;ipKapat();if(on=='plan'){if(uP<1)ucHazir();PLB.classList.remove('on')}gtAt();galGir(m,ek)}}
+ if(m=='plan')planGir(on,ek);else{if(m=='360'){if(on=='plan')ucGit(0);else{ucKapali();dai=0;PLB.classList.remove('sec');pdGoster(0);planOlcu(0);hov=-1;dirty=1}if(gt!==gece)$('#gg').classList.add('w');uTem=1;run();ej=-1;etiket(1)}else{hov=-1;ipKapat();if(on=='plan'){if(uP<1)ucHazir();PLB.classList.remove('on')}gtAt();galGir(m,ek)}}
  if(history.state?.m!==m)history.pushState({m},'')}
 function sekTop(b){b=b||$('#sek').children[SEK.indexOf(mod_)+1];const i=$('#sek i');i.style.width=b.offsetWidth+'px';i.style.transform=`translateX(${b.offsetLeft}px)`}
 $$('#sek button').forEach((b,i)=>b.onclick=()=>girdi&&sekme(SEK[i]));
@@ -466,7 +466,9 @@ function ucTik(n){const dt=uSon?cl((n-uSon)/1000,.001,.034):.016;uSon=n;uP=cl(uP
 /* ekran kartı yoksa ya da az hareket isteniyorsa sade geçiş */
 function ucDuz(n){const dt=uSon?cl((n-uSon)/1000,.001,.034):.016;uSon=n;uP=cl(uP+(uH?dt:-dt)/.5,0,1);const q=$('#pq');q.style.opacity=ip(uP,[.3,1],[0,1]);if(!RAHAT)q.style.transform=uP==1?'':`scale(${.92+.08*UE(uP)})`;ucHal(uP);if(uP!==uH){uR=requestAnimationFrame(ucDuz);return}uR=0;ucBit()}
 function ucBit(){if(uH){gtAt();const n=uN,q=$('#pq');q.style.opacity=1;q.style.transform='';if(UC.style.visibility=='visible')film(12,f=>{if(n==uN)UC.style.opacity=f<3?1:1-(f-3)/9},()=>{if(n==uN)UC.style.visibility='hidden'});arkaDaire()}
- else{ucKapali();dai=0;PLB.classList.remove('sec');pdGoster(0);planOlcu(0);const h=hov;setTimeout(()=>{if(hov==h&&fx<0&&mod_=='360'){hov=-1;dirty=uTem=1;run()}},700);const x=enY(tg);if(Math.abs(x-tg)>.01)git(x);dirty=uTem=1;run()}}
+ else{ucKapali();dai=0;PLB.classList.remove('sec');pdGoster(0);planOlcu(0);const h=hov;setTimeout(()=>{if(hov==h&&fx<0&&mod_=='360'){hov=-1;dirty=uTem=1;run()}},700);const x=enY(tg);if(Math.abs(x-tg)>.01)git(x);uTem=1;run()}}
+/* açılış ekranının arkasında bir kez çizilir; ilk dokunuşta bekleme olmaz */
+async function planIsit(){if(uP||mod_!='360')return;planOlcu(0);PLB.style.cssText='visibility:visible;opacity:.012;pointer-events:none;transition:none';const q=$('#pq');q.style.opacity=1;if(ug&&uT_){UC.style.visibility='visible';uPz=null;ucCiz(1);UC.style.opacity=1}await new Promise(r=>setTimeout(r,320));q.style.opacity=0;UC.style.visibility='hidden';uPz=null;PLB.style.cssText=''}
 let adY=0;async function arkaDaire(){if(adY)return;adY=1;for(const d of[7,8,9,10,11,12])try{await resim(dgAd(d))}catch(e){adY=0}}
 
 /* ───────── iç mekân ve dış cephe ───────── */
@@ -498,7 +500,7 @@ const acEski={};function acBit(){const p0=pe,E3=Easing.bezier(.4,0,.1,1);film(26
  film(84,f=>{PE.style.opacity=(p0*(1-ip(f,[0,84],[0,1],E3))).toFixed(4)},()=>{AC.style.display='none'});
  setTimeout(()=>{film(84,f=>{const q=sp(f,0,46);logoOrta(Math.max(.0001,1-q));KN.style.opacity=Math.max(0,1-q*1.25)},()=>logoOrta(0));},240);
  setTimeout(()=>{uiA=1;sabah=!acEski.yeni;geceSec(acEski.gece||0);B.classList.remove('bas');sekTop();cw=cet.clientWidth;kadran();if(!acEski.yeni){acEski.yeni=1;ej=0;kelime($('#soz h2'),'');yaz($('#soz h2'),SOZ[0][0],20);yaz($('#soz p'),SOZ[0][1],30,0,.9);setTimeout(()=>{if(mod_!='360'||drag)return;ipOn=1;film(30,f=>$('#ipu').style.opacity=sp(f));setTimeout(ipKapat,4200)},2600)}arkaPlan()},1180)}
-async function arkaPlan(){const g='g'+SET,n='n'+SET;try{await paket(g,0);planGor().catch(()=>{});await paket(g,1);await Promise.all([duragan(g,NS-1),duragan(g,1)]);if(YOL=='a')await paket(g,2);await paket(n,0);await paket(n,1);for(let j=0;j<NS;j++)await Promise.all([duragan(g,j),duragan(n,j)]);if(YOL=='a')await paket(n,2);for(let k=0;k<IC.length;k++)await galKoy(GL_.ic.findIndex(q=>q.i==k),'ic');for(const m of['dis','ic'])for(let k=0;k<GL_[m].length;k++)await galKoy(k,m)}catch(e){console.warn(e)}}
+async function arkaPlan(){const g='g'+SET,n='n'+SET;try{await paket(g,0);await paket(g,1);await Promise.all([duragan(g,NS-1),duragan(g,1)]);if(YOL=='a')await paket(g,2);await paket(n,0);await paket(n,1);for(let j=0;j<NS;j++)await Promise.all([duragan(g,j),duragan(n,j)]);if(YOL=='a')await paket(n,2);const A=[];for(const q of[...IC.map(q=>q[3][0]),...DIS.map(q=>q[0]),...IC.flatMap(q=>q[3])])if(!A.includes(q))A.push(q);for(const a of A)await resim(src(a));await resim(src('girisn'));arkaDaire()}catch(e){console.warn(e)}}
 const zaman=(p,ms)=>Promise.race([p,new Promise((r,j)=>setTimeout(()=>j(new Error('süre')),ms))]);
 /* çözücü seçimi: ekran kartı gerçekten doğru renk veriyor mu, ilk kareyle ölçülür */
 async function yolSec(){YOL='a';SET=setSec();const K=SET=='P'?'P':'L';let ok=0;if(gl&&'VideoDecoder'in window&&'EncodedVideoChunk'in window&&!sessionStorage.vlw)try{const s=await zaman(VideoDecoder.isConfigSupported(avCfg('s'+K)),2500),k=await zaman(VideoDecoder.isConfigSupported(avCfg(SET)),2500);if(s.supported&&k.supported){gece=gt=1;await sabit(0,'n'+SET);const m='n'+SET;await zaman((async()=>{while(!(st[m]&&st[m].hz)){yerlestir();await new Promise(r=>setTimeout(r,16))}})(),6000);ok=renkTam(m)}}catch(e){console.warn('çözücü',e)}
@@ -509,8 +511,8 @@ function renkTam(m){const h=D.tst['n'+(SET=='P'?'P':'L')],w=16,hh=9,F=gl.createF
 async function yukle(){t0=performance.now();acTik(t0);await yolSec();yolOk=1;run();const g='g'+SET,n='n'+SET,z=boyut(g),zn=boyut(n);peG=1;
  const pb=(m,z)=>PS().map(q=>{let s=0;z.forEach((v,i)=>{if(pq(i)==q)s+=v});BY[paketAd(m,q)]=s;return s}),gB=pb(g,z),nB=pb(n,zn);gYar=gB[0]+(BY['akis.bin']||0)+(BY[durAd(g,0)]||0);gTum=gYar+gB[1]+nB[0];gerek=gYar;
  const is=[()=>paket(g,0,1),()=>indir('akis.bin',1).then(akisAc),()=>duragan(g,0,1)],gc=[()=>paket(g,1,1),()=>paket(n,0,1)];
- await Promise.all(is.map(f=>f()));if(gerekTam||!karar){karar=1;gerekTam=1;gerek=gTum;await Promise.all(gc.map(f=>f()))}
- galKur();for(const m of[g,n]){if(!veri[m]||!veri[m][0])continue;let k=0;while(!sec(m,0)&&k++<150){isindir(m);await new Promise(r=>setTimeout(r,16))}}await sabit(0,g);for(let k=0;k<200&&!(st[g]&&st[g].hz);k++){run();await new Promise(r=>setTimeout(r,16))}if(gl)gl.finish();hazir=1}
+ const pg=planGor().catch(()=>{});await Promise.all(is.map(f=>f()));if(gerekTam||!karar){karar=1;gerekTam=1;gerek=gTum;await Promise.all(gc.map(f=>f()))}
+ galKur();for(const m of[g,n]){if(!veri[m]||!veri[m][0])continue;let k=0;while(!sec(m,0)&&k++<150){isindir(m);await new Promise(r=>setTimeout(r,16))}}await sabit(0,g);for(let k=0;k<200&&!(st[g]&&st[g].hz);k++){run();await new Promise(r=>setTimeout(r,16))}if(gl)gl.finish();await Promise.race([pg.then(planIsit),new Promise(r=>setTimeout(r,2500))]);hazir=1}
 /* gündüz ve gece kareleri açılıştan önce hazır */
 function isindir(m){const g0=gt;gt=gece?.999:.001;pump();gt=g0;yerlestir()}
 /* ekran çevrildi: diğer kare takımı gerekiyorsa aynı zarif ekran */

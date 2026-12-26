@@ -5,7 +5,7 @@ const crypto = require('crypto');
 const URL_ = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
 const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;
 // Tek kullanımlık kurulum anahtarının özeti (anahtarın kendisi kodda yoktur)
-const KURULUM = '7097c64943bdb4def77c544b80d591b2fd1fe9eb4973105f560dc44e82c457d7';
+const KURULUM = 'a4799e105b8d871dca9d66c5525c6b079c737a0b3be509bc71de7616289b898b';
 const URUN = { dugun: 'Düğün davetiyesi', std: 'Save the Date', diger: 'Diğer kutlama davetiyesi' };
 const EK = { muzik: 'Müzik', harita: 'Konum ve harita', dil: 'Ek dil', lcv: 'LCV formu ve misafir listesi', dilek: 'Dilek ve temenniler', sayac: 'Geri sayım', program: 'Program', menu: 'Yemek menüsü', sarki: 'Şarkı önerisi', iban: 'Hediye hesabı', acilis: 'Açılış animasyonu', hikaye: 'Hikâyemiz', dress: 'Dress code', domain: 'Domain' };
 const DUGUN = new Set([2, 4, 7, 29, 30]), STD = new Set([11, 13, 14, 21, 22, 24, 33]), COCUK = new Set([5, 6, 12, 15, 18, 25, 37]); // COCUK: çocuk doğum günü, şarkı seçilemez. davessa/veri.js içindeki katalogla aynı

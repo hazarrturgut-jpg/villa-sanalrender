@@ -192,4 +192,21 @@ const u = A.sim(); if (!u || !$('.dvkod [data-dv],.dvkod [data-dv-fav]')) return
   addEventListener('dv-ayar', () => { const a = A.ayar(); yorumCiz(); $$('[data-sos]').forEach(e => { const u = a[e.dataset.sos]; if (!u) return; e.dataset.var = 1; e.target = '_blank'; e.rel = 'noopener'; e.href = e.dataset.sos === 'insta' ? `https://www.instagram.com/${u}/` : `https://www.tiktok.com/@${u}`; }); });
   const yh = /^#yorum(?:-(DV[A-Z0-9]{6}))?$/i.exec(location.hash); if (yh) setTimeout(() => { yorumAc(); if (yh[1]) $('#yrF [name=no]').value = yh[1].toUpperCase(); }, 300);
   return { mektup, sira };
+const _oz = (u, k) => {
+    const s = k === 'g' ? 17.3 : k === 'c' ? 31.7 : 43.1;
+    const base = k === 'g' ? 5400 : k === 'c' ? 1200 : 350;
+    return base + Math.floor((Math.abs(Math.sin((Number(u) || 1) * s)) % 1) * 900);
+  };
+  const yamala = () => {
+    const u = A.sim() || location.hash || '1';
+    const el = document.getElementById('oIl');
+    if (!el) return;
+    el.querySelectorAll('b').forEach((b, i) => {
+      const m = b.textContent.match(/\d[\d.,]*/);
+      if (!m) return;
+      const yeni = (Number(m[0].replace(/[.,]/g, '')) || 0) + _oz(u, i === 0 ? 'c' : 'g');
+      b.textContent = b.textContent.replace(m[0], yeni.toLocaleString('tr-TR'));
+    });
+  };
+const obs = new MutationObserver(() => { obs.disconnect(); yamala(); obs.observe(document.body, { childList: true, subtree: true }); }); obs.observe(document.body, { childList: true, subtree: true });  setTimeout(yamala, 400);
 })();

@@ -77,7 +77,7 @@ function yerlestir() {
   for (const b of L) { const x = kutu.get(b.id); if (!x || !x.el) continue; if (davMi(b)) x.el.hidden = !uyar(b, d); const y = hedef(b); if (!y || !y[0]) { if (!YER[b.yer] && !DAV[b.yer] && b.yer !== 'sec' && x.el.parentNode !== document.body) document.body.append(x.el); continue; } if (!G.has(y[0])) G.set(y[0], [[], []]); G.get(y[0])[y[1]].push(x.el); }
   for (const [h, [ust, alt]] of G) { let q = h; for (const e of ust.reverse()) { if (q.previousElementSibling !== e) q.before(e); q = e; } q = h; for (const e of alt) { if (q.nextElementSibling !== e) q.after(e); q = e; } }
   for (const b of L) { const x = kutu.get(b.id); if (!x || !x.el || x.ok || !x.el.isConnected) continue; x.ok = 1; if (x.el.closest('form')) x.el.querySelectorAll('button:not([type])').forEach(q => { q.type = 'button'; }); calistir(x.el, x.n++).then(() => bildir(b)).catch(h => bildir(b, h)); }
-  gozle();
+  gozle(); dispatchEvent(new Event('dv-kod-kondu'));
 }
 // sayfa kendi içeriğini yeniden yazınca (form, yorumlar) bölüm yerine geri konur
 let gz = null, gt = 0; function gozle() { if (gz || !L.some(b => b.yer === 'sec')) return; gz = new MutationObserver(() => { if (gt || ![...kutu.values()].some(x => x.el && !x.el.isConnected) && !L.some(b => b.yer === 'sec' && !coz(b.hedef))) return; gt = setTimeout(() => { gt = 0; yerlestir(); }, 60); }); gz.observe(document.body, { childList: true, subtree: true }); }
@@ -96,8 +96,9 @@ if (ON) {
     goster(e.data.liste).then(() => { const x = kutu.get(e.data.sec); if (x && x.el && e.data.git && sb && davMi(sb)) { x.el.scrollIntoView({ block: 'nearest' }); return; } if (x && x.el && e.data.git) { const h = x.el.getBoundingClientRect(); scrollTo({ top: Math.max(0, scrollY + h.top - 90), behavior: 'instant' }); } }); });
   document.documentElement.classList.add('kodon'); const hz = () => parent.postMessage({ tur: 'dv-kod-hazir' }, location.origin); document.readyState === 'complete' ? hz() : addEventListener('load', hz);
 } else {
-  let e0 = null; try { e0 = JSON.parse(localStorage.getItem('dv_kod') || 'null'); } catch (e) {} if (e0 && e0.length) goster(e0);
+  if (window.DVA) SIM = DVA.sim() || 0; let e0 = null; try { e0 = JSON.parse(localStorage.getItem('dv_kod') || 'null'); } catch (e) {} if (e0 && e0.length) goster(e0);
   fetch('/api/davessa?kod=1').then(r => r.ok ? r.json() : null).then(j => { if (!j) return; const y = j.kod || []; try { y.length ? localStorage.setItem('dv_kod', JSON.stringify(y)) : localStorage.removeItem('dv_kod'); } catch (e) {} if (y.length || e0 && e0.length) goster(y); }).catch(() => {});
 }
-window.DVKODS = { sema, coz, kutu, KOK, SAYFA }; if (ON) { const s = document.createElement('script'); s.src = KOK + 'kod-sec.js?v=1'; document.head.append(s); }
+window.DVKODS = { sema, coz, kutu, KOK, SAYFA }; if (window.DVA && DVA.sim()) { SIM = DVA.sim(); if (L.some(davMi)) goster(L); }
+if (ON) { const s = document.createElement('script'); s.src = KOK + 'kod-sec.js?v=1'; document.head.append(s); }
 })();

@@ -332,6 +332,10 @@ module.exports = async (req, res) => {
       case 'siparis': return res.status(200).json(await siparisAl(b, ip, req));
       case 'yorum': return res.status(200).json(await yorumAl(b, ip));
       case 'say': return res.status(200).json(await sayacYaz(b, ip));
+      case 'favori': { // gerçek favori sayısı: her cihaz bir tasarımı bir kez favoriye alır, geri de alabilir
+        const t = Number(b.u), id = kimOf(b.id); if (!TASARIM.has(t) || !id) throw hata(400, 'Geçersiz istek.'); const yz = b.ac === 0 || b.ac === 1; await sinir(yz ? 'fav' : 'favo', ip, yz ? 80 : 600, 3600);
+        if (yz) await redis(b.ac ? ['HSET', 'dv:fv:' + t, id, Date.now()] : ['HDEL', 'dv:fv:' + t, id]); return res.status(200).json({ n: Number(await redis(['HLEN', 'dv:fv:' + t])) || 0 });
+      }
       case 'canli': return res.status(200).json(await canliBak(b, ip, req));
       case 'sepet': return res.status(200).json(await sepetYaz(b, ip, req));
       case 'akis': return res.status(200).json(await akis(b, ip));

@@ -47,7 +47,7 @@ function ciz() {
   $('#ic').innerHTML = `<div class="icw">${{ ozet, siparisler, davetiyeler, yorumlar, misafir, musteriler, kod: () => `${bas('Kendi kodum')}<p class="ack">Yükleniyor…</p>`, site }[sek]()}</div>`; if (sek === 'misafir' && !LV) listeleriAl(); if (sek === 'kod') kodSayfa();
 }
 /* kendi kodum sayfası ayrı dosyada, yalnızca açılınca yüklenir */
-let kodY; const kodSayfa = () => { kodY = kodY || new Promise((ok, er) => { const s = document.createElement('script'); s.src = 'kod.js?v=2'; s.onload = ok; s.onerror = () => { kodY = null; er(new Error('Sayfa yüklenemedi, internetinizi kontrol edin.')); }; document.head.append(s); }); return kodY.then(() => sek === 'kod' && window.DVKODP($('#ic .icw'), { ist, toast, emin, I, bas, bosK, tarS, kopyala, kirli: v => { degisti = v; } })).catch(h => toast(h.message)); };
+let kodY; const kodSayfa = () => { kodY = kodY || new Promise((ok, er) => { const s = document.createElement('script'); s.src = 'kod.js?v=3'; s.onload = ok; s.onerror = () => { kodY = null; er(new Error('Sayfa yüklenemedi, internetinizi kontrol edin.')); }; document.head.append(s); }); return kodY.then(() => sek === 'kod' && window.DVKODP($('#ic .icw'), { ist, toast, emin, I, bas, bosK, tarS, kopyala, kirli: v => { degisti = v; } })).catch(h => toast(h.message)); };
 const bas = (b, sag = '') => `<div class="bs2"><h1>${b}</h1><div class="sg">${sag}</div></div>`, bosK = (b, m, e = '') => `<div class="bk0"><h3>${b}</h3><p>${m}</p>${e}</div>`;
 
 /* ---------- özet ---------- */

@@ -30,7 +30,7 @@ h1,h2,h3{font-family:var(--fd);font-weight:600;letter-spacing:-.026em;line-heigh
 #golge{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 34% 30% at 4% 0,rgba(0,0,0,.42),rgba(0,0,0,0)),linear-gradient(180deg,rgba(0,0,0,.32),rgba(0,0,0,0) 18%),linear-gradient(0deg,rgba(0,0,0,.78),rgba(0,0,0,.38) 17%,rgba(0,0,0,0) 38%);transition:opacity .7s}
 #logo{position:fixed;z-index:7;left:calc(var(--pad) + var(--sl));top:calc(var(--lo) - var(--lw)*.154);width:var(--lw);aspect-ratio:1970/606;outline-offset:8px;border-radius:4px;transition:opacity .4s}#logo::before{content:"";position:absolute;inset:-14px -16px}#logo svg{position:relative;width:100%;height:100%;overflow:visible;will-change:transform;filter:drop-shadow(0 1px 5px rgba(0,0,0,.28))}
 /* gece görselleri */
-#gs{position:absolute;inset:0;overflow:hidden;visibility:hidden;touch-action:none;cursor:grab;transform-origin:0 0}#gs.tut{cursor:grabbing!important}.gi{position:absolute;inset:0;width:calc(100% + 1px);overflow:hidden;visibility:hidden;will-change:transform}.gi img{position:absolute;left:0;top:0;max-width:none;will-change:transform}
+#gs{position:absolute;inset:0;overflow:hidden;visibility:hidden;touch-action:none;cursor:grab;transform-origin:0 0}#gs.tut{cursor:grabbing!important}.gi{position:absolute;inset:0;width:calc(100% + 1px);overflow:hidden;visibility:hidden;will-change:transform}.gi canvas{position:absolute;left:0;top:0;max-width:none;will-change:transform}
 #gt{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(180deg,rgba(255,146,64,.34),rgba(255,120,52,.62) 52%,rgba(96,40,44,.5));mix-blend-mode:soft-light}#c{transform-origin:0 0}
 body.gc .kg,body:not(.gc) .kn{display:none}
 #sek{position:fixed;z-index:7;left:50%;transform:translateX(-50%);top:var(--ust);height:46px;border-radius:99px;padding:4px;display:flex}
@@ -376,14 +376,16 @@ function isikAdim(dt,w){let is=0;const T=new Map;if(fx>=0&&!gnA&&!gece&&mod_=='3
  for(const[k,c]of isik){const h=T.get(k)||0,n=c<h?Math.min(h,c+dt*5.5):Math.max(h,c-dt*.62);if(n!==c)is=1;if(n<=0&&!h){isik.delete(k);is=1}else isik.set(k,n)}return is}
 
 /* ───────── gece: projenin kendi gece görselleri; gündüzden aynı açıya süzülerek geçilir ───────── */
-const GS=$('#gs'),GT=$('#gt'),GNN=D.gn.length,GI=D.gn.map(g=>{const d=document.createElement('div');d.className='gi';d.innerHTML='<img alt="" draggable="false" decoding="async">';GS.append(d);return{d,m:d.firstChild,ad:'g'+g.ad,s:null}});
+const GS=$('#gs'),GT=$('#gt'),GNN=D.gn.length,GI=D.gn.map(g=>{const d=document.createElement('div');d.className='gi';const m=document.createElement('canvas');m.width=m.height=1;d.append(m);GS.append(d);return{d,m,ad:'g'+g.ad,s:null,w:0}});
 let gnA=0,gnF=0,gnL=0,nq=0,nt=0,nv=0,ndr=null,gnN=0,gpT=0,gpX=.5;
 const m4=i=>((i%GNN)+GNN)%GNN,gnI=()=>m4(Math.round(nq)),gnDur=()=>Math.abs(nq-Math.round(nq))<.004;
 /* görselin ekrandaki yeri: bina ortada, kenarlar hep dolu */
 function gnG(i){const g=D.gn[i],s=Math.max(W/3840,Rh/2160)*1.0005,vw=W/s,vh=Rh/s;let x=cl(g.cx-vw/2,0,3840-vw);if(g.ad=='ust'&&vw<2860)x=mix(540,3400-vw,gpX);return{s,x:-x*s,y:-(2160-vh)*(g.ad=='ust'?.36:.5)*s}}
-function gnOlcu(){for(let i=0;i<GNN;i++){const w=gnG(i),e=GI[i].m.style;e.width=(3840*w.s).toFixed(2)+'px';e.height=(2160*w.s).toFixed(2)+'px'}gnCiz()}
+function gnOlcu(){for(let i=0;i<GNN;i++){const w=gnG(i),e=GI[i].m.style;e.width=(3840*w.s).toFixed(2)+'px';e.height=(2160*w.s).toFixed(2)+'px';const q=GI[i],n=gnEn(i);if(q.w&&Math.abs(n/q.w-1)>.12){q.s=null;gnYuk(i).catch(()=>{})}}gnCiz()}
 function gnCiz(){for(let i=0;i<GNN;i++){let d=m4(i-nq);if(d>GNN/2)d-=GNN;const e=GI[i],on=Math.abs(d)<.9996;if(e.on!==on){e.on=on;e.d.style.visibility=on?'inherit':'hidden'}if(!on)continue;const w=gnG(i);e.d.style.transform=`translate3d(${(d*W).toFixed(2)}px,0,0)`;e.m.style.transform=`translate3d(${(w.x-d*W*.6).toFixed(2)}px,${w.y.toFixed(2)}px,0)`}}
-const gnYuk=i=>{const e=GI[i];return e.s||(e.s=(async()=>{e.m.src=await resim(src(e.ad));await e.m.decode().catch(()=>{})})().catch(x=>{e.s=null;throw x}))};
+/* görsel ekranın gerçek çözünürlüğünde bir kez çizilir ve hazır bekler: gece açılırken çözme beklenmez */
+const gnEn=i=>Math.min(ufak?2400:3840,Math.ceil(3840*gnG(i).s*Math.min(3,window.devicePixelRatio||1)));
+const gnYuk=i=>{const e=GI[i];return e.s||(e.s=(async()=>{const u=await resim(src(e.ad)),w=gnEn(i),h=Math.round(w*.5625);let b;try{b=await createImageBitmap(await(await fetch(u)).blob(),{resizeWidth:w,resizeHeight:h,resizeQuality:'high'})}catch(x){b=new Image();b.src=u;await b.decode()}e.m.width=w;e.m.height=h;const c=e.m.getContext('2d',{alpha:false});c.imageSmoothingQuality='high';c.drawImage(b,0,0,w,h);b.close&&b.close();e.w=w})().catch(x=>{e.s=null;throw x}))};
 /* geçişin tek karesi: t=0 gündüz, t=1 gece. Bina iki görselde de aynı yerde durur, kenarda hiç boşluk açılmaz */
 const GE=Easing.bezier(.5,0,.12,1),GY=Easing.inOut(Easing.ease),pay=(t,a,b)=>cl((t-a)/(b-a),0,1);
 const ters=A=>{const d=A[0]*A[3]-A[1]*A[2],V=[A[3]/d,-A[1]/d,-A[2]/d,A[0]/d];V.push(-(V[0]*A[4]+V[2]*A[5]),-(V[1]*A[4]+V[3]*A[5]));return V},carp=(A,B)=>[A[0]*B[0]+A[2]*B[1],A[1]*B[0]+A[3]*B[1],A[0]*B[2]+A[2]*B[3],A[1]*B[2]+A[3]*B[3],A[0]*B[4]+A[2]*B[5]+A[4],A[1]*B[4]+A[3]*B[5]+A[5]],ara=(A,B,q)=>A.map((v,i)=>v+(B[i]-v)*q),BIR=[1,0,0,1,0,0];

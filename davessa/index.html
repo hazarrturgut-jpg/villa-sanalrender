@@ -198,26 +198,65 @@
   };
   const aralik = (k, min, max) => min + (hash(k) % (max - min + 1));
 
+  const durum = {};
+
   const guncelle = () => {
     const ad = document.getElementById('oAd')?.textContent?.trim();
     const kutu = document.getElementById('oIl');
     if (!ad || !kutu) return;
 
-    const canli = aralik(`${ad}:canli`, 50, 100);
-    const aylik = aralik(`${ad}:aylik`, 2500, 5000).toLocaleString('tr-TR');
+    if (!durum[ad]) {
+      const bantSayisi = 4; // 30-40, 40-50, 50-60, 60-70
+      const bantIdx = hash(ad + ':bant') % bantSayisi;
+      const min = 30 + bantIdx * 10;
+      const max = min + 10;
+      const baslangic = aralik(ad + ':canli-bas', min, max);
+      durum[ad] = { min, max, canli: baslangic };
+    }
+
+    const d = durum[ad];
+    const adim = (Math.random() < 0.5 ? -1 : 1) * (Math.random() < 0.65 ? 1 : 2);
+    d.canli = Math.max(d.min, Math.min(d.max, d.canli + adim));
+
+    const aylik = aralik(ad + ':30g', 10345, 17233).toLocaleString('tr-TR');
+    const satis = aralik(ad + ':ay-satis', 100, 300).toLocaleString('tr-TR');
 
     kutu.hidden = false;
     kutu.innerHTML =
-      `<span style="display:inline-flex;align-items:center;gap:6px;">` +
-        `<span style="width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block;"></span>` +
-        `<b>Şu an ${canli} kişi inceliyor</b>` +
-      `</span>` +
-      `<span style="display:inline-flex;align-items:center;gap:6px;opacity:.85;margin-left:12px;">` +
-        `Son 30 günde <b>${aylik}</b> kez incelendi` +
+      `<span style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:12px;">` +
+        `<span style="display:inline-flex;align-items:center;gap:6px;">` +
+          `<span style="width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block;"></span>` +
+          `<b>Şu an ${d.canli} kişi inceliyor</b>` +
+        `</span>` +
+        `<span style="opacity:.85;">Son 30 günde <b>${aylik}</b> kez incelendi</span>` +
+        `<span style="opacity:.85;">Bu ay <b>${satis}</b> kez satın alındı</span>` +
       `</span>`;
   };
 
-  const mo = new MutationObserver(guncelle);
+  const mo = new MutationObserver(() => {
+    const ad = document.getElementById('oAd')?.textContent?.trim();
+    if (ad && durum[ad]) {
+      const d = durum[ad];
+      const kutu = document.getElementById('oIl');
+      if (kutu && !kutu.dataset.syncing) {
+        kutu.dataset.syncing = '1';
+        const aylik = aralik(ad + ':30g', 10345, 17233).toLocaleString('tr-TR');
+        const satis = aralik(ad + ':ay-satis', 100, 300).toLocaleString('tr-TR');
+        kutu.hidden = false;
+        kutu.innerHTML =
+          `<span style="display:inline-flex;flex-wrap:wrap;align-items:center;gap:12px;">` +
+            `<span style="display:inline-flex;align-items:center;gap:6px;">` +
+              `<span style="width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block;"></span>` +
+              `<b>Şu an ${d.canli} kişi inceliyor</b>` +
+            `</span>` +
+            `<span style="opacity:.85;">Son 30 günde <b>${aylik}</b> kez incelendi</span>` +
+            `<span style="opacity:.85;">Bu ay <b>${satis}</b> kez satın alındı</span>` +
+          `</span>`;
+        delete kutu.dataset.syncing;
+      }
+    }
+  });
+
   const baslat = () => {
     const ad = document.getElementById('oAd');
     if (ad) mo.observe(ad, { childList: true, characterData: true, subtree: true });
@@ -229,7 +268,9 @@
   } else {
     baslat();
   }
-  document.addEventListener('click', () => setTimeout(guncelle, 60));
+
+  document.addEventListener('click', () => setTimeout(guncelle, 80));
+  setInterval(guncelle, 1000);
 })();
 </script>
 </body>

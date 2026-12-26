@@ -704,7 +704,7 @@ function renkTam(m){const h=D.tst['g'+(SET=='P'?'P':'L')],w=16,hh=9,F=gl.createF
 async function yukle(){t0=performance.now();acTik(t0);const u=src('kusg');gerek=BY[u]||9e5;await resim(u,1);await kTem(0);kKoy({...kEv(),s:kEv().s*1.14});peG=1;hazir=1;orYuk().catch(e=>{console.warn(e);setTimeout(()=>location.reload(),5000)})}
 /* 360 kareleri: kuş bakışı izlenirken arkada iner */
 async function orYuk(){inen=0;gerek=3e7;await yolSec();yolOk=1;run();const g='g'+SET,z=boyut(g);for(const q of PS()){let s=0;z.forEach((v,i)=>{if(pq(i)==q)s+=v});BY[paketAd(g,q)]=s}
- gerek=BY[paketAd(g,0)]+BY[paketAd(g,1)]+(BY[durAd(g,0)]||0);havuzKur();await Promise.all([paket(g,0,1),duragan(g,0,1)]);await paket(g,1,1);
+ gerek=BY[paketAd(g,0)]+BY[paketAd(g,1)]+(BY[durAd(g,0)]||0);havuzKur();planGor().catch(()=>{});await Promise.all([paket(g,0,1),duragan(g,0,1)]);await paket(g,1,1);
  for(let k=0;k<200&&!sec(g,0);k++){pump();yerlestir();await new Promise(r=>setTimeout(r,16))}await sabit(0,g);for(let k=0;k<200&&!(st[g]&&st[g].hz);k++){run();await new Promise(r=>setTimeout(r,16))}orH=1;orB.splice(0).forEach(r=>r());arkaPlan()}
 /* ekran çevrildi: diğer kare takımı gerekiyorsa aynı zarif ekran */
 async function setDegis(){const m='g'+SET,S0=SET;for(const[a,x]of tx)at_(a,x);for(const k in st){if(gl&&st[k].t)gl.deleteTexture(st[k].t);delete st[k];sa[k]=0}ucus.clear();gelen.length=0;for(const q of['g'])PS().forEach(k=>{if(!BY[paketAd(q+SET,k)]){let s=0;boyut(q+SET).forEach((v,i)=>{if(pq(i)==k)s+=v});BY[paketAd(q+SET,k)]=s}});

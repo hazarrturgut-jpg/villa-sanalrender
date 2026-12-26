@@ -1,0 +1,361 @@
+/* BASICS */
+
+.CodeMirror {
+  /* Set height, width, borders, and global font properties here */
+  font-family: monospace;
+  height: 300px;
+  color: black;
+  direction: ltr;
+}
+
+/* PADDING */
+
+.CodeMirror-lines {
+  padding: 4px 0; /* Vertical padding around content */
+}
+.CodeMirror pre.CodeMirror-line,
+.CodeMirror pre.CodeMirror-line-like {
+  padding: 0 4px; /* Horizontal padding of content */
+}
+
+.CodeMirror-scrollbar-filler, .CodeMirror-gutter-filler {
+  background-color: white; /* The little square between H and V scrollbars */
+}
+
+/* GUTTER */
+
+.CodeMirror-gutters {
+  border-right: 1px solid #ddd;
+  background-color: #f7f7f7;
+  white-space: nowrap;
+}
+.CodeMirror-linenumbers {}
+.CodeMirror-linenumber {
+  padding: 0 3px 0 5px;
+  min-width: 20px;
+  text-align: right;
+  color: #999;
+  white-space: nowrap;
+}
+
+.CodeMirror-guttermarker { color: black; }
+.CodeMirror-guttermarker-subtle { color: #999; }
+
+/* CURSOR */
+
+.CodeMirror-cursor {
+  border-left: 1px solid black;
+  border-right: none;
+  width: 0;
+}
+/* Shown when moving in bi-directional text */
+.CodeMirror div.CodeMirror-secondarycursor {
+  border-left: 1px solid silver;
+}
+.cm-fat-cursor .CodeMirror-cursor {
+  width: auto;
+  border: 0 !important;
+  background: #7e7;
+}
+.cm-fat-cursor div.CodeMirror-cursors {
+  z-index: 1;
+}
+.cm-fat-cursor .CodeMirror-line::selection,
+.cm-fat-cursor .CodeMirror-line > span::selection, 
+.cm-fat-cursor .CodeMirror-line > span > span::selection { background: transparent; }
+.cm-fat-cursor .CodeMirror-line::-moz-selection,
+.cm-fat-cursor .CodeMirror-line > span::-moz-selection,
+.cm-fat-cursor .CodeMirror-line > span > span::-moz-selection { background: transparent; }
+.cm-fat-cursor { caret-color: transparent; }
+@-moz-keyframes blink {
+  0% {}
+  50% { background-color: transparent; }
+  100% {}
+}
+@-webkit-keyframes blink {
+  0% {}
+  50% { background-color: transparent; }
+  100% {}
+}
+@keyframes blink {
+  0% {}
+  50% { background-color: transparent; }
+  100% {}
+}
+
+/* Can style cursor different in overwrite (non-insert) mode */
+.CodeMirror-overwrite .CodeMirror-cursor {}
+
+.cm-tab { display: inline-block; text-decoration: inherit; }
+
+.CodeMirror-rulers {
+  position: absolute;
+  left: 0; right: 0; top: -50px; bottom: 0;
+  overflow: hidden;
+}
+.CodeMirror-ruler {
+  border-left: 1px solid #ccc;
+  top: 0; bottom: 0;
+  position: absolute;
+}
+
+/* DEFAULT THEME */
+
+.cm-s-default .cm-header {color: blue;}
+.cm-s-default .cm-quote {color: #090;}
+.cm-negative {color: #d44;}
+.cm-positive {color: #292;}
+.cm-header, .cm-strong {font-weight: bold;}
+.cm-em {font-style: italic;}
+.cm-link {text-decoration: underline;}
+.cm-strikethrough {text-decoration: line-through;}
+
+.cm-s-default .cm-keyword {color: #708;}
+.cm-s-default .cm-atom {color: #219;}
+.cm-s-default .cm-number {color: #164;}
+.cm-s-default .cm-def {color: #00f;}
+.cm-s-default .cm-variable,
+.cm-s-default .cm-punctuation,
+.cm-s-default .cm-property,
+.cm-s-default .cm-operator {}
+.cm-s-default .cm-variable-2 {color: #05a;}
+.cm-s-default .cm-variable-3, .cm-s-default .cm-type {color: #085;}
+.cm-s-default .cm-comment {color: #a50;}
+.cm-s-default .cm-string {color: #a11;}
+.cm-s-default .cm-string-2 {color: #f50;}
+.cm-s-default .cm-meta {color: #555;}
+.cm-s-default .cm-qualifier {color: #555;}
+.cm-s-default .cm-builtin {color: #30a;}
+.cm-s-default .cm-bracket {color: #997;}
+.cm-s-default .cm-tag {color: #170;}
+.cm-s-default .cm-attribute {color: #00c;}
+.cm-s-default .cm-hr {color: #999;}
+.cm-s-default .cm-link {color: #00c;}
+
+.cm-s-default .cm-error {color: #f00;}
+.cm-invalidchar {color: #f00;}
+
+.CodeMirror-composing { border-bottom: 2px solid; }
+
+/* Default styles for common addons */
+
+div.CodeMirror span.CodeMirror-matchingbracket {color: #0b0;}
+div.CodeMirror span.CodeMirror-nonmatchingbracket {color: #a22;}
+.CodeMirror-matchingtag { background: rgba(255, 150, 0, .3); }
+.CodeMirror-activeline-background {background: #e8f2ff;}
+
+/* STOP */
+
+/* The rest of this file contains styles related to the mechanics of
+   the editor. You probably shouldn't touch them. */
+
+.CodeMirror {
+  position: relative;
+  overflow: hidden;
+  background: white;
+}
+
+.CodeMirror-scroll {
+  overflow: scroll !important; /* Things will break if this is overridden */
+  /* 50px is the magic margin used to hide the element's real scrollbars */
+  /* See overflow: hidden in .CodeMirror */
+  margin-bottom: -50px; margin-right: -50px;
+  padding-bottom: 50px;
+  height: 100%;
+  outline: none; /* Prevent dragging from highlighting the element */
+  position: relative;
+  z-index: 0;
+}
+.CodeMirror-sizer {
+  position: relative;
+  border-right: 50px solid transparent;
+}
+
+/* The fake, visible scrollbars. Used to force redraw during scrolling
+   before actual scrolling happens, thus preventing shaking and
+   flickering artifacts. */
+.CodeMirror-vscrollbar, .CodeMirror-hscrollbar, .CodeMirror-scrollbar-filler, .CodeMirror-gutter-filler {
+  position: absolute;
+  z-index: 6;
+  display: none;
+  outline: none;
+}
+.CodeMirror-vscrollbar {
+  right: 0; top: 0;
+  overflow-x: hidden;
+  overflow-y: scroll;
+}
+.CodeMirror-hscrollbar {
+  bottom: 0; left: 0;
+  overflow-y: hidden;
+  overflow-x: scroll;
+}
+.CodeMirror-scrollbar-filler {
+  right: 0; bottom: 0;
+}
+.CodeMirror-gutter-filler {
+  left: 0; bottom: 0;
+}
+
+.CodeMirror-gutters {
+  position: absolute; left: 0; top: 0;
+  min-height: 100%;
+  z-index: 3;
+}
+.CodeMirror-gutter {
+  white-space: normal;
+  height: 100%;
+  display: inline-block;
+  vertical-align: top;
+  margin-bottom: -50px;
+}
+.CodeMirror-gutter-wrapper {
+  position: absolute;
+  z-index: 4;
+  background: none !important;
+  border: none !important;
+}
+.CodeMirror-gutter-background {
+  position: absolute;
+  top: 0; bottom: 0;
+  z-index: 4;
+}
+.CodeMirror-gutter-elt {
+  position: absolute;
+  cursor: default;
+  z-index: 4;
+}
+.CodeMirror-gutter-wrapper ::selection { background-color: transparent }
+.CodeMirror-gutter-wrapper ::-moz-selection { background-color: transparent }
+
+.CodeMirror-lines {
+  cursor: text;
+  min-height: 1px; /* prevents collapsing before first draw */
+}
+.CodeMirror pre.CodeMirror-line,
+.CodeMirror pre.CodeMirror-line-like {
+  /* Reset some styles that the rest of the page might have set */
+  -moz-border-radius: 0; -webkit-border-radius: 0; border-radius: 0;
+  border-width: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  margin: 0;
+  white-space: pre;
+  word-wrap: normal;
+  line-height: inherit;
+  color: inherit;
+  z-index: 2;
+  position: relative;
+  overflow: visible;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-font-variant-ligatures: contextual;
+  font-variant-ligatures: contextual;
+}
+.CodeMirror-wrap pre.CodeMirror-line,
+.CodeMirror-wrap pre.CodeMirror-line-like {
+  word-wrap: break-word;
+  white-space: pre-wrap;
+  word-break: normal;
+}
+
+.CodeMirror-linebackground {
+  position: absolute;
+  left: 0; right: 0; top: 0; bottom: 0;
+  z-index: 0;
+}
+
+.CodeMirror-linewidget {
+  position: relative;
+  z-index: 2;
+  padding: 0.1px; /* Force widget margins to stay inside of the container */
+}
+
+.CodeMirror-widget {}
+
+.CodeMirror-rtl pre { direction: rtl; }
+
+.CodeMirror-code {
+  outline: none;
+}
+
+/* Force content-box sizing for the elements where we expect it */
+.CodeMirror-scroll,
+.CodeMirror-sizer,
+.CodeMirror-gutter,
+.CodeMirror-gutters,
+.CodeMirror-linenumber {
+  -moz-box-sizing: content-box;
+  box-sizing: content-box;
+}
+
+.CodeMirror-measure {
+  position: absolute;
+  width: 100%;
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.CodeMirror-cursor {
+  position: absolute;
+  pointer-events: none;
+}
+.CodeMirror-measure pre { position: static; }
+
+div.CodeMirror-cursors {
+  visibility: hidden;
+  position: relative;
+  z-index: 3;
+}
+div.CodeMirror-dragcursors {
+  visibility: visible;
+}
+
+.CodeMirror-focused div.CodeMirror-cursors {
+  visibility: visible;
+}
+
+.CodeMirror-selected { background: #d9d9d9; }
+.CodeMirror-focused .CodeMirror-selected { background: #d7d4f0; }
+.CodeMirror-crosshair { cursor: crosshair; }
+.CodeMirror-line::selection, .CodeMirror-line > span::selection, .CodeMirror-line > span > span::selection { background: #d7d4f0; }
+.CodeMirror-line::-moz-selection, .CodeMirror-line > span::-moz-selection, .CodeMirror-line > span > span::-moz-selection { background: #d7d4f0; }
+
+.cm-searching {
+  background-color: #ffa;
+  background-color: rgba(255, 255, 0, .4);
+}
+
+/* Used to force a border model for a node */
+.cm-force-border { padding-right: .1px; }
+
+@media print {
+  /* Hide the cursor when printing */
+  .CodeMirror div.CodeMirror-cursors {
+    visibility: hidden;
+  }
+}
+
+/* See issue #2901 */
+.cm-tab-wrap-hack:after { content: ''; }
+
+/* Help users use markselection to safely style text background */
+span.CodeMirror-selectedtext { background: none; }
+
+/* Kendi kodum */
+.icw.kdg{width:min(1640px,100% - 56px);padding-bottom:40px}
+.kdl{display:grid;gap:10px;margin-bottom:22px}.kdb{display:grid;grid-template-columns:38px minmax(0,1fr) 122px auto auto;gap:16px;align-items:center;padding:12px 20px 12px 12px;border-radius:18px;background:#fffdfb;border:1px solid var(--hair)}.kdb.kp{background:none;border-style:dashed}.kdn{text-align:left;min-width:0;padding:6px 0}.kdn b{display:block;font:italic 500 19px/1.3 var(--serif);color:var(--wine);overflow-wrap:anywhere}.kdn small{display:block;font-size:13.5px;color:var(--mute);margin-top:2px}.kdb .btn{min-height:42px;padding:0 18px;font-size:13px}.ys1 button:disabled{opacity:.2}
+.ksl{min-height:42px;padding:0 6px;font-size:13.5px;font-weight:500;color:#a8231d;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#a8231d59}
+.kde summary{cursor:pointer}.kde summary h2{display:inline;margin:0}.kde .ack{margin:10px 0 6px}.kde ul{list-style:none}.kde li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid var(--hair);font-size:14.5px}.kde li small{display:block;color:var(--mute);font-size:13px}.kde li .btn{min-height:40px;padding:0 16px;font-size:13px}
+.kdu{margin-bottom:18px}.kgr{display:flex;align-items:center;gap:6px;min-height:46px;font-size:15px;font-weight:600;color:var(--wine)}.kgr svg{transform:rotate(180deg);width:20px;height:20px}.kdu .btn:disabled{opacity:.4;pointer-events:none}
+.kdi{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:22px;align-items:start}.kds{min-width:0}.kdf{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.kdf select,.kay select{width:100%;min-height:50px;padding:0 38px 0 15px;border-radius:14px;border:1px solid #5e122429;font-size:16px;color:var(--ink);-webkit-appearance:none;appearance:none;outline:0;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235e1224' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") right 12px center/18px no-repeat;text-overflow:ellipsis}.kdf select:focus,.kay select:focus{border-color:var(--wine)}
+.kda{display:flex;gap:8px;margin-bottom:10px}.kda>button,.kdh summary{display:flex;align-items:center;min-height:42px;padding:0 16px;border-radius:99px;border:1px solid #5e122433;font-size:13.5px;font-weight:600;color:var(--wine);cursor:pointer;list-style:none;background:#fffdfb}.kdh summary::-webkit-details-marker{display:none}.kda>button:hover,.kdh summary:hover{border-color:var(--wine)}.kda>button:disabled{opacity:.5}.kdh{position:relative}.kdh>div{position:absolute;z-index:20;left:0;top:calc(100% + 6px);width:270px;padding:6px;border-radius:18px;background:#fffdfb;border:1px solid var(--hair);box-shadow:0 18px 44px #2b081129}.kdh>div button{display:block;width:100%;min-height:44px;padding:0 14px;border-radius:12px;text-align:left;font-size:14.5px}.kdh>div button:hover{background:#5e12240d}
+.kde1{border-radius:18px;overflow:hidden;border:1px solid #5e122429;background:#fff}.kde1 textarea{width:100%;min-height:360px;padding:16px;border:0;outline:0;font:14px/1.6 ui-monospace,Menlo,Consolas,monospace}.kde1 .CodeMirror{height:min(56vh,560px);min-height:340px;font:13.5px/1.62 ui-monospace,Menlo,Consolas,monospace;color:#2f2327;background:#fff}.kde1 .CodeMirror-gutters{background:#fbf6f0;border-right:1px solid #5e122414}.kde1 .CodeMirror-linenumber{color:#a58d92}.kde1 .CodeMirror pre.CodeMirror-placeholder{color:#a58d92}.kde1 .CodeMirror-lines{padding:12px 0}.kde1:focus-within{border-color:var(--wine);box-shadow:0 0 0 3px #5e122417}
+.cm-s-default .cm-tag,.cm-s-default .cm-bracket{color:#7a1a30}.cm-s-default .cm-attribute{color:#8a5a10}.cm-s-default .cm-string{color:#2f6b45}.cm-s-default .cm-keyword{color:#6a3a8c}.cm-s-default .cm-property{color:#3d4f7a}.cm-s-default .cm-liquid{color:#0f5f7a;background:#0f5f7a12;border-radius:3px}
+.kdx{margin-top:12px;padding:13px 16px;border-radius:14px;background:#a8231d14;color:#8f1b16;font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}.kdx.uy{background:#d3a2502e;color:#6d4a0f}.kdn1{margin:12px 2px 18px;font-size:13px;line-height:1.5;color:var(--mute)}
+.kay{display:grid;gap:14px}.kay h2{margin:0}.kay h4{margin-top:8px;font:600 14px var(--sans);color:var(--wine)}.kay .ack{margin:0}.kin{display:block;margin-top:5px;font-size:13px;line-height:1.45;color:var(--mute)}.kay input[type=range]{padding:0;min-height:36px;accent-color:var(--wine);border:0;background:none;box-shadow:none}.krn{display:grid;grid-template-columns:54px 1fr;gap:0 10px}.krn>span,.krn>small{grid-column:1/-1}.krn input[type=color]{width:54px;min-height:50px;padding:5px;cursor:pointer}.kgs>div{display:flex;align-items:center;gap:12px}.kgs img{width:64px;height:64px;object-fit:cover;border-radius:12px;border:1px solid var(--hair)}.kgs .btn{min-height:42px;padding:0 18px;font-size:13px}
+.kdo{position:sticky;top:20px;min-width:0}.kdt{display:flex;gap:6px;margin-bottom:10px}.kdt button{min-height:42px;padding:0 16px;border-radius:99px;font-size:13.5px;font-weight:600;color:var(--mute)}.kdt button[aria-pressed=true]{background:var(--wine);color:var(--cream)}.kdt .kyn{margin-left:auto;color:var(--wine)}.kdp{position:relative;height:calc(100vh - 160px);min-height:460px;border-radius:22px;overflow:hidden;background:#5e12240d;border:1px solid var(--hair)}.kdp iframe{position:absolute;left:0;top:0;border:0;background:#fffdfb;transform-origin:0 0}
+@media(max-width:1100px){.kdi{grid-template-columns:1fr}.kdo{position:static}.kdp{height:78vh}}
+@media(max-width:860px){.icw.kdg{width:calc(100% - 32px);padding-bottom:116px}.kdu .gnt{order:3}.kdf{grid-template-columns:1fr}.kdb{grid-template-columns:36px minmax(0,1fr) auto;gap:6px 12px;padding:12px 14px 12px 8px}.kdb .ys1{grid-row:1/3}.kdb .kdn{grid-column:2/-1}.kdb .anh{grid-column:2;grid-row:2}.kdb .btn{grid-column:3;grid-row:2}.kdb .ksl{grid-column:2/-1;justify-self:start;padding:0}.kde1 .CodeMirror{height:52vh;min-height:300px;font-size:14px}}

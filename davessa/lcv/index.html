@@ -29,4 +29,4 @@ k.addEventListener('click',e=>{const v=e.target.closest('[data-v]'),a=e.target.c
 k.addEventListener('submit',async e=>{e.preventDefault();const f=e.target,h=$('.hta'),y=m=>{h.hidden=!m;h.textContent=m||''},ad=f.ad.value.trim();y('');if(ad.length<2){y('Adınızı ve soyadınızı yazın.');return f.ad.focus()}if(!durum)return y('Katılıp katılmayacağınızı seçin.');const b=f.querySelector('.btn');b.disabled=true;
  try{await istek({islem:'lcv-yanit',kod,ad,durum,kisi:n,mesaj:f.m.value});mesaj('Teşekkür ederiz',durum==='evet'?'Sizi aramızda görmek için sabırsızlanıyoruz.':'Yanıtınız ulaştı. Sizi özleyeceğiz.');scrollTo(0,0)}catch(x){b.disabled=false;y(x.message)}});
 })();
-</script></body></html>
+</script><script src="../kod.js?v=1" defer></script></body></html>

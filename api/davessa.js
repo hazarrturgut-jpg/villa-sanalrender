@@ -114,6 +114,23 @@ function ayarTemizle(b) {
   o.sss = (Array.isArray(b.sss) ? b.sss : []).slice(0, 12).map(x => ({ s: metin((x || {}).s, 160), c: metin((x || {}).c, 1200), se: metin((x || {}).se, 160), ce: metin((x || {}).ce, 1200) })).filter(x => x.s && x.c); return o;
 }
 
+/* ---------- kendi kodu: panelden sayfaya eklenen bölümler ---------- */
+// yer: bölümün sayfadaki yeri. bas = her sayfada çalışan görünmez kod, sabit = ekranda sabit duran parça (yerler davessa/kod.js ile aynı)
+const KODYER = new Set(['ust', 'koleksiyon-ust', 'koleksiyon-alt', 'lcv-alt', 'paylas-alt', 'nasil-alt', 'icd-alt', 'sss-alt', 'yorum-alt', 'son-alt', 'sabit', 'bas']);
+const kodOku = async () => json(await redis(['GET', 'dv:kod'])) || [];
+function kodTemizle(L) {
+  if (!Array.isArray(L) || L.length > 30) throw hata(400, 'En fazla 30 bölüm eklenebilir.'); const ids = new Set();
+  const o = L.map(x => {
+    x = x || {}; const id = metin(x.id, 12); if (!/^[a-z0-9]{4,12}$/.test(id) || ids.has(id)) throw hata(400, 'Bölüm kaydedilemedi, sayfayı yenileyin.'); ids.add(id);
+    const kod = String(x.kod || '').replace(/\u0000/g, ''); if (kod.length > 120000) throw hata(400, `“${metin(x.ad, 60) || 'Bölüm'}” çok uzun. Bir bölüm en fazla 120.000 karakter olabilir.`);
+    const ay = {}; for (const [k, v] of Object.entries(x.ay && typeof x.ay === 'object' ? x.ay : {}).slice(0, 80)) if (/^[\w-]{1,60}$/.test(k) && ['string', 'number', 'boolean'].includes(typeof v)) ay[k] = typeof v === 'string' ? v.slice(0, 6000) : v;
+    return { id, ad: metin(x.ad, 80) || 'Adsız bölüm', yer: KODYER.has(x.yer) ? x.yer : 'son-alt', ac: x.ac ? 1 : 0, kod, ay };
+  });
+  if (JSON.stringify(o).length > 700000) throw hata(400, 'Bölümlerin toplamı çok büyük. Kullanmadıklarınızı silin.'); return o;
+}
+const kodEski = async () => ((await redis(['LRANGE', 'dv:kode', 0, 9])) || []).map(json).filter(Boolean);
+const kodAcik = L => L.filter(x => x.ac && x.kod.trim()).map(({ id, yer, kod, ay }) => ({ id, yer, kod, ay }));
+
 /* ---------- sipariş ---------- */
 const HARF = 'ABCDEFGHJKLMNPRSTUVYZ23456789';
 const yeniNo = () => 'DV' + Array.from({ length: 6 }, () => HARF[crypto.randomInt(HARF.length)]).join('');
@@ -300,6 +317,11 @@ module.exports = async (req, res) => {
   if (!URL_ || !TOK) return res.status(503).json({ hata: 'Sipariş sistemi şu an kapalı.' });
   const ip = String(req.headers['x-real-ip'] || req.headers['x-forwarded-for'] || '').split(',')[0].trim() || 'yok';
   try {
+    if (req.method === 'GET' && /[?&]kod=1\b/.test(req.url || '')) { const L = kodAcik(await kodOku()); res.setHeader('Cache-Control', 'public, max-age=0, s-maxage=10'); return res.status(200).json({ kod: L }); }
+    if (req.method === 'GET' && /[?&]g=/.test(req.url || '')) {
+      const id = (/[?&]g=([a-f0-9]{16})\b/.exec(req.url) || [])[1], x = id ? json(await redis(['GET', 'dv:g:' + id])) : null; if (!x) throw hata(404, 'Görsel bulunamadı.');
+      res.statusCode = 200; res.setHeader('Cache-Control', 'public, max-age=31536000, s-maxage=31536000, immutable'); res.setHeader('Content-Type', x.t); return res.end(Buffer.from(x.d, 'base64'));
+    }
     if (req.method === 'GET') { const [a, y, ist] = await Promise.all([ayarOku(), hepsi('dv:yo'), ilgi().catch(() => null)]); const n = y.length, hep = /[?&]yorum=hepsi\b/.test(req.url || ''); return res.status(200).json({ ...acikAyar(a), yorum: y.sort((p, q) => (q.o || 0) - (p.o || 0) || q.t - p.t).slice(0, hep ? 1000 : 12).map(acikYorum), yorumN: n, ist: acikIlgi(ist), yorumO: n ? Math.round(y.reduce((t, q) => t + q.y, 0) / n * 10) / 10 : 0 }); }
     if (req.method !== 'POST') { res.setHeader('Allow', 'GET, POST'); return res.status(405).json({ hata: 'Yöntem desteklenmiyor' }); }
     const b = typeof req.body === 'string' ? (json(req.body) || {}) : (req.body || {});
@@ -408,6 +430,17 @@ module.exports = async (req, res) => {
       }
       case 'sil': { await oturumSart(req); const no = metin(b.no, 12), e = json(await redis(['GET', `dv:s:${no}`])); for (const u of (e && e.urunler) || []) if (u.lk) { await redis(['DEL', 'dv:l:' + u.lk]); await redis(['DEL', 'dv:lm:' + u.lk]); } await redis(['DEL', 'dv:ist']); await redis(['DEL', `dv:s:${no}`]); await redis(['ZREM', 'dv:liste', no]); return res.status(200).json({ ok: true }); }
       case 'ayar': { await oturumSart(req); const a = ayarTemizle(b.ayar || {}); await redis(['SET', 'dv:ayar', JSON.stringify(a)]); return res.status(200).json({ ayar: a }); }
+      case 'kod': { await oturumSart(req); return res.status(200).json({ liste: await kodOku(), eski: await kodEski() }); }
+      case 'kod-eski': { await oturumSart(req); const x = json(await redis(['GET', 'dv:kode:' + (Number(b.t) || 0)])); if (!x) throw hata(404, 'Bu kayıt artık yok.'); return res.status(200).json({ liste: x }); }
+      case 'kod-kaydet': {
+        await oturumSart(req); const L = kodTemizle(b.liste), once = await redis(['GET', 'dv:kod']);
+        if (once && once !== JSON.stringify(L)) { const t = Date.now(); await redis(['SET', 'dv:kode:' + t, once, 'EX', 15552000]); await redis(['LPUSH', 'dv:kode', JSON.stringify({ t, n: (json(once) || []).length })]); await redis(['LTRIM', 'dv:kode', 0, 9]); }
+        await redis(['SET', 'dv:kod', JSON.stringify(L)]); return res.status(200).json({ liste: L, eski: await kodEski() });
+      }
+      case 'gorsel': {
+        await oturumSart(req); const m = /^data:(image\/(?:webp|jpeg|png|gif));base64,([A-Za-z0-9+/]+={0,2})$/.exec(String(b.v || '')); if (!m) throw hata(400, 'Görsel okunamadı. JPG, PNG veya WebP yükleyin.'); if (m[2].length > 900000) throw hata(400, 'Görsel çok büyük.');
+        const id = ozet(m[2]).slice(0, 16); await redis(['SET', 'dv:g:' + id, JSON.stringify({ t: m[1], d: m[2] })]); return res.status(200).json({ url: '/api/davessa?g=' + id });
+      }
       default: throw hata(400, 'Geçersiz istek.');
     }
   } catch (e) {

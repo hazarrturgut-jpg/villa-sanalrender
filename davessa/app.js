@@ -110,7 +110,7 @@ function onAc(u) {
   const d = bul(u); if (!d) return; if (acik && acik.id === 'hk') siradan = true; if (sim !== d.u || !acik || acik.id !== 'on') syArt('o', d.u); sim = d.u; const x = simX(), S = sade(u);
   $('#oK').textContent = katAd(kat(d, x.s)); $('#oAd').textContent = $('#oAdM').textContent = d.n; $('#oT').textContent = d.t;
   $('#oO').innerHTML = S ? '' : [...d.v].map(h => `<li>${OZ[h]}</li>`).join(''); $('#oO').hidden = $('#oNt').hidden = S; $('#on').classList.toggle('sd', S);
-  katAc($('#on'), '#' + d.s); olcek(); formlar(); oynat(); oDugme(); $('.byn').scrollTop = 0;
+  katAc($('#on'), '#' + d.s); olcek(); formlar(); oynat(); oDugme(); $('.byn').scrollTop = 0; olay('dv-ac', d.u);
 }
 const sirali = () => { const L = suz ? T.filter(d => icinde(d, suz)) : T; return L.some(d => d.u === sim) ? L : T; };
 function gez(y) { const L = sirali(), i = L.findIndex(d => d.u === sim); onAc(L[(i + y + L.length) % L.length].u); }
@@ -399,7 +399,7 @@ function ayarKur(a) {
   $('#altI').innerHTML = (AYAR.wa ? `<a target="_blank" rel="noopener" href="https://wa.me/${AYAR.wa}">WhatsApp</a>` : '') + (AYAR.mail ? `<a href="mailto:${kacis(AYAR.mail)}">${kacis(AYAR.mail)}</a>` : '');
   if (a.tas) vitrinKur(); duyuruKur(); sssKur(); fiyatYaz(); { const f = ekF(AYAR, 'diger', 'domain'); $('#qDom').textContent = f ? `${ce('Ücreti bütün davetiyelerde aynıdır:')} ${para(f)}.` : ''; } if (acik && acik.id === 'on') { formlar(); oDugme(); } if (acik && acik.id === 'sp' && adim === 1) ciz(); olay('dv-ayar');
 }
-window.DVA = { sim: () => (acik && acik.id === 'on' ? sim : 0), kisi: () => KISI, katAc, katKapat, onAc, toast, ekle, waLink, ayar: () => AYAR, acik: () => acik, sepetAc: () => spAc(1) };
+window.DVA = { sim: () => (acik && acik.id === 'on' ? sim : 0), kisi: () => KISI, katAc, katKapat, onAc, toast, ekle, waLink, ayar: () => AYAR, acik: () => acik, sepetAc: () => spAc(1), formAc: a => ksAc(a) };
 setTimeout(() => { ayarKur({}); istek().then(ayarKur).catch(() => ayarKur({ yorum: [] })); }, 0);
 
 /* ---------- üst çubuk, menü, beliriş ---------- */

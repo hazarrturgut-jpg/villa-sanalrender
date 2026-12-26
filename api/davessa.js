@@ -115,8 +115,10 @@ function ayarTemizle(b) {
 }
 
 /* ---------- kendi kodu: panelden sayfaya eklenen bölümler ---------- */
-// yer: bölümün sayfadaki yeri. bas = her sayfada çalışan görünmez kod, sabit = ekranda sabit duran parça (yerler davessa/kod.js ile aynı)
-const KODYER = new Set(['ust', 'koleksiyon-ust', 'koleksiyon-alt', 'lcv-alt', 'paylas-alt', 'nasil-alt', 'icd-alt', 'sss-alt', 'yorum-alt', 'son-alt', 'sabit', 'bas']);
+// yer: bölümün sayfadaki yeri, dav-: tek davetiyenin sayfası (hd: yalnızca bir tür ya da tek davetiye). bas = her sayfada çalışan görünmez kod, sabit = ekranda sabit duran parça (yerler davessa/kod.js ile aynı)
+const KODYER = new Set(['sec', 'dav-ust', 'dav-form-alt', 'dav-alt', 'ust', 'koleksiyon-ust', 'koleksiyon-alt', 'lcv-alt', 'paylas-alt', 'nasil-alt', 'icd-alt', 'sss-alt', 'yorum-alt', 'son-alt', 'sabit', 'bas']);
+// hedef: önizlemede dokunulan yer (en yakın kimlikli öğeden başlayan yol), yon: 0 üstü, 1 altı
+const KODHEDEF = /^[\w-]{1,40}(>[a-z0-9-]{1,20}(:\d{1,3}|@[a-z-]{1,16}=[\w-]{1,40})){0,16}$/;
 const kodOku = async () => json(await redis(['GET', 'dv:kod'])) || [];
 function kodTemizle(L) {
   if (!Array.isArray(L) || L.length > 30) throw hata(400, 'En fazla 30 bölüm eklenebilir.'); const ids = new Set();
@@ -124,12 +126,13 @@ function kodTemizle(L) {
     x = x || {}; const id = metin(x.id, 12); if (!/^[a-z0-9]{4,12}$/.test(id) || ids.has(id)) throw hata(400, 'Bölüm kaydedilemedi, sayfayı yenileyin.'); ids.add(id);
     const kod = String(x.kod || '').replace(/\u0000/g, ''); if (kod.length > 120000) throw hata(400, `“${metin(x.ad, 60) || 'Bölüm'}” çok uzun. Bir bölüm en fazla 120.000 karakter olabilir.`);
     const ay = {}; for (const [k, v] of Object.entries(x.ay && typeof x.ay === 'object' ? x.ay : {}).slice(0, 80)) if (/^[\w-]{1,60}$/.test(k) && ['string', 'number', 'boolean'].includes(typeof v)) ay[k] = typeof v === 'string' ? v.slice(0, 6000) : v;
-    return { id, ad: metin(x.ad, 80) || 'Adsız bölüm', yer: KODYER.has(x.yer) ? x.yer : 'son-alt', ac: x.ac ? 1 : 0, kod, ay };
+    const o = { id, ad: metin(x.ad, 80) || 'Adsız bölüm', yer: KODYER.has(x.yer) ? x.yer : 'son-alt', ac: x.ac ? 1 : 0, kod, ay, ...((/^dav-/.test(x.yer) || (x.yer === 'sec' && x.dv)) && /^(k:[a-z]{2,12}|u:\d{1,3})$/.test(x.hd) ? { hd: x.hd } : {}), ...(x.yer === 'sec' && KODHEDEF.test(x.hedef) ? { hedef: x.hedef, yon: x.yon ? 1 : 0, et: metin(x.et, 60), ...(x.dv ? { dv: 1 } : {}), ...(/^(yorumlar|siparis|telif|yasal)$/.test(x.sf) ? { sf: x.sf } : {}) } : {}) };
+    if (o.yer === 'sec' && !o.hedef) o.yer = 'son-alt'; return o;
   });
   if (JSON.stringify(o).length > 700000) throw hata(400, 'Bölümlerin toplamı çok büyük. Kullanmadıklarınızı silin.'); return o;
 }
 const kodEski = async () => ((await redis(['LRANGE', 'dv:kode', 0, 9])) || []).map(json).filter(Boolean);
-const kodAcik = L => L.filter(x => x.ac && x.kod.trim()).map(({ id, yer, kod, ay }) => ({ id, yer, kod, ay }));
+const kodAcik = L => L.filter(x => x.ac && x.kod.trim()).map(({ id, yer, kod, ay, hd, hedef, yon, dv, sf }) => ({ id, yer, kod, ay, hd, hedef, yon, dv, sf }));
 
 /* ---------- sipariş ---------- */
 const HARF = 'ABCDEFGHJKLMNPRSTUVYZ23456789';

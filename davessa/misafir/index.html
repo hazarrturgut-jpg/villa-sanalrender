@@ -112,4 +112,4 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&B&&!acik)
 if(ORN){document.addEventListener('click',e=>{const a=e.target.closest('a[href*="wa.me"],a[href*="/lcv/"],[data-kop]');if(a){e.preventDefault();e.stopPropagation();toast('Örnek listede mesaj ve link çalışmaz')}},true);yukle();setTimeout(function g(){if(acik||document.hidden)return setTimeout(g,3000);const m=ORN.yanit();if(m)yukle().then(()=>toast(`${m.ad}: ${ce('Gelecek')}, ${m.k} ${ce('kişi')}`))},7000)}
 else if(ot&&kod)yukle().catch(h=>{if(!B)giris(h.kod===401?h.message:h.message)});else giris();
 })();
-</script><script src="../kod.js?v=1" defer></script></body></html>
+</script><script src="../kod.js?v=2" defer></script></body></html>

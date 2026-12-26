@@ -2,7 +2,7 @@ export const config = { matcher: '/((?!msk/|duzce/|api/).*)' };
 // Ayrı alan adları -> repodaki klasör
 const HOSTS = { 'msk-insaat.vercel.app': '/msk', 'arz-duzce.vercel.app': '/duzce', 'truetime-northgarden.vercel.app': '/northgarden', 'anilkaya-mimarlik.vercel.app': '/kose', 'zerayapi-rezidans.vercel.app': '/ikiblok', 'hira-life.vercel.app': '/hiralife', 'hiralife.vercel.app': '/hiralife' };
 // Kendi alan adı bağlanınca alt adresler hazır çalışır: northgarden.alanadi.com, msk.alanadi.com ...
-const ALT = { northgarden: '/northgarden', truetime: '/northgarden', msk: '/msk', duzce: '/duzce', arz: '/duzce', anilkaya: '/kose', zera: '/ikiblok', hiralife: '/hiralife', vizyon: '/vizyon', pusula: '/vizyon' };
+const ALT = { northgarden: '/northgarden', truetime: '/northgarden', msk: '/msk', duzce: '/duzce', arz: '/duzce', anilkaya: '/kose', zera: '/ikiblok', hiralife: '/hiralife', velora: '/velora', vizyon: '/vizyon', pusula: '/vizyon' };
 export default function middleware(request) {
   const url = new URL(request.url);
   // The Davéssa'nın kendi alan adı: kök adres doğrudan mağazayı açar, davetiyeler ve sipariş aynen çalışır, diğer projeler bu adresten görünmez

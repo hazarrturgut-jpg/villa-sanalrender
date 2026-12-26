@@ -76,7 +76,7 @@
   const dogru = p => /^[a-z0-9-]{2,40}$/.test(p || '') && p !== 'yok' ? p : ''; const M = $('.m'), eskiD = [...document.querySelectorAll('#snd,#snd0')];
   let parca = sc.dataset.m || new URLSearchParams(location.search).get('m') || KENDI[d] || '', au = null, calan = '', istendi = false, basladi = false, tz; parca = dogru(parca);
   // çocuk doğum günlerinde şarkı yok: tasarımın eski müzik düğmesi de görünmez, data-m yazılırsa geri gelir
-  const sessiz = [5, 6, 12, 15, 18, 25].includes(+d) && !parca; if (sessiz) { st.textContent += '#snd,#snd0{display:none!important}'; eskiD.forEach(b => { b.disabled = true; }); }
+  const sessiz = [5, 6, 12, 15, 18, 25, 37].includes(+d) && !parca; if (sessiz) { st.textContent += '#snd,#snd0{display:none!important}'; eskiD.forEach(b => { b.disabled = true; }); }
   const goster = () => { const c = !!au && !au.paused; if (parca) { M.hidden = !basladi || eskiD.length > 0; M.classList.toggle('k0', !c); eskiD.forEach(b => b.classList.toggle('mute', !c)); } };
   const kis = (h, ms, son) => { clearInterval(tz); if (!au) return son && son(); const a = au, b = a.volume, t0 = performance.now(); tz = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); try { a.volume = b + (h - b) * k; } catch (e) {} if (k === 1) { clearInterval(tz); son && son(); } }, 40); };
   const kur = () => { if (au && calan === parca) return; if (au) { au.pause(); au.removeAttribute('src'); } au = new Audio(`${kok}muzik/${parca}.m4a`); au.loop = true; au.preload = 'auto'; calan = parca; au.addEventListener('play', goster); au.addEventListener('pause', goster); };

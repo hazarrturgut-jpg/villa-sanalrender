@@ -248,6 +248,32 @@
       ]
     },
     {
+      "source": "/davetiye36/davet.ics",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/calendar; charset=utf-8"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"davet.ics\""
+        }
+      ]
+    },
+    {
+      "source": "/davetiye37/davet.ics",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/calendar; charset=utf-8"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "inline; filename=\"davet.ics\""
+        }
+      ]
+    },
+    {
       "source": "/(.*)",
       "headers": [
         {

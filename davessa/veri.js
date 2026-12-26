@@ -39,7 +39,7 @@ window.DV = (() => {
   // tasarımın kendi parçası; davetiye açılırken bunu çalar (davessa/alt.js içindeki listeyle aynı)
   const PARCA = { 2: 'inci-valsi', 4: 'akdeniz-aksami', 7: 'kadife', 11: 'kadife', 13: 'kanon', 14: 'gymnopedie', 19: 'inci-valsi', 21: 'kanon', 22: 'akdeniz-aksami', 24: 'gymnopedie', 23: 'kadife', 26: 'inci-valsi', 17: 'kanon', 29: 'inci-valsi', 30: 'gymnopedie', 32: 'kanon', 33: 'inci-valsi', 34: 'akdeniz-aksami' }, parca = u => PARCA[u] || 'kucuk-kutlama';
   // tasarımdaki örnek isimler: alan adı önerisinde kullanılır
-  const ORNEK = { 37: ['Alara', 1], 36: ['Ada'], 31: ['Büşra', 29], 5: ['Kıvanç', 6], 6: ['Derin', 3], 12: ['Kuzey', 4], 15: ['Vera', 1], 18: ['Mira', 3], 25: ['Mina', 1], 26: ['Lara', ''], 16: ['Dora'], 9: ['Dora'], 17: ['Doruk'], 23: ['Lara'] };
+  const ORNEK = { 36: ['Ada'], 31: ['Büşra', 29], 5: ['Kıvanç', 6], 6: ['Derin', 3], 12: ['Kuzey', 4], 15: ['Vera', 1], 18: ['Mira', 3], 25: ['Mina', 1], 26: ['Lara', ''], 16: ['Dora'], 9: ['Dora'], 17: ['Doruk'], 23: ['Lara'] };
   const kat = (d, s) => d.c === 'std' && !s ? d.c2 || 'std' : d.c;
   const grup = (d, s) => { const k = kat(d, s); return k === 'std' || k === 'dugun' ? k : 'diger'; };
   // k: yok = ücretsiz, diger = düğün dışında ücretli, hep = her davetiyede ücretli
@@ -55,7 +55,6 @@ window.DV = (() => {
   }
   const OZ = { g: 'Geri sayım', k: 'Konum', l: 'LCV formu', t: 'Takvime ekle', m: 'Ses', d: 'Türkçe / İngilizce', p: 'Program', y: 'Yemek menüsü', s: 'Şarkı önerisi' };
   const T = [
-    { u: 37, c: 'dogum', s: 'boncuk-sato', n: 'Boncuk Şato', t: 'Pembe kurdele çözülür, boncuktan bir şato gözünüzün önünde işlenir.', v: 't', y: 1, ck: 1 },
     { u: 36, c: 'baby', s: 'boncuk-masali', n: 'Boncuk Masalı', t: 'Pembe kurdele çözülür, kırlangıç uçar, masal boncuk boncuk işlenir.', v: 'mt', y: 1 },
     { u: 34, c: 'nisan', s: 'mor-salkim', n: 'Mor Salkım', t: 'Saten kurdele çözülür, mor salkımların altında isimleriniz belirir.', v: 'mt', y: 1 },
     { u: 33, c: 'std', s: 'altin-yagmur', n: 'Altın Yağmur', t: 'Altın perde iki yana açılır, altın tozlar isimlerinizi yazar.', v: 'm', y: 1 },

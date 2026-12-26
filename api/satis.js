@@ -9,6 +9,9 @@ const PROJE = {
      kur: 'f3300804e12af94c434abe63feb28484eee43c0215a80f9da118c80bbe723a0d' },
   hiralife: { on: 'hl', daire: n => n >= 1 && n <= 21,
      kur: 'bd1bd99d4298dc2bcb5df3538ca5752f59825904c18db569bd8f6cc73b29158c' },
+  // blok-daire numarası: A-1 … A-24, B-1 … B-24
+  velora: { on: 'vl', metin: true, daire: n => /^[AB]-([1-9]|1\d|2[0-4])$/.test(n),
+     kur: '6c0cb8d82df6584b80a0db3ad4907d037e378c9eb3b1e37d9bc6a54cc6d41408' },
   // bölüm adı 'blok-kat-daire' (dubleks alt katıyla); no: panelden girilen daire numarası sitede de görünür
   zera: { on: 'zr', metin: true, no: true, daire: n => /^([AB]-[1-5]-[TB][LR]|C-[1-5]-[WE]|C-6-W|D-[0-5]-[TB][LMR]|D-6-[TB]R)$/.test(n),
      kur: 'ed8e4fd95a02b1d74c7defad72cb96ca88e037ef99da951b962e2c0e7639744f' }

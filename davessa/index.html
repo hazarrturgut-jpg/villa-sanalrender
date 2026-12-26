@@ -186,5 +186,51 @@
 <div id="yr" class="kat" role="dialog" aria-modal="true" aria-labelledby="yrA"><div class="mko" data-kap></div><div class="wpk yrk"><button class="kpt" data-kap aria-label="Kapat"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button><div id="yrI"></div></div></div>
 <aside id="bld" aria-live="polite"></aside><div id="to" role="status"></div>
 <script src="veri.js?v=20"></script><script src="kisi.js?v=12"></script><script src="app.js?v=20"></script><script src="kalp.js?v=4"></script><script src="ana.js?v=14"></script><script src="sahne.js?v=5" defer></script><script src="kod.js?v=3" defer></script>
+ <script>
+(() => {
+  const hash = (s) => {
+    let h = 2166136261;
+    for (let i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return h >>> 0;
+  };
+  const aralik = (k, min, max) => min + (hash(k) % (max - min + 1));
+
+  const guncelle = () => {
+    const ad = document.getElementById('oAd')?.textContent?.trim();
+    const kutu = document.getElementById('oIl');
+    if (!ad || !kutu) return;
+
+    const canli = aralik(`${ad}:canli`, 50, 100);
+    const aylik = aralik(`${ad}:aylik`, 2500, 5000).toLocaleString('tr-TR');
+
+    kutu.hidden = false;
+    kutu.innerHTML =
+      `<span style="display:inline-flex;align-items:center;gap:6px;">` +
+        `<span style="width:7px;height:7px;border-radius:50%;background:#4ade80;display:inline-block;"></span>` +
+        `<b>Şu an ${canli} kişi inceliyor</b>` +
+      `</span>` +
+      `<span style="display:inline-flex;align-items:center;gap:6px;opacity:.85;margin-left:12px;">` +
+        `Son 30 günde <b>${aylik}</b> kez incelendi` +
+      `</span>`;
+  };
+
+  const mo = new MutationObserver(guncelle);
+  const baslat = () => {
+    const ad = document.getElementById('oAd');
+    if (ad) mo.observe(ad, { childList: true, characterData: true, subtree: true });
+    guncelle();
+  };
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', baslat);
+  } else {
+    baslat();
+  }
+  document.addEventListener('click', () => setTimeout(guncelle, 60));
+})();
+</script>
 </body>
 </html>

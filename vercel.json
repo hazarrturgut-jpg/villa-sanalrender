@@ -28,7 +28,7 @@
       ]
     },
     {
-      "source": "/(hiralife|velora)/(v[0-9]+|f)/(.*)",
+      "source": "/(hiralife|velora|nabelvista)/(v[0-9]+|f)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

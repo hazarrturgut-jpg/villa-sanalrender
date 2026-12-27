@@ -329,7 +329,7 @@ async function geceSec(n){n=n?1:0;if(!girdi||kGe||gcF||cF||mod_!=='360'||ku||n==
   vi=q[0];di=(dik?DDK:DYT).indexOf(q);CV[vi].x=cSin(q[1]);gSec(1);gcOp(1);cvKoy(CV[vi]);nokta();sekme('360');return}
  if(n&&!GV[CG[vi].a]){/* bu açının gecesi yok: komşu açıya geçilir */const T=(dik?DDK:DYT),q=T.find(q=>CG[q[0]].a==='yol');GG.classList.add('n','w');try{await Promise.all([cvGun(q[0]),geceYuk(q[0])])}catch(e){}GG.classList.remove('w');if(!dur())return GG.classList.toggle('n',!!gece);gSec(1);gcOp(1);di=-1;nokta();cepGit(DRL().indexOf(q));return}
  const e=CV[vi],a=+e.gk[0].style.opacity||0;if(n){GG.classList.add('n','w');try{await geceYuk(vi)}catch(x){GG.classList.remove('n','w');return}GG.classList.remove('w');if(!dur()||cF||CV[vi]!==e)return GG.classList.toggle('n',!!gece)}
- gSec(n);gcOp(n,vi);nokta();soz();const son=()=>e.gk.forEach(c=>c.style.opacity=n);if(RAHAT)return son();const q=Easing.inOut(Easing.ease);film(58,f=>{if(z!==gN)return;const t=f<5?0:q((f-5)/53),v=Math.max(.003,a+(n-a)*t).toFixed(4);e.gk.forEach(c=>c.style.opacity=v)},()=>{if(z===gN)son()});if(n)DRL().forEach(q=>geceYuk(q[0]).catch(()=>{}))}
+ gSec(n);gcOp(n,vi);nokta();soz();const son=()=>e.gk.forEach(c=>c.style.opacity=n);if(RAHAT)return son();const q=Easing.inOut(Easing.ease);film(58,f=>{if(z!==gN)return;const t=f<5?0:q((f-5)/53),v=Math.max(.003,a+(n-a)*t).toFixed(4);e.gk.forEach(c=>c.style.opacity=v)},()=>{if(z===gN)son()});if(n)setTimeout(async()=>{for(const q of DRL()){if(z!==gN)return;await geceYuk(q[0]).catch(()=>{})}},1300)}
 /* gündüz sahnesine dönünce düğme de gündüze döner */
 function geceKap(){if(!gece)return;++gN;gSec(0);nokta();const z=gN;setTimeout(()=>{if(z===gN&&!gece)gcOp(0)},1200)}
 GG.children[1].onclick=()=>geceSec(0);GG.children[2].onclick=()=>geceSec(1);

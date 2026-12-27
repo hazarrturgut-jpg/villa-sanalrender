@@ -192,7 +192,7 @@ function yaz(el,t,d=0,blur=0,g=3.2){const K=kelime(el,t);if(RAHAT)return;K.forEa
 const src=a=>ufak&&D.kc.includes(a)?a+'_k.webp':a+(D.im[a][2]||'.webp');
 
 /* ───────── yükleyici: bütün indirme ayrı iş parçacığında, ekran hiç beklemez ───────── */
-const conn=navigator.connection||{},dokun=matchMedia('(pointer:coarse)').matches,ufak=Math.min(screen.width||innerWidth,screen.height||innerHeight,innerWidth,innerHeight)<600;
+const conn=navigator.connection||{},dokun=matchMedia('(pointer:coarse)').matches,ufak=Math.min(screen.width||innerWidth,screen.height||innerHeight,innerWidth,innerHeight)<600,tel=ufak&&dokun;
 let W,H,DP_=1,dik=false,kisa=false,Rh=0,St=0,Sb=0,SET='L',YOL='w';
 const setSec=()=>dik&&Rh>=W?'P':(YOL=='w'||(dokun&&ufak)||Math.max(innerWidth,innerHeight)*(devicePixelRatio||1)<=1700||conn.saveData)?'M':'L';
 const V1=new URL('v1/',location.href).href,BY=D.b,veri={},gor={},yk={};let inen=0,gerek=1,t0=0;
@@ -214,7 +214,9 @@ const CZA=isciUrl(`let d=null,c=null,n=0,fl=0;const kur=()=>{n=0;d=new VideoDeco
 const CZW=isciUrl(`onmessage=async e=>{const{id,b,p}=e.data;try{const o={premultiplyAlpha:'none',colorSpaceConversion:'none'},bl=new Blob([b],{type:'image/webp'});let m;try{m=await createImageBitmap(bl,o)}catch(x){m=await createImageBitmap(bl)}if(!p){postMessage({id,f:m},[m]);return}const h=Math.ceil(m.height/p),P=[];for(let y=0;y<m.height;y+=h)P.push(await createImageBitmap(m,0,y,m.width,Math.min(h,m.height-y)));const w=m.width,hh=m.height;m.close();postMessage({id,P,w,h:hh},P)}catch(x){postMessage({id})}}`);
 const avCfg=k=>({codec:D.av[k].c,codedWidth:D.av[k].w,codedHeight:D.av[k].h,description:b64(D.av[k].d),optimizeForLatency:true});
 let cz=null,czK='',czD=null,czDK='',wz=[],hataN=0,kid=0;const ucus=new Map,gelen=[];
-const geldi=e=>{const d=e.data;if(d.hata){console.warn(d.hata);for(const m in st)if(!st[m].hz)st[m].j=-1;ucus.clear();if(++hataN>12&&!sessionStorage.vlw){sessionStorage.vlw=1;location.reload()}setTimeout(()=>{pump();run()},120);return}const u=ucus.get(d.id);ucus.delete(d.id);if(!u||u.at){d.f&&d.f.close();d.P&&d.P.forEach(x=>x.close());return}if(d.f||d.P){hataN=0;gelen.push(Object.assign(u,d))}run()};
+const geldi=e=>{const d=e.data;if(d.hata){console.warn(d.hata);for(const m in st)if(!st[m].hz)st[m].j=-1;ucus.clear();if(++hataN>8){yedek();return}setTimeout(()=>{pump();run()},120);return}const u=ucus.get(d.id);ucus.delete(d.id);if(!u||u.at){d.f&&d.f.close();d.P&&d.P.forEach(x=>x.close());return}if(d.f||d.P){hataN=0;gelen.push(Object.assign(u,d))}run()};
+/* video çözücüsü üst üste hata verirse sayfa yenilenmez, aynı açıda webp karelerle sürer */
+function yedek(){if(YOL=='w')return;console.warn('yedek yol');YOL='w';cz&&cz.terminate();czD&&czD.terminate();cz=czD=null;czK=czDK='';for(const g of gelen.splice(0)){g.f&&g.f.close();g.P&&g.P.forEach(x=>x.close())}ucus.clear();for(const[a,x]of[...tx])at_(a,x);for(const k in st){if(gl&&st[k].t)gl.deleteTexture(st[k].t);delete st[k];sa[k]=0}for(const k in veri)delete veri[k];SET=setSec();for(const m of ['g'+SET,'n'+SET])for(const q of PS())paket(m,q).catch(()=>{});dirty=1;run()}
 function cozK(k){if(czK===k)return;cz&&cz.terminate();for(const[i,u]of ucus)if(!u.s)ucus.delete(i);cz=new Worker(CZA);cz.onmessage=geldi;cz.postMessage({cfg:avCfg(k)});czK=k}
 function cozD(k){if(czDK===k)return;czD&&czD.terminate();for(const[i,u]of ucus)if(u.s)ucus.delete(i);czD=new Worker(CZA);czD.onmessage=geldi;czD.postMessage({cfg:avCfg(k)});czDK=k}
 const webpIs=(b,u)=>{if(!wz.length)for(let k=0;k<NW;k++){const w=new Worker(CZW);w.n=0;w.onmessage=e=>{w.n--;geldi(e)};wz.push(w)}let w=wz[0];for(const x of wz)if(x.n<w.n)w=x;w.n++;const id=++kid;ucus.set(id,u);const c=b.slice();w.postMessage({id,b:c,p:u.s&&gl?8:0},[c.buffer])};
@@ -265,11 +267,12 @@ function yerlestir(){let k=0,mx=YOL=='a'?!girdi?4:p===tg&&!drag?1:gelen.length>6
   const t=bos.pop()||doku();yaz2(t,g.f);g.f.close();tx.set(a,{m:g.m,i:g.i,t});dirty=1;k++}
  return gelen.length}
 let go_=0;const ark=(i,f)=>{let d=mod(i-f+N/2)-N/2;return d};
-const at_=(k,x)=>{tx.delete(k);if(gl)bos.length<4?bos.push(x.t):gl.deleteTexture(x.t);else x.t.close&&x.t.close()};
+const at_=(k,x)=>{tx.delete(k);if(gl)bos.length<(dokun?2:4)?bos.push(x.t):gl.deleteTexture(x.t);else x.t.close&&x.t.close()};
 /* sıradaki kareler: hızlı dönüşte özgün kareler, yavaşta hepsi */
-const SINIR=()=>SET=='M'?20:16;
+/* telefonda ve tablette ekran kartında az kare durur: hafıza dolunca tarayıcı sayfayı kapatır */
+const SINIR=()=>tel?11:dokun?13:SET=='M'?20:16;
 function pump(){if(!gl&&!c2)return;const hz=Math.abs(v),mv=drag||Math.abs(tg-p)>.05;hizli=hizli?hz>26:hz>38;const M=akt(),k=hizli||YOL=='w'||M.some(m=>!veri[m]||!veri[m][1])?3:1,d=mv?(hz>2?Math.sign(v):Math.sign(tg-p)||ld):0,lo=Math.floor(p/k+1e-6)*k,hi=Math.abs(p-lo)<1e-3?lo:lo+k,L=[lo];if(hi!==lo)L.push(hi);
- if(d){const son=drag?1e9:Math.abs(tg-p)+k,A=Math.min(7,Math.ceil((hz*.34+3)/k)+1);for(let j=1;j<=A;j++){const f=d>0?hi+j*k:lo-j*k;if(Math.abs(f-p)<=son)L.push(f)}L.push(d>0?lo-k:hi+k);if(!drag&&Math.abs(tg-p)<70)L.push(tg)}else for(let j=1,n=M.length>1?3:7;j<=n;j++)L.push(lo+j*k,lo-j*k);
+ if(d){const son=drag?1e9:Math.abs(tg-p)+k,A=Math.min(tel?M.length>1?3:5:7,Math.ceil((hz*.34+3)/k)+1);for(let j=1;j<=A;j++){const f=d>0?hi+j*k:lo-j*k;if(Math.abs(f-p)<=son)L.push(f)}L.push(d>0?lo-k:hi+k);if(!drag&&Math.abs(tg-p)<70)L.push(tg)}else for(let j=1,n=M.length>1?tel?2:3:tel?4:7;j<=n;j++)L.push(lo+j*k,lo-j*k);
  const gerekli=new Set;for(const m of M)for(const f of L)gerekli.add(anah(m,mod(f)));
  const mx=SINIR();if(tx.size>mx){const s=[...tx].filter(([a])=>!gerekli.has(a)).sort((a,b)=>Math.abs(ark(b[1].i,p))-Math.abs(ark(a[1].i,p)));for(const[a,x]of s){if(tx.size<=mx)break;at_(a,x)}}
  for(const[a,x]of tx)if(x.m[1]!==SET||!M.includes(x.m)&&tx.size>mx-4)at_(a,x);
@@ -395,6 +398,8 @@ let wt;$('#sahne').addEventListener('wheel',e=>{e.preventDefault();if(!girdi)ret
 /* kadran: döndükçe akan ince çizgiler */
 const REV=864,cet=$('#cet');(()=>{let s='';for(let r=0;r<3;r++)for(let i=0;i<96;i++){const x=(r*96+i)*9;s+=`<path d="M${x} ${i%4?23:20}V${i%4?33:36}" stroke="#fff" stroke-opacity="${i%4?.34:.62}" stroke-width="1.5" stroke-linecap="round"/>`}for(let r=0;r<3;r++)for(const j of S)s+=`<circle cx="${(r+j/N)*REV}" cy="11.5" r="2.2" fill="#fff"/>`;cet.innerHTML=`<svg width="${REV*3}" height="56" viewBox="0 0 ${REV*3} 56" preserveAspectRatio="xMidYMid slice" style="width:${REV*3}px">${s}</svg>`})();
 const cs=cet.firstChild;let cw=0;function kadran(){cs.style.transform=`translate3d(${(cw/2-REV-mod(p)/N*REV).toFixed(2)}px,0,0)`}
+/* telefonda ekranın kenarından başlayan döndürme, tarayıcının geri hareketine dönüşmez */
+for(const e of [cv,cet])e.addEventListener('touchstart',o=>{if(o.cancelable&&o.touches.length===1&&!o.target.closest('button,a'))o.preventDefault()},{passive:false});
 let kd=null;cet.addEventListener('pointerdown',e=>{try{cet.setPointerCapture(e.pointerId)}catch(x){}kd={x:e.clientX,p:tg=p,mv:0}});cet.addEventListener('pointermove',e=>{if(!kd)return;const dx=e.clientX-kd.x;if(Math.abs(dx)>4)kd.mv=1;if(kd.mv){drag={id:-9,mv:1};tg=kd.p-dx*N/REV;om=26;run()}});const kb=e=>{if(!kd)return;const k=kd;kd=null;drag=null;if(!k.mv){const r=cet.getBoundingClientRect();git(enY(p+(e.clientX-r.left-r.width/2)*N/REV))}else git(enY(tg+Math.sign(tg-k.p)*6))};cet.addEventListener('pointerup',kb);cet.addEventListener('pointercancel',kb);
 $('#kad').firstElementChild.onclick=()=>yan(-1);$('#kad').lastElementChild.onclick=()=>yan(1);
 let ej=-1,eT=0,eS=-1e4;function etiket(z){const j=S.indexOf(mod(enY(drag?p:Math.abs(tg-p)<40?tg:p))),n=performance.now();if(j===ej||!girdi)return;clearTimeout(eT);if(!z&&n-eS<620){eT=setTimeout(etiket,640);return}eS=n;ej=j;const h=$('#soz h2'),a=$('#soz p');if(z||RAHAT||mod_!='360'){kelime(h,SOZ[j][0]);a.textContent=SOZ[j][1];return}film(9,f=>{const o=1-f/9;h.style.opacity=a.style.opacity=o;h.style.transform=`translateY(${-f*.7}px)`},()=>{h.style.opacity=a.style.opacity='';h.style.transform='';yaz(h,SOZ[ej][0]);yaz(a,SOZ[ej][1],7,0,.9)})}

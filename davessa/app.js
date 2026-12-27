@@ -99,7 +99,7 @@ async function oynat(e = ek, u = sim, bilgi = KISI, hazir) {
   e.innerHTML = `${ben ? '' : `<img class="pos" src="${R}${d.u}a.webp" alt="">`}<div class="dn"><i></i></div><div class="fl"></div>`; e.style.background = ben ? (window.DVZ || {})[d.u] : '';
   let h = null; if (ben) { try { h = await DVK.hazirla(d, bilgi); } catch (x) { h = null; } if (no !== e.sira || !acik) return; }
   const f = document.createElement('iframe'); f.title = d.n + ' canlı önizleme'; f.allow = 'autoplay'; if (h) f.srcdoc = h; else f.src = yol(d.u);
-  e.insertBefore(f, e.querySelector('.dn')); const mz = muzikSec({ u: d.u, s: e === bek ? 0 : gz(d.u) ? 1 : 0 }), hz = () => { if (f.isConnected) { try { f.contentWindow.DVM.sec(mz); } catch (q) {} e.classList.add('hz'); if (hazir) hazir(f); } };
+  e.insertBefore(f, e.querySelector('.dn')); const mx = { u: d.u, s: e === bek ? 0 : gz(d.u) ? 1 : 0 }, hz = () => { if (f.isConnected) { try { f.contentWindow.DVM.sec(muzikSec(mx), muzikAra(mx)); } catch (q) {} e.classList.add('hz'); if (hazir) hazir(f); } };
   f.addEventListener('load', () => { setTimeout(hz, 350); if (h) try { f.contentDocument.fonts.ready.then(() => DVK.sigdir(f.contentDocument, d.u, bilgi)); } catch (q) {}
     try { const b = f.contentDocument; b.addEventListener('click', q => { const l = q.target.closest && q.target.closest('a[href]'); if (l && !/^#/.test(l.getAttribute('href'))) { l.target = '_blank'; l.rel = 'noopener'; } }, true); // dış linkler önizlemeyi bozmasın
       b.addEventListener('keydown', q => { if (q.key === 'Escape') kapat(); }); if (D.en) { const l = b.querySelector('[data-l="en"]'); if (l) l.click(); } } catch (q) {} });
@@ -263,8 +263,13 @@ const alanOrn = x => {
   return yas ? (en ? `${h(ad)}turns${yas}.com` : `${h(ad)}${yas}yasinda.com`) : en ? `${h(ad)}sbirthday.com` : `${h(ad + DVK.in_(ad))}dogumgunu.com`;
 };
 const DMN = `<dl class="adl"><div><dt>Adresi siz seçersiniz</dt><dd>Türkçe harf ve boşluk kullanılmaz; ç yerine c, ş yerine s yazılır. Boş olup olmadığına biz bakarız, doluysa yakın seçenekler göndeririz.</dd></div><div><dt>Kurulumu biz yaparız</dt><dd>Adresi alır, davetiyenize bağlarız. Sizin bir şey yapmanız gerekmez.</dd></div><div><dt>Bir yıl açık kalır</dt><dd>Alınan adres sonradan değiştirilemez, bu yüzden yazımını önce size onaylatırız.</dd></div></dl><p class="acl">Domain zorunlu değildir. Almazsanız davetiyeniz aynı şekilde çalışır, size The Davéssa linkiyle gelir.</p>`;
+/* parçanın çalacak bölümü: d.bas = "0:32-1:18", yazılmamışsa parçanın tamamı */
+const ARA = 15, sn = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`, araOku = (m, d) => { const q = /^(\d+):(\d\d)-(\d+):(\d\d)$/.exec((d || {}).bas || ''), b = q ? +q[1] * 60 + +q[2] : 0, s = q ? +q[3] * 60 + +q[4] : m.s; return s <= m.s && s - b >= ARA ? [b, s] : [0, m.s]; };
+const araYaz = (m, [b, s]) => b || s < m.s ? `${sn(b)} – ${sn(s)}` : 'Parçanın tamamı', cub = (m, [b, s]) => i => (i + .5) / 60 * m.s >= b && (i + .5) / 60 * m.s <= s;
+const araHtml = (m, d) => { const a = araOku(m, d), ic = cub(m, a), r = (k, v, ad) => `<input type="range" data-ar="${k}" min="0" max="${m.s}" step="1" value="${v}" aria-label="${ad}" aria-valuetext="${sn(v)}">`;
+  return `<div class="ara" data-ara="${m.id}"><div class="arb"><b>Çalacak bölüm</b><span>${araYaz(m, a)}</span></div><div class="ard"><div class="arv" aria-hidden="true">${[...m.d].map((h, i) => `<u class="${ic(i) ? 'on' : ''}" style="height:${h * 10 + 8}%"></u>`).join('')}</div>${r('b', a[0], 'Başladığı yer')}${r('s', a[1], 'Bittiği yer')}<em></em></div><div class="arz"><small>Uçları kaydırın, davetiyenizde yalnızca bu bölüm çalsın.</small><button type="button" data-ar0 ${a[0] || a[1] < m.s ? '' : 'hidden'}>Tamamı</button></div></div>`; };
 function bAlan(k, d, x) {
-  if (k === 'muzik') { const S = d.id || parca(x.u); return `<div class="mzb">Parçalarımız</div><div class="mzl" role="radiogroup" aria-label="Parçalarımız">${MUZIK.map(m => `<div class="${S === m.id ? 'on' : ''}"><button type="button" class="cal ${sesId === m.id ? 'on' : ''}" data-cal="${m.id}" aria-label="${m.ad} parçasını dinle"><svg class="a" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="b" viewBox="0 0 24 24"><path d="M7 5.5h3.4v13H7zM13.6 5.5H17v13h-3.4z"/></svg></button><button type="button" class="sec" role="radio" aria-checked="${S === m.id}" data-muz="${m.id}"><b>${m.ad}</b><small>${m.k}</small></button><i></i></div>`).join('')}</div>`; }
+  if (k === 'muzik') { const S = d.id || parca(x.u); return `<div class="mzb">Parçalarımız</div><div class="mzl" role="radiogroup" aria-label="Parçalarımız">${MUZIK.map(m => `<div class="${S === m.id ? 'on' : ''}"><button type="button" class="cal ${sesId === m.id ? 'on' : ''}" data-cal="${m.id}" aria-label="${m.ad} parçasını dinle"><svg class="a" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z"/></svg><svg class="b" viewBox="0 0 24 24"><path d="M7 5.5h3.4v13H7zM13.6 5.5H17v13h-3.4z"/></svg></button><button type="button" class="sec" role="radio" aria-checked="${S === m.id}" data-muz="${m.id}"><b>${m.ad}</b><small>${m.k}</small></button><i></i></div>${S === m.id ? araHtml(m, d) : ''}`).join('')}</div>`; }
   if (k === 'domain') return `${ba('domain.ad', 'İstediğiniz adres', d.ad, { ist: 1, max: 80, ph: alanOrn(x), ek: 'autocapitalize="none" autocomplete="off" spellcheck="false" inputmode="url"' })}<div class="adb"><div aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="10.5" width="12" height="9" rx="2.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span data-adb="${alanOrn(x)}">${adDuz(d.ad) || alanOrn(x)}</span></div><small>Misafiriniz bu adresi görür</small></div>${DMN}`;
   if (k === 'dil') { const L = d.l || [], b = L.find(y => !DIL.includes(y)) || ''; return `<div class="chp">${DIL.map(y => `<button type="button" class="cp ${L.includes(y) ? 'on' : ''}" aria-pressed="${L.includes(y)}" data-dil="${y}">${y}</button>`).join('')}</div>${ba('dil.b', 'Başka bir dil', b, { ist: 1, max: 24, ph: 'Örn. İspanyolca' })}`; }
   if (k === 'hikaye') return ba('hikaye.m', 'Hikâyenizi anlatın', d.m, { uzun: 1, max: 1500, ph: 'Nasıl tanıştınız, evlenmeye nasıl karar verdiniz?' }) + '<p class="acl">Kısa notlar da yeterli, metni davetiyenize göre düzenleriz.</p>';
@@ -279,7 +284,7 @@ function bAlan(k, d, x) {
   return '';
 }
 function bOzet(k, d, x) {
-  d = d || {}; if (k === 'dil') return (d.l || []).map(ce).join(', '); if (k === 'muzik') return ce((MUZIK.find(m => m.id === (d.id || parca(x.u))) || {}).ad || ''); if (k === 'domain') return adDuz(d.ad);
+  d = d || {}; if (k === 'dil') return (d.l || []).map(ce).join(', '); if (k === 'muzik') { const m = MUZIK.find(q => q.id === (d.id || parca(x.u))); if (!m) return ''; const a = araOku(m, d); return ce(m.ad) + (a[0] || a[1] < m.s ? ` · ${sn(a[0])} – ${sn(a[1])}` : ''); } if (k === 'domain') return adDuz(d.ad);
   if (k === 'lcv') return d.son ? `${ce('Son yanıt')} ${tarihYaz(d.son)}` : ''; if (k === 'program') return (d.l || []).filter(q => q.m).map(q => (q.s ? q.s + ' ' : '') + q.m).join(', ');
   if (k === 'menu') return (d.l || []).map(q => (q.m || '').trim()).filter(Boolean).join(', '); if (k === 'hikaye') return d.m || ''; if (k === 'dress') return [d.s && ce(d.s), d.n].filter(Boolean).join(', '); if (k === 'iban') return d.iban || ''; if (k === 'harita') return d.adres || bilgi(x).mekan || ''; return d.y || '';
 }
@@ -312,19 +317,35 @@ function bEksik(x) {
 /* şarkı önerileri LCV yanıtıyla gelir: ikisi birlikte açık kalır */
 function sarkiLcv(x, k, d) { if (!bolumler(x.u).some(q => q.k === 'sarki')) return; if (k === 'sarki' && d.on) { const l = ong(x, 'lcv'); if (!l.on) { l.on = 1; toast('LCV formunu da açtık, şarkılar yanıtlarla birlikte gelir'); } } if (k === 'lcv' && !d.on && bv(x, 'sarki').on) { bv(x, 'sarki').on = 0; toast('Şarkı önerisi de kapandı, LCV formuyla birlikte çalışır'); } }
 const kapX = c => { const k = c.closest('[data-x]'); if (!k) return null; const v = k.dataset.x; return { u: parseInt(v, 10), s: v.endsWith('s') ? 1 : 0 }; };
-let ses = null, sesId = ''; const sesDur = () => { sesId = ''; if (ses) { ses.pause(); ses = null; } $$('.cal.on').forEach(b => b.classList.remove('on')); };
+let ses = null, sesId = ''; const sesDur = () => { sesId = ''; if (ses) { ses.pause(); ses = null; } $$('.cal.on').forEach(b => b.classList.remove('on')); $$('.ara.ca').forEach(b => b.classList.remove('ca')); };
+/* parçayı dinlet: seçili parçada yalnızca çalacak bölüm */
+function sesCal(x, a) {
+  const m = MUZIK.find(q => q.id === a), d = (bilgi(x).b || {}).muzik || {}, [b, s] = (d.id || parca(x.u)) === a ? araOku(m, d) : [0, m.s], au = new Audio(`muzik/${a}.m4a${b ? '#t=' + b : ''}`), yer = () => $$(`[data-ara="${a}"]`).forEach(e => { e.style.setProperty('--p', Math.min(1, au.currentTime / m.s)); });
+  dvm(q => q.dur()); ses = au; sesId = a; au.onended = sesDur; au.onloadedmetadata = () => { if (b && au.currentTime < b - .5) au.currentTime = b; yer(); $$(`[data-ara="${a}"]`).forEach(e => e.classList.add('ca')); };
+  au.ontimeupdate = () => { if (ses !== au) return; yer(); if (s < m.s && au.currentTime >= s) sesDur(); }; au.play().catch(() => { if (ses === au) sesDur(); }); $$(`[data-cal="${a}"]`).forEach(q => q.classList.add('on'));
+}
+/* aralık uçları: kaydırırken yazı ve dalga, bırakınca kayıt ve ses */
+function araKay(i, son) {
+  const x = kapX(i), k = i.closest('[data-ara]'), m = k && MUZIK.find(q => q.id === k.dataset.ara); if (!x || !m) return; const d = ong(x, 'muzik'), e = araOku(m, d), v = +i.value;
+  const a = i.dataset.ar === 'b' ? [Math.max(0, Math.min(v, e[1] - ARA)), e[1]] : [e[0], Math.min(m.s, Math.max(v, e[0] + ARA))], tum = !a[0] && a[1] >= m.s; if (tum) delete d.bas; else d.bas = `${sn(a[0])}-${sn(a[1])}`;
+  $$(`[data-x="${kod(x.u, x.s)}"] [data-ara="${m.id}"]`).forEach(c => { const ic = cub(m, a); c.querySelectorAll('u').forEach((u, n) => u.classList.toggle('on', ic(n))); c.querySelectorAll('[data-ar]').forEach(r => { const y = a[r.dataset.ar === 'b' ? 0 : 1]; if (+r.value !== y) r.value = y; r.setAttribute('aria-valuetext', sn(y)); }); c.querySelector('.arb span').textContent = araYaz(m, a); c.querySelector('[data-ar0]').hidden = tum; });
+  if (!son) return; bKaydet(); if (!(acik && acik.id === 'sp')) mCiz(); dvm(q => q.sec(muzikSec(x), muzikAra(x))); if (sesId === m.id) { sesDur(); sesCal(x, m.id); }
+}
+document.addEventListener('input', e => { if (e.target.matches && e.target.matches('[data-ar]')) araKay(e.target); });
+document.addEventListener('change', e => { if (e.target.matches && e.target.matches('[data-ar]')) araKay(e.target, 1); });
 /* açık önizlemedeki davetiyenin müziği */
 const dvm = f => { for (const e of [ek, bek]) try { const w = e.querySelector('iframe'); if (w && w.contentWindow.DVM) f(w.contentWindow.DVM); } catch (q) {} };
-const muzikSec = x => { if (bul(x.u).ck) return 'yok'; const y = (bilgi(x).b || {}).muzik; return y && y.on && y.id ? y.id : parca(x.u); };
+const muzikSec = x => { if (bul(x.u).ck) return 'yok'; const y = (bilgi(x).b || {}).muzik; return y && y.on && y.id ? y.id : parca(x.u); }, muzikAra = x => { const y = (bilgi(x).b || {}).muzik; return y && y.on && y.id && y.bas || ''; };
 document.addEventListener('click', e => {
   const t = e.target; if (!t.closest) return; if (t.closest('[data-by="a"]')) { $('#byo').classList.add('mob'); byBoy(); return; }
   const c = t.closest('[data-bk]'), x = c && kapX(c); if (!x) return; const k = c.dataset.bk, id = kod(x.u, x.s) + k;
-  if (t.closest('[data-bs]')) { const d = ong(x, k); d.on = d.on ? 0 : 1; if (k === 'muzik') { sesDur(); dvm(q => q.sec(muzikSec(x))); } ackB = d.on ? id : ackB === id ? '' : ackB; sarkiLcv(x, k, d); return bYenile(x, k, d.on); }
+  if (t.closest('[data-bs]')) { const d = ong(x, k); d.on = d.on ? 0 : 1; if (k === 'muzik') { sesDur(); dvm(q => q.sec(muzikSec(x), muzikAra(x))); } ackB = d.on ? id : ackB === id ? '' : ackB; sarkiLcv(x, k, d); return bYenile(x, k, d.on); }
   if (t.closest('[data-bd]')) { ong(x, k); ackB = ackB === id ? '' : id; return bYenile(x, k, ackB === id); }
   const l = t.closest('[data-dil]'); if (l) { const d = bv(x, 'dil'), y = l.dataset.dil; d.l = (d.l || []).includes(y) ? d.l.filter(q => q !== y) : [...(d.l || []), y].slice(0, 5); return bYenile(x, 'dil'); }
   const g = t.closest('[data-giy]'); if (g) { const d = bv(x, 'dress'); d.s = d.s === g.dataset.giy ? '' : g.dataset.giy; return bYenile(x, 'dress'); }
-  const m = t.closest('[data-muz]'); if (m) { const d = bv(x, 'muzik'), y = MUZIK.find(q => q.id === m.dataset.muz); d.id = y.id; d.ad = y.ad; if (sesId && sesId !== y.id) sesDur(); dvm(q => q.sec(y.id)); return bYenile(x, 'muzik'); }
-  const n = t.closest('[data-cal]'); if (n) { const a = n.dataset.cal, c0 = sesId === a; sesDur(); if (!c0) { dvm(q => q.dur()); ses = new Audio(`muzik/${a}.m4a`); sesId = a; ses.onended = sesDur; ses.play().catch(sesDur); $$(`[data-cal="${a}"]`).forEach(b => b.classList.add('on')); } return; }
+  const m = t.closest('[data-muz]'); if (m) { const d = bv(x, 'muzik'), y = MUZIK.find(q => q.id === m.dataset.muz); if (d.id !== y.id) delete d.bas; d.id = y.id; d.ad = y.ad; if (sesId && sesId !== y.id) sesDur(); dvm(q => q.sec(y.id, d.bas)); return bYenile(x, 'muzik'); }
+  const n = t.closest('[data-cal]'); if (n) { const a = n.dataset.cal, c0 = sesId === a; sesDur(); if (!c0) sesCal(x, a); return; }
+  if (t.closest('[data-ar0]')) { delete bv(x, 'muzik').bas; const c0 = sesId; sesDur(); dvm(q => q.sec(muzikSec(x), '')); bYenile(x, 'muzik'); if (c0) sesCal(x, c0); return; }
   const s = t.closest('[data-stc]'); if (s) { bv(x, 'program').l.splice(+s.dataset.stc, 1); return bYenile(x, 'program'); }
   if (t.closest('[data-ste]')) { bv(x, 'program').l.push({ s: '', m: '' }); return bYenile(x, 'program'); }
 });

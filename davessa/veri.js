@@ -31,10 +31,11 @@ window.DV = (() => {
   const DBOL = { 4: ['acilis', 'sayac', 'hikaye', 'harita', 'program', 'dress', 'iban', 'lcv'], 2: ['acilis', 'sayac', 'harita', 'program', 'dress', 'lcv'], 7: ['acilis', 'sayac', 'harita', 'dress', 'iban', 'lcv'], 29: ['acilis', 'sayac', 'harita', 'menu', 'sarki', 'lcv'], 30: ['acilis', 'sayac', 'harita', 'program', 'menu', 'dress', 'lcv'] };
   const SADE = ['muzik', 'domain', 'dil'], bk = k => BOLUM.find(b => b.k === k);
   const sade = u => !DBOL[u], bolumler = u => (DBOL[u] ? [...DBOL[u], ...SADE] : bul(u) && bul(u).ck ? SADE.filter(k => k !== 'muzik') : SADE).map(bk); // çocuk doğum günlerinde (ck) şarkı yok
-  // Parçalarımız: { id, ad, k: kısa açıklama } · ses dosyası davessa/muzik/<id>.m4a. Yeni parça eklemek için dosyayı koyup buraya bir satır yazmak yeterli
+  // Parçalarımız: { id, ad, k: kısa açıklama, s: süre (sn), d: aralık seçiminde çizilen ses dalgası, 60 rakam } · ses dosyası davessa/muzik/<id>.m4a. Yeni parça eklemek için dosyayı koyup buraya bir satır yazmak yeterli
   const MUZIK = [
-    { id: 'kanon', ad: 'Kanon', k: 'Pachelbel · piyano ve yaylılar' }, { id: 'inci-valsi', ad: 'İnci Valsi', k: 'Piyano ve arp' }, { id: 'akdeniz-aksami', ad: 'Akdeniz Akşamı', k: 'Arp ve flüt' },
-    { id: 'kadife', ad: 'Kadife', k: 'Piyano ve viyolonsel' }, { id: 'gymnopedie', ad: 'Gymnopédie No. 1', k: 'Satie · sakin piyano' }, { id: 'kucuk-kutlama', ad: 'Küçük Kutlama', k: 'Müzik kutusu' }
+    { id: 'kanon', ad: 'Kanon', k: 'Pachelbel · piyano ve yaylılar', s: 96, d: '455555565676678888677778878777789989889989999987767887978521' }, { id: 'inci-valsi', ad: 'İnci Valsi', k: 'Piyano ve arp', s: 70, d: '578796677766767867685577888777967696877877768977878997699421' }, { id: 'akdeniz-aksami', ad: 'Akdeniz Akşamı', k: 'Arp ve flüt', s: 93, d: '577887887799788799866889877677778777797677987776668677668431' },
+    { id: 'kadife', ad: 'Kadife', k: 'Piyano ve viyolonsel', s: 119, d: '666658567776656888779677898978778767878877777776878777776721' }, { id: 'gymnopedie', ad: 'Gymnopédie No. 1', k: 'Satie · sakin piyano', s: 105, d: '656666989768666678797667656665565588977867666889767866667632' }, { id: 'kucuk-kutlama', ad: 'Küçük Kutlama', k: 'Müzik kutusu', s: 41, d: '377866468867858887756977585977667899976568877668778547942111' },
+    { id: 'evet', ad: 'Evet', k: 'Sakin başlar, giderek yükselir', s: 130, d: '233543543554544467677667677665766768788879987999976543443321' }
   ];
   // tasarımın kendi parçası; davetiye açılırken bunu çalar (davessa/alt.js içindeki listeyle aynı)
   const PARCA = { 2: 'inci-valsi', 4: 'akdeniz-aksami', 7: 'kadife', 11: 'kadife', 13: 'kanon', 14: 'gymnopedie', 19: 'inci-valsi', 21: 'kanon', 22: 'akdeniz-aksami', 24: 'gymnopedie', 23: 'kadife', 26: 'inci-valsi', 17: 'kanon', 29: 'inci-valsi', 30: 'gymnopedie', 32: 'kanon', 33: 'inci-valsi', 34: 'akdeniz-aksami', 35: 'kadife' }, parca = u => PARCA[u] || 'kucuk-kutlama';

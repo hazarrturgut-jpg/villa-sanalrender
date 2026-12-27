@@ -358,6 +358,8 @@ function kOzet(b,k){const U=birim(b,k),d=U.filter(u=>u.d),s=U.filter(u=>!u.d);if
 let blk='C';
 /* ───── 360: drone videosu elle kare kare döner; katlar, pencereler ve blok adları binaya yapışık gider ───── */
 const dok=$('#DO');
+/* telefonda ekranın kenarından başlayan döndürme, tarayıcının geri hareketine dönüşmez */
+dok.addEventListener('touchstart',o=>{if(o.cancelable&&o.touches.length===1&&!o.target.closest('button,a,.tg'))o.preventDefault()},{passive:false});
 const DN=(()=>{const N=D3.n,K2=2,N2=N*K2,GB=6,SIR=[0,2,4,1,3,5],VMX=78,V3=new URL('v3/',document.baseURI).href,BL='ABCD',IX=24,IY=14,dokun=matchMedia('(pointer:coarse)').matches,conn=navigator.connection||{},tel=()=>dokun&&Math.min(W,H)<600;
 /* telefon 360'tayken sayfayı kapatıp yeniden açtıysa bir sonraki açılış en hafif yoldan çalışır */const iz_=v=>{try{v?sessionStorage.nl360=1:sessionStorage.removeItem('nl360')}catch{}};let KIP=0;try{KIP=sessionStorage.nl360?1:0;iz_(0)}catch{}
 const mod=i=>((i%N)+N)%N,mod2=i=>((i%N2)+N2)%N2,ark=(a,b)=>mod(a-b+N/2)-N/2,ark2=(i,f)=>mod2(i-f+N2/2)-N2/2,at=(A,f)=>{const m=mod(f),i=Math.floor(m),t=m-i;return A[i]*(1-t)+A[(i+1)%N]*t};

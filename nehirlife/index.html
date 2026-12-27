@@ -249,13 +249,13 @@ const YA=[
  {r:1,f:.45,x:160,y:80,a:25,b:'Park Köşesi',p:'Bir yanı cadde, bir yanı çocuk parkı.'},
  {r:9,f:.34,x:235,y:1165,a:-29,b:'Arka Cephe',p:'Otopark ve bahçe site duvarının içinde.'}];
 /* bloklar: d 360'ta en iyi göründüğü yer, t plan tipi, x y yerleşimdeki orta noktası */
-const BLK={A:{d:7.5,t:'A',x:730,y:455},B:{d:57.0,t:'A',x:1270,y:455},C:{d:177.0,t:'C',x:1905,y:760},D:{d:84.5,t:'C',x:1905,y:350}};
+const BLK={A:{d:7.5,t:'A',x:730,y:455},B:{d:57.0,t:'A',x:1270,y:455},C:{d:84.5,t:'C',x:1905,y:350},D:{d:177.0,t:'C',x:1905,y:760}};
 const GEP={x:2060,y:1150};
 /* kuş bakışı: i iğneler -> [ad, x, y, yazının yönü, bölüm, sıra, resim, dik ekranda yön, dik ekranda x y, yatık telefonda yön] */
 const KU=[
- {r:21,ad:'Tepeden',f:.478,i:[['Süs Havuzu',352,372,'u','ya',4,19,'d',352,372,'r'],['Çocuk Parkı',352,522,'d','ya',2,12,'l',330,520,'d'],['Kamelya',966,300,'u','ya',5,13,'l',966,300,'r'],['Mağazalar',1790,196,'u','ya',11,20,'l',1553,205,'r'],['Pergola',2120,549,'u','ya',6,14,'u',1965,549,'r'],['Otopark',760,890,'u','ya',1,2,'u',760,890,'u'],['Site Girişi',1436,1022,'u','ya',7,18,'r',1410,1030,'u'],['A Blok',762,535,'c','do',null,'A','c',730,505],['B Blok',1270,535,'c','do',null,'B','c',1256,505],['C Blok',1905,755,'c','do',null,'C','c',1702,755],['D Blok',1875,402,'c','do',null,'D','c',1702,430]]},
- {r:11,ad:'Park Yönü',f:.66,i:[['Mağazalar',1130,785,'l','ya',11,20],['Otopark',1822,548,'u','ya',1,2],['Çocuk Parkı',1880,800,'u','ya',2,12],['Süs Havuzu',1830,975,'d','ya',4,19],['A Blok',1330,560,'c','do',null,'A'],['B Blok',790,190,'c','do',null,'B'],['D Blok',395,172,'c','do',null,'D']]},
- {r:8,ad:'Cadde Yönü',f:.52,i:[['Pergola',760,815,'l','ya',6,14],['Mağazalar',1555,905,'d','ya',11,20],['D Blok',1180,560,'c','do',null,'D'],['C Blok',720,235,'c','do',null,'C'],['B Blok',1880,205,'c','do',null,'B']]}];
+ {r:21,ad:'Tepeden',f:.478,i:[['Süs Havuzu',352,372,'u','ya',4,19,'d',352,372,'r'],['Çocuk Parkı',352,522,'d','ya',2,12,'l',330,520,'d'],['Kamelya',966,300,'u','ya',5,13,'l',966,300,'r'],['Mağazalar',1790,196,'u','ya',11,20,'l',1553,205,'r'],['Pergola',2120,549,'u','ya',6,14,'u',1965,549,'r'],['Otopark',760,890,'u','ya',1,2,'u',760,890,'u'],['Site Girişi',1436,1022,'u','ya',7,18,'r',1410,1030,'u'],['A Blok',762,535,'c','do',null,'A','c',730,505],['B Blok',1270,535,'c','do',null,'B','c',1256,505],['D Blok',1905,755,'c','do',null,'D','c',1702,755],['C Blok',1875,402,'c','do',null,'C','c',1702,430]]},
+ {r:11,ad:'Park Yönü',f:.66,i:[['Mağazalar',1130,785,'l','ya',11,20],['Otopark',1822,548,'u','ya',1,2],['Çocuk Parkı',1880,800,'u','ya',2,12],['Süs Havuzu',1830,975,'d','ya',4,19],['A Blok',1330,560,'c','do',null,'A'],['B Blok',790,190,'c','do',null,'B'],['C Blok',395,172,'c','do',null,'C']]},
+ {r:8,ad:'Cadde Yönü',f:.52,i:[['Pergola',760,815,'l','ya',6,14],['Mağazalar',1555,905,'d','ya',11,20],['C Blok',1180,560,'c','do',null,'C'],['D Blok',720,235,'c','do',null,'D'],['B Blok',1880,205,'c','do',null,'B']]}];
 let W=1,H=1,HK=1,D=1,Rm=16,dik=0,kisa=0,bolum='ac',mesgul=0,sirada=null;
 /* ekrana göre görsel boyu: ekrandan çok taşarsa parmakla gezilir, az taşarsa ekranı doldurur */
 const boy=(h=H)=>{const w=h*AR;return w>W*1.28?Math.round(w):W};
@@ -355,12 +355,12 @@ const noo=(b,k,n)=>/^D/.test(n)?n:k?+n+(k-1)*ADET[BLK[b].t]:+n,yerr=(b,k,no)=>/^
 const birim=(b,k)=>Object.keys(PLN[plA(b,k)]).map(n=>({n,no:noo(b,k,n),d:!/^D/.test(n)}));
 const DR={aktif:false,d:{}},durum=(b,no)=>DR.aktif?DR.d[b+'-'+no]||'müsait':null,DS_={'müsait':'ok','rezerve':'rz','satıldı':'no'},DA={'müsait':'Müsait','rezerve':'Rezerve','satıldı':'Satıldı'};
 function kOzet(b,k){const U=birim(b,k),d=U.filter(u=>u.d),s=U.filter(u=>!u.d);if(DR.aktif){const m=U.filter(u=>durum(b,u.no)==='müsait').length;return m?m+' müsait':'Tükendi'}return d.length+' daire'+(s.length?', '+s.length+' dükkan':'')}
-let blk='C';
+/* videodaki bina sırası: park, orta, giriş, cadde */const FB='ABDC';let blk='D';
 /* ───── 360: drone videosu elle kare kare döner; katlar, pencereler ve blok adları binaya yapışık gider ───── */
 const dok=$('#DO');
 /* telefonda ekranın kenarından başlayan döndürme, tarayıcının geri hareketine dönüşmez */
 dok.addEventListener('touchstart',o=>{if(o.cancelable&&o.touches.length===1&&!o.target.closest('button,a,.tg'))o.preventDefault()},{passive:false});
-const DN=(()=>{const N=D3.n,K2=2,N2=N*K2,GB=6,SIR=[0,2,4,1,3,5],VMX=78,V3=new URL('v3/',document.baseURI).href,BL='ABCD',IX=24,IY=14,dokun=matchMedia('(pointer:coarse)').matches,conn=navigator.connection||{},tel=()=>dokun&&Math.min(W,H)<600;
+const DN=(()=>{const N=D3.n,K2=2,N2=N*K2,GB=6,SIR=[0,2,4,1,3,5],VMX=78,V3=new URL('v3/',document.baseURI).href,BL=FB,IX=24,IY=14,dokun=matchMedia('(pointer:coarse)').matches,conn=navigator.connection||{},tel=()=>dokun&&Math.min(W,H)<600;
 /* telefon 360'tayken sayfayı kapatıp yeniden açtıysa bir sonraki açılış en hafif yoldan çalışır */const iz_=v=>{try{v?sessionStorage.nl360=1:sessionStorage.removeItem('nl360')}catch{}};let KIP=0;try{KIP=sessionStorage.nl360?1:0;iz_(0)}catch{}
 const mod=i=>((i%N)+N)%N,mod2=i=>((i%N2)+N2)%N2,ark=(a,b)=>mod(a-b+N/2)-N/2,ark2=(i,f)=>mod2(i-f+N2/2)-N2/2,at=(A,f)=>{const m=mod(f),i=Math.floor(m),t=m-i;return A[i]*(1-t)+A[(i+1)%N]*t};
 let cv=$('#dc'),SET='',YOL='a',DP=1,yolOk=0,hzr=0,acik=0,p=DS[0][0],tg=p,v=0,om=4.2,vc=VMX,drag=null,ld=1,dirty=1,raf=0,son=0,hizli=0,gosF=p,fx=-1,fy=0,secA=0,hov=null,hovA=0,durA=0,kayB=null,kayE=null,yzI=-1;
@@ -564,7 +564,7 @@ return{afis,yukle,hazirla,olcu,run,don,git,yak,bitti,kaskad,bant,secili,kay:kayA
 /* üstüne gelinen daire: cephede ışığı yanar, listede katı belirir, yanında bilgi çıkar */
 const ti=$('#ti');let tiS='';function tiKoy(o){const w=ti.offsetWidth;ti.style.transform=`translate3d(${cl(o.clientX+18,8,W-w-8)}px,${cl(o.clientY-58,8,H-64)}px,0)`}
 function tiGiz(){if(!tiS)return;tiS='';ti.classList.remove('v');$$('#sec .sk .h').forEach(e=>e.classList.remove('h'))}
-function bilgi(h,o){if(!h)return tiGiz();const b='ABCD'[h[0]],k=h[1],s=h.join();if(s!==tiS){tiS=s;const no=h[2]==null?null:noo(b,k,h[2]),d=no==null?null:durum(b,no);ti.innerHTML=no==null?`<b>${b} Blok, ${kAd(k)}</b><span>${kOzet(b,k)}</span>`:`<b>${b} Blok, Daire ${no}</b><span>${d?`<em class="${DS_[d]}"></em>${DA[d]}`:kAd(k)+', '+TIP[BLK[b].t]}</span>`;ti.classList.add('v');$$('#sec .sk button').forEach(e=>e.classList.toggle('h',b===blk&&+e.dataset.k===k))}tiKoy(o)}
+function bilgi(h,o){if(!h)return tiGiz();const b=FB[h[0]],k=h[1],s=h.join();if(s!==tiS){tiS=s;const no=h[2]==null?null:noo(b,k,h[2]),d=no==null?null:durum(b,no);ti.innerHTML=no==null?`<b>${b} Blok, ${kAd(k)}</b><span>${kOzet(b,k)}</span>`:`<b>${b} Blok, Daire ${no}</b><span>${d?`<em class="${DS_[d]}"></em>${DA[d]}`:kAd(k)+', '+TIP[BLK[b].t]}</span>`;ti.classList.add('v');$$('#sec .sk button').forEach(e=>e.classList.toggle('h',b===blk&&+e.dataset.k===k))}tiKoy(o)}
 /* blok seçilince video o bloğun karşısına döner, katların ışığı aşağıdan yukarı yanar */
 function blokGit(b){secB(b);if(bolum!=='do')return git('do',null,{b});gor('#ip',0);DN.kaskad(b,260);return DN.don(BLK[b].d,3.1,b)}
 function secB(b){if(b===blk&&secB.y)return;blk=b;secB.y=1;bas($('#sec .sb'),'ABCD'.indexOf(b));secKat()}
@@ -572,9 +572,9 @@ const secB_=()=>B.style.setProperty('--sh',$('#sec').offsetHeight+'px');
 function secKat(){$('#sec .sk').innerHTML=KATS.map(k=>{const o=kOzet(blk,k);return`<button data-k="${k}"${bolum==='pl'&&P0.k===k?' aria-pressed="true"':''}${o==='Tükendi'?' class="bi"':''}><b>${k?`<i>${k}</i><u>. Kat</u>`:'<i>Zemin</i>'}</b><span>${k||DR.aktif?o:`${o.split(', ')[0]}<q>, ${o.split(', ')[1]}</q>`}</span></button>`}).join('');secB_()}
 $('#sec .sb').insertAdjacentHTML('beforeend','<u></u>'+'ABCD'.split('').map(b=>`<button data-b="${b}" aria-label="${b} Blok">${b}</button>`).join(''));
 $('#sec .sb').onclick=e=>{const b=e.target.closest('button')?.dataset.b;if(!b||mesgul)return;if(bolum==='pl')planDeg(b,P0.k);else blokGit(b)};
-{const s=$('#sec .sk');s.onclick=e=>{const b=e.target.closest('button');if(!b||mesgul)return;const k=+b.dataset.k;bolum==='pl'?planDeg(blk,k):kata(blk,k)};s.addEventListener('pointerover',e=>{const b=e.target.closest('button');if(e.pointerType==='mouse'&&bolum==='do'&&b)DN.secili(['ABCD'.indexOf(blk),+b.dataset.k,null])});s.addEventListener('pointerleave',()=>bolum==='do'&&DN.secili(null))}
+{const s=$('#sec .sk');s.onclick=e=>{const b=e.target.closest('button');if(!b||mesgul)return;const k=+b.dataset.k;bolum==='pl'?planDeg(blk,k):kata(blk,k)};s.addEventListener('pointerover',e=>{const b=e.target.closest('button');if(e.pointerType==='mouse'&&bolum==='do'&&b)DN.secili([FB.indexOf(blk),+b.dataset.k,null])});s.addEventListener('pointerleave',()=>bolum==='do'&&DN.secili(null))}
 /* ───── kat planı ───── */
-const PB=$('#PB'),pim=$('#PB img'),psv=$('#PB svg'),pe=$('#PB .pe'),P0={b:'C',k:1,d:null,x:0,y:0,s:1,a:''},PY={},BOY={An:[2060,2576],Az:[2060,2576],Cn:[2576,1449],Cz:[2576,1449]},KUT={An:[158,78,1872,2468],Az:[185,123,1832,2396],Cn:[102,105,2506,1338],Cz:[108,146,2444,1279]};
+const PB=$('#PB'),pim=$('#PB img'),psv=$('#PB svg'),pe=$('#PB .pe'),P0={b:'D',k:1,d:null,x:0,y:0,s:1,a:''},PY={},BOY={An:[2060,2576],Az:[2060,2576],Cn:[2576,1449],Cz:[2576,1449]},KUT={An:[158,78,1872,2468],Az:[185,123,1832,2396],Cn:[102,105,2506,1338],Cz:[108,146,2444,1279]};
 const pYuk=a=>{a=a.toLowerCase();return PY[a]||(PY[a]=(async()=>{const m=new Image();m.src=V2+a+'.webp';await m.decode();return m})().catch(e=>{PY[a]=0;throw e}))};
 const cokg=q=>{let s='M';for(let i=0;i<q.length;i+=2)s+=q[i]+' '+q[i+1]+(i+2<q.length?'L':'Z');return s},kutu=q=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(let i=0;i<q.length;i+=2){a=Math.min(a,q[i]);c=Math.max(c,q[i]);b=Math.min(b,q[i+1]);d=Math.max(d,q[i+1])}return[a,b,c,d]};
 /* en büyük boş yer yerine dairenin gövdesi: L biçimlerde ağırlık merkezi */

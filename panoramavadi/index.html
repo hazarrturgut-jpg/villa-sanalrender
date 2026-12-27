@@ -446,7 +446,7 @@ const B1=[];let ykl=null,yN=0;
 async function kareler(){const n=++yN,s=SET;hzr=0;din=0;++kuy;let ilk;if(YOL==='a'){const P=mod2(Math.round(p*K2)),J=[...new Set([0,18,-18,30,-30].map(d=>dl(mod2(P+d))))],h=s==='P'?'P':'L',z=D.az[s];dger=top_(D.az['l'+h],()=>1)+top_(z,(i)=>J.includes(dl(i))&&i%2===0);ilk=[...J.map(j=>dilim('s',j)),hafif()];havuzKur()}else{dger=top_(D.sz[wM()],()=>1);ilk=[wPaket(0),wPaket(1)]}
  await Promise.all(ilk);if(n!==yN)return;kalan2();const ok=()=>{const q=sec(p);return q&&Math.abs(q.e)<=(YOL==='w'?1.6:.51)&&tx.has(q.y.i)};for(let k=0;k<400&&n===yN&&!ok();k++){pump();yerlestir();await new Promise(r=>setTimeout(r,16))}if(n!==yN)return;
  /* sahne bir kez arkada çizilir: ilk açılışta ekran kartı beklemez */
- if(!acik&&ku){while(kF||kGe)await kare_();DNE.style.visibility='inherit';ciz();ustKat();for(let k=0;k<4;k++)await kare_();if(!acik)DNE.style.visibility='hidden'}
+ if(!acik&&ku){while(kF||kGe)await kare_();DNE.style.visibility='inherit';DNE.style.transform='scale(1.1)';KS.style.opacity=.996;ciz();ustKat();for(let k=0;k<6;k++){dirty=1;ciz();await kare_()}DNE.style.transform='';if(ku&&!kGe)KS.style.opacity='';if(!acik)DNE.style.visibility='hidden'}
  hzr=1;dirty=uTem=1;B1.splice(0).forEach(r=>r());ilerle();run()}
 const kalan2=()=>{if(YOL==='a')kalan()},yukle=()=>ykl||(ykl=(async()=>{await yolSec();yolOk=1;await kareler()})().catch(e=>{console.warn(e);ykl=null;setTimeout(yukle,4000)}));
 /* ilk çeviriş de akıcı başlasın: kuş bakışı ekrandayken sahne arkada birkaç kare döndürülür */

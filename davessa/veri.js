@@ -30,15 +30,34 @@ window.DV = (() => {
   // düğün tasarımlarının bölümleri: sıra, davetiyenin içindeki sayfa sırasıdır. Diğer bütün kutlamalarda yalnızca SADE seçenekler vardır
   const DBOL = { 4: ['acilis', 'sayac', 'hikaye', 'harita', 'program', 'dress', 'iban', 'lcv'], 2: ['acilis', 'sayac', 'harita', 'program', 'dress', 'lcv'], 7: ['acilis', 'sayac', 'harita', 'dress', 'iban', 'lcv'], 29: ['acilis', 'sayac', 'harita', 'menu', 'sarki', 'lcv'], 30: ['acilis', 'sayac', 'harita', 'program', 'menu', 'dress', 'lcv'] };
   const SADE = ['muzik', 'domain', 'dil'], bk = k => BOLUM.find(b => b.k === k);
-  const sade = u => !DBOL[u], bolumler = u => (DBOL[u] ? [...DBOL[u], ...SADE] : bul(u) && bul(u).ck ? SADE.filter(k => k !== 'muzik') : SADE).map(bk); // çocuk doğum günlerinde (ck) şarkı yok
+  const sade = u => !DBOL[u], bolumler = u => (DBOL[u] ? [...DBOL[u], ...SADE] : SADE).map(bk);
   // Parçalarımız: { id, ad, k: kısa açıklama, s: süre (sn), d: aralık seçiminde çizilen ses dalgası, 60 rakam } · ses dosyası davessa/muzik/<id>.m4a. Yeni parça eklemek için dosyayı koyup buraya bir satır yazmak yeterli
   const MUZIK = [
     { id: 'kanon', ad: 'Kanon', k: 'Pachelbel · piyano ve yaylılar', s: 96, d: '455555565676678888677778878777789989889989999987767887978521' }, { id: 'inci-valsi', ad: 'İnci Valsi', k: 'Piyano ve arp', s: 70, d: '578796677766767867685577888777967696877877768977878997699421' }, { id: 'akdeniz-aksami', ad: 'Akdeniz Akşamı', k: 'Arp ve flüt', s: 93, d: '577887887799788799866889877677778777797677987776668677668431' },
     { id: 'kadife', ad: 'Kadife', k: 'Piyano ve viyolonsel', s: 119, d: '666658567776656888779677898978778767878877777776878777776721' }, { id: 'gymnopedie', ad: 'Gymnopédie No. 1', k: 'Satie · sakin piyano', s: 105, d: '656666989768666678797667656665565588977867666889767866667632' }, { id: 'kucuk-kutlama', ad: 'Küçük Kutlama', k: 'Müzik kutusu', s: 41, d: '377866468867858887756977585977667899976568877668778547942111' },
-    { id: 'evet', ad: 'Evet', k: 'Sakin başlar, giderek yükselir', s: 130, d: '233543543554544467677667677665766768788879987999976543443321' }
+    { id: 'evet', ad: 'Evet', k: 'Sakin başlar, giderek yükselir', s: 130, d: '233543543554544467677667677665766768788879987999976543443321' },
+    // g: yalnızca o kutlamanın davetiyelerinde, listenin başında çıkar (baby, dogum = yetişkin doğum günü, cocuk = çocuk doğum günü, cinsiyet)
+    { id: 'ninni-kutusu', g: 'baby', ad: 'Ninni Kutusu', k: 'Müzik kutusu ve arp', s: 82, d: '565657877858877859978779889677788678787898887998896777574431' },
+    { id: 'minik-adimlar', g: 'baby', ad: 'Minik Adımlar', k: 'Pizzicato ve marimba, oyuncu', s: 80, d: '556667677566778768777877777877889989878998877777867778977884' },
+    { id: 'bulut-besigi', g: 'baby', ad: 'Bulut Beşiği', k: 'Yumuşak piyano ve yaylılar', s: 96, d: '556578688876976889867778898889778887577777978887868977765442' },
+    { id: 'pamuk-seker', g: 'baby', ad: 'Pamuk Şeker', k: 'Ukulele ve ıslık, neşeli', s: 77, d: '555777676677788777777778777887888898787889889888888999987872' },
+    { id: 'nice-yillara', g: 'dogum', ad: 'Nice Yıllara', k: 'Doğum günü ezgisi, caz üçlüsü', s: 55, d: '778778889887898867778777778777777767777988998899887687774852' },
+    { id: 'sampanya', g: 'dogum', ad: 'Şampanya', k: 'Bossa nova, gitar ve vibrafon', s: 72, d: '556666888999978997878988988888888988898988899998999998886861' },
+    { id: 'altin-saat', g: 'dogum', ad: 'Altın Saat', k: 'Elektro piyano, dans ritmi', s: 85, d: '666667888889788888888989888987777768878879898998989987776652' },
+    { id: 'bir-yas-daha', g: 'dogum', ad: 'Bir Yaş Daha', k: 'Duygulu piyano ve yaylılar', s: 88, d: '556678578698775898557868997877768778888988898898888777443432' },
+    { id: 'iyi-ki-dogdun', g: 'cocuk', ad: 'İyi ki Doğdun', k: 'Ksilofon, ukulele ve ıslık', s: 57, d: '776677667666677567677777786888878788867778699898889998775721' },
+    { id: 'balon-alayi', g: 'cocuk', ad: 'Balon Alayı', k: 'Neşeli bando', s: 73, d: '556777788877778777778887888877878887788978899999989999987873' },
+    { id: 'zip-zip', g: 'cocuk', ad: 'Zıp Zıp', k: 'Marimba ve el çırpma, hareketli', s: 79, d: '445446787787877877878777788998888889889866656799989899898841' },
+    { id: 'atlikarinca', g: 'cocuk', ad: 'Atlıkarınca', k: 'Lunapark valsi', s: 60, d: '556567788887667778766777777767776677678999999888899986777863' },
+    { id: 'pembe-mi-mavi-mi', g: 'cinsiyet', ad: 'Pembe mi Mavi mi', k: 'Meraklı klarnet ve fagot', s: 77, d: '566668777599988967777768998887787888877877689899888999986564' },
+    { id: 'buyuk-an', g: 'cinsiyet', ad: 'Büyük An', k: 'Sakin başlar, orkestrayla coşar', s: 92, d: '445444567676666766677877777787777777778989999899999987788664' },
+    { id: 'konfeti', g: 'cinsiyet', ad: 'Konfeti', k: 'Pop, dans ritmi', s: 73, d: '777777788888888888888898988888875655668999999999999999999831' },
+    { id: 'minik-kalp', g: 'cinsiyet', ad: 'Minik Kalp', k: 'Kalp atışı, piyano ve viyolonsel', s: 98, d: '445586768676867697668879897777878878989898999899988666544431' }
   ];
-  // tasarımın kendi parçası; davetiye açılırken bunu çalar (davessa/alt.js içindeki listeyle aynı)
-  const PARCA = { 2: 'inci-valsi', 4: 'akdeniz-aksami', 7: 'kadife', 11: 'kadife', 13: 'kanon', 14: 'gymnopedie', 19: 'inci-valsi', 21: 'kanon', 22: 'akdeniz-aksami', 24: 'gymnopedie', 23: 'kadife', 26: 'inci-valsi', 17: 'kanon', 29: 'inci-valsi', 30: 'gymnopedie', 32: 'kanon', 33: 'inci-valsi', 34: 'akdeniz-aksami', 35: 'kadife' }, parca = u => PARCA[u] || 'kucuk-kutlama';
+  // kutlamaya özel parçaların grubu ve başlığı
+  const MGR = { baby: 'Baby shower için', dogum: 'Doğum günü için', cocuk: 'Çocuk doğum günü için', cinsiyet: 'Cinsiyet partisi için' }, mgrup = u => { const d = bul(u) || {}, g = d.ck ? 'cocuk' : d.c; return MGR[g] ? g : ''; };
+  // tasarımın kendi parçası; önizlemede bunu çalar. Düğün, nişan, kına ve sünnet satırları davessa/alt.js içindeki listeyle aynı
+  const PARCA = { 2: 'inci-valsi', 4: 'akdeniz-aksami', 5: 'zip-zip', 6: 'iyi-ki-dogdun', 7: 'kadife', 9: 'pamuk-seker', 11: 'kadife', 12: 'balon-alayi', 13: 'kanon', 14: 'gymnopedie', 15: 'atlikarinca', 16: 'ninni-kutusu', 17: 'kanon', 18: 'iyi-ki-dogdun', 19: 'inci-valsi', 20: 'pembe-mi-mavi-mi', 21: 'kanon', 22: 'akdeniz-aksami', 23: 'kadife', 24: 'gymnopedie', 25: 'balon-alayi', 26: 'sampanya', 29: 'inci-valsi', 30: 'gymnopedie', 31: 'altin-saat', 32: 'kanon', 33: 'inci-valsi', 34: 'akdeniz-aksami', 35: 'bir-yas-daha', 36: 'bulut-besigi', 37: 'atlikarinca' }, parca = u => PARCA[u] || 'kucuk-kutlama';
   // tasarımdaki örnek isimler: alan adı önerisinde kullanılır
   const ORNEK = { 37: ['Alara', 1], 36: ['Ada'], 35: ['Esin', 23], 31: ['Büşra', 29], 5: ['Kıvanç', 6], 6: ['Derin', 3], 12: ['Kuzey', 4], 15: ['Vera', 1], 18: ['Mira', 3], 25: ['Mina', 1], 26: ['Lara', ''], 16: ['Dora'], 9: ['Dora'], 17: ['Doruk'], 23: ['Lara'] };
   const kat = (d, s) => d.c === 'std' && !s ? d.c2 || 'std' : d.c;
@@ -109,6 +128,6 @@ window.DV = (() => {
     return j;
   }
   const AY = (window.DVD && DVD.en) ? ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'] : ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
-  return { KAT, URUN, BOLUM, OZ, T, HEP, vitrin, MUZIK, parca, ORNEK, AY, bul, kat, grup, sade, bolumler, ucretli, hesap, taban, ozelK, ekF, yol, para, kacis, istek };
+  return { KAT, URUN, BOLUM, OZ, T, HEP, vitrin, MUZIK, MGR, mgrup, parca, ORNEK, AY, bul, kat, grup, sade, bolumler, ucretli, hesap, taban, ozelK, ekF, yol, para, kacis, istek };
 })();
 window.DVZ = {"1":"#e2d8cb","2":"#e3d8cb","3":"#e5d6c9","4":"#dad5d4","5":"#dad1dd","6":"#e1cdd1","7":"#e6c8c8","8":"#e1d7cd","9":"#e1d7cd","10":"#c8e6d3","11":"#e6c8ca","12":"#dbded0","13":"#e2d8cc","14":"#e1d8cd","15":"#ded0d8","16":"#e6c9c8","17":"#cdd7e1","18":"#e5cbc9","19":"#d4dada","20":"#e1d8cd","21":"#dfcfd0","22":"#e4cacb","23":"#e6c8c8","24":"#e6c8cb","25":"#e4d3ca","26":"#e6c8c8","27":"#ccdad2","28":"#d3dde6","29":"#ecd2c4","30":"#cfd6e6","31":"#d8d4cf","32":"#edd3d2","33":"#d3d8e4","34":"#dfd6e4","35":"#ded8d3","36":"#d3dce7","37":"#ead7d6"}; // kart zemin renkleri

@@ -78,8 +78,8 @@
   let parca = sc.dataset.m || new URLSearchParams(location.search).get('m') || KENDI[d] || '', au = null, calan = '', istendi = false, basladi = false, tz; parca = dogru(parca);
   // çalacak bölüm: [başlangıç, bitiş] saniye; bitişe gelince kısılıp başa döner
   const aralik = s => { const q = /^(\d+):(\d\d)-(\d+):(\d\d)$/.exec(s || ''), a = q && [+q[1] * 60 + +q[2], +q[3] * 60 + +q[4]]; return a && a[1] - a[0] >= 5 ? a : null; }; let ara = aralik(sc.dataset.ma || new URLSearchParams(location.search).get('ma')), donus = false;
-  // çocuk doğum günlerinde şarkı yok: tasarımın eski müzik düğmesi de görünmez, data-m yazılırsa geri gelir
-  const sessiz = [5, 6, 12, 15, 18, 25, 37].includes(+d) && !parca; if (sessiz) { st.textContent += '#snd,#snd0{display:none!important}'; eskiD.forEach(b => { b.disabled = true; }); }
+  // çocuk doğum günü davetiyesi, müzik seçilmediyse sessizdir ve müzik düğmesi görünmez; data-m yazılınca (ya da mağaza önizlemesinde) gelir
+  const GIZ = '#snd,#snd0{display:none!important}'; let sessiz = [5, 6, 12, 15, 18, 25, 37].includes(+d) && !parca; if (sessiz) { st.textContent += GIZ; eskiD.forEach(b => { b.disabled = true; }); }
   const goster = () => { const c = !!au && !au.paused; if (parca) { M.hidden = !basladi || eskiD.length > 0; M.classList.toggle('k0', !c); eskiD.forEach(b => b.classList.toggle('mute', !c)); } };
   const kis = (h, ms, son) => { clearInterval(tz); if (!au) return son && son(); const a = au, b = a.volume, t0 = performance.now(); tz = setInterval(() => { const k = Math.min(1, (performance.now() - t0) / ms); try { a.volume = b + (h - b) * k; } catch (e) {} if (k === 1) { clearInterval(tz); son && son(); } }, 40); };
   const bolum = (a, b, s) => { const bas = () => { if (a.currentTime < b - .5) a.currentTime = b; }; a.addEventListener('loadedmetadata', bas); a.addEventListener('ended', () => { a.currentTime = b; donus = false; if (istendi) a.play().catch(() => {}); });
@@ -87,7 +87,7 @@
   const kur = () => { if (au && calan === parca) return; if (au) { au.pause(); au.removeAttribute('src'); } au = new Audio(`${kok}muzik/${parca}.m4a${ara && ara[0] ? '#t=' + ara[0] : ''}`); au.loop = !ara; au.preload = 'auto'; calan = parca; if (ara) bolum(au, ...ara); au.addEventListener('play', goster); au.addEventListener('pause', goster); };
   const cal = () => { if (!parca) return; istendi = true; donus = false; kur(); au.volume = 0; const p = au.play(); if (p) p.catch(() => { goster(); }); kis(.8, 1400); };
   const dur = () => { istendi = false; if (au && !au.paused) kis(0, 420, () => { if (!istendi) au.pause(); }); };
-  window.DVM = { sec(p, a) { p = sessiz ? '' : dogru(p); a = aralik(a); if (p === parca && String(a) === String(ara)) return; const c = istendi; ara = a; donus = false; if (au) { au.pause(); au = null; calan = ''; } parca = p; if (c && parca) cal(); goster(); }, cal, dur, get parca() { return parca; }, get acik() { return !!au && !au.paused; } };
+  window.DVM = { sec(p, a) { p = dogru(p); if (p && sessiz) { sessiz = false; st.textContent = st.textContent.replace(GIZ, ''); eskiD.forEach(b => { b.disabled = false; }); } a = aralik(a); if (p === parca && String(a) === String(ara)) return; const c = istendi; ara = a; donus = false; if (au) { au.pause(); au = null; calan = ''; } parca = p; if (c && parca) cal(); goster(); }, cal, dur, get parca() { return parca; }, get acik() { return !!au && !au.paused; } };
   M.onclick = () => istendi ? dur() : cal();
   const bak = e => { const t = e.target; if (!parca || !t || !t.closest || e.composedPath().includes(ev)) return;
     if (t.closest('#snd,#snd0')) { if (e.type === 'click') { e.stopImmediatePropagation(); e.preventDefault(); basladi = true; istendi ? dur() : cal(); } return; }

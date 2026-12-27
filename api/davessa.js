@@ -8,7 +8,7 @@ const TOK = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKE
 const KURULUM = 'a4799e105b8d871dca9d66c5525c6b079c737a0b3be509bc71de7616289b898b';
 const URUN = { dugun: 'Düğün davetiyesi', std: 'Save the Date', diger: 'Diğer kutlama davetiyesi' };
 const EK = { muzik: 'Müzik', harita: 'Konum ve harita', dil: 'Ek dil', lcv: 'LCV formu ve misafir listesi', dilek: 'Dilek ve temenniler', sayac: 'Geri sayım', program: 'Program', menu: 'Yemek menüsü', sarki: 'Şarkı önerisi', iban: 'Hediye hesabı', acilis: 'Açılış animasyonu', hikaye: 'Hikâyemiz', dress: 'Dress code', domain: 'Domain' };
-const DUGUN = new Set([2, 4, 7, 29, 30]), STD = new Set([11, 13, 14, 21, 22, 24, 33]), COCUK = new Set([5, 6, 12, 15, 18, 25, 37]); // COCUK: çocuk doğum günü, şarkı seçilemez. davessa/veri.js içindeki katalogla aynı
+const DUGUN = new Set([2, 4, 7, 29, 30]), STD = new Set([11, 13, 14, 21, 22, 24, 33]); // davessa/veri.js içindeki katalogla aynı
 const NISANLIK = new Set([]); // hem Save the Date hem nişan olarak satılan tasarım (19 artık yalnızca nişan)
 const CIFT = new Set([...DUGUN, ...STD, 1, 3, 8, 19, 27, 28, 32, 34]);
 const TASARIM = new Set([...DUGUN, ...STD, 5, 6, 9, 12, 15, 16, 17, 18, 19, 20, 23, 25, 26, 31, 32, 34, 35, 36, 37]);
@@ -143,7 +143,7 @@ const TARIH = v => /^\d{4}-\d\d-\d\d$/.test(v) ? v : '';
 function bolumTemizle(b, g, t) {
   b = b && typeof b === 'object' ? b : {}; const o = {}, O = k => b[k] && typeof b[k] === 'object' ? b[k] : b[k] ? {} : null;
   const d = Array.isArray(b.dil) ? [...new Set(b.dil.map(x => metin(x, 24)).filter(Boolean))].slice(0, 5) : []; if (d.length) o.dil = d;
-  if (O('muzik') && !COCUK.has(t)) o.muzik = { ad: metin(b.muzik.ad, 160), link: metin(b.muzik.link, 300), bas: metin(b.muzik.bas, 12) };
+  if (O('muzik')) o.muzik = { ad: metin(b.muzik.ad, 160), link: metin(b.muzik.link, 300), bas: metin(b.muzik.bas, 12) };
   if (O('domain')) o.domain = { ad: metin(b.domain.ad, 80).toLowerCase() };
   if (g === 'dugun') {
     if (O('sayac')) o.sayac = { y: metin(b.sayac.y, 120) };

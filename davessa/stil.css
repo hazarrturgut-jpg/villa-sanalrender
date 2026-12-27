@@ -414,3 +414,5 @@ a.lcm{display:block;cursor:pointer}.lcm .ekn{position:relative}.orb{position:abs
 .ard input:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 3px #5e122440}.ard input:focus-visible::-moz-range-thumb{box-shadow:0 0 0 3px #5e122440}
 .arz{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:26px}.arz small{font-size:12.5px;line-height:1.4;color:var(--mute)}.arz button{flex:none;font-size:13px;font-weight:600;color:var(--wine);padding:4px 0;text-decoration:underline;text-underline-offset:3px}.arz button[hidden]{display:none}
 #on .mzl>.ara{background:#f7eee514}#on .arb,#on .arz button{color:var(--cream)}#on .arz small{color:#f7eee5a6}#on .arv u,#on .ard em{background:var(--cream)}#on .ard input::-webkit-slider-thumb{background:linear-gradient(var(--wine),var(--wine)) 50%/2px 16px no-repeat,var(--cream)}#on .ard input::-moz-range-thumb{background:linear-gradient(var(--wine),var(--wine)) 50%/2px 16px no-repeat,var(--cream)}
+
+.mzd{margin-top:8px}.mzd[open] summary{margin-bottom:8px}

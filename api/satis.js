@@ -15,6 +15,9 @@ const PROJE = {
   // A-1 … A-48, B-1 … B-48 (altı konut katı, katta sekiz daire)
   nabelvista: { on: 'nv', metin: true, daire: n => /^[AB]-([1-9]|[1-3]\d|4[0-8])$/.test(n),
      kur: '327e7a4918d3d5ec023b3f95484073542b429cff949e8d5aa3a3524c6508d34c' },
+  // A-1 … A-15 (katta üç daire), B-1 … B-10 (katta iki daire)
+  panoramavadi: { on: 'pv', metin: true, daire: n => /^(A-([1-9]|1[0-5])|B-([1-9]|10))$/.test(n),
+     kur: '2d8997458d8922eb21e06e0f6fb35cbb2731e70234e5a3b12e8eb5fe19d5e3e6' },
   // bölüm adı 'blok-kat-daire' (dubleks alt katıyla); no: panelden girilen daire numarası sitede de görünür
   zera: { on: 'zr', metin: true, no: true, daire: n => /^([AB]-[1-5]-[TB][LR]|C-[1-5]-[WE]|C-6-W|D-[0-5]-[TB][LMR]|D-6-[TB]R)$/.test(n),
      kur: 'ed8e4fd95a02b1d74c7defad72cb96ca88e037ef99da951b962e2c0e7639744f' }

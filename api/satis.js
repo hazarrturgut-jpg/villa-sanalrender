@@ -12,8 +12,8 @@ const PROJE = {
   // blok-daire numarası: A-1 … A-24, B-1 … B-24
   velora: { on: 'vl', metin: true, daire: n => /^[AB]-([1-9]|1\d|2[0-4])$/.test(n),
      kur: '6c0cb8d82df6584b80a0db3ad4907d037e378c9eb3b1e37d9bc6a54cc6d41408' },
-  // A-1 … A-48, B-1 … B-48 (altı konut katı, katta sekiz daire)
-  nabelvista: { on: 'nv', metin: true, daire: n => /^[AB]-([1-9]|[1-3]\d|4[0-8])$/.test(n),
+  // A-1 … A-48, B-1 … B-48 (altı konut katı, katta sekiz daire), V-1 … V-3 (dubleks villalar)
+  nabelvista: { on: 'nv', metin: true, daire: n => /^([AB]-([1-9]|[1-3]\d|4[0-8])|V-[1-3])$/.test(n),
      kur: '327e7a4918d3d5ec023b3f95484073542b429cff949e8d5aa3a3524c6508d34c' },
   // A-1 … A-15 (katta üç daire), B-1 … B-10 (katta iki daire)
   panoramavadi: { on: 'pv', metin: true, daire: n => /^(A-([1-9]|1[0-5])|B-([1-9]|10))$/.test(n),

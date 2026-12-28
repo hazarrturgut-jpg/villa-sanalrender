@@ -28,7 +28,7 @@
       ]
     },
     {
-      "source": "/(hiralife|velora|nabelvista|panoramavadi|nehirlife)/(v[0-9]+|f)/(.*)",
+      "source": "/(hiralife|velora|nabelvista|panoramavadi|nehirlife|gulseren)/(v[0-9]+|f)/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

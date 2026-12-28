@@ -21,6 +21,9 @@ const PROJE = {
   // A ve B: 1 … 22 (3+1) ve D1 … D4 dükkan; C ve D: 1 … 31 (2+1) ve D1 … D6 dükkan
   nehirlife: { on: 'nl', metin: true, daire: n => /^([AB]-([1-9]|1\d|2[0-2]|D[1-4])|[CD]-([1-9]|[12]\d|3[01]|D[1-6]))$/.test(n),
      kur: 'bce11728492c0752f041a65de94ee8662ed8bdb50f1975ad05294e8b32c66363' },
+  // A-1 … A-8, B-1 … B-8 (zemin ve üç kat, katta iki daire)
+  gulseren: { on: 'gs', metin: true, daire: n => /^[AB]-[1-8]$/.test(n),
+     kur: '0446ae6f316f80a8f4187e3b1d114552853ce0817ac753c9c65516142e8fafa6' },
   // bölüm adı 'blok-kat-daire' (dubleks alt katıyla); no: panelden girilen daire numarası sitede de görünür
   zera: { on: 'zr', metin: true, no: true, daire: n => /^([AB]-[1-5]-[TB][LR]|C-[1-5]-[WE]|C-6-W|D-[0-5]-[TB][LMR]|D-6-[TB]R)$/.test(n),
      kur: 'ed8e4fd95a02b1d74c7defad72cb96ca88e037ef99da951b962e2c0e7639744f' }

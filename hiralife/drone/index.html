@@ -88,11 +88,11 @@ const di=(x,h,y)=>{const[a,b,c,nx,nh,ny,r]=M.ic;let u=(x-a)/r-.5,v=(h-b)/r-.5,w=
 const d2=(m,x,z)=>{const[a,c,nx,nz,r]=M.dis;let u=(x-a)/r-.5,w=(z-c)/r-.5;const ou=u<0?-u:u>nx-1.01?u-nx+1.01:0,ow=w<0?-w:w>nz-1.01?w-nz+1.01:0;u=clamp(u,0,nx-1.01);w=clamp(w,0,nz-1.01);const i=u|0,k=w|0;u-=i;w-=k;
  return((m[i*nz+k]*(1-u)+m[(i+1)*nz+k]*u)*(1-w)+(m[i*nz+k+1]*(1-u)+m[(i+1)*nz+k+1]*u)*w-40)/8+Math.hypot(ou,ow)*r};
 const AG=[[-6,8],[-6,18.9],[-6,28],[-6,38],[-23,8.4],[-23,19],[-23,29],[-23,38.5],[-6,-46],[-6,-60],[-13.5,-45],[-23,-46.7],[-23,-59],[14,-60],[14,-49],[14,-17],[14,-4],[14,17.5],[14,31],[-43,-60],[-43,-49],[-43,-16],[-43,-3.6],[-43,8],[-43,20],[-43,32],[-6,50],[-23,50]],LM=[[-2.2,15],[-2.2,4],[-2.2,22],[10,-22],[-27.9,-27.4],[-27,8],[-39,-18],[-14,-38.4]];
-const dout=(x,y,z)=>{let k=ss(3.3,4.1,y),d=d2(d1,x,z);if(k<1)d=lerp(Math.min(d,d2(d0,x,z)),d,k);const t=y-26.5;d=d>0?Math.hypot(d,Math.max(t,0)):Math.max(t,d);d=Math.min(d,y);
+const dout=(x,y,z,ek)=>{let k=ss(3.3,4.1,y),d=d2(d1,x,z);if(k<1)d=lerp(Math.min(d,d2(d0,x,z)),d,k);const t=y-26.5;d=d>0?Math.hypot(d,Math.max(t,0)):Math.max(t,d);if(ek)d-=2.7*(1-ss(-25,-28,x)*ss(6.2,3.6,Math.abs(z-ZK)));d=Math.min(d,y);
  if(y<12)for(const a of AG){const q=Math.hypot(x-a[0],z-a[1]);if(q<9)d=Math.min(d,Math.hypot(Math.max(q-2.7,0),Math.max(y-10.6,0))-(q<2.7&&y<10.6?.3:0))}
  if(y<8)for(const a of LM){const q=Math.hypot(x-a[0],z-a[1]);if(q<3)d=Math.min(d,Math.max(q-.25,y-6.9))}return d};
 const din=(x,y,z)=>S.ac>.6||S.ic?di(x-OX,y-K.position.y,OZ-z):-1;
-const dis=(x,y,z)=>Math.max(din(x,y,z),dout(x,y,z));
+const dis=(x,y,z)=>Math.max(din(x,y,z),dout(x,y,z)),dig=(x,y,z)=>Math.max(din(x,y,z),dout(x,y,z,1));   // dig: cepheye net görünecek kadar yaklaşır
 // ---- durum
 const S={on:0,p:null,v:null,yaw:0,pit:-.1,cy:0,cp:-.1,L:3,ol:null,rol:0,nik:0,kat:0,ac:0,hedef:0,q:0,kr:0,top:0,pil:null,et:0,sd:0,sh:0,dv:0,fov:50,dtt:0,dtn:0,bek:0,son:-1,mst:0,kol:{}};
 window.__D=S;
@@ -163,8 +163,8 @@ const tick=ms=>{const dt=Math.min(.05,ms/1000);V.pt(2);
  const p=S.p,v=S.v,_ic=S.ic=S.ic?(p.x>-26.9?1:0):(p.x>-26.3&&p.x<-25&&S.ac>.6&&p.z<-10.7&&p.z>-20&&Math.abs(p.y-K.position.y-1.35)<1.4?1:0),ICE=S.ic?ss(-27.2,-25.2,p.x):0;S.q+=(ICE-S.q)*us(dt,.22);
  // girdi
  const l=S.kol.sl,r=S.kol.sr;let f=l.y+(tus.f?1:0)-(tus.b?1:0),y=l.x+(tus.r?1:0)-(tus.l?1:0),u=r.y+(tus.u?1:0)-(tus.d?1:0),w=-r.x+(tus.tl?1:0)-(tus.tr?1:0);f=clamp(f,-1,1);y=clamp(y,-1,1);u=clamp(u,-1,1);w=clamp(w,-1,1);
- const D=dis(p.x,p.y,p.z);S.D=D;
- const hz=lerp(clamp(2.4+(D-1)*1.15,2.4,9),1.5,S.q),hd=lerp(clamp(1.8+(D-1)*.7,1.8,4.6),.8,S.q);
+ const D=dig(p.x,p.y,p.z);S.D=D;
+ const hz=lerp(clamp(2.4+(D-1)*1.15,2.4,9),1.5,Math.max(S.q,S.qk*.8)),hd=lerp(clamp(1.8+(D-1)*.7,1.8,4.6),.8,Math.max(S.q,S.qk*.8));
  if(S.int){S.int=Math.max(0,S.int-dt/2.3);const k=1-S.int,e=1-Math.pow(1-clamp((k-.12)/.88,0,1),3);S.yk=(1-e)*-3.4;S.don=ss(0,.45,k);S.pt=lerp(S.p0,-.1,ss(.35,1,k));S.pg=S.pt}
  else{S.yk=0;S.don=1}
  // dönüş
@@ -181,13 +181,14 @@ const tick=ms=>{const dt=Math.min(.05,ms/1000);V.pt(2);
   else{const cb=Math.atan2(-(-14.5-nx),-(-13.2-nz)),ct=Math.hypot(dx,dz)>.2?Math.atan2(-dx,-dz):cb,kk=ss(-29,-33,nx)*0+ss(3,16,Math.hypot(nx+30,nz-ZK));h=(S.ic||nx>-28&&nx<-20&&Math.abs(nz-ZK)<4)?-Math.PI/2:-Math.PI/2+acı(-Math.PI/2,cb+acı(cb,ct)*.2)*kk}
   const dd=acı(S.hy,h);S.hv=(S.hv||0)+(clamp(dd*2.2,-1.5,1.5)-(S.hv||0))*us(dt,.28);S.hy+=S.hv*dt;S.pt+=((pl.yon==='oda'||S.q>.5?-.08:-.09)-S.pt)*us(dt,.9);
   if(pl.u>=pl.s[n-1]-.004&&(Math.abs(dd)<.03||(pl.bt=(pl.bt||0)+dt)>3)){S.pil=null;v.multiplyScalar(.2)}}
- else{S.hv=0;const sy=Math.sin(S.hy),cy=Math.cos(S.hy);t1.set((-sy*f+cy*y)*hz,u*hd,(-cy*f-sy*y)*hz);if(S.int)t1.set(0,0,0);
+ else{S.hv=0;const sy=Math.sin(S.hy),cy=Math.cos(S.hy);t1.set((-sy*f+cy*y)*hz,u*hd,(-cy*f-sy*y)*hz);if(S.int)t1.set(0,0,0);if(f>.25&&S.qk>.3&&sy<-.75&&p.x<-24.4&&p.x>-32){t1.z+=clamp(ZK-p.z,-1,1)*1.1*S.qk;t1.y+=clamp(S.kat*3+1.66-p.y,-1,1)*1.1*S.qk}   // kapıya hafif yardım
+ 
   // uçuş alanı: kenara gelince yumuşakça durur
   if(!S.ic){const g=ss(10,15,p.y),x0=lerp(-40.2,-62,g),x1=lerp(10.8,33,g),z0=lerp(-40.5,-62,g),z1=lerp(4.6,42,g);let sn=0;const ke=(k,a,b)=>{if(t1[k]<0){const m=clamp((p[k]-a)/3.5,0,1);if(m<1&&t1[k]<-.4)sn=Math.max(sn,1-m);t1[k]*=m}else{const m=clamp((b-p[k])/3.5,0,1);if(m<1&&t1[k]>.4)sn=Math.max(sn,1-m);t1[k]*=m}if(p[k]<a-.05)t1[k]=Math.max(t1[k],(a-p[k])*.8);if(p[k]>b+.05)t1[k]=Math.min(t1[k],(b-p[k])*.8)};ke('x',x0,x1);ke('z',z0,z1);ke('y',1.6,46);if(sn>.75&&p.y>2.6)mesaj('Uçuş alanının sınırı')}
   v.lerp(t1,us(dt,lerp(.42,.26,S.q)));
   // çarpışma: yaklaştıkça yavaşlar, değmez
-  const rr=lerp(.62,.13,S.q),e=.06;t2.set(dis(p.x+e,p.y,p.z)-dis(p.x-e,p.y,p.z),dis(p.x,p.y+e,p.z)-dis(p.x,p.y-e,p.z),dis(p.x,p.y,p.z+e)-dis(p.x,p.y,p.z-e));const g=t2.length();if(g>1e-5){t2.multiplyScalar(1/g);const vn=v.dot(t2),sn=-Math.max(0,(D-rr))*lerp(2.2,3.4,S.q);if(vn<sn&&D<lerp(4,1.2,S.q))v.addScaledVector(t2,sn-vn)}
-  p.addScaledVector(v,dt);const Dn=dis(p.x,p.y,p.z);if(Dn<rr&&g>1e-5)p.addScaledVector(t2,Math.min((rr-Dn),1.6*dt+.0))}
+  const rr=lerp(.62,.13,Math.max(S.q,S.qk)),e=.06;t2.set(dig(p.x+e,p.y,p.z)-dig(p.x-e,p.y,p.z),dig(p.x,p.y+e,p.z)-dig(p.x,p.y-e,p.z),dig(p.x,p.y,p.z+e)-dig(p.x,p.y,p.z-e));const g=t2.length();if(g>1e-5){t2.multiplyScalar(1/g);const vn=v.dot(t2),sn=-Math.max(0,(D-rr))*lerp(2.2,3.4,S.q);if(vn<sn&&D<lerp(4,1.2,S.q))v.addScaledVector(t2,sn-vn)}
+  p.addScaledVector(v,dt);const Dn=dig(p.x,p.y,p.z);if(Dn<rr&&g>1e-5)p.addScaledVector(t2,Math.min((rr-Dn),1.6*dt+.0))}
  // balkon camı: yaklaşınca gerçek 3D'ye açılır
  const yk=p.x<KX+.4&&p.x>-41&&p.z>-22&&p.z<-6.5&&p.y<25.5;let kt=S.kat;if(!S.ic&&p.x<-27.6){const nf=pl&&(pl.yon==='gir'||pl.yon==='kat')?S.hk:yakinKat();if(Math.abs(p.y-1.6-S.kat*3)>1.75||pl||!S.kat)kt=nf}
  const ist=S.ic||yk&&kt===S.kat&&Math.hypot(p.x+27,p.z-ZK)<(S.ac>0?13.5:12)?1:0;if(S.ac!==ist)S.ac=clamp(S.ac+(ist?dt/.55:-dt/.3),0,1);if(S.ac===0&&kt!==S.kat){S.kat=kt;katYer(kt)}J.hk.value=S.ac;const kp=S.ic||ss(9,5.5,Math.hypot(p.x+27,p.z-ZK))*S.ac;S.kp=(S.kp||0)+(kp-(S.kp||0))*us(dt,.35);J.kp.value=S.kp;const qh=Math.max(S.q,S.ic?1:ss(8.5,4.6,Math.hypot(p.x+27,p.z-ZK))*S.ac*ss(.35,.8,-Math.sin(S.hy))*ss(2.2,1.,Math.abs(p.y-1.7-S.kat*3)));S.qk+=(qh-S.qk)*us(dt,.5);
